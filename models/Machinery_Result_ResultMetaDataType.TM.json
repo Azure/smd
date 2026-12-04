@@ -1,148 +1,814 @@
 {
+  "id": "urn:org.opcfoundation.UA.Machinery.Result.ResultMetaDataType",
+  "version": {
+    "model": "1.01.0"
+  },
   "@context": [
     "https://www.w3.org/2022/wot/td/v1.1",
     {
-      "dov": "http://azure.com/DigitalOperations/vocab#"
-    }
-  ],
-  "@type": "tm:ThingModel",
-  "id": "urn:org.opcfoundation.UA.Machinery.Result.ResultMetaDataType",
-  "title": "Machinery_Result_ResultMetaDataType",
-  "dov:typeRef": "org.opcfoundation.UA.Machinery.Result.ResultMetaDataType",
-  "links": [],
-  "schemaDefinitions": {
-    "ResultMetaDataType": {
-      "description": "Meta data of a result, describing the result.",
-      "type": "object",
-      "dov:typeRef": "org.opcfoundation.UA.Machinery.Result.ResultMetaDataType",
-      "required": [
-        "ResultId"
-      ],
-      "properties": {
-        "ResultId": {
-          "description": "System-wide unique identifier, which is assigned by the system. This ID can be used for fetching exactly this result using the method GetResultById and it is identical to the ResultId of the ResultReadyEventType. If the system does not manage resultIds, it should always be set to “NA”. ",
-          "type": "string"
-        },
-        "HasTransferableDataOnFile": {
-          "description": "Indicates that additional data for this result can be retrieved by temporary file transfer. If not provided, it is assumed that no file is available. ",
-          "type": "boolean"
-        },
-        "IsPartial": {
-          "description": "Indicates whether the result is the partial result of a total result. When not all samples are finished yet the result is 'partial'. If not provided, it is assumed to be a total result. ",
-          "type": "boolean"
-        },
-        "IsSimulated": {
-          "description": "Indicates whether the result was created in simulation mode. Simulation mode implies that the result is only generated for testing purposes and not based on real production data. If not provided, it is assumed to not be simulated. ",
-          "type": "boolean"
-        },
-        "ResultState": {
-          "description": "ResultState provides information about the current state of the process or measurement creating a result. Applications may use negative values for application-specific states. All other values shall only be used as defined in the following: 0 – Undefined initial value 1 – Completed: Processing was carried out completely 2 – Processing: Processing has not been finished yet 3 – Aborted: Processing was stopped at some point before completion 4 – Failed: Processing failed in some way ",
-          "type": "integer",
-          "minimum": -2147483648,
-          "maximum": 2147483647
-        },
-        "StepId": {
-          "description": "Identifies the step which produced the result. Although the system-wide unique JobId would be sufficient to identify the job which the result belongs to, this makes for easier filtering without keeping track of JobIds. This specification does not define how the stepId is transmitted to the system. Typically, it is provided by the client when starting an execution.",
-          "type": "string"
-        },
-        "PartId": {
-          "description": "Identifies the part used to produce the result. Although the system-wide unique JobId would be sufficient to identify the job which the result belongs to, this makes for easier filtering without keeping track of JobIds. This specification does not define how the partId is transmitted to the system. Typically, it is provided by the client when starting the job.",
-          "type": "string"
-        },
-        "ExternalRecipeId": {
-          "description": "External ID of the recipe in use which produced the result. The External ID is managed by the environment. This specification does not define how the externalRecipeId is transmitted to the system. Typically, it is provided by the client.",
-          "type": "string"
-        },
-        "InternalRecipeId": {
-          "description": "Internal ID of the recipe in use which produced the result. This ID is system-wide unique and it is assigned by the system.",
-          "type": "string"
-        },
-        "ProductId": {
-          "description": "Identifies the product used to produce the result. This specification does not define how the externalRecipeId is transmitted to the system. Typically, it is provided by the client.",
-          "type": "string"
-        },
-        "ExternalConfigurationId": {
-          "description": "External ID of the Configuration in use while the result was produced. It is managed by the Environment. This specification does not define how the externalConfigurationId is transmitted to the system. Typically, it is provided by the client.",
-          "type": "string"
-        },
-        "InternalConfigurationId": {
-          "description": "Internal ID of the Configuration in use while the result was produced. This ID is system-wide unique and it is assigned by the system.",
-          "type": "string"
-        },
-        "JobId": {
-          "description": "Identifies the job which produced the result. This ID is system-wide unique and it is assigned by the system. ",
-          "type": "string"
-        },
-        "CreationTime": {
-          "description": "CreationTime indicates the time when the result was created. Creation time on the measurement system (not the receive time of the server). It is recommended to always provide the creationTime. ",
-          "type": "string",
-          "format": "time"
-        },
-        "ProcessingTimes": {
-          "title": "ProcessingTimesDataType",
-          "description": "Contains measured times that were generated during the execution of a recipe.",
-          "type": "object",
-          "dov:typeRef": "org.opcfoundation.UA.Machinery.Result.ProcessingTimesDataType",
-          "required": [
-            "StartTime",
-            "EndTime"
-          ],
-          "properties": {
-            "StartTime": {
-              "description": "Contains the time when the system started execution of the recipe.",
-              "type": "string",
-              "format": "time"
-            },
-            "EndTime": {
-              "description": "Contains the time when the system finished (or stopped/aborted) execution of the recipe.",
-              "type": "string",
-              "format": "time"
-            },
-            "AcquisitionDuration": {
-              "description": "Time spent by the system acquiring data.",
-              "type": "string",
-              "pattern": "^P(?!$)(?:(?:(?:(?:\\d+Y)|(?:\\d+\\.\\d+Y$))?(?:(?:\\d+M)|(?:\\d+\\.\\d+M$))?)|(?:(?:(?:\\d+W)|(?:\\d+\\.\\d+W$))?))(?:(?:\\d+D)|(?:\\d+\\.\\d+D$))?(?:T(?!$)(?:(?:\\d+H)|(?:\\d+\\.\\d+H$))?(?:(?:\\d+M)|(?:\\d+\\.\\d+M$))?(?:\\d+(?:\\.\\d+)?S)?)?$"
-            },
-            "ProcessingDuration": {
-              "description": "Time spent by the system processing data.",
-              "type": "string",
-              "pattern": "^P(?!$)(?:(?:(?:(?:\\d+Y)|(?:\\d+\\.\\d+Y$))?(?:(?:\\d+M)|(?:\\d+\\.\\d+M$))?)|(?:(?:(?:\\d+W)|(?:\\d+\\.\\d+W$))?))(?:(?:\\d+D)|(?:\\d+\\.\\d+D$))?(?:T(?!$)(?:(?:\\d+H)|(?:\\d+\\.\\d+H$))?(?:(?:\\d+M)|(?:\\d+\\.\\d+M$))?(?:\\d+(?:\\.\\d+)?S)?)?$"
-            }
-          }
-        },
-        "ResultUri": {
-          "description": "Path to the actual measured result, managed external to the server.",
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        },
-        "ResultEvaluation": {
-          "title": "ResultEvaluationEnum",
-          "description": "The ResultEvaluation indicates whether the result was in tolerance.",
-          "dov:typeRef": "org.opcfoundation.UA.Machinery.Result.ResultEvaluationEnum",
-          "type": "integer",
-          "minimum": -2147483648,
-          "maximum": 2147483647
-        },
-        "ResultEvaluationCode": {
-          "description": "Vendor-specific code describing more details on resultEvaluation.",
-          "type": "integer",
-          "minimum": -9223372036854775808,
-          "maximum": 9223372036854775807
-        },
-        "ResultEvaluationDetails": {
-          "description": "The optional EvaluationDetails provides high level status information in a user-friendly text. This can be left empty for successful operations.",
-          "type": "string"
-        },
-        "FileFormat": {
-          "description": "The format in which the measurement results are available (e.g. QDAS, CSV, …) using the ResultTransfer Object. If multiple file formats are provided, the GenerateFileForRead of ResultTransfer should contain corresponding transferOptions, to select the file format. This specification does not define those transferOptions.",
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        }
+      "uav": "http://opcfoundation.org/UA/WoT-Binding/",
+      "ua": "http://opcfoundation.org/UA/",
+      "qudt": "http://qudt.org/schema/qudt/",
+      "ns1": "http://opcfoundation.org/UA/Machinery/Result/"
+    },
+    "http://opcfoundation.org/UA/WoT-Binding/v1.1/opc-ua-wot-binding.context.jsonld",
+    {
+      "title": {
+        "@id": "https://www.w3.org/2019/wot/td#title",
+        "@language": null
+      },
+      "description": {
+        "@id": "https://www.w3.org/2019/wot/td#description",
+        "@language": null
       }
     }
-  }
+  ],
+  "@type": [
+    "tm:ThingModel",
+    "uav:dataType"
+  ],
+  "uav:bindingVersion": "1.1",
+  "title": "ResultMetaDataType",
+  "uav:browseName": "ns1:ResultMetaDataType",
+  "uav:id": "nsu=http://opcfoundation.org/UA/Machinery/Result/;i=3007",
+  "description": "Meta data of a result, describing the result.",
+  "uav:dataTypeDefinitions": [
+    {
+      "@id": "nsu=http://opcfoundation.org/UA/Machinery/Result/;i=3007",
+      "@type": "uav:StructureDefinition",
+      "uav:dataTypeName": "ns1:ResultMetaDataType",
+      "uav:dataTypeId": "nsu=http://opcfoundation.org/UA/Machinery/Result/;i=3007",
+      "uav:binaryEncodingId": "nsu=http://opcfoundation.org/UA/Machinery/Result/;i=5005",
+      "uav:jsonEncodingId": "nsu=http://opcfoundation.org/UA/Machinery/Result/;i=5015",
+      "uav:xmlEncodingId": "nsu=http://opcfoundation.org/UA/Machinery/Result/;i=5006",
+      "uav:dataTypeSubtypeOf": {
+        "uav:dataTypeId": "i=22"
+      },
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "ResultMetaDataType",
+      "description": "Meta data of a result, describing the result.",
+      "uav:structureType": "StructureWithOptionalFields",
+      "uav:fields": [
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "ResultId",
+          "uav:fieldDataTypeId": "i=31918",
+          "uav:valueRank": -1,
+          "uav:isOptional": false,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "System-wide unique identifier, which is assigned by the system. This ID can be used for fetching exactly this result using the method GetResultById and it is identical to the ResultId of the ResultReadyEventType.\nIf the system does not manage resultIds, it should always be set to \u201CNA\u201D.\n"
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "HasTransferableDataOnFile",
+          "uav:fieldDataTypeId": "i=1",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "Indicates that additional data for this result can be retrieved by temporary file transfer.\nIf not provided, it is assumed that no file is available.\n"
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "IsPartial",
+          "uav:fieldDataTypeId": "i=1",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "Indicates whether the result is the partial result of a total result. When not all samples are finished yet the result is \u0027partial\u0027.\nIf not provided, it is assumed to be a total result.\n"
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "IsSimulated",
+          "uav:fieldDataTypeId": "i=1",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "Indicates whether the result was created in simulation mode.\nSimulation mode implies that the result is only generated for testing purposes and not based on real production data.\nIf not provided, it is assumed to not be simulated.\n"
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "ResultState",
+          "uav:fieldDataTypeId": "i=6",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "ResultState provides information about the current state of the process or measurement creating a result.\nApplications may use negative values for application-specific states. All other values shall only be used as defined in the following:\n0 \u2013 Undefined initial value\n1 \u2013 Completed: Processing was carried out completely\n2 \u2013 Processing: Processing has not been finished yet\n3 \u2013 Aborted: Processing was stopped at some point before completion\n4 \u2013 Failed: Processing failed in some way\n"
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "StepId",
+          "uav:fieldDataTypeId": "i=31918",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "Identifies the step which produced the result.\nAlthough the system-wide unique JobId would be sufficient to identify the job which the result belongs to, this makes for easier filtering without keeping track of JobIds.\nThis specification does not define how the stepId is transmitted to the system. Typically, it is provided by the client when starting an execution."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "PartId",
+          "uav:fieldDataTypeId": "i=31918",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "Identifies the part used to produce the result.\nAlthough the system-wide unique JobId would be sufficient to identify the job which the result belongs to, this makes for easier filtering without keeping track of JobIds.\nThis specification does not define how the partId is transmitted to the system. Typically, it is provided by the client when starting the job."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "ExternalRecipeId",
+          "uav:fieldDataTypeId": "i=31918",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "External ID of the recipe in use which produced the result. The External ID is managed by the environment.\nThis specification does not define how the externalRecipeId is transmitted to the system. Typically, it is provided by the client."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "InternalRecipeId",
+          "uav:fieldDataTypeId": "i=31918",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "Internal ID of the recipe in use which produced the result. This ID is system-wide unique and it is assigned by the system."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "ProductId",
+          "uav:fieldDataTypeId": "i=31918",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "Identifies the product used to produce the result.\nThis specification does not define how the externalRecipeId is transmitted to the system. Typically, it is provided by the client."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "ExternalConfigurationId",
+          "uav:fieldDataTypeId": "i=31918",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "External ID of the Configuration in use while the result was produced.\nIt is managed by the Environment.\nThis specification does not define how the externalConfigurationId is transmitted to the system. Typically, it is provided by the client."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "InternalConfigurationId",
+          "uav:fieldDataTypeId": "i=31918",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "Internal ID of the Configuration in use while the result was produced. This ID is system-wide unique and it is assigned by the system."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "JobId",
+          "uav:fieldDataTypeId": "i=31918",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "Identifies the job which produced the result.\nThis ID is system-wide unique and it is assigned by the system.\n"
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "CreationTime",
+          "uav:fieldDataTypeId": "i=294",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "CreationTime indicates the time when the result was created. Creation time on the measurement system (not the receive time of the server).\nIt is recommended to always provide the creationTime.\n"
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "ProcessingTimes",
+          "uav:fieldDataTypeId": "nsu=http://opcfoundation.org/UA/Machinery/Result/;i=3006",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "Collection of different processing times that were needed to create the result."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "ResultUri",
+          "uav:fieldDataTypeId": "i=23751",
+          "uav:valueRank": 1,
+          "uav:arrayDimensions": [
+            0
+          ],
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "Path to the actual measured result, managed external to the server."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "ResultEvaluation",
+          "uav:fieldDataTypeId": "nsu=http://opcfoundation.org/UA/Machinery/Result/;i=3002",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "The ResultEvaluation indicates whether the result was in tolerance."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "ResultEvaluationCode",
+          "uav:fieldDataTypeId": "i=8",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "Vendor-specific code describing more details on resultEvaluation."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "ResultEvaluationDetails",
+          "uav:fieldDataTypeId": "i=21",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "The optional EvaluationDetails provides high level status information in a user-friendly text. This can be left empty for successful operations."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "FileFormat",
+          "uav:fieldDataTypeId": "i=12",
+          "uav:valueRank": 1,
+          "uav:arrayDimensions": [
+            0
+          ],
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "The format in which the measurement results are available (e.g. QDAS, CSV, \u2026) using the ResultTransfer Object. If multiple file formats are provided, the GenerateFileForRead of ResultTransfer should contain corresponding transferOptions, to select the file format. This specification does not define those transferOptions."
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "rel": "ua:HasSupertype",
+      "href": "i=22",
+      "uav:refId": "i=45"
+    },
+    {
+      "rel": "tm:extends",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/94665f1eaae2fc75126e05a4d2dee890ffb7c7357b1238d74b1b1a10cc4c52f5/versions/1.05.07",
+      "type": "application/tm\u002Bjson"
+    }
+  ],
+  "uav:nodes": {
+    "@type": "uav:NodeModel",
+    "profileVersion": "1.0",
+    "namespaceUris": [
+      "http://opcfoundation.org/UA/Machinery/Result/"
+    ],
+    "models": [
+      {
+        "modelUri": "http://opcfoundation.org/UA/Machinery/Result/",
+        "version": "1.01.0",
+        "publicationDate": "2025-07-01T00:00:00Z",
+        "modelVersion": "1.1.0",
+        "requiredModels": [
+          {
+            "modelUri": "http://opcfoundation.org/UA/",
+            "version": "1.05.02",
+            "publicationDate": "2022-10-01T00:00:00Z"
+          }
+        ]
+      }
+    ],
+    "aliases": [
+      {
+        "alias": "Boolean",
+        "value": "i=1"
+      },
+      {
+        "alias": "Int32",
+        "value": "i=6"
+      },
+      {
+        "alias": "Int64",
+        "value": "i=8"
+      },
+      {
+        "alias": "String",
+        "value": "i=12"
+      },
+      {
+        "alias": "DateTime",
+        "value": "i=13"
+      },
+      {
+        "alias": "ByteString",
+        "value": "i=15"
+      },
+      {
+        "alias": "QualifiedName",
+        "value": "i=20"
+      },
+      {
+        "alias": "LocalizedText",
+        "value": "i=21"
+      },
+      {
+        "alias": "HasModellingRule",
+        "value": "i=37"
+      },
+      {
+        "alias": "HasEncoding",
+        "value": "i=38"
+      },
+      {
+        "alias": "HasDescription",
+        "value": "i=39"
+      },
+      {
+        "alias": "HasTypeDefinition",
+        "value": "i=40"
+      },
+      {
+        "alias": "GeneratesEvent",
+        "value": "i=41"
+      },
+      {
+        "alias": "HasSubtype",
+        "value": "i=45"
+      },
+      {
+        "alias": "HasProperty",
+        "value": "i=46"
+      },
+      {
+        "alias": "HasComponent",
+        "value": "i=47"
+      },
+      {
+        "alias": "IdType",
+        "value": "i=256"
+      },
+      {
+        "alias": "Duration",
+        "value": "i=290"
+      },
+      {
+        "alias": "NumericRange",
+        "value": "i=291"
+      },
+      {
+        "alias": "UtcTime",
+        "value": "i=294"
+      },
+      {
+        "alias": "Argument",
+        "value": "i=296"
+      },
+      {
+        "alias": "EnumValueType",
+        "value": "i=7594"
+      },
+      {
+        "alias": "UriString",
+        "value": "i=23751"
+      },
+      {
+        "alias": "HasStructuredComponent",
+        "value": "i=24136"
+      },
+      {
+        "alias": "TrimmedString",
+        "value": "i=31918"
+      },
+      {
+        "alias": "ResultEvaluationEnum",
+        "value": "ns=1;i=3002"
+      },
+      {
+        "alias": "ProcessingTimesDataType",
+        "value": "ns=1;i=3006"
+      },
+      {
+        "alias": "ResultMetaDataType",
+        "value": "ns=1;i=3007"
+      },
+      {
+        "alias": "ResultDataType",
+        "value": "ns=1;i=3008"
+      }
+    ],
+    "nodes": [
+      {
+        "nodeClass": "DataType",
+        "nodeId": "ns=1;i=3007",
+        "browseName": "1:ResultMetaDataType",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ResultMetaDataType"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Meta data of a result, describing the result."
+          }
+        ],
+        "category": [
+          "Machinery-Result Types"
+        ],
+        "documentation": "https://reference.opcfoundation.org/Machinery/Result/v101/docs/10.6",
+        "references": [
+          {
+            "referenceType": "HasSubtype",
+            "isForward": false,
+            "target": "i=22"
+          },
+          {
+            "referenceType": "HasEncoding",
+            "target": "ns=1;i=5005"
+          },
+          {
+            "referenceType": "HasEncoding",
+            "target": "ns=1;i=5015"
+          },
+          {
+            "referenceType": "HasEncoding",
+            "target": "ns=1;i=5006"
+          }
+        ],
+        "definition": {
+          "name": "1:ResultMetaDataType",
+          "baseType": "",
+          "fields": [
+            {
+              "name": "ResultId",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "System-wide unique identifier, which is assigned by the system. This ID can be used for fetching exactly this result using the method GetResultById and it is identical to the ResultId of the ResultReadyEventType.\nIf the system does not manage resultIds, it should always be set to \u201CNA\u201D.\n"
+                }
+              ],
+              "dataType": "TrimmedString",
+              "arrayDimensions": ""
+            },
+            {
+              "name": "HasTransferableDataOnFile",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "Indicates that additional data for this result can be retrieved by temporary file transfer.\nIf not provided, it is assumed that no file is available.\n"
+                }
+              ],
+              "dataType": "Boolean",
+              "arrayDimensions": "",
+              "isOptional": true
+            },
+            {
+              "name": "IsPartial",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "Indicates whether the result is the partial result of a total result. When not all samples are finished yet the result is \u0027partial\u0027.\nIf not provided, it is assumed to be a total result.\n"
+                }
+              ],
+              "dataType": "Boolean",
+              "arrayDimensions": "",
+              "isOptional": true
+            },
+            {
+              "name": "IsSimulated",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "Indicates whether the result was created in simulation mode.\nSimulation mode implies that the result is only generated for testing purposes and not based on real production data.\nIf not provided, it is assumed to not be simulated.\n"
+                }
+              ],
+              "dataType": "Boolean",
+              "arrayDimensions": "",
+              "isOptional": true
+            },
+            {
+              "name": "ResultState",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "ResultState provides information about the current state of the process or measurement creating a result.\nApplications may use negative values for application-specific states. All other values shall only be used as defined in the following:\n0 \u2013 Undefined initial value\n1 \u2013 Completed: Processing was carried out completely\n2 \u2013 Processing: Processing has not been finished yet\n3 \u2013 Aborted: Processing was stopped at some point before completion\n4 \u2013 Failed: Processing failed in some way\n"
+                }
+              ],
+              "dataType": "Int32",
+              "arrayDimensions": "",
+              "isOptional": true
+            },
+            {
+              "name": "StepId",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "Identifies the step which produced the result.\nAlthough the system-wide unique JobId would be sufficient to identify the job which the result belongs to, this makes for easier filtering without keeping track of JobIds.\nThis specification does not define how the stepId is transmitted to the system. Typically, it is provided by the client when starting an execution."
+                }
+              ],
+              "dataType": "TrimmedString",
+              "arrayDimensions": "",
+              "isOptional": true
+            },
+            {
+              "name": "PartId",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "Identifies the part used to produce the result.\nAlthough the system-wide unique JobId would be sufficient to identify the job which the result belongs to, this makes for easier filtering without keeping track of JobIds.\nThis specification does not define how the partId is transmitted to the system. Typically, it is provided by the client when starting the job."
+                }
+              ],
+              "dataType": "TrimmedString",
+              "arrayDimensions": "",
+              "isOptional": true
+            },
+            {
+              "name": "ExternalRecipeId",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "External ID of the recipe in use which produced the result. The External ID is managed by the environment.\nThis specification does not define how the externalRecipeId is transmitted to the system. Typically, it is provided by the client."
+                }
+              ],
+              "dataType": "TrimmedString",
+              "arrayDimensions": "",
+              "isOptional": true
+            },
+            {
+              "name": "InternalRecipeId",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "Internal ID of the recipe in use which produced the result. This ID is system-wide unique and it is assigned by the system."
+                }
+              ],
+              "dataType": "TrimmedString",
+              "arrayDimensions": "",
+              "isOptional": true
+            },
+            {
+              "name": "ProductId",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "Identifies the product used to produce the result.\nThis specification does not define how the externalRecipeId is transmitted to the system. Typically, it is provided by the client."
+                }
+              ],
+              "dataType": "TrimmedString",
+              "arrayDimensions": "",
+              "isOptional": true
+            },
+            {
+              "name": "ExternalConfigurationId",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "External ID of the Configuration in use while the result was produced.\nIt is managed by the Environment.\nThis specification does not define how the externalConfigurationId is transmitted to the system. Typically, it is provided by the client."
+                }
+              ],
+              "dataType": "TrimmedString",
+              "arrayDimensions": "",
+              "isOptional": true
+            },
+            {
+              "name": "InternalConfigurationId",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "Internal ID of the Configuration in use while the result was produced. This ID is system-wide unique and it is assigned by the system."
+                }
+              ],
+              "dataType": "TrimmedString",
+              "arrayDimensions": "",
+              "isOptional": true
+            },
+            {
+              "name": "JobId",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "Identifies the job which produced the result.\nThis ID is system-wide unique and it is assigned by the system.\n"
+                }
+              ],
+              "dataType": "TrimmedString",
+              "arrayDimensions": "",
+              "isOptional": true
+            },
+            {
+              "name": "CreationTime",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "CreationTime indicates the time when the result was created. Creation time on the measurement system (not the receive time of the server).\nIt is recommended to always provide the creationTime.\n"
+                }
+              ],
+              "dataType": "UtcTime",
+              "arrayDimensions": "",
+              "isOptional": true
+            },
+            {
+              "name": "ProcessingTimes",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "Collection of different processing times that were needed to create the result."
+                }
+              ],
+              "dataType": "ProcessingTimesDataType",
+              "arrayDimensions": "",
+              "isOptional": true
+            },
+            {
+              "name": "ResultUri",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "Path to the actual measured result, managed external to the server."
+                }
+              ],
+              "dataType": "UriString",
+              "valueRank": 1,
+              "arrayDimensions": "0",
+              "isOptional": true
+            },
+            {
+              "name": "ResultEvaluation",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "The ResultEvaluation indicates whether the result was in tolerance."
+                }
+              ],
+              "dataType": "ResultEvaluationEnum",
+              "arrayDimensions": "",
+              "isOptional": true
+            },
+            {
+              "name": "ResultEvaluationCode",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "Vendor-specific code describing more details on resultEvaluation."
+                }
+              ],
+              "dataType": "Int64",
+              "arrayDimensions": "",
+              "isOptional": true
+            },
+            {
+              "name": "ResultEvaluationDetails",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "The optional EvaluationDetails provides high level status information in a user-friendly text. This can be left empty for successful operations."
+                }
+              ],
+              "dataType": "LocalizedText",
+              "arrayDimensions": "",
+              "isOptional": true
+            },
+            {
+              "name": "FileFormat",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "The format in which the measurement results are available (e.g. QDAS, CSV, \u2026) using the ResultTransfer Object. If multiple file formats are provided, the GenerateFileForRead of ResultTransfer should contain corresponding transferOptions, to select the file format. This specification does not define those transferOptions."
+                }
+              ],
+              "dataType": "String",
+              "valueRank": 1,
+              "arrayDimensions": "0",
+              "isOptional": true
+            }
+          ]
+        },
+        "superType": "i=22"
+      }
+    ]
+  },
+  "uav:fullName": "org.opcfoundation.UA.Machinery.Result.ResultMetaDataType",
+  "uav:typeName": "org.opcfoundation.UA.Machinery.Result.ResultMetaDataType"
 }

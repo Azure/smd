@@ -1,264 +1,2134 @@
 {
+  "id": "urn:org.opcfoundation.UA.MachineVision.RecipeType",
+  "version": {
+    "model": "1.0.0"
+  },
   "@context": [
     "https://www.w3.org/2022/wot/td/v1.1",
     {
-      "dov": "http://azure.com/DigitalOperations/vocab#"
-    }
-  ],
-  "@type": "tm:ThingModel",
-  "id": "urn:org.opcfoundation.UA.MachineVision.RecipeType",
-  "title": "MachineVision_RecipeType",
-  "dov:typeRef": "org.opcfoundation.UA.MachineVision.RecipeType",
-  "links": [
-    {
-      "rel": "tm:extends",
-      "href": "urn:org.opcfoundation.UA.BaseObjectType",
-      "type": "application/tm+json"
+      "uav": "http://opcfoundation.org/UA/WoT-Binding/",
+      "ua": "http://opcfoundation.org/UA/",
+      "qudt": "http://qudt.org/schema/qudt/",
+      "ns1": "http://opcfoundation.org/UA/MachineVision"
     },
+    "http://opcfoundation.org/UA/WoT-Binding/v1.1/opc-ua-wot-binding.context.jsonld",
     {
-      "rel": "dov:component",
-      "dov:refName": "Handle",
-      "href": "urn:org.opcfoundation.UA.FileType",
-      "type": "application/tm+json"
+      "title": {
+        "@id": "https://www.w3.org/2019/wot/td#title",
+        "@language": null
+      }
     }
   ],
-  "tm:optional": [
-    "/actions/LinkProduct",
-    "/actions/UnlinkProduct",
-    "/properties/ExternalId",
-    "/properties/LinkedProducts"
+  "@type": [
+    "tm:ThingModel",
+    "uav:objectType"
   ],
+  "uav:bindingVersion": "1.1",
+  "title": "RecipeType",
+  "uav:browseName": "ns1:RecipeType",
+  "uav:id": "nsu=http://opcfoundation.org/UA/MachineVision;i=1002",
+  "properties": {
+    "ExternalId": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "ExternalId",
+      "description": "Recipe ID for identifying the recipe outside the vision system. The ExternalID is only managed by the host system.",
+      "uav:browseName": "ns1:ExternalId",
+      "uav:id": "nsu=http://opcfoundation.org/UA/MachineVision;i=6023",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0bcb3fe90fb786ca4754bde82102525295c89746a7df792ab7d1502894e51a89/versions/1.0.0",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "object",
+      "properties": {
+        "Id": {
+          "type": "string",
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "Id is a system-wide unique name for identifying the recipe.",
+          "uav:mapToType": "nsu=http://opcfoundation.org/UA/MachineVision;i=3017",
+          "uav:valueRank": -1,
+          "uav:typeName": "org.opcfoundation.UA.MachineVision.TrimmedString"
+        },
+        "Version": {
+          "type": "string",
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "Represents an optional version number of the identified recipe. It is recommended to be of the format Major.minor.patch.build or a subset thereof, but the actual format is implementation defined.",
+          "uav:mapToType": "nsu=http://opcfoundation.org/UA/MachineVision;i=3017",
+          "uav:valueRank": -1,
+          "uav:typeName": "org.opcfoundation.UA.MachineVision.TrimmedString"
+        },
+        "Hash": {
+          "type": "string",
+          "contentEncoding": "base64",
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "Represents an optional hash of the binary content of the actual recipe (as it would be transmitted by the transfer methods).\nThe hash is supposed to be provided by the environment if existing. The environment shall use the same hash function on all recipes so that a difference in the hash indicates a difference in the recipe. It is recommended to use the SHA-256 algorithm for computing the hash, however, the actual algorithm is implementation-defined.",
+          "uav:mapToType": "i=15",
+          "uav:valueRank": -1,
+          "uav:typeName": "org.opcfoundation.UA.ByteString"
+        },
+        "HashAlgorithm": {
+          "type": "string",
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "Name of the hash function used. Required if internally and externally computed hashes are to be compared.",
+          "uav:mapToType": "i=12",
+          "uav:valueRank": -1,
+          "uav:typeName": "org.opcfoundation.UA.String"
+        },
+        "Description": {
+          "type": "string",
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "Optional short human readable description of the configuration.",
+          "uav:mapToType": "i=21",
+          "uav:valueRank": -1,
+          "uav:typeName": "org.opcfoundation.UA.LocalizedText"
+        }
+      },
+      "required": [
+        "Id"
+      ],
+      "uav:mapToType": "nsu=http://opcfoundation.org/UA/MachineVision;i=3002",
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.MachineVision.ExternalId",
+      "uav:typeName": "org.opcfoundation.UA.MachineVision.RecipeIdExternalDataType",
+      "additionalProperties": false,
+      "uav:fieldOrder": [
+        "Id",
+        "Version",
+        "Hash",
+        "HashAlgorithm",
+        "Description"
+      ]
+    },
+    "InternalId": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "InternalId",
+      "description": "System-wide unique ID for identifying a recipe. This ID is assigned by the vision system.",
+      "uav:browseName": "ns1:InternalId",
+      "uav:id": "nsu=http://opcfoundation.org/UA/MachineVision;i=6019",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0bcb3fe90fb786ca4754bde82102525295c89746a7df792ab7d1502894e51a89/versions/1.0.0",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "object",
+      "properties": {
+        "Id": {
+          "type": "string",
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "Id is a system-wide unique name for identifying the recipe.",
+          "uav:mapToType": "nsu=http://opcfoundation.org/UA/MachineVision;i=3017",
+          "uav:valueRank": -1,
+          "uav:typeName": "org.opcfoundation.UA.MachineVision.TrimmedString"
+        },
+        "Version": {
+          "type": "string",
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "Represents an optional version number of the identified recipe. It is recommended to be of the format Major.minor.patch.build or a subset thereof, but the actual format is implementation defined.",
+          "uav:mapToType": "nsu=http://opcfoundation.org/UA/MachineVision;i=3017",
+          "uav:valueRank": -1,
+          "uav:typeName": "org.opcfoundation.UA.MachineVision.TrimmedString"
+        },
+        "Hash": {
+          "type": "string",
+          "contentEncoding": "base64",
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "Represents an optional hash of the binary content of the actual recipe (as it would be transmitted by the transfer methods).\nThe hash is supposed to be provided by the environment if existing. The environment shall use the same hash function on all recipes so that a difference in the hash indicates a difference in the recipe. It is recommended to use the SHA-256 algorithm for computing the hash, however, the actual algorithm is implementation-defined.",
+          "uav:mapToType": "i=15",
+          "uav:valueRank": -1,
+          "uav:typeName": "org.opcfoundation.UA.ByteString"
+        },
+        "HashAlgorithm": {
+          "type": "string",
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "Name of the hash function used. Required if internally and externally computed hashes are to be compared.",
+          "uav:mapToType": "i=12",
+          "uav:valueRank": -1,
+          "uav:typeName": "org.opcfoundation.UA.String"
+        },
+        "Description": {
+          "type": "string",
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "Optional short human readable description of the configuration.",
+          "uav:mapToType": "i=21",
+          "uav:valueRank": -1,
+          "uav:typeName": "org.opcfoundation.UA.LocalizedText"
+        }
+      },
+      "required": [
+        "Id"
+      ],
+      "uav:mapToType": "nsu=http://opcfoundation.org/UA/MachineVision;i=3013",
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.MachineVision.InternalId",
+      "uav:typeName": "org.opcfoundation.UA.MachineVision.RecipeIdInternalDataType",
+      "additionalProperties": false,
+      "uav:fieldOrder": [
+        "Id",
+        "Version",
+        "Hash",
+        "HashAlgorithm",
+        "Description"
+      ]
+    },
+    "IsPrepared": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "IsPrepared",
+      "uav:browseName": "ns1:IsPrepared",
+      "uav:id": "nsu=http://opcfoundation.org/UA/MachineVision;i=6605",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0bcb3fe90fb786ca4754bde82102525295c89746a7df792ab7d1502894e51a89/versions/1.0.0",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "boolean",
+      "uav:mapToType": "i=1",
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.MachineVision.IsPrepared",
+      "uav:typeName": "org.opcfoundation.UA.Boolean"
+    },
+    "LastModified": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "LastModified",
+      "description": "The time when this recipe was last modified.",
+      "uav:browseName": "ns1:LastModified",
+      "uav:id": "nsu=http://opcfoundation.org/UA/MachineVision;i=6017",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0bcb3fe90fb786ca4754bde82102525295c89746a7df792ab7d1502894e51a89/versions/1.0.0",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "string",
+      "format": "date-time",
+      "uav:mapToType": "i=294",
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.MachineVision.LastModified",
+      "uav:typeName": "org.opcfoundation.UA.UtcTime"
+    },
+    "LinkedProducts": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "LinkedProducts",
+      "uav:browseName": "ns1:LinkedProducts",
+      "uav:id": "nsu=http://opcfoundation.org/UA/MachineVision;i=6018",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0bcb3fe90fb786ca4754bde82102525295c89746a7df792ab7d1502894e51a89/versions/1.0.0",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "Id": {
+            "type": "string",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "description": "Id is a system-wide unique identifier/name for identifying the product.",
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/MachineVision;i=3017",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.MachineVision.TrimmedString"
+          },
+          "Description": {
+            "type": "string",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "description": "Optional short human readable description of the configuration",
+            "uav:mapToType": "i=21",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.LocalizedText"
+          }
+        },
+        "required": [
+          "Id"
+        ],
+        "uav:typeName": "org.opcfoundation.UA.MachineVision.ProductIdDataType",
+        "additionalProperties": false,
+        "uav:fieldOrder": [
+          "Id",
+          "Description"
+        ]
+      },
+      "uav:mapToType": "nsu=http://opcfoundation.org/UA/MachineVision;i=3003",
+      "uav:valueRank": 1,
+      "uav:arrayDimensions": [
+        0
+      ],
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.MachineVision.LinkedProducts",
+      "uav:typeName": "org.opcfoundation.UA.MachineVision.ProductIdDataType"
+    }
+  },
   "actions": {
     "LinkProduct": {
-      "dov:namespace": "http://opcfoundation.org/UA/MachineVision",
+      "@type": "uav:method",
+      "title": "LinkProduct",
+      "uav:browseName": "ns1:LinkProduct",
+      "uav:id": "nsu=http://opcfoundation.org/UA/MachineVision;i=7062",
       "input": {
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.MachineVision.InputArguments",
-        "required": [
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "ProductId"
         ],
         "properties": {
           "ProductId": {
-            "title": "ProductIdDataType",
             "type": "object",
-            "dov:typeRef": "org.opcfoundation.UA.MachineVision.ProductIdDataType",
+            "properties": {
+              "Id": {
+                "type": "string",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                },
+                "description": "Id is a system-wide unique identifier/name for identifying the product.",
+                "uav:mapToType": "nsu=http://opcfoundation.org/UA/MachineVision;i=3017",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.MachineVision.TrimmedString"
+              },
+              "Description": {
+                "type": "string",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                },
+                "description": "Optional short human readable description of the configuration",
+                "uav:mapToType": "i=21",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.LocalizedText"
+              }
+            },
             "required": [
               "Id"
             ],
-            "properties": {
-              "Id": {
-                "description": "Id is a system-wide unique identifier/name for identifying the product.",
-                "type": "string"
-              },
-              "Description": {
-                "description": "Optional short human readable description of the configuration",
-                "type": "string"
-              }
-            }
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/MachineVision;i=3003",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.MachineVision.ProductIdDataType",
+            "additionalProperties": false,
+            "uav:fieldOrder": [
+              "Id",
+              "Description"
+            ]
           }
-        }
+        },
+        "required": [
+          "ProductId"
+        ]
       },
       "output": {
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.MachineVision.OutputArguments",
-        "required": [
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "Error"
         ],
         "properties": {
           "Error": {
             "type": "integer",
-            "minimum": -2147483648,
-            "maximum": 2147483647
+            "uav:mapToType": "i=6",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.Int32"
           }
-        }
-      }
+        },
+        "required": [
+          "Error"
+        ]
+      },
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.MachineVision.LinkProduct"
     },
     "Prepare": {
-      "dov:namespace": "http://opcfoundation.org/UA/MachineVision",
+      "@type": "uav:method",
+      "title": "Prepare",
+      "uav:browseName": "ns1:Prepare",
+      "uav:id": "nsu=http://opcfoundation.org/UA/MachineVision;i=7064",
       "output": {
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.MachineVision.OutputArguments",
-        "required": [
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "IsCompleted",
           "Error"
         ],
         "properties": {
           "IsCompleted": {
-            "type": "boolean"
+            "type": "boolean",
+            "uav:mapToType": "i=1",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.Boolean"
           },
           "Error": {
             "type": "integer",
-            "minimum": -2147483648,
-            "maximum": 2147483647
+            "uav:mapToType": "i=6",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.Int32"
           }
-        }
-      }
+        },
+        "required": [
+          "IsCompleted",
+          "Error"
+        ]
+      },
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.MachineVision.Prepare"
     },
     "UnlinkProduct": {
-      "dov:namespace": "http://opcfoundation.org/UA/MachineVision",
+      "@type": "uav:method",
+      "title": "UnlinkProduct",
+      "uav:browseName": "ns1:UnlinkProduct",
+      "uav:id": "nsu=http://opcfoundation.org/UA/MachineVision;i=7063",
       "input": {
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.MachineVision.InputArguments",
-        "required": [
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "ProductId"
         ],
         "properties": {
           "ProductId": {
-            "title": "ProductIdDataType",
             "type": "object",
-            "dov:typeRef": "org.opcfoundation.UA.MachineVision.ProductIdDataType",
+            "properties": {
+              "Id": {
+                "type": "string",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                },
+                "description": "Id is a system-wide unique identifier/name for identifying the product.",
+                "uav:mapToType": "nsu=http://opcfoundation.org/UA/MachineVision;i=3017",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.MachineVision.TrimmedString"
+              },
+              "Description": {
+                "type": "string",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                },
+                "description": "Optional short human readable description of the configuration",
+                "uav:mapToType": "i=21",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.LocalizedText"
+              }
+            },
             "required": [
               "Id"
             ],
-            "properties": {
-              "Id": {
-                "description": "Id is a system-wide unique identifier/name for identifying the product.",
-                "type": "string"
-              },
-              "Description": {
-                "description": "Optional short human readable description of the configuration",
-                "type": "string"
-              }
-            }
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/MachineVision;i=3003",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.MachineVision.ProductIdDataType",
+            "additionalProperties": false,
+            "uav:fieldOrder": [
+              "Id",
+              "Description"
+            ]
           }
-        }
+        },
+        "required": [
+          "ProductId"
+        ]
       },
       "output": {
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.MachineVision.OutputArguments",
-        "required": [
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "Error"
         ],
         "properties": {
           "Error": {
             "type": "integer",
-            "minimum": -2147483648,
-            "maximum": 2147483647
+            "uav:mapToType": "i=6",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.Int32"
           }
-        }
-      }
+        },
+        "required": [
+          "Error"
+        ]
+      },
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.MachineVision.UnlinkProduct.N_0c06865492e8"
     },
     "Unprepare": {
-      "dov:namespace": "http://opcfoundation.org/UA/MachineVision",
+      "@type": "uav:method",
+      "title": "Unprepare",
+      "uav:browseName": "ns1:Unprepare",
+      "uav:id": "nsu=http://opcfoundation.org/UA/MachineVision;i=7065",
       "output": {
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.MachineVision.OutputArguments",
-        "required": [
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "Error"
         ],
         "properties": {
           "Error": {
             "type": "integer",
-            "minimum": -2147483648,
-            "maximum": 2147483647
+            "uav:mapToType": "i=6",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.Int32"
           }
-        }
-      }
+        },
+        "required": [
+          "Error"
+        ]
+      },
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.MachineVision.Unprepare"
     }
   },
-  "properties": {
-    "ExternalId": {
-      "dov:namespace": "http://opcfoundation.org/UA/MachineVision",
-      "title": "BinaryIdBaseDataType",
-      "description": "Recipe ID for identifying the recipe outside the vision system. The ExternalID is only managed by the host system.",
-      "type": "object",
-      "dov:typeRef": "org.opcfoundation.UA.MachineVision.RecipeIdExternalDataType",
-      "required": [
-        "Id"
-      ],
-      "properties": {
-        "Id": {
-          "description": "Id is a system-wide unique name for identifying the recipe.",
-          "type": "string"
-        },
-        "Version": {
-          "description": "Represents an optional version number of the identified recipe. It is recommended to be of the format Major.minor.patch.build or a subset thereof, but the actual format is implementation defined.",
-          "type": "string"
-        },
-        "Hash": {
-          "description": "Represents an optional hash of the binary content of the actual recipe (as it would be transmitted by the transfer methods). The hash is supposed to be provided by the environment if existing. The environment shall use the same hash function on all recipes so that a difference in the hash indicates a difference in the recipe. It is recommended to use the SHA-256 algorithm for computing the hash, however, the actual algorithm is implementation-defined.",
-          "type": "string",
-          "contentEncoding": "base64"
-        },
-        "HashAlgorithm": {
-          "description": "Name of the hash function used. Required if internally and externally computed hashes are to be compared.",
-          "type": "string"
-        },
-        "Description": {
-          "description": "Optional short human readable description of the configuration.",
-          "type": "string"
-        }
+  "tm:optional": [
+    "/properties/ExternalId",
+    "/properties/LinkedProducts",
+    "/actions/LinkProduct",
+    "/actions/UnlinkProduct"
+  ],
+  "links": [
+    {
+      "rel": "ua:HasComponent",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/b99d789fbaf94e175a15a63433ec26b2a3c26149dcddc639677421ef95dcd241/versions/1.05.07",
+      "uav:refId": "i=47",
+      "uav:declaration": {
+        "uav:id": "nsu=http://opcfoundation.org/UA/MachineVision;i=5001",
+        "uav:browseName": "ns1:Handle",
+        "uav:modellingRule": "Optional"
       },
-      "readOnly": false
+      "type": "application/tm\u002Bjson"
     },
-    "InternalId": {
-      "dov:namespace": "http://opcfoundation.org/UA/MachineVision",
-      "title": "BinaryIdBaseDataType",
-      "description": "System-wide unique ID for identifying a recipe. This ID is assigned by the vision system.",
-      "type": "object",
-      "dov:typeRef": "org.opcfoundation.UA.MachineVision.RecipeIdInternalDataType",
-      "required": [
-        "Id"
-      ],
-      "properties": {
-        "Id": {
-          "description": "Id is a system-wide unique name for identifying the recipe.",
-          "type": "string"
-        },
-        "Version": {
-          "description": "Represents an optional version number of the identified recipe. It is recommended to be of the format Major.minor.patch.build or a subset thereof, but the actual format is implementation defined.",
-          "type": "string"
-        },
-        "Hash": {
-          "description": "Represents an optional hash of the binary content of the actual recipe (as it would be transmitted by the transfer methods). The hash is supposed to be provided by the environment if existing. The environment shall use the same hash function on all recipes so that a difference in the hash indicates a difference in the recipe. It is recommended to use the SHA-256 algorithm for computing the hash, however, the actual algorithm is implementation-defined.",
-          "type": "string",
-          "contentEncoding": "base64"
-        },
-        "HashAlgorithm": {
-          "description": "Name of the hash function used. Required if internally and externally computed hashes are to be compared.",
-          "type": "string"
-        },
-        "Description": {
-          "description": "Optional short human readable description of the configuration.",
-          "type": "string"
-        }
-      },
-      "readOnly": false
+    {
+      "rel": "ua:HasSupertype",
+      "href": "i=58",
+      "uav:refId": "i=45"
     },
-    "IsPrepared": {
-      "dov:namespace": "http://opcfoundation.org/UA/MachineVision",
-      "type": "boolean",
-      "readOnly": false
-    },
-    "LastModified": {
-      "dov:namespace": "http://opcfoundation.org/UA/MachineVision",
-      "description": "The time when this recipe was last modified.",
-      "type": "string",
-      "format": "time",
-      "readOnly": false
-    },
-    "LinkedProducts": {
-      "dov:namespace": "http://opcfoundation.org/UA/MachineVision",
-      "type": "array",
-      "items": {
-        "title": "ProductIdDataType",
-        "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.MachineVision.ProductIdDataType",
-        "required": [
-          "Id"
-        ],
-        "properties": {
-          "Id": {
-            "description": "Id is a system-wide unique identifier/name for identifying the product.",
-            "type": "string"
-          },
-          "Description": {
-            "description": "Optional short human readable description of the configuration",
-            "type": "string"
-          }
-        }
-      },
-      "readOnly": false
+    {
+      "rel": "tm:extends",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/2a48adb38f2881d840a076523f897adfa9c11c122fca25baaadd0bbdfe4e9dbc/versions/1.05.07",
+      "type": "application/tm\u002Bjson"
     }
-  }
+  ],
+  "uav:nodes": {
+    "@type": "uav:NodeModel",
+    "profileVersion": "1.0",
+    "namespaceUris": [
+      "http://opcfoundation.org/UA/MachineVision"
+    ],
+    "models": [
+      {
+        "modelUri": "http://opcfoundation.org/UA/MachineVision",
+        "version": "1.0.0",
+        "publicationDate": "2019-07-11T10:18:27Z",
+        "requiredModels": [
+          {
+            "modelUri": "http://opcfoundation.org/UA/",
+            "version": "1.04",
+            "publicationDate": "2018-05-15T00:00:00Z"
+          }
+        ]
+      }
+    ],
+    "aliases": [
+      {
+        "alias": "Boolean",
+        "value": "i=1"
+      },
+      {
+        "alias": "UInt16",
+        "value": "i=5"
+      },
+      {
+        "alias": "Int32",
+        "value": "i=6"
+      },
+      {
+        "alias": "UInt32",
+        "value": "i=7"
+      },
+      {
+        "alias": "UInt64",
+        "value": "i=9"
+      },
+      {
+        "alias": "String",
+        "value": "i=12"
+      },
+      {
+        "alias": "DateTime",
+        "value": "i=13"
+      },
+      {
+        "alias": "ByteString",
+        "value": "i=15"
+      },
+      {
+        "alias": "NodeId",
+        "value": "i=17"
+      },
+      {
+        "alias": "LocalizedText",
+        "value": "i=21"
+      },
+      {
+        "alias": "HasModellingRule",
+        "value": "i=37"
+      },
+      {
+        "alias": "HasEncoding",
+        "value": "i=38"
+      },
+      {
+        "alias": "HasDescription",
+        "value": "i=39"
+      },
+      {
+        "alias": "HasTypeDefinition",
+        "value": "i=40"
+      },
+      {
+        "alias": "HasSubtype",
+        "value": "i=45"
+      },
+      {
+        "alias": "HasProperty",
+        "value": "i=46"
+      },
+      {
+        "alias": "HasComponent",
+        "value": "i=47"
+      },
+      {
+        "alias": "FromState",
+        "value": "i=51"
+      },
+      {
+        "alias": "ToState",
+        "value": "i=52"
+      },
+      {
+        "alias": "HasCause",
+        "value": "i=53"
+      },
+      {
+        "alias": "HasEffect",
+        "value": "i=54"
+      },
+      {
+        "alias": "HasSubStateMachine",
+        "value": "i=117"
+      },
+      {
+        "alias": "IdType",
+        "value": "i=256"
+      },
+      {
+        "alias": "Duration",
+        "value": "i=290"
+      },
+      {
+        "alias": "NumericRange",
+        "value": "i=291"
+      },
+      {
+        "alias": "UtcTime",
+        "value": "i=294"
+      },
+      {
+        "alias": "Argument",
+        "value": "i=296"
+      },
+      {
+        "alias": "EnumValueType",
+        "value": "i=7594"
+      },
+      {
+        "alias": "RecipeIdExternalDataType",
+        "value": "ns=1;i=3002"
+      },
+      {
+        "alias": "ProductIdDataType",
+        "value": "ns=1;i=3003"
+      },
+      {
+        "alias": "PartIdDataType",
+        "value": "ns=1;i=3004"
+      },
+      {
+        "alias": "ProcessingTimesDataType",
+        "value": "ns=1;i=3005"
+      },
+      {
+        "alias": "ResultDataType",
+        "value": "ns=1;i=3006"
+      },
+      {
+        "alias": "ConfigurationDataType",
+        "value": "ns=1;i=3007"
+      },
+      {
+        "alias": "ConfigurationIdDataType",
+        "value": "ns=1;i=3008"
+      },
+      {
+        "alias": "ResultStateDataType",
+        "value": "ns=1;i=3009"
+      },
+      {
+        "alias": "RecipeIdInternalDataType",
+        "value": "ns=1;i=3013"
+      },
+      {
+        "alias": "MeasIdDataType",
+        "value": "ns=1;i=3015"
+      },
+      {
+        "alias": "JobIdDataType",
+        "value": "ns=1;i=3016"
+      },
+      {
+        "alias": "TrimmedString",
+        "value": "ns=1;i=3017"
+      },
+      {
+        "alias": "ProductDataType",
+        "value": "ns=1;i=3020"
+      },
+      {
+        "alias": "ResultIdDataType",
+        "value": "ns=1;i=3021"
+      },
+      {
+        "alias": "SystemStateDataType",
+        "value": "ns=1;i=3023"
+      },
+      {
+        "alias": "SystemStateDescriptionDataType",
+        "value": "ns=1;i=3024"
+      },
+      {
+        "alias": "FromTransition",
+        "value": "ns=1;i=4002"
+      },
+      {
+        "alias": "ToTransition",
+        "value": "ns=1;i=4003"
+      }
+    ],
+    "nodes": [
+      {
+        "nodeClass": "ObjectType",
+        "nodeId": "ns=1;i=1002",
+        "browseName": "1:RecipeType",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "RecipeType"
+          }
+        ],
+        "documentation": "https://reference.opcfoundation.org/v104/MachineVision/v100/docs/7.7.1",
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6023"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=5001"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6019"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6605"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6017"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6018"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=7062"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=7064"
+          },
+          {
+            "referenceType": "HasSubtype",
+            "isForward": false,
+            "target": "i=58"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=7063"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=7065"
+          }
+        ],
+        "superType": "i=58"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6023",
+        "browseName": "1:ExternalId",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ExternalId"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Recipe ID for identifying the recipe outside the vision system. The ExternalID is only managed by the host system."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1002"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1002",
+        "dataType": "RecipeIdExternalDataType",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "modellingRule": "Optional",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Object",
+        "nodeId": "ns=1;i=5001",
+        "browseName": "1:Handle",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Handle"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "The file handle refers to the recipe data, which are teated as a BLOB, i.e. they are not interpreted outside the system. They are accessed via OPC UA file operations.\n"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=7001"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=11575"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=7002"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1002"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=7003"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6009"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=7004"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=7005"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6013"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6014"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6015"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=7006"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1002",
+        "typeDefinition": "i=11575",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=7001",
+        "browseName": "Close",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Close"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5001"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6004"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5001",
+        "methodDeclarationId": "i=11583",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6004",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7001"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7001",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003EFileHandle\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ei=7\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n      \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=7002",
+        "browseName": "GetPosition",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "GetPosition"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5001"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6005"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6006"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5001",
+        "methodDeclarationId": "i=11590",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6005",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7002"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7002",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003EFileHandle\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ei=7\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n      \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6006",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7002"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7002",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003EPosition\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ei=9\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n      \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=7003",
+        "browseName": "Open",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Open"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6007"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5001"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6008"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5001",
+        "methodDeclarationId": "i=11580",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6007",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7003"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7003",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003EMode\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ei=3\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n      \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6008",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7003"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7003",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003EFileHandle\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ei=7\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n      \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6009",
+        "browseName": "OpenCount",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OpenCount"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "The current number of open file handles."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=5001"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5001",
+        "dataType": "UInt16",
+        "arrayDimensions": "",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=7004",
+        "browseName": "Read",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Read"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6010"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6011"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5001"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5001",
+        "methodDeclarationId": "i=11585",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6010",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7004"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7004",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003EFileHandle\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ei=7\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003ELength\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ei=6\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n      \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "2",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6011",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7004"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7004",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003EData\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ei=15\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n      \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=7005",
+        "browseName": "SetPosition",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "SetPosition"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6012"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5001"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5001",
+        "methodDeclarationId": "i=11593",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6012",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7005"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7005",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003EFileHandle\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ei=7\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003EPosition\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ei=9\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n      \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "2",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6013",
+        "browseName": "Size",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Size"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "The size of the file in bytes."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=5001"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5001",
+        "dataType": "UInt64",
+        "arrayDimensions": "",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6014",
+        "browseName": "UserWritable",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "UserWritable"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Whether the file is writable by the current user."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=5001"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5001",
+        "dataType": "Boolean",
+        "arrayDimensions": "",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6015",
+        "browseName": "Writable",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Writable"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Whether the file is writable."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=5001"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5001",
+        "dataType": "Boolean",
+        "arrayDimensions": "",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=7006",
+        "browseName": "Write",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Write"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6016"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5001"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5001",
+        "methodDeclarationId": "i=11588",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6016",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7006"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7006",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003EFileHandle\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ei=7\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003EData\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ei=15\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n      \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "2",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6019",
+        "browseName": "1:InternalId",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InternalId"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "System-wide unique ID for identifying a recipe. This ID is assigned by the vision system."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1002"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1002",
+        "dataType": "RecipeIdInternalDataType",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6605",
+        "browseName": "1:IsPrepared",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "IsPrepared"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1002"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1002",
+        "dataType": "Boolean",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6017",
+        "browseName": "1:LastModified",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "LastModified"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "The time when this recipe was last modified."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1002"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1002",
+        "dataType": "UtcTime",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6018",
+        "browseName": "1:LinkedProducts",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "LinkedProducts"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1002"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1002",
+        "dataType": "ProductIdDataType",
+        "valueRank": 1,
+        "arrayDimensions": "0",
+        "accessLevel": 3,
+        "modellingRule": "Optional",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=7062",
+        "browseName": "1:LinkProduct",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "LinkProduct"
+          }
+        ],
+        "documentation": "https://reference.opcfoundation.org/v104/MachineVision/v100/docs/7.7.2/#7.7.2.2",
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6190"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1002"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6191"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1002",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6190",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7062"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7062",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003EProductId\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ens=1;i=3003\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n      \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6191",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7062"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7062",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003EError\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ei=6\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n      \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=7064",
+        "browseName": "1:Prepare",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Prepare"
+          }
+        ],
+        "documentation": "https://reference.opcfoundation.org/v104/MachineVision/v100/docs/7.7.2/#7.7.2.4",
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6202"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1002"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1002",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6202",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7064"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7064",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003EIsCompleted\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ei=1\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003EError\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ei=6\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n      \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "2",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=7063",
+        "browseName": "1:UnlinkProduct",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "UnlinkProduct"
+          }
+        ],
+        "documentation": "https://reference.opcfoundation.org/v104/MachineVision/v100/docs/7.7.2/#7.7.2.3",
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6196"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6197"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1002"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1002",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6196",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7063"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7063",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003EProductId\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ens=1;i=3003\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n      \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6197",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7063"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7063",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003EError\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ei=6\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n      \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=7065",
+        "browseName": "1:Unprepare",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Unprepare"
+          }
+        ],
+        "documentation": "https://reference.opcfoundation.org/v104/MachineVision/v100/docs/7.7.2/#7.7.2.5",
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6205"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1002"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1002",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6205",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7065"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7065",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003EError\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ei=6\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n      \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      }
+    ]
+  },
+  "uav:fullName": "org.opcfoundation.UA.MachineVision.RecipeType",
+  "uav:typeName": "org.opcfoundation.UA.MachineVision.RecipeType"
 }

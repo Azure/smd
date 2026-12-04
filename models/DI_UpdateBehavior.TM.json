@@ -1,48 +1,527 @@
 {
+  "id": "urn:org.opcfoundation.UA.DI.UpdateBehavior",
+  "version": {
+    "model": "1.05.0"
+  },
   "@context": [
     "https://www.w3.org/2022/wot/td/v1.1",
     {
-      "dov": "http://azure.com/DigitalOperations/vocab#"
-    }
-  ],
-  "@type": "tm:ThingModel",
-  "id": "urn:org.opcfoundation.UA.DI.UpdateBehavior",
-  "title": "DI_UpdateBehavior",
-  "dov:typeRef": "org.opcfoundation.UA.DI.UpdateBehavior",
-  "links": [],
-  "schemaDefinitions": {
-    "UpdateBehavior": {
-      "type": "object",
-      "dov:typeRef": "org.opcfoundation.UA.DI.UpdateBehavior",
-      "const": {
-        "KeepsParameters": 0,
-        "WillDisconnect": 1,
-        "RequiresPowerCycle": 2,
-        "WillReboot": 3,
-        "NeedsPreparation": 4
-      },
-      "properties": {
-        "KeepsParameters": {
-          "description": "If KeepsParameters is not set, the device will lose its configuration during update. The Client should do a backup of the parameters before the update and restore them afterwards.",
-          "type": "integer"
-        },
-        "WillDisconnect": {
-          "description": "If WillDisconnect is set, the OPC UA Server will restart during installation. This can be the case if the update is about the firmware of the device that hosts the OPC UA Server.",
-          "type": "integer"
-        },
-        "RequiresPowerCycle": {
-          "description": "If RequiresPowerCycle is set, the devices require a manual power off / power on for installation.",
-          "type": "integer"
-        },
-        "WillReboot": {
-          "description": "If WillReboot is set, the device will reboot during the update, inclusive of embedded infrastructure elements like an integrated switch. An update Client should take this into account since the devices behind an integrated switch are not reachable for that time.",
-          "type": "integer"
-        },
-        "NeedsPreparation": {
-          "description": "If NeedsPreparation is not set, the Client can install the update without maintaining the PrepareForUpdateStateMachine. This can be used to support an installation without stopping the software.",
-          "type": "integer"
-        }
+      "uav": "http://opcfoundation.org/UA/WoT-Binding/",
+      "ua": "http://opcfoundation.org/UA/",
+      "qudt": "http://qudt.org/schema/qudt/",
+      "ns1": "http://opcfoundation.org/UA/DI/"
+    },
+    "http://opcfoundation.org/UA/WoT-Binding/v1.1/opc-ua-wot-binding.context.jsonld",
+    {
+      "title": {
+        "@id": "https://www.w3.org/2019/wot/td#title",
+        "@language": null
       }
     }
-  }
+  ],
+  "@type": [
+    "tm:ThingModel",
+    "uav:dataType"
+  ],
+  "uav:bindingVersion": "1.1",
+  "title": "UpdateBehavior",
+  "uav:browseName": "ns1:UpdateBehavior",
+  "uav:id": "nsu=http://opcfoundation.org/UA/DI/;i=333",
+  "uav:dataTypeDefinitions": [
+    {
+      "@id": "nsu=http://opcfoundation.org/UA/DI/;i=333",
+      "@type": "uav:EnumDefinition",
+      "uav:dataTypeName": "ns1:UpdateBehavior",
+      "uav:dataTypeId": "nsu=http://opcfoundation.org/UA/DI/;i=333",
+      "uav:dataTypeSubtypeOf": {
+        "uav:dataTypeId": "i=7"
+      },
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "UpdateBehavior",
+      "uav:isOptionSet": true,
+      "uav:enumFields": [
+        {
+          "@type": "uav:EnumField",
+          "uav:enumName": "KeepsParameters",
+          "uav:enumValue": 0,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "If KeepsParameters is not set, the device will lose its configuration during update. The Client should do a backup of the parameters before the update and restore them afterwards."
+        },
+        {
+          "@type": "uav:EnumField",
+          "uav:enumName": "WillDisconnect",
+          "uav:enumValue": 1,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "If WillDisconnect is set, the OPC UA Server will restart during installation. This can be the case if the update is about the firmware of the device that hosts the OPC UA Server."
+        },
+        {
+          "@type": "uav:EnumField",
+          "uav:enumName": "RequiresPowerCycle",
+          "uav:enumValue": 2,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "If RequiresPowerCycle is set, the devices require a manual power off / power on for installation."
+        },
+        {
+          "@type": "uav:EnumField",
+          "uav:enumName": "WillReboot",
+          "uav:enumValue": 3,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "If WillReboot is set, the device will reboot during the update, inclusive of embedded infrastructure elements like an integrated switch. An update Client should take this into account since the devices behind an integrated switch are not reachable for that time."
+        },
+        {
+          "@type": "uav:EnumField",
+          "uav:enumName": "NeedsPreparation",
+          "uav:enumValue": 4,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "If NeedsPreparation is not set, the Client can install the update without maintaining the PrepareForUpdateStateMachine. This can be used to support an installation without stopping the software."
+        }
+      ]
+    }
+  ],
+  "properties": {
+    "OptionSetValues": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "OptionSetValues",
+      "uav:browseName": "OptionSetValues",
+      "uav:id": "nsu=http://opcfoundation.org/UA/DI/;i=388",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/e9c22f3219faaf26f3287049a9a5f089483bfbfb52c92fe865a848c33bed05da/versions/1.05.0",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "uav:typeName": "org.opcfoundation.UA.LocalizedText"
+      },
+      "uav:mapToType": "i=21",
+      "uav:valueRank": 1,
+      "uav:arrayDimensions": [
+        5
+      ],
+      "readOnly": true,
+      "observable": true,
+      "uav:fullName": "org.opcfoundation.UA.DI.OptionSetValues",
+      "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+      "maxItems": 5
+    }
+  },
+  "links": [
+    {
+      "rel": "ua:HasSupertype",
+      "href": "i=7",
+      "uav:refId": "i=45"
+    },
+    {
+      "rel": "tm:extends",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/4b9a720450878d6680be7799dc79799309f6991d1a0e6f62e70bdf3079d5c0f7/versions/1.05.07",
+      "type": "application/tm\u002Bjson"
+    }
+  ],
+  "uav:nodes": {
+    "@type": "uav:NodeModel",
+    "profileVersion": "1.0",
+    "namespaceUris": [
+      "http://opcfoundation.org/UA/DI/"
+    ],
+    "models": [
+      {
+        "modelUri": "http://opcfoundation.org/UA/DI/",
+        "xmlSchemaUri": "http://opcfoundation.org/UA/DI/Types.xsd",
+        "version": "1.05.0",
+        "publicationDate": "2025-11-15T00:00:00Z",
+        "modelVersion": "1.5.0",
+        "requiredModels": [
+          {
+            "modelUri": "http://opcfoundation.org/UA/",
+            "xmlSchemaUri": "http://opcfoundation.org/UA/2008/02/Types.xsd",
+            "version": "1.05.04",
+            "publicationDate": "2025-01-08T00:00:00Z",
+            "modelVersion": "1.5.4"
+          }
+        ]
+      }
+    ],
+    "aliases": [
+      {
+        "alias": "Boolean",
+        "value": "i=1"
+      },
+      {
+        "alias": "SByte",
+        "value": "i=2"
+      },
+      {
+        "alias": "Byte",
+        "value": "i=3"
+      },
+      {
+        "alias": "Int16",
+        "value": "i=4"
+      },
+      {
+        "alias": "UInt16",
+        "value": "i=5"
+      },
+      {
+        "alias": "Int32",
+        "value": "i=6"
+      },
+      {
+        "alias": "UInt32",
+        "value": "i=7"
+      },
+      {
+        "alias": "Int64",
+        "value": "i=8"
+      },
+      {
+        "alias": "UInt64",
+        "value": "i=9"
+      },
+      {
+        "alias": "Float",
+        "value": "i=10"
+      },
+      {
+        "alias": "Double",
+        "value": "i=11"
+      },
+      {
+        "alias": "DateTime",
+        "value": "i=13"
+      },
+      {
+        "alias": "String",
+        "value": "i=12"
+      },
+      {
+        "alias": "ByteString",
+        "value": "i=15"
+      },
+      {
+        "alias": "Guid",
+        "value": "i=14"
+      },
+      {
+        "alias": "XmlElement",
+        "value": "i=16"
+      },
+      {
+        "alias": "NodeId",
+        "value": "i=17"
+      },
+      {
+        "alias": "ExpandedNodeId",
+        "value": "i=18"
+      },
+      {
+        "alias": "QualifiedName",
+        "value": "i=20"
+      },
+      {
+        "alias": "LocalizedText",
+        "value": "i=21"
+      },
+      {
+        "alias": "StatusCode",
+        "value": "i=19"
+      },
+      {
+        "alias": "Structure",
+        "value": "i=22"
+      },
+      {
+        "alias": "Number",
+        "value": "i=26"
+      },
+      {
+        "alias": "Integer",
+        "value": "i=27"
+      },
+      {
+        "alias": "UInteger",
+        "value": "i=28"
+      },
+      {
+        "alias": "HasComponent",
+        "value": "i=47"
+      },
+      {
+        "alias": "HasProperty",
+        "value": "i=46"
+      },
+      {
+        "alias": "Organizes",
+        "value": "i=35"
+      },
+      {
+        "alias": "HasEventSource",
+        "value": "i=36"
+      },
+      {
+        "alias": "HasNotifier",
+        "value": "i=48"
+      },
+      {
+        "alias": "HasSubtype",
+        "value": "i=45"
+      },
+      {
+        "alias": "HasTypeDefinition",
+        "value": "i=40"
+      },
+      {
+        "alias": "HasModellingRule",
+        "value": "i=37"
+      },
+      {
+        "alias": "HasEncoding",
+        "value": "i=38"
+      },
+      {
+        "alias": "HasDescription",
+        "value": "i=39"
+      },
+      {
+        "alias": "HasCause",
+        "value": "i=53"
+      },
+      {
+        "alias": "ToState",
+        "value": "i=52"
+      },
+      {
+        "alias": "FromState",
+        "value": "i=51"
+      },
+      {
+        "alias": "HasEffect",
+        "value": "i=54"
+      },
+      {
+        "alias": "HasTrueSubState",
+        "value": "i=9004"
+      },
+      {
+        "alias": "HasFalseSubState",
+        "value": "i=9005"
+      },
+      {
+        "alias": "HasDictionaryEntry",
+        "value": "i=17597"
+      },
+      {
+        "alias": "HasCondition",
+        "value": "i=9006"
+      },
+      {
+        "alias": "HasGuard",
+        "value": "i=15112"
+      },
+      {
+        "alias": "HasAddIn",
+        "value": "i=17604"
+      },
+      {
+        "alias": "HasInterface",
+        "value": "i=17603"
+      },
+      {
+        "alias": "GeneratesEvent",
+        "value": "i=41"
+      },
+      {
+        "alias": "AlwaysGeneratesEvent",
+        "value": "i=3065"
+      },
+      {
+        "alias": "HasOrderedComponent",
+        "value": "i=49"
+      },
+      {
+        "alias": "HasAlarmSuppressionGroup",
+        "value": "i=16361"
+      },
+      {
+        "alias": "AlarmGroupMember",
+        "value": "i=16362"
+      },
+      {
+        "alias": "AlarmSuppressionGroupMember",
+        "value": "i=32059"
+      }
+    ],
+    "lastModified": "2025-11-15T00:00:00Z",
+    "nodes": [
+      {
+        "nodeClass": "DataType",
+        "nodeId": "ns=1;i=333",
+        "browseName": "1:UpdateBehavior",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "UpdateBehavior"
+          }
+        ],
+        "category": [
+          "DI SU Software Update"
+        ],
+        "documentation": "https://reference.opcfoundation.org/DI/v105/docs/8.5.2",
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=388"
+          },
+          {
+            "referenceType": "HasSubtype",
+            "isForward": false,
+            "target": "i=7"
+          }
+        ],
+        "definition": {
+          "name": "1:UpdateBehavior",
+          "isOptionSet": true,
+          "baseType": "",
+          "fields": [
+            {
+              "name": "KeepsParameters",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "If KeepsParameters is not set, the device will lose its configuration during update. The Client should do a backup of the parameters before the update and restore them afterwards."
+                }
+              ],
+              "dataType": "i=24",
+              "arrayDimensions": "",
+              "value": 0
+            },
+            {
+              "name": "WillDisconnect",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "If WillDisconnect is set, the OPC UA Server will restart during installation. This can be the case if the update is about the firmware of the device that hosts the OPC UA Server."
+                }
+              ],
+              "dataType": "i=24",
+              "arrayDimensions": "",
+              "value": 1
+            },
+            {
+              "name": "RequiresPowerCycle",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "If RequiresPowerCycle is set, the devices require a manual power off / power on for installation."
+                }
+              ],
+              "dataType": "i=24",
+              "arrayDimensions": "",
+              "value": 2
+            },
+            {
+              "name": "WillReboot",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "If WillReboot is set, the device will reboot during the update, inclusive of embedded infrastructure elements like an integrated switch. An update Client should take this into account since the devices behind an integrated switch are not reachable for that time."
+                }
+              ],
+              "dataType": "i=24",
+              "arrayDimensions": "",
+              "value": 3
+            },
+            {
+              "name": "NeedsPreparation",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "If NeedsPreparation is not set, the Client can install the update without maintaining the PrepareForUpdateStateMachine. This can be used to support an installation without stopping the software."
+                }
+              ],
+              "dataType": "i=24",
+              "arrayDimensions": "",
+              "value": 4
+            }
+          ]
+        },
+        "superType": "i=7"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=388",
+        "browseName": "OptionSetValues",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OptionSetValues"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=333"
+          }
+        ],
+        "parentNodeId": "ns=1;i=333",
+        "valueXml": "\u003CListOfLocalizedText xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003CLocalizedText\u003E\n          \u003CText\u003EKeepsParameters\u003C/Text\u003E\n        \u003C/LocalizedText\u003E\n        \u003CLocalizedText\u003E\n          \u003CText\u003EWillDisconnect\u003C/Text\u003E\n        \u003C/LocalizedText\u003E\n        \u003CLocalizedText\u003E\n          \u003CText\u003ERequiresPowerCycle\u003C/Text\u003E\n        \u003C/LocalizedText\u003E\n        \u003CLocalizedText\u003E\n          \u003CText\u003EWillReboot\u003C/Text\u003E\n        \u003C/LocalizedText\u003E\n        \u003CLocalizedText\u003E\n          \u003CText\u003ENeedsPreparation\u003C/Text\u003E\n        \u003C/LocalizedText\u003E\n      \u003C/ListOfLocalizedText\u003E",
+        "dataType": "LocalizedText",
+        "valueRank": 1,
+        "arrayDimensions": "5",
+        "typeDefinition": "i=68"
+      }
+    ]
+  },
+  "uav:fullName": "org.opcfoundation.UA.DI.UpdateBehavior.N_4cb533642dec",
+  "uav:typeName": "org.opcfoundation.UA.DI.UpdateBehavior.N_4cb533642dec"
 }

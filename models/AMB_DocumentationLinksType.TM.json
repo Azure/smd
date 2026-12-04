@@ -1,37 +1,111 @@
 {
+  "id": "urn:org.opcfoundation.UA.AMB.DocumentationLinksType",
+  "version": {
+    "model": "1.01.1"
+  },
   "@context": [
     "https://www.w3.org/2022/wot/td/v1.1",
     {
-      "dov": "http://azure.com/DigitalOperations/vocab#"
-    }
-  ],
-  "@type": "tm:ThingModel",
-  "id": "urn:org.opcfoundation.UA.AMB.DocumentationLinksType",
-  "title": "AMB_DocumentationLinksType",
-  "dov:typeRef": "org.opcfoundation.UA.AMB.DocumentationLinksType",
-  "dov:isComposite": true,
-  "links": [
+      "uav": "http://opcfoundation.org/UA/WoT-Binding/",
+      "ua": "http://opcfoundation.org/UA/",
+      "qudt": "http://qudt.org/schema/qudt/",
+      "ns1": "http://opcfoundation.org/UA/AMB/"
+    },
+    "http://opcfoundation.org/UA/WoT-Binding/v1.1/opc-ua-wot-binding.context.jsonld",
     {
-      "rel": "tm:extends",
-      "href": "urn:org.opcfoundation.UA.BaseObjectType",
-      "type": "application/tm+json"
+      "title": {
+        "@id": "https://www.w3.org/2019/wot/td#title",
+        "@language": null
+      },
+      "description": {
+        "@id": "https://www.w3.org/2019/wot/td#description",
+        "@language": null
+      }
     }
   ],
-  "tm:optional": [
-    "/actions/AddLink",
-    "/actions/RemoveLink",
-    "/properties/DefaultInstanceBrowseName",
-    "/properties/Link",
-    "/events/Link"
+  "@type": [
+    "tm:ThingModel",
+    "uav:objectType"
   ],
+  "uav:bindingVersion": "1.1",
+  "title": "DocumentationLinksType",
+  "uav:browseName": "ns1:DocumentationLinksType",
+  "uav:id": "nsu=http://opcfoundation.org/UA/AMB/;i=1011",
+  "description": "AddIn to link documentation provided by the manufacturer and / or end-user.",
+  "properties": {
+    "Link": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "\u003CLink\u003E",
+      "description": "Represents links to externally managed documentation, typically URLs.",
+      "uav:browseName": "ns1:\u003CLink\u003E",
+      "uav:id": "nsu=http://opcfoundation.org/UA/AMB/;i=6017",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/a03c9b153d966a3a1a426f92f74baaac3f42c7950bcba9a61743ae0952fdda73/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "string",
+      "format": "uri",
+      "uav:mapToType": "i=23751",
+      "observable": true,
+      "uav:modellingRule": "OptionalPlaceholder",
+      "uav:fullName": "org.opcfoundation.UA.AMB._Link_",
+      "uav:typeName": "org.opcfoundation.UA.UriString"
+    },
+    "DefaultInstanceBrowseName": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "DefaultInstanceBrowseName",
+      "uav:browseName": "DefaultInstanceBrowseName",
+      "uav:id": "nsu=http://opcfoundation.org/UA/AMB/;i=6016",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/88bf87f61a82af0f8fa0e97fc3c95f651e2995e242d1227276c8e4f4d4558f2e/versions/1.01.1",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "string",
+      "uav:mapToType": "i=20",
+      "observable": true,
+      "uav:fullName": "org.opcfoundation.UA.AMB.DefaultInstanceBrowseName",
+      "uav:typeName": "org.opcfoundation.UA.QualifiedName"
+    }
+  },
   "actions": {
     "AddLink": {
-      "dov:namespace": "http://opcfoundation.org/UA/AMB/",
+      "@type": "uav:method",
+      "title": "AddLink",
       "description": "Method to add an end-user specific link that is stored persistently in the server.",
+      "uav:browseName": "ns1:AddLink",
+      "uav:id": "nsu=http://opcfoundation.org/UA/AMB/;i=7004",
       "input": {
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.AMB.InputArguments",
-        "required": [
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "LinkToExternalSource",
           "BrowseName",
           "DisplayName",
@@ -39,76 +113,575 @@
         ],
         "properties": {
           "LinkToExternalSource": {
+            "type": "string",
+            "format": "uri",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
             "description": "Link to an external source. The server might or might not check if a correct URI is provided, or if the URI is available/reachable.",
-            "type": "string"
+            "uav:mapToType": "i=23751",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.UriString"
           },
           "BrowseName": {
+            "type": "string",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
             "description": "The BrowseName of the new created Node. Method fails if a Variable with the same BrowseName already exists.",
-            "type": "string"
+            "uav:mapToType": "i=20",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.QualifiedName"
           },
           "DisplayName": {
+            "type": "string",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
             "description": "The DisplayName of the new created Node. If the server supports multiple locales, and the Client wants to provide more than one locale, the Write operation on the Variable shall be used.",
-            "type": "string"
+            "uav:mapToType": "i=21",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.LocalizedText"
           },
           "Description": {
+            "type": "string",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
             "description": "The Description of the new created Node. If the server supports multiple locales, and the Client wants to provide more than one locale, the Write operation on the Variable shall be used.",
-            "type": "string"
+            "uav:mapToType": "i=21",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.LocalizedText"
           }
-        }
+        },
+        "required": [
+          "LinkToExternalSource",
+          "BrowseName",
+          "DisplayName",
+          "Description"
+        ]
       },
       "output": {
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.AMB.OutputArguments",
-        "required": [
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "LinkVariable"
         ],
         "properties": {
           "LinkVariable": {
+            "type": "string",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
             "description": "The NodeId of the newly created Variable.",
-            "type": "string"
+            "uav:mapToType": "i=17",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.NodeId"
           }
-        }
-      }
+        },
+        "required": [
+          "LinkVariable"
+        ]
+      },
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.AMB.AddLink"
     },
     "RemoveLink": {
-      "dov:namespace": "http://opcfoundation.org/UA/AMB/",
+      "@type": "uav:method",
+      "title": "RemoveLink",
       "description": "Method to remove an end-user specific link that is managed in the server.",
+      "uav:browseName": "ns1:RemoveLink",
+      "uav:id": "nsu=http://opcfoundation.org/UA/AMB/;i=7005",
       "input": {
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.AMB.InputArguments",
-        "required": [
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "VariableToBeDeleted"
         ],
         "properties": {
           "VariableToBeDeleted": {
+            "type": "string",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
             "description": "NodeId of the Variable containing a link, that should be deleted. Variable shall be referenced from the Object with a HasComponent Reference where the Method is called on.",
-            "type": "string"
+            "uav:mapToType": "i=17",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.NodeId"
           }
-        }
-      }
-    }
-  },
-  "properties": {
-    "DefaultInstanceBrowseName": {
-      "type": "string",
-      "readOnly": false
-    },
-    "Link": {
-      "dov:namespace": "http://opcfoundation.org/UA/AMB/",
-      "description": "Represents links to externally managed documentation, typically URLs.",
-      "type": "string",
-      "readOnly": false,
-      "dov:placeholder": true
-    }
-  },
-  "events": {
-    "Link": {
-      "dov:namespace": "http://opcfoundation.org/UA/AMB/",
-      "data": {
-        "description": "Represents links to externally managed documentation, typically URLs.",
-        "type": "string"
+        },
+        "required": [
+          "VariableToBeDeleted"
+        ]
       },
-      "dov:placeholder": true
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.AMB.RemoveLink"
     }
-  }
+  },
+  "tm:optional": [
+    "/properties/Link",
+    "/actions/AddLink",
+    "/actions/RemoveLink"
+  ],
+  "links": [
+    {
+      "rel": "ua:HasSupertype",
+      "href": "i=58",
+      "uav:refId": "i=45"
+    },
+    {
+      "rel": "tm:extends",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/2a48adb38f2881d840a076523f897adfa9c11c122fca25baaadd0bbdfe4e9dbc/versions/1.05.07",
+      "type": "application/tm\u002Bjson"
+    }
+  ],
+  "uav:nodes": {
+    "@type": "uav:NodeModel",
+    "profileVersion": "1.0",
+    "namespaceUris": [
+      "http://opcfoundation.org/UA/AMB/"
+    ],
+    "models": [
+      {
+        "modelUri": "http://opcfoundation.org/UA/AMB/",
+        "version": "1.01.1",
+        "publicationDate": "2024-02-27T00:00:00Z",
+        "modelVersion": "1.1.1",
+        "requiredModels": [
+          {
+            "modelUri": "http://opcfoundation.org/UA/",
+            "version": "1.05.02",
+            "publicationDate": "2022-11-01T00:00:00Z"
+          }
+        ]
+      }
+    ],
+    "aliases": [
+      {
+        "alias": "Boolean",
+        "value": "i=1"
+      },
+      {
+        "alias": "UInt32",
+        "value": "i=7"
+      },
+      {
+        "alias": "String",
+        "value": "i=12"
+      },
+      {
+        "alias": "DateTime",
+        "value": "i=13"
+      },
+      {
+        "alias": "ByteString",
+        "value": "i=15"
+      },
+      {
+        "alias": "NodeId",
+        "value": "i=17"
+      },
+      {
+        "alias": "QualifiedName",
+        "value": "i=20"
+      },
+      {
+        "alias": "LocalizedText",
+        "value": "i=21"
+      },
+      {
+        "alias": "Organizes",
+        "value": "i=35"
+      },
+      {
+        "alias": "HasModellingRule",
+        "value": "i=37"
+      },
+      {
+        "alias": "HasEncoding",
+        "value": "i=38"
+      },
+      {
+        "alias": "HasDescription",
+        "value": "i=39"
+      },
+      {
+        "alias": "HasTypeDefinition",
+        "value": "i=40"
+      },
+      {
+        "alias": "HasSubtype",
+        "value": "i=45"
+      },
+      {
+        "alias": "HasProperty",
+        "value": "i=46"
+      },
+      {
+        "alias": "HasComponent",
+        "value": "i=47"
+      },
+      {
+        "alias": "FromState",
+        "value": "i=51"
+      },
+      {
+        "alias": "ToState",
+        "value": "i=52"
+      },
+      {
+        "alias": "IdType",
+        "value": "i=256"
+      },
+      {
+        "alias": "Duration",
+        "value": "i=290"
+      },
+      {
+        "alias": "NumericRange",
+        "value": "i=291"
+      },
+      {
+        "alias": "UtcTime",
+        "value": "i=294"
+      },
+      {
+        "alias": "Argument",
+        "value": "i=296"
+      },
+      {
+        "alias": "EnumValueType",
+        "value": "i=7594"
+      },
+      {
+        "alias": "UriString",
+        "value": "i=23751"
+      },
+      {
+        "alias": "RootCauseDataType",
+        "value": "ns=1;i=3002"
+      },
+      {
+        "alias": "NameNodeIdDataType",
+        "value": "ns=1;i=3003"
+      },
+      {
+        "alias": "MaintenanceMethodEnum",
+        "value": "ns=1;i=3004"
+      }
+    ],
+    "nodes": [
+      {
+        "nodeClass": "ObjectType",
+        "nodeId": "ns=1;i=1011",
+        "browseName": "1:DocumentationLinksType",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "DocumentationLinksType"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "AddIn to link documentation provided by the manufacturer and / or end-user."
+          }
+        ],
+        "category": [
+          "AMB DocumentationLinks Base"
+        ],
+        "documentation": "https://reference.opcfoundation.org/AMB/v101/docs/10.5.2",
+        "references": [
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6017"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=7004"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6016"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=7005"
+          },
+          {
+            "referenceType": "HasSubtype",
+            "isForward": false,
+            "target": "i=58"
+          }
+        ],
+        "superType": "i=58"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6017",
+        "browseName": "1:\u003CLink\u003E",
+        "symbolicName": "Link",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "\u003CLink\u003E"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Represents links to externally managed documentation, typically URLs."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=11508"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1011"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1011",
+        "dataType": "UriString",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "typeDefinition": "i=63",
+        "modellingRule": "OptionalPlaceholder"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=7004",
+        "browseName": "1:AddLink",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "AddLink"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Method to add an end-user specific link that is stored persistently in the server."
+          }
+        ],
+        "category": [
+          "AMB DocumentationLinks Base"
+        ],
+        "documentation": "https://reference.opcfoundation.org/AMB/v101/docs/10.5.3",
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6018"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6019"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1011"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1011",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6018",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7004"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7004",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003ELinkToExternalSource\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=23751\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description\u003E\n                                \u003Cuax:Text\u003ELink to an external source. The server might or might not check if a correct URI is provided, or if the URI is available/reachable.\u003C/uax:Text\u003E\n                            \u003C/uax:Description\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EBrowseName\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=20\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description\u003E\n                                \u003Cuax:Text\u003EThe BrowseName of the new created Node. Method fails if a Variable with the same BrowseName already exists.\u003C/uax:Text\u003E\n                            \u003C/uax:Description\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EDisplayName\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=21\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description\u003E\n                                \u003Cuax:Text\u003EThe DisplayName of the new created Node. If the server supports multiple locales, and the Client wants to provide more than one locale, the Write operation on the Variable shall be used.\u003C/uax:Text\u003E\n                            \u003C/uax:Description\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EDescription\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=21\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description\u003E\n                                \u003Cuax:Text\u003EThe Description of the new created Node. If the server supports multiple locales, and the Client wants to provide more than one locale, the Write operation on the Variable shall be used.\u003C/uax:Text\u003E\n                            \u003C/uax:Description\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n            \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "4",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6019",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7004"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7004",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003ELinkVariable\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=17\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description\u003E\n                                \u003Cuax:Text\u003EThe NodeId of the newly created Variable.\u003C/uax:Text\u003E\n                            \u003C/uax:Description\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n            \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6016",
+        "browseName": "DefaultInstanceBrowseName",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "DefaultInstanceBrowseName"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1011"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1011",
+        "valueXml": "\u003Cuax:QualifiedName xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:NamespaceIndex\u003E1\u003C/uax:NamespaceIndex\u003E\n                \u003Cuax:Name\u003EDocumentationLinks\u003C/uax:Name\u003E\n            \u003C/uax:QualifiedName\u003E",
+        "dataType": "QualifiedName",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=7005",
+        "browseName": "1:RemoveLink",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "RemoveLink"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Method to remove an end-user specific link that is managed in the server."
+          }
+        ],
+        "category": [
+          "AMB DocumentationLinks Base"
+        ],
+        "documentation": "https://reference.opcfoundation.org/AMB/v101/docs/10.5.4",
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6020"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1011"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1011",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6020",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7005"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7005",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EVariableToBeDeleted\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=17\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description\u003E\n                                \u003Cuax:Text\u003ENodeId of the Variable containing a link, that should be deleted. Variable shall be referenced from the Object with a HasComponent Reference where the Method is called on.\u003C/uax:Text\u003E\n                            \u003C/uax:Description\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n            \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      }
+    ]
+  },
+  "uav:fullName": "org.opcfoundation.UA.AMB.DocumentationLinksType",
+  "uav:typeName": "org.opcfoundation.UA.AMB.DocumentationLinksType"
 }

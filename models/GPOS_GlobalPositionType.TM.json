@@ -1,57 +1,1161 @@
 {
+  "id": "urn:org.opcfoundation.UA.GPOS.GlobalPositionType",
+  "version": {
+    "model": "1.0.0"
+  },
   "@context": [
     "https://www.w3.org/2022/wot/td/v1.1",
     {
-      "dov": "http://azure.com/DigitalOperations/vocab#"
-    }
-  ],
-  "@type": "tm:ThingModel",
-  "id": "urn:org.opcfoundation.UA.GPOS.GlobalPositionType",
-  "title": "GPOS_GlobalPositionType",
-  "dov:typeRef": "org.opcfoundation.UA.GPOS.GlobalPositionType",
-  "links": [],
-  "schemaDefinitions": {
-    "GlobalPositionType": {
-      "title": "GlobalPositionDataType",
-      "description": "Represents a global position",
-      "type": "object",
-      "dov:typeRef": "org.opcfoundation.UA.GPOS.GlobalPositionType",
-      "required": [
-        "Longitude",
-        "Latitude"
-      ],
-      "properties": {
-        "Longitude": {
-          "description": "MUST be interpreted according to the CoordinateReferenceSystem",
-          "type": "number",
-          "minimum": -1.80e+308,
-          "maximum": 1.80e+308
-        },
-        "Latitude": {
-          "description": "MUST be interpreted according to the CoordinateReferenceSystem",
-          "type": "number",
-          "minimum": -1.80e+308,
-          "maximum": 1.80e+308
-        },
-        "Elevation": {
-          "description": "MUST be interpreted according to the ElevationReference. If floor, the height relative to specific floor in meter",
-          "type": "number",
-          "minimum": -1.80e+308,
-          "maximum": 1.80e+308
-        },
-        "Accuracy": {
-          "description": "The horizontal accuracy of the position in meters.",
-          "type": "number",
-          "minimum": -1.80e+308,
-          "maximum": 1.80e+308
-        },
-        "Floor": {
-          "description": "A logical and non-localized representation for a building floor. Floor 0 represents the floor designated as 'ground'. Negative numbers indicate floors below the ground floor and positive numbers indicate floors above the ground floor. When implemented, the floor value MUST match described logical numbering scheme, which can be different from any numbering used within a building. Values can be expressed as an integer value, or as a float as required for mezzanine floor levels.",
-          "type": "number",
-          "minimum": -3.40e+38,
-          "maximum": 3.40e+38
-        }
+      "uav": "http://opcfoundation.org/UA/WoT-Binding/",
+      "ua": "http://opcfoundation.org/UA/",
+      "qudt": "http://qudt.org/schema/qudt/",
+      "ns1": "http://opcfoundation.org/UA/GPOS/",
+      "ns2": "http://opcfoundation.org/UA/RSL/"
+    },
+    "http://opcfoundation.org/UA/WoT-Binding/v1.1/opc-ua-wot-binding.context.jsonld",
+    {
+      "title": {
+        "@id": "https://www.w3.org/2019/wot/td#title",
+        "@language": null
+      },
+      "description": {
+        "@id": "https://www.w3.org/2019/wot/td#description",
+        "@language": null
       }
     }
-  }
+  ],
+  "@type": [
+    "tm:ThingModel",
+    "uav:variableType"
+  ],
+  "uav:bindingVersion": "1.1",
+  "title": "GlobalPositionType",
+  "uav:browseName": "ns1:GlobalPositionType",
+  "uav:id": "nsu=http://opcfoundation.org/UA/GPOS/;i=2006",
+  "description": "Describes a point (i.e. a position) in 2 or 3 dimensions. Important: A Point object shall be interpreted according to the CoordinateReferenceSystem.",
+  "properties": {
+    "Accuracy": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "Accuracy",
+      "description": "The horizontal accuracy of the position in meters.",
+      "uav:browseName": "ns1:Accuracy",
+      "uav:id": "nsu=http://opcfoundation.org/UA/GPOS/;i=6028",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/a03c9b153d966a3a1a426f92f74baaac3f42c7950bcba9a61743ae0952fdda73/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "number",
+      "uav:mapToType": "i=11",
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.GPOS.Accuracy",
+      "uav:typeName": "org.opcfoundation.UA.Double"
+    },
+    "CoordinateReferenceSystem": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "CoordinateReferenceSystem",
+      "description": "A projection identifier defining the projection of the provided location coordinate. The CoordinateReferenceSystem shall be either a valid EPSG identifier (https://epsg.io) or \u0027local\u0027 if the location is provided as a relative coordinate of the floor plan. For best interoperability and worldwide coverage, WGS84 (EPSG:4326) should be the preferred projection (as used also by GPS).",
+      "uav:browseName": "ns1:CoordinateReferenceSystem",
+      "uav:id": "nsu=http://opcfoundation.org/UA/GPOS/;i=6033",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/a924f306d851cb4cc189c9fba16ecf8c630df8a2d3924580670f6365bf4f75ae/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "integer",
+      "uav:mapToType": "i=7",
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.GPOS.CoordinateReferenceSystem",
+      "uav:typeName": "org.opcfoundation.UA.UInt32",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "Elevation": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "Elevation",
+      "description": "MUST be interpreted according to the ElevationReference. If floor, the height relative to specific floor in meter",
+      "uav:browseName": "ns1:Elevation",
+      "uav:id": "nsu=http://opcfoundation.org/UA/GPOS/;i=6030",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/a03c9b153d966a3a1a426f92f74baaac3f42c7950bcba9a61743ae0952fdda73/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "number",
+      "uav:mapToType": "i=11",
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.GPOS.Elevation",
+      "uav:typeName": "org.opcfoundation.UA.Double"
+    },
+    "ElevationReference": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "ElevationReference",
+      "description": "An elevation reference hint for the position\u0027s Elevation. If present it shall be either \u0027floor\u0027 or \u0027wgs84\u0027. If set to \u0027floor\u0027 the Elevation shall be assumed to be relative to the floor level in meter. If set to \u0027wgs84\u0027 the Elevation shall be treated as WGS84 ellipsoidal height. For the majority of applications an accurate geographic height may not be available. Therefore ElevationReference shall be assumed \u0027floor\u0027 by default if it is not present.",
+      "uav:browseName": "ns1:ElevationReference",
+      "uav:id": "nsu=http://opcfoundation.org/UA/GPOS/;i=6049",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/a924f306d851cb4cc189c9fba16ecf8c630df8a2d3924580670f6365bf4f75ae/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "integer",
+      "uav:mapToType": "i=3",
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.GPOS.ElevationReference",
+      "uav:typeName": "org.opcfoundation.UA.Byte",
+      "minimum": 0,
+      "maximum": 255
+    },
+    "Floor": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "Floor",
+      "description": "A logical and non-localized representation for a building floor. Floor 0 represents the floor designated as \u0027ground\u0027. Negative numbers indicate floors below the ground floor and positive numbers indicate floors above the ground floor. When implemented, the floor value MUST match described logical numbering scheme, which can be different from any numbering used within a building. Values can be expressed as an integer value, or as a float as required for mezzanine floor levels.",
+      "uav:browseName": "ns1:Floor",
+      "uav:id": "nsu=http://opcfoundation.org/UA/GPOS/;i=6012",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/a03c9b153d966a3a1a426f92f74baaac3f42c7950bcba9a61743ae0952fdda73/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "number",
+      "uav:mapToType": "i=10",
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.GPOS.Floor.N_6400381b9f6b",
+      "uav:typeName": "org.opcfoundation.UA.Float"
+    },
+    "Latitude": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "Latitude",
+      "description": "MUST be interpreted according to the CoordinateReferenceSystem",
+      "uav:browseName": "ns1:Latitude",
+      "uav:id": "nsu=http://opcfoundation.org/UA/GPOS/;i=6029",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/a03c9b153d966a3a1a426f92f74baaac3f42c7950bcba9a61743ae0952fdda73/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "number",
+      "uav:mapToType": "i=11",
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.GPOS.Latitude",
+      "uav:typeName": "org.opcfoundation.UA.Double"
+    },
+    "Longitude": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "Longitude",
+      "description": "MUST be interpreted according to the CoordinateReferenceSystem",
+      "uav:browseName": "ns1:Longitude",
+      "uav:id": "nsu=http://opcfoundation.org/UA/GPOS/;i=6027",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/a03c9b153d966a3a1a426f92f74baaac3f42c7950bcba9a61743ae0952fdda73/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "number",
+      "uav:mapToType": "i=11",
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.GPOS.Longitude",
+      "uav:typeName": "org.opcfoundation.UA.Double"
+    },
+    "SourceId": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "SourceId",
+      "description": "Reference to the zone or provider calculating the position",
+      "uav:browseName": "ns1:SourceId",
+      "uav:id": "nsu=http://opcfoundation.org/UA/GPOS/;i=6038",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/79514349d12eb99c4cb655ebca671e66c8f2b928a53411091491e0e9cbf71b42/versions/1.0.0",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "string",
+      "uav:mapToType": "i=17",
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.GPOS.SourceId",
+      "uav:typeName": "org.opcfoundation.UA.NodeId"
+    },
+    "EnumValues": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "EnumValues",
+      "uav:browseName": "EnumValues",
+      "uav:id": "nsu=http://opcfoundation.org/UA/GPOS/;i=6034",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "nsu=http://opcfoundation.org/UA/GPOS/;i=6033",
+          "uav:refId": "i=46"
+        }
+      ],
+      "type": "array",
+      "uav:mapToType": "i=7594",
+      "uav:valueRank": 1,
+      "uav:arrayDimensions": [
+        0
+      ],
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.GPOS.EnumValues",
+      "uav:typeName": "org.opcfoundation.UA.EnumValueType",
+      "items": {
+        "uav:typeName": "org.opcfoundation.UA.EnumValueType",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "Value": {
+            "uav:typeName": "org.opcfoundation.UA.Int64",
+            "type": "integer",
+            "uav:mapToType": "i=8",
+            "uav:valueRank": -1
+          },
+          "DisplayName": {
+            "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+            "type": "string",
+            "uav:mapToType": "i=21",
+            "uav:valueRank": -1
+          },
+          "Description": {
+            "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+            "type": "string",
+            "uav:mapToType": "i=21",
+            "uav:valueRank": -1
+          }
+        },
+        "uav:fieldOrder": [
+          "Value",
+          "DisplayName",
+          "Description"
+        ],
+        "required": [
+          "Value",
+          "DisplayName",
+          "Description"
+        ]
+      }
+    },
+    "ValueAsText": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "ValueAsText",
+      "uav:browseName": "ValueAsText",
+      "uav:id": "nsu=http://opcfoundation.org/UA/GPOS/;i=6035",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "nsu=http://opcfoundation.org/UA/GPOS/;i=6033",
+          "uav:refId": "i=46"
+        }
+      ],
+      "type": "string",
+      "uav:mapToType": "i=21",
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.GPOS.ValueAsText",
+      "uav:typeName": "org.opcfoundation.UA.LocalizedText"
+    },
+    "EnumValues_2": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "EnumValues",
+      "uav:browseName": "EnumValues",
+      "uav:id": "nsu=http://opcfoundation.org/UA/GPOS/;i=6050",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "nsu=http://opcfoundation.org/UA/GPOS/;i=6049",
+          "uav:refId": "i=46"
+        }
+      ],
+      "type": "array",
+      "uav:mapToType": "i=7594",
+      "uav:valueRank": 1,
+      "uav:arrayDimensions": [
+        0
+      ],
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.GPOS.EnumValues.N_3d475ed870d3",
+      "uav:typeName": "org.opcfoundation.UA.EnumValueType",
+      "items": {
+        "uav:typeName": "org.opcfoundation.UA.EnumValueType",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "Value": {
+            "uav:typeName": "org.opcfoundation.UA.Int64",
+            "type": "integer",
+            "uav:mapToType": "i=8",
+            "uav:valueRank": -1
+          },
+          "DisplayName": {
+            "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+            "type": "string",
+            "uav:mapToType": "i=21",
+            "uav:valueRank": -1
+          },
+          "Description": {
+            "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+            "type": "string",
+            "uav:mapToType": "i=21",
+            "uav:valueRank": -1
+          }
+        },
+        "uav:fieldOrder": [
+          "Value",
+          "DisplayName",
+          "Description"
+        ],
+        "required": [
+          "Value",
+          "DisplayName",
+          "Description"
+        ]
+      }
+    },
+    "ValueAsText_2": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "ValueAsText",
+      "uav:browseName": "ValueAsText",
+      "uav:id": "nsu=http://opcfoundation.org/UA/GPOS/;i=6051",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "nsu=http://opcfoundation.org/UA/GPOS/;i=6049",
+          "uav:refId": "i=46"
+        }
+      ],
+      "type": "string",
+      "uav:mapToType": "i=21",
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.GPOS.ValueAsText.N_b3961eab8869",
+      "uav:typeName": "org.opcfoundation.UA.LocalizedText"
+    }
+  },
+  "tm:optional": [
+    "/properties/Accuracy",
+    "/properties/Elevation",
+    "/properties/ElevationReference",
+    "/properties/Floor"
+  ],
+  "links": [
+    {
+      "rel": "ua:HasSupertype",
+      "href": "i=63",
+      "uav:refId": "i=45"
+    },
+    {
+      "rel": "tm:extends",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/a03c9b153d966a3a1a426f92f74baaac3f42c7950bcba9a61743ae0952fdda73/versions/1.05.07",
+      "type": "application/tm\u002Bjson"
+    }
+  ],
+  "uav:nodes": {
+    "@type": "uav:NodeModel",
+    "profileVersion": "1.0",
+    "namespaceUris": [
+      "http://opcfoundation.org/UA/GPOS/",
+      "http://opcfoundation.org/UA/RSL/"
+    ],
+    "models": [
+      {
+        "modelUri": "http://opcfoundation.org/UA/GPOS/",
+        "version": "1.0.0",
+        "publicationDate": "2025-09-25T00:00:00Z",
+        "modelVersion": "1.0.0",
+        "requiredModels": [
+          {
+            "modelUri": "http://opcfoundation.org/UA/",
+            "version": "1.05.05",
+            "publicationDate": "2025-06-30T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/RSL/",
+            "version": "1.00.1",
+            "publicationDate": "2023-01-12T00:00:00Z"
+          }
+        ]
+      }
+    ],
+    "aliases": [
+      {
+        "alias": "Boolean",
+        "value": "i=1"
+      },
+      {
+        "alias": "Byte",
+        "value": "i=3"
+      },
+      {
+        "alias": "UInt32",
+        "value": "i=7"
+      },
+      {
+        "alias": "Float",
+        "value": "i=10"
+      },
+      {
+        "alias": "Double",
+        "value": "i=11"
+      },
+      {
+        "alias": "String",
+        "value": "i=12"
+      },
+      {
+        "alias": "DateTime",
+        "value": "i=13"
+      },
+      {
+        "alias": "ByteString",
+        "value": "i=15"
+      },
+      {
+        "alias": "NodeId",
+        "value": "i=17"
+      },
+      {
+        "alias": "LocalizedText",
+        "value": "i=21"
+      },
+      {
+        "alias": "Organizes",
+        "value": "i=35"
+      },
+      {
+        "alias": "HasModellingRule",
+        "value": "i=37"
+      },
+      {
+        "alias": "HasEncoding",
+        "value": "i=38"
+      },
+      {
+        "alias": "HasDescription",
+        "value": "i=39"
+      },
+      {
+        "alias": "HasTypeDefinition",
+        "value": "i=40"
+      },
+      {
+        "alias": "HasSubtype",
+        "value": "i=45"
+      },
+      {
+        "alias": "HasProperty",
+        "value": "i=46"
+      },
+      {
+        "alias": "HasComponent",
+        "value": "i=47"
+      },
+      {
+        "alias": "IdType",
+        "value": "i=256"
+      },
+      {
+        "alias": "NumericRange",
+        "value": "i=291"
+      },
+      {
+        "alias": "EnumValueType",
+        "value": "i=7594"
+      },
+      {
+        "alias": "3DCartesianCoordinates",
+        "value": "i=18810"
+      },
+      {
+        "alias": "3DOrientation",
+        "value": "i=18812"
+      },
+      {
+        "alias": "3DGeographicCoordinateDataType",
+        "value": "ns=1;i=3003"
+      },
+      {
+        "alias": "GlobalLocationDataType",
+        "value": "ns=1;i=3004"
+      },
+      {
+        "alias": "GroundControlPointDataType",
+        "value": "ns=1;i=3005"
+      },
+      {
+        "alias": "GlobalPositionDataType",
+        "value": "ns=1;i=3006"
+      }
+    ],
+    "nodes": [
+      {
+        "nodeClass": "VariableType",
+        "nodeId": "ns=1;i=2006",
+        "browseName": "1:GlobalPositionType",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "GlobalPositionType"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Describes a point (i.e. a position) in 2 or 3 dimensions. Important: A Point object shall be interpreted according to the CoordinateReferenceSystem."
+          }
+        ],
+        "category": [
+          "GPOS GlobalPosition"
+        ],
+        "documentation": "https://reference.opcfoundation.org/GPOS/v100/docs/8.1",
+        "references": [
+          {
+            "referenceType": "HasSubtype",
+            "isForward": false,
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6028"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6033"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6030"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6049"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6012"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6029"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6027"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6038"
+          }
+        ],
+        "dataType": "GlobalPositionDataType",
+        "arrayDimensions": "",
+        "superType": "i=63"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6028",
+        "browseName": "1:Accuracy",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Accuracy"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "The horizontal accuracy of the position in meters."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=2006"
+          }
+        ],
+        "parentNodeId": "ns=1;i=2006",
+        "dataType": "Double",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "modellingRule": "Optional",
+        "typeDefinition": "i=63"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6033",
+        "browseName": "1:CoordinateReferenceSystem",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "CoordinateReferenceSystem"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "A projection identifier defining the projection of the provided location coordinate. The CoordinateReferenceSystem shall be either a valid EPSG identifier (https://epsg.io) or \u0027local\u0027 if the location is provided as a relative coordinate of the floor plan. For best interoperability and worldwide coverage, WGS84 (EPSG:4326) should be the preferred projection (as used also by GPS)."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=11238"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=2006"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6034"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6035"
+          }
+        ],
+        "parentNodeId": "ns=1;i=2006",
+        "dataType": "UInt32",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=11238"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6034",
+        "browseName": "EnumValues",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "EnumValues"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=6033"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6033",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E0\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003Elocal\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E4326\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EGPS\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32601\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 1N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32602\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 2N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32603\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 3N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32604\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 4N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32605\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 5N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32606\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 6N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32607\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 7N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32608\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 8N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32609\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 9N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32610\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 10N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32611\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 11N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32612\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 12N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32613\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 13N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32614\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 14N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32615\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 15N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32616\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 16N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32617\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 17N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32618\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 18N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32619\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 19N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32620\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 20N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32621\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 21N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32622\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 22N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32623\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 23N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32624\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 24N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32625\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 25N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32626\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 26N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32627\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 27N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32628\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 28N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32629\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 29N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32630\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 30N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32631\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 31N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32632\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 32N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32633\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 33N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32634\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 34N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32635\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 35N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32636\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 36N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32637\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 37N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32638\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 38N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32639\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 39N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32640\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 40N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32641\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 41N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32642\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 42N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32643\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 43N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32644\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 44N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32645\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 45N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32646\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 46N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32647\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 47N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32648\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 48N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32649\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 49N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32650\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 50N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32651\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 51N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32652\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 52N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32653\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 53N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32654\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 54N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32655\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 55N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32656\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 56N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32657\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 57N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32658\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 58N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32659\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 59N\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32661\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUPS North (N,E)\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32701\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 1S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32702\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 2S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32703\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 3S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32704\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 4S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32705\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 5S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32706\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 6S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32707\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 7S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32708\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 8S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32709\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 9S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32710\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 10S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32711\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 11S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32712\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 12S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32713\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 13S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32714\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 14S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32715\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 15S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32716\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 16S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32717\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 17S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32718\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 18S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32719\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 19S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32720\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 20S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32721\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 21S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32722\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 22S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32723\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 23S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32724\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 24S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32725\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 25S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32726\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 26S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32727\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 27S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32728\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 28S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32729\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 29S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32730\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 30S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32731\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 31S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32732\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 32S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32733\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 33S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32734\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 34S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32735\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 35S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32736\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 36S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32737\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 37S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32738\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 38S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32739\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 39S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32740\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 40S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32741\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 41S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32742\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 42S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32743\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 43S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32744\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 44S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32745\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 45S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32746\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 46S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32747\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 47S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32748\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 48S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32749\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 49S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32750\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 50S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32751\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 51S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32752\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 52S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32753\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 53S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32754\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 54S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32755\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 55S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32756\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 56S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32757\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 57S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32758\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 58S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32759\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUTM zone 59S\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E32761\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003EUPS South (N,E)\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n            \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "EnumValueType",
+        "valueRank": 1,
+        "arrayDimensions": "0",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6035",
+        "browseName": "ValueAsText",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ValueAsText"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=6033"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6033",
+        "dataType": "LocalizedText",
+        "arrayDimensions": "",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6030",
+        "browseName": "1:Elevation",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Elevation"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "MUST be interpreted according to the ElevationReference. If floor, the height relative to specific floor in meter"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=2006"
+          }
+        ],
+        "parentNodeId": "ns=1;i=2006",
+        "dataType": "Double",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "modellingRule": "Optional",
+        "typeDefinition": "i=63"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6049",
+        "browseName": "1:ElevationReference",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ElevationReference"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "An elevation reference hint for the position\u0027s Elevation. If present it shall be either \u0027floor\u0027 or \u0027wgs84\u0027. If set to \u0027floor\u0027 the Elevation shall be assumed to be relative to the floor level in meter. If set to \u0027wgs84\u0027 the Elevation shall be treated as WGS84 ellipsoidal height. For the majority of applications an accurate geographic height may not be available. Therefore ElevationReference shall be assumed \u0027floor\u0027 by default if it is not present."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=11238"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=2006"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6050"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6051"
+          }
+        ],
+        "parentNodeId": "ns=1;i=2006",
+        "dataType": "Byte",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "modellingRule": "Optional",
+        "typeDefinition": "i=11238"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6050",
+        "browseName": "EnumValues",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "EnumValues"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=6049"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6049",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E0\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003Efloor\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=7616\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:EnumValueType\u003E\n                            \u003Cuax:Value\u003E1\u003C/uax:Value\u003E\n                            \u003Cuax:DisplayName\u003E\n                                \u003Cuax:Text\u003Ewgs84\u003C/uax:Text\u003E\n                            \u003C/uax:DisplayName\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:EnumValueType\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n            \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "EnumValueType",
+        "valueRank": 1,
+        "arrayDimensions": "0",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6051",
+        "browseName": "ValueAsText",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ValueAsText"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=6049"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6049",
+        "dataType": "LocalizedText",
+        "arrayDimensions": "",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6012",
+        "browseName": "1:Floor",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Floor"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "A logical and non-localized representation for a building floor. Floor 0 represents the floor designated as \u0027ground\u0027. Negative numbers indicate floors below the ground floor and positive numbers indicate floors above the ground floor. When implemented, the floor value MUST match described logical numbering scheme, which can be different from any numbering used within a building. Values can be expressed as an integer value, or as a float as required for mezzanine floor levels."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=2006"
+          }
+        ],
+        "parentNodeId": "ns=1;i=2006",
+        "dataType": "Float",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "modellingRule": "Optional",
+        "typeDefinition": "i=63"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6029",
+        "browseName": "1:Latitude",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Latitude"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "MUST be interpreted according to the CoordinateReferenceSystem"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=2006"
+          }
+        ],
+        "parentNodeId": "ns=1;i=2006",
+        "dataType": "Double",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=63"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6027",
+        "browseName": "1:Longitude",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Longitude"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "MUST be interpreted according to the CoordinateReferenceSystem"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=2006"
+          }
+        ],
+        "parentNodeId": "ns=1;i=2006",
+        "dataType": "Double",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=63"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6038",
+        "browseName": "1:SourceId",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "SourceId"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Reference to the zone or provider calculating the position"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=2006"
+          }
+        ],
+        "parentNodeId": "ns=1;i=2006",
+        "dataType": "NodeId",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      }
+    ]
+  },
+  "uav:fullName": "org.opcfoundation.UA.GPOS.GlobalPositionType",
+  "uav:typeName": "org.opcfoundation.UA.GPOS.GlobalPositionType"
 }

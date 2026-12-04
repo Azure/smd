@@ -1,84 +1,317 @@
 {
+  "id": "urn:org.opcfoundation.UA.GPOS.GroundControlPointDataType",
+  "version": {
+    "model": "1.0.0"
+  },
   "@context": [
     "https://www.w3.org/2022/wot/td/v1.1",
     {
-      "dov": "http://azure.com/DigitalOperations/vocab#"
-    }
-  ],
-  "@type": "tm:ThingModel",
-  "id": "urn:org.opcfoundation.UA.GPOS.GroundControlPointDataType",
-  "title": "GPOS_GroundControlPointDataType",
-  "dov:typeRef": "org.opcfoundation.UA.GPOS.GroundControlPointDataType",
-  "links": [],
-  "schemaDefinitions": {
-    "GroundControlPointDataType": {
-      "description": "Defines a pair of coordinates - local and global - to allow geo-references from local coordinate to a global coordinate system",
-      "type": "object",
-      "dov:typeRef": "org.opcfoundation.UA.GPOS.GroundControlPointDataType",
-      "required": [
-        "GlobalPosition",
-        "LocalPosition"
-      ],
-      "properties": {
-        "GlobalPosition": {
-          "title": "S3DGeographicCoordinateDataType",
-          "description": "Represents a geographic coordinate",
-          "type": "object",
-          "dov:typeRef": "org.opcfoundation.UA.GPOS.S3DGeographicCoordinateDataType",
-          "required": [
-            "Longitude",
-            "Latitude"
-          ],
-          "properties": {
-            "Longitude": {
-              "description": "MUST be interpreted according to the CoordinateReferenceSystem",
-              "type": "number",
-              "minimum": -1.80e+308,
-              "maximum": 1.80e+308
-            },
-            "Latitude": {
-              "description": "MUST be interpreted according to the CoordinateReferenceSystem",
-              "type": "number",
-              "minimum": -1.80e+308,
-              "maximum": 1.80e+308
-            },
-            "Elevation": {
-              "description": "MUST be interpreted according to the ElevationReference. If floor, the height relative to specific floor in meter",
-              "type": "number",
-              "minimum": -1.80e+308,
-              "maximum": 1.80e+308
-            }
-          }
-        },
-        "LocalPosition": {
-          "title": "ThreeDCartesianCoordinates",
-          "description": "Local position in metric coordinates (in meter)",
-          "type": "object",
-          "dov:typeRef": "org.opcfoundation.UA.ThreeDCartesianCoordinates",
-          "required": [
-            "X",
-            "Y",
-            "Z"
-          ],
-          "properties": {
-            "X": {
-              "type": "number",
-              "minimum": -1.80e+308,
-              "maximum": 1.80e+308
-            },
-            "Y": {
-              "type": "number",
-              "minimum": -1.80e+308,
-              "maximum": 1.80e+308
-            },
-            "Z": {
-              "type": "number",
-              "minimum": -1.80e+308,
-              "maximum": 1.80e+308
-            }
-          }
-        }
+      "uav": "http://opcfoundation.org/UA/WoT-Binding/",
+      "ua": "http://opcfoundation.org/UA/",
+      "qudt": "http://qudt.org/schema/qudt/",
+      "ns1": "http://opcfoundation.org/UA/GPOS/",
+      "ns2": "http://opcfoundation.org/UA/RSL/"
+    },
+    "http://opcfoundation.org/UA/WoT-Binding/v1.1/opc-ua-wot-binding.context.jsonld",
+    {
+      "title": {
+        "@id": "https://www.w3.org/2019/wot/td#title",
+        "@language": null
+      },
+      "description": {
+        "@id": "https://www.w3.org/2019/wot/td#description",
+        "@language": null
       }
     }
-  }
+  ],
+  "@type": [
+    "tm:ThingModel",
+    "uav:dataType"
+  ],
+  "uav:bindingVersion": "1.1",
+  "title": "GroundControlPointDataType",
+  "uav:browseName": "ns2:GroundControlPointDataType",
+  "uav:id": "nsu=http://opcfoundation.org/UA/GPOS/;i=3005",
+  "description": "Defines a pair of coordinates - local and global - to allow geo-references from local coordinate to a global coordinate system",
+  "uav:dataTypeDefinitions": [
+    {
+      "@id": "nsu=http://opcfoundation.org/UA/GPOS/;i=3005",
+      "@type": "uav:StructureDefinition",
+      "uav:dataTypeName": "ns2:GroundControlPointDataType",
+      "uav:dataTypeId": "nsu=http://opcfoundation.org/UA/GPOS/;i=3005",
+      "uav:binaryEncodingId": "nsu=http://opcfoundation.org/UA/GPOS/;i=5008",
+      "uav:xmlEncodingId": "nsu=http://opcfoundation.org/UA/GPOS/;i=5009",
+      "uav:defaultEncodings": [
+        "Binary",
+        "XML"
+      ],
+      "uav:dataTypeSubtypeOf": {
+        "uav:dataTypeId": "i=22"
+      },
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "GroundControlPointDataType",
+      "description": "Defines a pair of coordinates - local and global - to allow geo-references from local coordinate to a global coordinate system",
+      "uav:structureType": "Structure",
+      "uav:fields": [
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "GlobalPosition",
+          "uav:fieldDataTypeId": "nsu=http://opcfoundation.org/UA/GPOS/;i=3003",
+          "uav:valueRank": -1,
+          "uav:isOptional": false,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "Position in a global coordinate reference system"
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "LocalPosition",
+          "uav:fieldDataTypeId": "i=18810",
+          "uav:valueRank": -1,
+          "uav:isOptional": false,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "Local position in metric coordinates (in meter)"
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "rel": "ua:HasSupertype",
+      "href": "i=22",
+      "uav:refId": "i=45"
+    },
+    {
+      "rel": "tm:extends",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/94665f1eaae2fc75126e05a4d2dee890ffb7c7357b1238d74b1b1a10cc4c52f5/versions/1.05.07",
+      "type": "application/tm\u002Bjson"
+    }
+  ],
+  "uav:nodes": {
+    "@type": "uav:NodeModel",
+    "profileVersion": "1.0",
+    "namespaceUris": [
+      "http://opcfoundation.org/UA/GPOS/",
+      "http://opcfoundation.org/UA/RSL/"
+    ],
+    "models": [
+      {
+        "modelUri": "http://opcfoundation.org/UA/GPOS/",
+        "version": "1.0.0",
+        "publicationDate": "2025-09-25T00:00:00Z",
+        "modelVersion": "1.0.0",
+        "requiredModels": [
+          {
+            "modelUri": "http://opcfoundation.org/UA/",
+            "version": "1.05.05",
+            "publicationDate": "2025-06-30T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/RSL/",
+            "version": "1.00.1",
+            "publicationDate": "2023-01-12T00:00:00Z"
+          }
+        ]
+      }
+    ],
+    "aliases": [
+      {
+        "alias": "Boolean",
+        "value": "i=1"
+      },
+      {
+        "alias": "Byte",
+        "value": "i=3"
+      },
+      {
+        "alias": "UInt32",
+        "value": "i=7"
+      },
+      {
+        "alias": "Float",
+        "value": "i=10"
+      },
+      {
+        "alias": "Double",
+        "value": "i=11"
+      },
+      {
+        "alias": "String",
+        "value": "i=12"
+      },
+      {
+        "alias": "DateTime",
+        "value": "i=13"
+      },
+      {
+        "alias": "ByteString",
+        "value": "i=15"
+      },
+      {
+        "alias": "NodeId",
+        "value": "i=17"
+      },
+      {
+        "alias": "LocalizedText",
+        "value": "i=21"
+      },
+      {
+        "alias": "Organizes",
+        "value": "i=35"
+      },
+      {
+        "alias": "HasModellingRule",
+        "value": "i=37"
+      },
+      {
+        "alias": "HasEncoding",
+        "value": "i=38"
+      },
+      {
+        "alias": "HasDescription",
+        "value": "i=39"
+      },
+      {
+        "alias": "HasTypeDefinition",
+        "value": "i=40"
+      },
+      {
+        "alias": "HasSubtype",
+        "value": "i=45"
+      },
+      {
+        "alias": "HasProperty",
+        "value": "i=46"
+      },
+      {
+        "alias": "HasComponent",
+        "value": "i=47"
+      },
+      {
+        "alias": "IdType",
+        "value": "i=256"
+      },
+      {
+        "alias": "NumericRange",
+        "value": "i=291"
+      },
+      {
+        "alias": "EnumValueType",
+        "value": "i=7594"
+      },
+      {
+        "alias": "3DCartesianCoordinates",
+        "value": "i=18810"
+      },
+      {
+        "alias": "3DOrientation",
+        "value": "i=18812"
+      },
+      {
+        "alias": "3DGeographicCoordinateDataType",
+        "value": "ns=1;i=3003"
+      },
+      {
+        "alias": "GlobalLocationDataType",
+        "value": "ns=1;i=3004"
+      },
+      {
+        "alias": "GroundControlPointDataType",
+        "value": "ns=1;i=3005"
+      },
+      {
+        "alias": "GlobalPositionDataType",
+        "value": "ns=1;i=3006"
+      }
+    ],
+    "nodes": [
+      {
+        "nodeClass": "DataType",
+        "nodeId": "ns=1;i=3005",
+        "browseName": "2:GroundControlPointDataType",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "GroundControlPointDataType"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Defines a pair of coordinates - local and global - to allow geo-references from local coordinate to a global coordinate system"
+          }
+        ],
+        "category": [
+          "GPOS Zones"
+        ],
+        "documentation": "https://reference.opcfoundation.org/GPOS/v100/docs/9.4",
+        "references": [
+          {
+            "referenceType": "HasSubtype",
+            "isForward": false,
+            "target": "i=22"
+          },
+          {
+            "referenceType": "HasEncoding",
+            "target": "ns=1;i=5008"
+          },
+          {
+            "referenceType": "HasEncoding",
+            "target": "ns=1;i=5009"
+          }
+        ],
+        "definition": {
+          "name": "2:GroundControlPointDataType",
+          "baseType": "",
+          "fields": [
+            {
+              "name": "GlobalPosition",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "Position in a global coordinate reference system"
+                }
+              ],
+              "dataType": "3DGeographicCoordinateDataType",
+              "arrayDimensions": ""
+            },
+            {
+              "name": "LocalPosition",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "Local position in metric coordinates (in meter)"
+                }
+              ],
+              "dataType": "3DCartesianCoordinates",
+              "arrayDimensions": ""
+            }
+          ]
+        },
+        "superType": "i=22"
+      }
+    ]
+  },
+  "uav:fullName": "org.opcfoundation.UA.GPOS.GroundControlPointDataType",
+  "uav:typeName": "org.opcfoundation.UA.GPOS.GroundControlPointDataType"
 }

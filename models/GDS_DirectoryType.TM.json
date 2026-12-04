@@ -1,82 +1,148 @@
 {
+  "id": "urn:org.opcfoundation.UA.GDS.DirectoryType",
+  "version": {
+    "model": "1.05.07"
+  },
   "@context": [
     "https://www.w3.org/2022/wot/td/v1.1",
     {
-      "dov": "http://azure.com/DigitalOperations/vocab#"
-    }
-  ],
-  "@type": "tm:ThingModel",
-  "id": "urn:org.opcfoundation.UA.GDS.DirectoryType",
-  "title": "GDS_DirectoryType",
-  "dov:typeRef": "org.opcfoundation.UA.GDS.DirectoryType",
-  "dov:isComposite": true,
-  "links": [
-    {
-      "rel": "tm:extends",
-      "href": "urn:org.opcfoundation.UA.FolderType",
-      "type": "application/tm+json"
+      "uav": "http://opcfoundation.org/UA/WoT-Binding/",
+      "ua": "http://opcfoundation.org/UA/",
+      "qudt": "http://qudt.org/schema/qudt/",
+      "ns1": "http://opcfoundation.org/UA/GDS/"
     },
+    "http://opcfoundation.org/UA/WoT-Binding/v1.1/opc-ua-wot-binding.context.jsonld",
     {
-      "rel": "dov:component",
-      "dov:refName": "Applications",
-      "href": "urn:org.opcfoundation.UA.FolderType",
-      "type": "application/tm+json"
-    }
-  ],
-  "schemaDefinitions": {
-    "ApplicationType": {
-      "type": "object",
-      "dov:typeRef": "org.opcfoundation.UA.ApplicationType",
-      "const": {
-        "Server": 0,
-        "Client": 1,
-        "ClientAndServer": 2,
-        "DiscoveryServer": 3
-      },
-      "properties": {
-        "Server": {
-          "type": "integer"
-        },
-        "Client": {
-          "type": "integer"
-        },
-        "ClientAndServer": {
-          "type": "integer"
-        },
-        "DiscoveryServer": {
-          "type": "integer"
-        }
+      "title": {
+        "@id": "https://www.w3.org/2019/wot/td#title",
+        "@language": null
       }
     }
-  },
+  ],
+  "@type": [
+    "tm:ThingModel",
+    "uav:objectType"
+  ],
+  "uav:bindingVersion": "1.1",
+  "title": "DirectoryType",
+  "uav:browseName": "ns1:DirectoryType",
+  "uav:id": "nsu=http://opcfoundation.org/UA/GDS/;i=13",
   "actions": {
     "FindApplications": {
-      "dov:namespace": "http://opcfoundation.org/UA/GDS/",
+      "@type": "uav:method",
+      "title": "FindApplications",
+      "uav:browseName": "ns1:FindApplications",
+      "uav:id": "nsu=http://opcfoundation.org/UA/GDS/;i=15",
       "input": {
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.GDS.InputArguments",
-        "required": [
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "ApplicationUri"
         ],
         "properties": {
           "ApplicationUri": {
-            "type": "string"
+            "type": "string",
+            "uav:mapToType": "i=12",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.String"
           }
-        }
+        },
+        "required": [
+          "ApplicationUri"
+        ]
       },
       "output": {
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.GDS.OutputArguments",
-        "required": [
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "Applications"
         ],
         "properties": {
           "Applications": {
             "type": "array",
             "items": {
-              "title": "ApplicationRecordDataType",
               "type": "object",
-              "dov:typeRef": "org.opcfoundation.UA.GDS.ApplicationRecordDataType",
+              "@context": {
+                "title": {
+                  "@id": "https://www.w3.org/2019/wot/td#title",
+                  "@language": null
+                }
+              },
+              "title": "ApplicationRecordDataType",
+              "properties": {
+                "ApplicationId": {
+                  "type": "string",
+                  "uav:mapToType": "i=17",
+                  "uav:valueRank": -1,
+                  "uav:typeName": "org.opcfoundation.UA.NodeId"
+                },
+                "ApplicationUri": {
+                  "type": "string",
+                  "uav:mapToType": "i=12",
+                  "uav:valueRank": -1,
+                  "uav:typeName": "org.opcfoundation.UA.String"
+                },
+                "ApplicationType": {
+                  "uav:mapToType": "i=307",
+                  "uav:valueRank": -1,
+                  "uav:typeName": "org.opcfoundation.UA.ApplicationType.N_90ac7622d8d7",
+                  "type": "integer",
+                  "oneOf": [
+                    {
+                      "const": 0,
+                      "uav:enumName": "Server"
+                    },
+                    {
+                      "const": 1,
+                      "uav:enumName": "Client"
+                    },
+                    {
+                      "const": 2,
+                      "uav:enumName": "ClientAndServer"
+                    },
+                    {
+                      "const": 3,
+                      "uav:enumName": "DiscoveryServer"
+                    }
+                  ]
+                },
+                "ApplicationNames": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "uav:typeName": "org.opcfoundation.UA.LocalizedText"
+                  },
+                  "uav:mapToType": "i=21",
+                  "uav:valueRank": 1,
+                  "uav:typeName": "org.opcfoundation.UA.LocalizedText"
+                },
+                "ProductUri": {
+                  "type": "string",
+                  "uav:mapToType": "i=12",
+                  "uav:valueRank": -1,
+                  "uav:typeName": "org.opcfoundation.UA.String"
+                },
+                "DiscoveryUrls": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "uav:typeName": "org.opcfoundation.UA.String"
+                  },
+                  "uav:mapToType": "i=12",
+                  "uav:valueRank": 1,
+                  "uav:typeName": "org.opcfoundation.UA.String"
+                },
+                "ServerCapabilities": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "uav:typeName": "org.opcfoundation.UA.String"
+                  },
+                  "uav:mapToType": "i=12",
+                  "uav:valueRank": 1,
+                  "uav:typeName": "org.opcfoundation.UA.String"
+                }
+              },
               "required": [
                 "ApplicationId",
                 "ApplicationUri",
@@ -86,72 +152,121 @@
                 "DiscoveryUrls",
                 "ServerCapabilities"
               ],
-              "properties": {
-                "ApplicationId": {
-                  "type": "string"
-                },
-                "ApplicationUri": {
-                  "type": "string"
-                },
-                "ApplicationType": {
-                  "title": "ApplicationType",
-                  "dov:typeRef": "org.opcfoundation.UA.ApplicationType",
-                  "type": "integer",
-                  "minimum": -2147483648,
-                  "maximum": 2147483647
-                },
-                "ApplicationNames": {
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  }
-                },
-                "ProductUri": {
-                  "type": "string"
-                },
-                "DiscoveryUrls": {
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  }
-                },
-                "ServerCapabilities": {
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  }
-                }
-              }
-            }
+              "uav:typeName": "org.opcfoundation.UA.GDS.ApplicationRecordDataType",
+              "additionalProperties": false,
+              "uav:fieldOrder": [
+                "ApplicationId",
+                "ApplicationUri",
+                "ApplicationType",
+                "ApplicationNames",
+                "ProductUri",
+                "DiscoveryUrls",
+                "ServerCapabilities"
+              ]
+            },
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/GDS/;i=1",
+            "uav:valueRank": 1,
+            "uav:arrayDimensions": [
+              0
+            ],
+            "uav:typeName": "org.opcfoundation.UA.GDS.ApplicationRecordDataType"
           }
-        }
-      }
+        },
+        "required": [
+          "Applications"
+        ]
+      },
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.GDS.FindApplications.N_724d47d75f3d"
     },
-    "GetApplication": {
-      "dov:namespace": "http://opcfoundation.org/UA/GDS/",
+    "RegisterApplication": {
+      "@type": "uav:method",
+      "title": "RegisterApplication",
+      "uav:browseName": "ns1:RegisterApplication",
+      "uav:id": "nsu=http://opcfoundation.org/UA/GDS/;i=18",
       "input": {
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.GDS.InputArguments",
-        "required": [
-          "ApplicationId"
-        ],
-        "properties": {
-          "ApplicationId": {
-            "type": "string"
-          }
-        }
-      },
-      "output": {
-        "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.GDS.OutputArguments",
-        "required": [
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "Application"
         ],
         "properties": {
           "Application": {
-            "title": "ApplicationRecordDataType",
             "type": "object",
-            "dov:typeRef": "org.opcfoundation.UA.GDS.ApplicationRecordDataType",
+            "properties": {
+              "ApplicationId": {
+                "type": "string",
+                "uav:mapToType": "i=17",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.NodeId"
+              },
+              "ApplicationUri": {
+                "type": "string",
+                "uav:mapToType": "i=12",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.String"
+              },
+              "ApplicationType": {
+                "uav:mapToType": "i=307",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.ApplicationType.N_90ac7622d8d7",
+                "type": "integer",
+                "oneOf": [
+                  {
+                    "const": 0,
+                    "uav:enumName": "Server"
+                  },
+                  {
+                    "const": 1,
+                    "uav:enumName": "Client"
+                  },
+                  {
+                    "const": 2,
+                    "uav:enumName": "ClientAndServer"
+                  },
+                  {
+                    "const": 3,
+                    "uav:enumName": "DiscoveryServer"
+                  }
+                ]
+              },
+              "ApplicationNames": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "uav:typeName": "org.opcfoundation.UA.LocalizedText"
+                },
+                "uav:mapToType": "i=21",
+                "uav:valueRank": 1,
+                "uav:typeName": "org.opcfoundation.UA.LocalizedText"
+              },
+              "ProductUri": {
+                "type": "string",
+                "uav:mapToType": "i=12",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.String"
+              },
+              "DiscoveryUrls": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "uav:typeName": "org.opcfoundation.UA.String"
+                },
+                "uav:mapToType": "i=12",
+                "uav:valueRank": 1,
+                "uav:typeName": "org.opcfoundation.UA.String"
+              },
+              "ServerCapabilities": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "uav:typeName": "org.opcfoundation.UA.String"
+                },
+                "uav:mapToType": "i=12",
+                "uav:valueRank": 1,
+                "uav:typeName": "org.opcfoundation.UA.String"
+              }
+            },
             "required": [
               "ApplicationId",
               "ApplicationUri",
@@ -161,52 +276,337 @@
               "DiscoveryUrls",
               "ServerCapabilities"
             ],
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/GDS/;i=1",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.GDS.ApplicationRecordDataType",
+            "additionalProperties": false,
+            "uav:fieldOrder": [
+              "ApplicationId",
+              "ApplicationUri",
+              "ApplicationType",
+              "ApplicationNames",
+              "ProductUri",
+              "DiscoveryUrls",
+              "ServerCapabilities"
+            ]
+          }
+        },
+        "required": [
+          "Application"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
+          "ApplicationId"
+        ],
+        "properties": {
+          "ApplicationId": {
+            "type": "string",
+            "uav:mapToType": "i=17",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.NodeId"
+          }
+        },
+        "required": [
+          "ApplicationId"
+        ]
+      },
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.GDS.RegisterApplication.N_129b92ef0d5b"
+    },
+    "UpdateApplication": {
+      "@type": "uav:method",
+      "title": "UpdateApplication",
+      "uav:browseName": "ns1:UpdateApplication",
+      "uav:id": "nsu=http://opcfoundation.org/UA/GDS/;i=188",
+      "input": {
+        "type": "object",
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
+          "Application"
+        ],
+        "properties": {
+          "Application": {
+            "type": "object",
             "properties": {
               "ApplicationId": {
-                "type": "string"
+                "type": "string",
+                "uav:mapToType": "i=17",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.NodeId"
               },
               "ApplicationUri": {
-                "type": "string"
+                "type": "string",
+                "uav:mapToType": "i=12",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.String"
               },
               "ApplicationType": {
-                "title": "ApplicationType",
-                "dov:typeRef": "org.opcfoundation.UA.ApplicationType",
+                "uav:mapToType": "i=307",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.ApplicationType.N_90ac7622d8d7",
                 "type": "integer",
-                "minimum": -2147483648,
-                "maximum": 2147483647
+                "oneOf": [
+                  {
+                    "const": 0,
+                    "uav:enumName": "Server"
+                  },
+                  {
+                    "const": 1,
+                    "uav:enumName": "Client"
+                  },
+                  {
+                    "const": 2,
+                    "uav:enumName": "ClientAndServer"
+                  },
+                  {
+                    "const": 3,
+                    "uav:enumName": "DiscoveryServer"
+                  }
+                ]
               },
               "ApplicationNames": {
                 "type": "array",
                 "items": {
-                  "type": "string"
-                }
+                  "type": "string",
+                  "uav:typeName": "org.opcfoundation.UA.LocalizedText"
+                },
+                "uav:mapToType": "i=21",
+                "uav:valueRank": 1,
+                "uav:typeName": "org.opcfoundation.UA.LocalizedText"
               },
               "ProductUri": {
-                "type": "string"
+                "type": "string",
+                "uav:mapToType": "i=12",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.String"
               },
               "DiscoveryUrls": {
                 "type": "array",
                 "items": {
-                  "type": "string"
-                }
+                  "type": "string",
+                  "uav:typeName": "org.opcfoundation.UA.String"
+                },
+                "uav:mapToType": "i=12",
+                "uav:valueRank": 1,
+                "uav:typeName": "org.opcfoundation.UA.String"
               },
               "ServerCapabilities": {
                 "type": "array",
                 "items": {
-                  "type": "string"
-                }
+                  "type": "string",
+                  "uav:typeName": "org.opcfoundation.UA.String"
+                },
+                "uav:mapToType": "i=12",
+                "uav:valueRank": 1,
+                "uav:typeName": "org.opcfoundation.UA.String"
               }
-            }
+            },
+            "required": [
+              "ApplicationId",
+              "ApplicationUri",
+              "ApplicationType",
+              "ApplicationNames",
+              "ProductUri",
+              "DiscoveryUrls",
+              "ServerCapabilities"
+            ],
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/GDS/;i=1",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.GDS.ApplicationRecordDataType",
+            "additionalProperties": false,
+            "uav:fieldOrder": [
+              "ApplicationId",
+              "ApplicationUri",
+              "ApplicationType",
+              "ApplicationNames",
+              "ProductUri",
+              "DiscoveryUrls",
+              "ServerCapabilities"
+            ]
           }
-        }
-      }
+        },
+        "required": [
+          "Application"
+        ]
+      },
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.GDS.UpdateApplication"
     },
-    "QueryApplications": {
-      "dov:namespace": "http://opcfoundation.org/UA/GDS/",
+    "UnregisterApplication": {
+      "@type": "uav:method",
+      "title": "UnregisterApplication",
+      "uav:browseName": "ns1:UnregisterApplication",
+      "uav:id": "nsu=http://opcfoundation.org/UA/GDS/;i=21",
       "input": {
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.GDS.InputArguments",
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
+          "ApplicationId"
+        ],
+        "properties": {
+          "ApplicationId": {
+            "type": "string",
+            "uav:mapToType": "i=17",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.NodeId"
+          }
+        },
         "required": [
+          "ApplicationId"
+        ]
+      },
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.GDS.UnregisterApplication.N_62d5c9aa3850"
+    },
+    "GetApplication": {
+      "@type": "uav:method",
+      "title": "GetApplication",
+      "uav:browseName": "ns1:GetApplication",
+      "uav:id": "nsu=http://opcfoundation.org/UA/GDS/;i=210",
+      "input": {
+        "type": "object",
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
+          "ApplicationId"
+        ],
+        "properties": {
+          "ApplicationId": {
+            "type": "string",
+            "uav:mapToType": "i=17",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.NodeId"
+          }
+        },
+        "required": [
+          "ApplicationId"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
+          "Application"
+        ],
+        "properties": {
+          "Application": {
+            "type": "object",
+            "properties": {
+              "ApplicationId": {
+                "type": "string",
+                "uav:mapToType": "i=17",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.NodeId"
+              },
+              "ApplicationUri": {
+                "type": "string",
+                "uav:mapToType": "i=12",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.String"
+              },
+              "ApplicationType": {
+                "uav:mapToType": "i=307",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.ApplicationType.N_90ac7622d8d7",
+                "type": "integer",
+                "oneOf": [
+                  {
+                    "const": 0,
+                    "uav:enumName": "Server"
+                  },
+                  {
+                    "const": 1,
+                    "uav:enumName": "Client"
+                  },
+                  {
+                    "const": 2,
+                    "uav:enumName": "ClientAndServer"
+                  },
+                  {
+                    "const": 3,
+                    "uav:enumName": "DiscoveryServer"
+                  }
+                ]
+              },
+              "ApplicationNames": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "uav:typeName": "org.opcfoundation.UA.LocalizedText"
+                },
+                "uav:mapToType": "i=21",
+                "uav:valueRank": 1,
+                "uav:typeName": "org.opcfoundation.UA.LocalizedText"
+              },
+              "ProductUri": {
+                "type": "string",
+                "uav:mapToType": "i=12",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.String"
+              },
+              "DiscoveryUrls": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "uav:typeName": "org.opcfoundation.UA.String"
+                },
+                "uav:mapToType": "i=12",
+                "uav:valueRank": 1,
+                "uav:typeName": "org.opcfoundation.UA.String"
+              },
+              "ServerCapabilities": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "uav:typeName": "org.opcfoundation.UA.String"
+                },
+                "uav:mapToType": "i=12",
+                "uav:valueRank": 1,
+                "uav:typeName": "org.opcfoundation.UA.String"
+              }
+            },
+            "required": [
+              "ApplicationId",
+              "ApplicationUri",
+              "ApplicationType",
+              "ApplicationNames",
+              "ProductUri",
+              "DiscoveryUrls",
+              "ServerCapabilities"
+            ],
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/GDS/;i=1",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.GDS.ApplicationRecordDataType",
+            "additionalProperties": false,
+            "uav:fieldOrder": [
+              "ApplicationId",
+              "ApplicationUri",
+              "ApplicationType",
+              "ApplicationNames",
+              "ProductUri",
+              "DiscoveryUrls",
+              "ServerCapabilities"
+            ]
+          }
+        },
+        "required": [
+          "Application"
+        ]
+      },
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.GDS.GetApplication"
+    },
+    "QueryApplications": {
+      "@type": "uav:method",
+      "title": "QueryApplications",
+      "uav:browseName": "ns1:QueryApplications",
+      "uav:id": "nsu=http://opcfoundation.org/UA/GDS/;i=868",
+      "input": {
+        "type": "object",
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "StartingRecordId",
           "MaxRecordsToReturn",
           "ApplicationName",
@@ -218,40 +618,68 @@
         "properties": {
           "StartingRecordId": {
             "type": "integer",
-            "minimum": 0,
-            "maximum": 4294967295
+            "uav:mapToType": "i=7",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.UInt32"
           },
           "MaxRecordsToReturn": {
             "type": "integer",
-            "minimum": 0,
-            "maximum": 4294967295
+            "uav:mapToType": "i=7",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.UInt32"
           },
           "ApplicationName": {
-            "type": "string"
+            "type": "string",
+            "uav:mapToType": "i=12",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.String"
           },
           "ApplicationUri": {
-            "type": "string"
+            "type": "string",
+            "uav:mapToType": "i=12",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.String"
           },
           "ApplicationType": {
             "type": "integer",
-            "minimum": 0,
-            "maximum": 4294967295
+            "uav:mapToType": "i=7",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.UInt32"
           },
           "ProductUri": {
-            "type": "string"
+            "type": "string",
+            "uav:mapToType": "i=12",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.String"
           },
           "Capabilities": {
             "type": "array",
             "items": {
-              "type": "string"
-            }
+              "type": "string",
+              "uav:typeName": "org.opcfoundation.UA.String"
+            },
+            "uav:mapToType": "i=12",
+            "uav:valueRank": 1,
+            "uav:arrayDimensions": [
+              0
+            ],
+            "uav:typeName": "org.opcfoundation.UA.String"
           }
-        }
+        },
+        "required": [
+          "StartingRecordId",
+          "MaxRecordsToReturn",
+          "ApplicationName",
+          "ApplicationUri",
+          "ApplicationType",
+          "ProductUri",
+          "Capabilities"
+        ]
       },
       "output": {
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.GDS.OutputArguments",
-        "required": [
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "LastCounterResetTime",
           "NextRecordId",
           "Applications"
@@ -259,20 +687,96 @@
         "properties": {
           "LastCounterResetTime": {
             "type": "string",
-            "format": "time"
+            "format": "date-time",
+            "uav:mapToType": "i=294",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.UtcTime"
           },
           "NextRecordId": {
             "type": "integer",
-            "minimum": 0,
-            "maximum": 4294967295
+            "uav:mapToType": "i=7",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.UInt32"
           },
           "Applications": {
             "type": "array",
+            "uav:mapToType": "i=308",
+            "uav:valueRank": 1,
+            "uav:arrayDimensions": [
+              0
+            ],
+            "uav:typeName": "org.opcfoundation.UA.ApplicationDescription",
             "items": {
-              "title": "ApplicationDescription",
+              "uav:typeName": "org.opcfoundation.UA.ApplicationDescription",
               "type": "object",
-              "dov:typeRef": "org.opcfoundation.UA.ApplicationDescription",
-              "required": [
+              "additionalProperties": false,
+              "properties": {
+                "ApplicationUri": {
+                  "uav:typeName": "org.opcfoundation.UA.String",
+                  "type": "string",
+                  "uav:mapToType": "i=12",
+                  "uav:valueRank": -1
+                },
+                "ProductUri": {
+                  "uav:typeName": "org.opcfoundation.UA.String",
+                  "type": "string",
+                  "uav:mapToType": "i=12",
+                  "uav:valueRank": -1
+                },
+                "ApplicationName": {
+                  "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+                  "type": "string",
+                  "uav:mapToType": "i=21",
+                  "uav:valueRank": -1
+                },
+                "ApplicationType": {
+                  "uav:typeName": "org.opcfoundation.UA.ApplicationType.N_90ac7622d8d7",
+                  "type": "integer",
+                  "oneOf": [
+                    {
+                      "const": 0,
+                      "uav:enumName": "Server"
+                    },
+                    {
+                      "const": 1,
+                      "uav:enumName": "Client"
+                    },
+                    {
+                      "const": 2,
+                      "uav:enumName": "ClientAndServer"
+                    },
+                    {
+                      "const": 3,
+                      "uav:enumName": "DiscoveryServer"
+                    }
+                  ],
+                  "uav:mapToType": "i=307",
+                  "uav:valueRank": -1
+                },
+                "GatewayServerUri": {
+                  "uav:typeName": "org.opcfoundation.UA.String",
+                  "type": "string",
+                  "uav:mapToType": "i=12",
+                  "uav:valueRank": -1
+                },
+                "DiscoveryProfileUri": {
+                  "uav:typeName": "org.opcfoundation.UA.String",
+                  "type": "string",
+                  "uav:mapToType": "i=12",
+                  "uav:valueRank": -1
+                },
+                "DiscoveryUrls": {
+                  "uav:typeName": "org.opcfoundation.UA.String",
+                  "type": "array",
+                  "items": {
+                    "uav:typeName": "org.opcfoundation.UA.String",
+                    "type": "string"
+                  },
+                  "uav:mapToType": "i=12",
+                  "uav:valueRank": 1
+                }
+              },
+              "uav:fieldOrder": [
                 "ApplicationUri",
                 "ProductUri",
                 "ApplicationName",
@@ -281,47 +785,36 @@
                 "DiscoveryProfileUri",
                 "DiscoveryUrls"
               ],
-              "properties": {
-                "ApplicationUri": {
-                  "type": "string"
-                },
-                "ProductUri": {
-                  "type": "string"
-                },
-                "ApplicationName": {
-                  "type": "string"
-                },
-                "ApplicationType": {
-                  "title": "ApplicationType",
-                  "dov:typeRef": "org.opcfoundation.UA.ApplicationType",
-                  "type": "integer",
-                  "minimum": -2147483648,
-                  "maximum": 2147483647
-                },
-                "GatewayServerUri": {
-                  "type": "string"
-                },
-                "DiscoveryProfileUri": {
-                  "type": "string"
-                },
-                "DiscoveryUrls": {
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  }
-                }
-              }
+              "required": [
+                "ApplicationUri",
+                "ProductUri",
+                "ApplicationName",
+                "ApplicationType",
+                "GatewayServerUri",
+                "DiscoveryProfileUri",
+                "DiscoveryUrls"
+              ]
             }
           }
-        }
-      }
+        },
+        "required": [
+          "LastCounterResetTime",
+          "NextRecordId",
+          "Applications"
+        ]
+      },
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.GDS.QueryApplications"
     },
     "QueryServers": {
-      "dov:namespace": "http://opcfoundation.org/UA/GDS/",
+      "@type": "uav:method",
+      "title": "QueryServers",
+      "uav:browseName": "ns1:QueryServers",
+      "uav:id": "nsu=http://opcfoundation.org/UA/GDS/;i=23",
       "input": {
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.GDS.InputArguments",
-        "required": [
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "StartingRecordId",
           "MaxRecordsToReturn",
           "ApplicationName",
@@ -332,229 +825,1113 @@
         "properties": {
           "StartingRecordId": {
             "type": "integer",
-            "minimum": 0,
-            "maximum": 4294967295
+            "uav:mapToType": "i=7",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.UInt32"
           },
           "MaxRecordsToReturn": {
             "type": "integer",
-            "minimum": 0,
-            "maximum": 4294967295
+            "uav:mapToType": "i=7",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.UInt32"
           },
           "ApplicationName": {
-            "type": "string"
+            "type": "string",
+            "uav:mapToType": "i=12",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.String"
           },
           "ApplicationUri": {
-            "type": "string"
+            "type": "string",
+            "uav:mapToType": "i=12",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.String"
           },
           "ProductUri": {
-            "type": "string"
+            "type": "string",
+            "uav:mapToType": "i=12",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.String"
           },
           "ServerCapabilities": {
             "type": "array",
             "items": {
-              "type": "string"
-            }
+              "type": "string",
+              "uav:typeName": "org.opcfoundation.UA.String"
+            },
+            "uav:mapToType": "i=12",
+            "uav:valueRank": 1,
+            "uav:arrayDimensions": [
+              0
+            ],
+            "uav:typeName": "org.opcfoundation.UA.String"
           }
-        }
+        },
+        "required": [
+          "StartingRecordId",
+          "MaxRecordsToReturn",
+          "ApplicationName",
+          "ApplicationUri",
+          "ProductUri",
+          "ServerCapabilities"
+        ]
       },
       "output": {
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.GDS.OutputArguments",
-        "required": [
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "LastCounterResetTime",
           "Servers"
         ],
         "properties": {
           "LastCounterResetTime": {
             "type": "string",
-            "format": "time"
+            "format": "date-time",
+            "uav:mapToType": "i=294",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.UtcTime"
           },
           "Servers": {
             "type": "array",
+            "uav:mapToType": "i=12189",
+            "uav:valueRank": 1,
+            "uav:arrayDimensions": [
+              0
+            ],
+            "uav:typeName": "org.opcfoundation.UA.ServerOnNetwork",
             "items": {
-              "title": "ServerOnNetwork",
+              "uav:typeName": "org.opcfoundation.UA.ServerOnNetwork",
               "type": "object",
-              "dov:typeRef": "org.opcfoundation.UA.ServerOnNetwork",
-              "required": [
+              "additionalProperties": false,
+              "properties": {
+                "RecordId": {
+                  "uav:typeName": "org.opcfoundation.UA.UInt32",
+                  "type": "integer",
+                  "uav:mapToType": "i=7",
+                  "uav:valueRank": -1
+                },
+                "ServerName": {
+                  "uav:typeName": "org.opcfoundation.UA.String",
+                  "type": "string",
+                  "uav:mapToType": "i=12",
+                  "uav:valueRank": -1
+                },
+                "DiscoveryUrl": {
+                  "uav:typeName": "org.opcfoundation.UA.String",
+                  "type": "string",
+                  "uav:mapToType": "i=12",
+                  "uav:valueRank": -1
+                },
+                "ServerCapabilities": {
+                  "uav:typeName": "org.opcfoundation.UA.String",
+                  "type": "array",
+                  "items": {
+                    "uav:typeName": "org.opcfoundation.UA.String",
+                    "type": "string"
+                  },
+                  "uav:mapToType": "i=12",
+                  "uav:valueRank": 1
+                }
+              },
+              "uav:fieldOrder": [
                 "RecordId",
                 "ServerName",
                 "DiscoveryUrl",
                 "ServerCapabilities"
               ],
-              "properties": {
-                "RecordId": {
-                  "type": "integer",
-                  "minimum": 0,
-                  "maximum": 4294967295
-                },
-                "ServerName": {
-                  "type": "string"
-                },
-                "DiscoveryUrl": {
-                  "type": "string"
-                },
-                "ServerCapabilities": {
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  }
-                }
-              }
+              "required": [
+                "RecordId",
+                "ServerName",
+                "DiscoveryUrl",
+                "ServerCapabilities"
+              ]
             }
           }
-        }
-      }
-    },
-    "RegisterApplication": {
-      "dov:namespace": "http://opcfoundation.org/UA/GDS/",
-      "input": {
-        "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.GDS.InputArguments",
+        },
         "required": [
-          "Application"
-        ],
-        "properties": {
-          "Application": {
-            "title": "ApplicationRecordDataType",
-            "type": "object",
-            "dov:typeRef": "org.opcfoundation.UA.GDS.ApplicationRecordDataType",
-            "required": [
-              "ApplicationId",
-              "ApplicationUri",
-              "ApplicationType",
-              "ApplicationNames",
-              "ProductUri",
-              "DiscoveryUrls",
-              "ServerCapabilities"
-            ],
-            "properties": {
-              "ApplicationId": {
-                "type": "string"
-              },
-              "ApplicationUri": {
-                "type": "string"
-              },
-              "ApplicationType": {
-                "title": "ApplicationType",
-                "dov:typeRef": "org.opcfoundation.UA.ApplicationType",
-                "type": "integer",
-                "minimum": -2147483648,
-                "maximum": 2147483647
-              },
-              "ApplicationNames": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              },
-              "ProductUri": {
-                "type": "string"
-              },
-              "DiscoveryUrls": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              },
-              "ServerCapabilities": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              }
-            }
-          }
-        }
+          "LastCounterResetTime",
+          "Servers"
+        ]
       },
-      "output": {
-        "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.GDS.OutputArguments",
-        "required": [
-          "ApplicationId"
-        ],
-        "properties": {
-          "ApplicationId": {
-            "type": "string"
-          }
-        }
-      }
-    },
-    "UnregisterApplication": {
-      "dov:namespace": "http://opcfoundation.org/UA/GDS/",
-      "input": {
-        "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.GDS.InputArguments",
-        "required": [
-          "ApplicationId"
-        ],
-        "properties": {
-          "ApplicationId": {
-            "type": "string"
-          }
-        }
-      }
-    },
-    "UpdateApplication": {
-      "dov:namespace": "http://opcfoundation.org/UA/GDS/",
-      "input": {
-        "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.GDS.InputArguments",
-        "required": [
-          "Application"
-        ],
-        "properties": {
-          "Application": {
-            "title": "ApplicationRecordDataType",
-            "type": "object",
-            "dov:typeRef": "org.opcfoundation.UA.GDS.ApplicationRecordDataType",
-            "required": [
-              "ApplicationId",
-              "ApplicationUri",
-              "ApplicationType",
-              "ApplicationNames",
-              "ProductUri",
-              "DiscoveryUrls",
-              "ServerCapabilities"
-            ],
-            "properties": {
-              "ApplicationId": {
-                "type": "string"
-              },
-              "ApplicationUri": {
-                "type": "string"
-              },
-              "ApplicationType": {
-                "title": "ApplicationType",
-                "dov:typeRef": "org.opcfoundation.UA.ApplicationType",
-                "type": "integer",
-                "minimum": -2147483648,
-                "maximum": 2147483647
-              },
-              "ApplicationNames": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              },
-              "ProductUri": {
-                "type": "string"
-              },
-              "DiscoveryUrls": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              },
-              "ServerCapabilities": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              }
-            }
-          }
-        }
-      }
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.GDS.QueryServers.N_e6f8286cac12"
     }
-  }
+  },
+  "links": [
+    {
+      "rel": "ua:HasComponent",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/4992dc71d8e1738fe5857b5e7026fc0ade9018a80af08deca806848b575ae472/versions/1.05.07",
+      "uav:refId": "i=47",
+      "uav:declaration": {
+        "uav:id": "nsu=http://opcfoundation.org/UA/GDS/;i=14",
+        "uav:browseName": "ns1:Applications",
+        "uav:modellingRule": "Mandatory"
+      },
+      "type": "application/tm\u002Bjson"
+    },
+    {
+      "rel": "ua:HasSupertype",
+      "href": "i=61",
+      "uav:refId": "i=45"
+    },
+    {
+      "rel": "tm:extends",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/4992dc71d8e1738fe5857b5e7026fc0ade9018a80af08deca806848b575ae472/versions/1.05.07",
+      "type": "application/tm\u002Bjson"
+    },
+    {
+      "rel": "ua:HasSubtype",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/34fc3557cc5f67f31604f49f06f899b7b97ddb6aa209b506c6dd1b5657fe6001/versions/1.05.07",
+      "uav:refId": "i=45",
+      "uav:refName": "CertificateDirectoryType",
+      "type": "application/tm\u002Bjson"
+    }
+  ],
+  "uav:nodes": {
+    "@type": "uav:NodeModel",
+    "profileVersion": "1.0",
+    "namespaceUris": [
+      "http://opcfoundation.org/UA/GDS/"
+    ],
+    "models": [
+      {
+        "modelUri": "http://opcfoundation.org/UA/GDS/",
+        "xmlSchemaUri": "http://opcfoundation.org/UA/GDS/Types.xsd",
+        "version": "1.05.07",
+        "publicationDate": "2026-05-01T00:00:00Z",
+        "modelVersion": "1.5.7",
+        "requiredModels": [
+          {
+            "modelUri": "http://opcfoundation.org/UA/",
+            "xmlSchemaUri": "http://opcfoundation.org/UA/2008/02/Types.xsd",
+            "version": "1.05.07",
+            "publicationDate": "2026-05-01T00:00:00Z",
+            "modelVersion": "1.5.7"
+          }
+        ]
+      }
+    ],
+    "aliases": [
+      {
+        "alias": "Boolean",
+        "value": "i=1"
+      },
+      {
+        "alias": "SByte",
+        "value": "i=2"
+      },
+      {
+        "alias": "Byte",
+        "value": "i=3"
+      },
+      {
+        "alias": "Int16",
+        "value": "i=4"
+      },
+      {
+        "alias": "UInt16",
+        "value": "i=5"
+      },
+      {
+        "alias": "Int32",
+        "value": "i=6"
+      },
+      {
+        "alias": "UInt32",
+        "value": "i=7"
+      },
+      {
+        "alias": "Int64",
+        "value": "i=8"
+      },
+      {
+        "alias": "UInt64",
+        "value": "i=9"
+      },
+      {
+        "alias": "Float",
+        "value": "i=10"
+      },
+      {
+        "alias": "Double",
+        "value": "i=11"
+      },
+      {
+        "alias": "DateTime",
+        "value": "i=13"
+      },
+      {
+        "alias": "String",
+        "value": "i=12"
+      },
+      {
+        "alias": "ByteString",
+        "value": "i=15"
+      },
+      {
+        "alias": "Guid",
+        "value": "i=14"
+      },
+      {
+        "alias": "XmlElement",
+        "value": "i=16"
+      },
+      {
+        "alias": "NodeId",
+        "value": "i=17"
+      },
+      {
+        "alias": "ExpandedNodeId",
+        "value": "i=18"
+      },
+      {
+        "alias": "QualifiedName",
+        "value": "i=20"
+      },
+      {
+        "alias": "LocalizedText",
+        "value": "i=21"
+      },
+      {
+        "alias": "StatusCode",
+        "value": "i=19"
+      },
+      {
+        "alias": "Structure",
+        "value": "i=22"
+      },
+      {
+        "alias": "Number",
+        "value": "i=26"
+      },
+      {
+        "alias": "Integer",
+        "value": "i=27"
+      },
+      {
+        "alias": "UInteger",
+        "value": "i=28"
+      },
+      {
+        "alias": "HasComponent",
+        "value": "i=47"
+      },
+      {
+        "alias": "HasProperty",
+        "value": "i=46"
+      },
+      {
+        "alias": "Organizes",
+        "value": "i=35"
+      },
+      {
+        "alias": "HasEventSource",
+        "value": "i=36"
+      },
+      {
+        "alias": "HasNotifier",
+        "value": "i=48"
+      },
+      {
+        "alias": "HasSubtype",
+        "value": "i=45"
+      },
+      {
+        "alias": "HasTypeDefinition",
+        "value": "i=40"
+      },
+      {
+        "alias": "HasModellingRule",
+        "value": "i=37"
+      },
+      {
+        "alias": "HasEncoding",
+        "value": "i=38"
+      },
+      {
+        "alias": "HasDescription",
+        "value": "i=39"
+      },
+      {
+        "alias": "HasCause",
+        "value": "i=53"
+      },
+      {
+        "alias": "ToState",
+        "value": "i=52"
+      },
+      {
+        "alias": "FromState",
+        "value": "i=51"
+      },
+      {
+        "alias": "HasEffect",
+        "value": "i=54"
+      },
+      {
+        "alias": "HasTrueSubState",
+        "value": "i=9004"
+      },
+      {
+        "alias": "HasFalseSubState",
+        "value": "i=9005"
+      },
+      {
+        "alias": "HasDictionaryEntry",
+        "value": "i=17597"
+      },
+      {
+        "alias": "HasCondition",
+        "value": "i=9006"
+      },
+      {
+        "alias": "HasGuard",
+        "value": "i=15112"
+      },
+      {
+        "alias": "HasAddIn",
+        "value": "i=17604"
+      },
+      {
+        "alias": "HasInterface",
+        "value": "i=17603"
+      },
+      {
+        "alias": "GeneratesEvent",
+        "value": "i=41"
+      },
+      {
+        "alias": "AlwaysGeneratesEvent",
+        "value": "i=3065"
+      },
+      {
+        "alias": "HasOrderedComponent",
+        "value": "i=49"
+      },
+      {
+        "alias": "HasAlarmSuppressionGroup",
+        "value": "i=16361"
+      },
+      {
+        "alias": "AlarmGroupMember",
+        "value": "i=16362"
+      },
+      {
+        "alias": "AlarmSuppressionGroupMember",
+        "value": "i=32059"
+      }
+    ],
+    "lastModified": "2026-05-01T00:00:00Z",
+    "nodes": [
+      {
+        "nodeClass": "ObjectType",
+        "nodeId": "ns=1;i=13",
+        "browseName": "1:DirectoryType",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "DirectoryType"
+          }
+        ],
+        "category": [
+          "GDS Application Directory"
+        ],
+        "documentation": "https://reference.opcfoundation.org/GDS/docs/6.5.3",
+        "references": [
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=14"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=15"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=18"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=188"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=21"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=210"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=868"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=23"
+          },
+          {
+            "referenceType": "HasSubtype",
+            "isForward": false,
+            "target": "i=61"
+          }
+        ],
+        "superType": "i=61"
+      },
+      {
+        "nodeClass": "Object",
+        "nodeId": "ns=1;i=14",
+        "browseName": "1:Applications",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Applications"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=61"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=13"
+          }
+        ],
+        "parentNodeId": "ns=1;i=13",
+        "typeDefinition": "i=61",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=15",
+        "browseName": "1:FindApplications",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "FindApplications"
+          }
+        ],
+        "documentation": "https://reference.opcfoundation.org/GDS/docs/6.5.4",
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=16"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=17"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=13"
+          }
+        ],
+        "parentNodeId": "ns=1;i=13",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=16",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=15"
+          }
+        ],
+        "parentNodeId": "ns=1;i=15",
+        "valueXml": "\u003CListOfExtensionObject xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EApplicationUri\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=12\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n      \u003C/ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=17",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=15"
+          }
+        ],
+        "parentNodeId": "ns=1;i=15",
+        "valueXml": "\u003CListOfExtensionObject xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EApplications\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ens=1;i=1\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E1\u003C/ValueRank\u003E\n              \u003CArrayDimensions\u003E\n                \u003CUInt32\u003E0\u003C/UInt32\u003E\n              \u003C/ArrayDimensions\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n      \u003C/ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=18",
+        "browseName": "1:RegisterApplication",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "RegisterApplication"
+          }
+        ],
+        "documentation": "https://reference.opcfoundation.org/GDS/docs/6.5.6",
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=19"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=20"
+          },
+          {
+            "referenceType": "GeneratesEvent",
+            "target": "ns=1;i=26"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=13"
+          }
+        ],
+        "parentNodeId": "ns=1;i=13",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=19",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=18"
+          }
+        ],
+        "parentNodeId": "ns=1;i=18",
+        "valueXml": "\u003CListOfExtensionObject xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EApplication\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ens=1;i=1\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n      \u003C/ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=20",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=18"
+          }
+        ],
+        "parentNodeId": "ns=1;i=18",
+        "valueXml": "\u003CListOfExtensionObject xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EApplicationId\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=17\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n      \u003C/ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=188",
+        "browseName": "1:UpdateApplication",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "UpdateApplication"
+          }
+        ],
+        "documentation": "https://reference.opcfoundation.org/GDS/docs/6.5.7",
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=189"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=13"
+          }
+        ],
+        "parentNodeId": "ns=1;i=13",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=189",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=188"
+          }
+        ],
+        "parentNodeId": "ns=1;i=188",
+        "valueXml": "\u003CListOfExtensionObject xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EApplication\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ens=1;i=1\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n      \u003C/ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=21",
+        "browseName": "1:UnregisterApplication",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "UnregisterApplication"
+          }
+        ],
+        "documentation": "https://reference.opcfoundation.org/GDS/docs/6.5.8",
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=22"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=13"
+          }
+        ],
+        "parentNodeId": "ns=1;i=13",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=22",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=21"
+          }
+        ],
+        "parentNodeId": "ns=1;i=21",
+        "valueXml": "\u003CListOfExtensionObject xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EApplicationId\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=17\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n      \u003C/ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=210",
+        "browseName": "1:GetApplication",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "GetApplication"
+          }
+        ],
+        "documentation": "https://reference.opcfoundation.org/GDS/docs/6.5.9",
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=211"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=212"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=13"
+          }
+        ],
+        "parentNodeId": "ns=1;i=13",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=211",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=210"
+          }
+        ],
+        "parentNodeId": "ns=1;i=210",
+        "valueXml": "\u003CListOfExtensionObject xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EApplicationId\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=17\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n      \u003C/ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=212",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=210"
+          }
+        ],
+        "parentNodeId": "ns=1;i=210",
+        "valueXml": "\u003CListOfExtensionObject xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EApplication\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ens=1;i=1\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n      \u003C/ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=868",
+        "browseName": "1:QueryApplications",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "QueryApplications"
+          }
+        ],
+        "documentation": "https://reference.opcfoundation.org/GDS/docs/6.5.10",
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=869"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=870"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=13"
+          }
+        ],
+        "parentNodeId": "ns=1;i=13",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=869",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=868"
+          }
+        ],
+        "parentNodeId": "ns=1;i=868",
+        "valueXml": "\u003CListOfExtensionObject xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EStartingRecordId\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=7\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EMaxRecordsToReturn\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=7\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EApplicationName\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=12\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EApplicationUri\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=12\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EApplicationType\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=7\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EProductUri\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=12\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003ECapabilities\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=12\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E1\u003C/ValueRank\u003E\n              \u003CArrayDimensions\u003E\n                \u003CUInt32\u003E0\u003C/UInt32\u003E\n              \u003C/ArrayDimensions\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n      \u003C/ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "7",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=870",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=868"
+          }
+        ],
+        "parentNodeId": "ns=1;i=868",
+        "valueXml": "\u003CListOfExtensionObject xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003ELastCounterResetTime\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=294\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003ENextRecordId\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=7\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EApplications\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=308\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E1\u003C/ValueRank\u003E\n              \u003CArrayDimensions\u003E\n                \u003CUInt32\u003E0\u003C/UInt32\u003E\n              \u003C/ArrayDimensions\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n      \u003C/ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "3",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=23",
+        "browseName": "1:QueryServers",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "QueryServers"
+          }
+        ],
+        "documentation": "https://reference.opcfoundation.org/GDS/docs/6.5.11",
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=24"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=25"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=13"
+          }
+        ],
+        "parentNodeId": "ns=1;i=13",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=24",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=23"
+          }
+        ],
+        "parentNodeId": "ns=1;i=23",
+        "valueXml": "\u003CListOfExtensionObject xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EStartingRecordId\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=7\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EMaxRecordsToReturn\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=7\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EApplicationName\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=12\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EApplicationUri\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=12\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EProductUri\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=12\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EServerCapabilities\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=12\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E1\u003C/ValueRank\u003E\n              \u003CArrayDimensions\u003E\n                \u003CUInt32\u003E0\u003C/UInt32\u003E\n              \u003C/ArrayDimensions\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n      \u003C/ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "6",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=25",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=23"
+          }
+        ],
+        "parentNodeId": "ns=1;i=23",
+        "valueXml": "\u003CListOfExtensionObject xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003ELastCounterResetTime\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=294\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EServers\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=12189\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E1\u003C/ValueRank\u003E\n              \u003CArrayDimensions\u003E\n                \u003CUInt32\u003E0\u003C/UInt32\u003E\n              \u003C/ArrayDimensions\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n      \u003C/ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "2",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      }
+    ]
+  },
+  "uav:fullName": "org.opcfoundation.UA.GDS.DirectoryType",
+  "uav:typeName": "org.opcfoundation.UA.GDS.DirectoryType"
 }

@@ -1,129 +1,886 @@
 {
+  "id": "urn:org.opcfoundation.UA.PlasticsRubber.GeneralTypes.ProductionControlType",
+  "version": {
+    "model": "1.03"
+  },
   "@context": [
     "https://www.w3.org/2022/wot/td/v1.1",
     {
-      "dov": "http://azure.com/DigitalOperations/vocab#"
-    }
-  ],
-  "@type": "tm:ThingModel",
-  "id": "urn:org.opcfoundation.UA.PlasticsRubber.GeneralTypes.ProductionControlType",
-  "title": "PlasticsRubber_GeneralTypes_ProductionControlType",
-  "dov:typeRef": "org.opcfoundation.UA.PlasticsRubber.GeneralTypes.ProductionControlType",
-  "links": [
+      "uav": "http://opcfoundation.org/UA/WoT-Binding/",
+      "ua": "http://opcfoundation.org/UA/",
+      "qudt": "http://qudt.org/schema/qudt/",
+      "ns1": "http://opcfoundation.org/UA/PlasticsRubber/GeneralTypes/",
+      "ns2": "http://opcfoundation.org/UA/DI/"
+    },
+    "http://opcfoundation.org/UA/WoT-Binding/v1.1/opc-ua-wot-binding.context.jsonld",
     {
-      "rel": "tm:extends",
-      "href": "urn:org.opcfoundation.UA.BaseObjectType",
-      "type": "application/tm+json"
-    }
-  ],
-  "schemaDefinitions": {
-    "ProductionStatusEnumeration": {
-      "type": "object",
-      "dov:typeRef": "org.opcfoundation.UA.PlasticsRubber.GeneralTypes.ProductionStatusEnumeration",
-      "const": {
-        "OTHER": 0,
-        "NO_PRODUCTION": 1,
-        "START_UP": 2,
-        "READY_FOR_PRODUCTION": 3,
-        "PRODUCTION": 4,
-        "DRY_RUN": 5
+      "title": {
+        "@id": "https://www.w3.org/2019/wot/td#title",
+        "@language": null
       },
-      "description": "Production status of the machine",
-      "properties": {
-        "OTHER": {
-          "description": "This state is used if none of the other states below apply",
-          "type": "integer"
-        },
-        "NO_PRODUCTION": {
-          "description": "The machine does not produce any parts/products",
-          "type": "integer"
-        },
-        "START_UP": {
-          "description": "The machine is producing parts/products in the start-up phase. So the correct settings of the machines are not reached.",
-          "type": "integer"
-        },
-        "READY_FOR_PRODUCTION": {
-          "description": "The machine is producing parts/products, the correct settings of the machines are reached but the production is not yet released (e.g. waiting for release from quality assurance)",
-          "type": "integer"
-        },
-        "PRODUCTION": {
-          "description": "The machine is producing parts/products. In semi-automatic mode also during waiting time (e.g. for manual loading/unloading of parts) ProductionStatus remains in this state (time out possible if e.g. cycle time exceeds a pre-defined limit)",
-          "type": "integer"
-        },
-        "DRY_RUN": {
-          "description": "The machine is moving without material",
-          "type": "integer"
-        }
+      "description": {
+        "@id": "https://www.w3.org/2019/wot/td#description",
+        "@language": null
       }
     }
-  },
-  "tm:optional": [
-    "/actions/RequestTestSample",
-    "/actions/ResetWatchDog",
-    "/actions/SetWatchDogTime",
-    "/properties/ProductionOnlyWithMES"
   ],
+  "@type": [
+    "tm:ThingModel",
+    "uav:objectType"
+  ],
+  "uav:bindingVersion": "1.1",
+  "title": "ProductionControlType",
+  "uav:browseName": "ns1:ProductionControlType",
+  "uav:id": "nsu=http://opcfoundation.org/UA/PlasticsRubber/GeneralTypes/;i=1017",
+  "description": "Control of the production of the machine by MES",
+  "properties": {
+    "AutomaticRunEnabled": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "AutomaticRunEnabled",
+      "uav:browseName": "ns1:AutomaticRunEnabled",
+      "uav:id": "nsu=http://opcfoundation.org/UA/PlasticsRubber/GeneralTypes/;i=6218",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/021a8b941b9cc703a5a67e8aa167621f5f146c0729dc4f5d5823b2b4a9bb4414/versions/1.03",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "boolean",
+      "uav:mapToType": "i=1",
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.PlasticsRubber.GeneralTypes.AutomaticRunEnabled",
+      "uav:typeName": "org.opcfoundation.UA.Boolean"
+    },
+    "ProductionOnlyWithMES": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "ProductionOnlyWithMES",
+      "uav:browseName": "ns1:ProductionOnlyWithMES",
+      "uav:id": "nsu=http://opcfoundation.org/UA/PlasticsRubber/GeneralTypes/;i=6220",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/021a8b941b9cc703a5a67e8aa167621f5f146c0729dc4f5d5823b2b4a9bb4414/versions/1.03",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "boolean",
+      "uav:mapToType": "i=1",
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.PlasticsRubber.GeneralTypes.ProductionOnlyWithMES",
+      "uav:typeName": "org.opcfoundation.UA.Boolean"
+    },
+    "ProductionReleasedByMES": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "ProductionReleasedByMES",
+      "uav:browseName": "ns1:ProductionReleasedByMES",
+      "uav:id": "nsu=http://opcfoundation.org/UA/PlasticsRubber/GeneralTypes/;i=6021",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/021a8b941b9cc703a5a67e8aa167621f5f146c0729dc4f5d5823b2b4a9bb4414/versions/1.03",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "boolean",
+      "uav:mapToType": "i=1",
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.PlasticsRubber.GeneralTypes.ProductionReleasedByMES",
+      "uav:typeName": "org.opcfoundation.UA.Boolean"
+    },
+    "ProductionStatus": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "ProductionStatus",
+      "description": "Production status when the machine is in automatic or semi-automatic mode",
+      "uav:browseName": "ns1:ProductionStatus",
+      "uav:id": "nsu=http://opcfoundation.org/UA/PlasticsRubber/GeneralTypes/;i=6221",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/021a8b941b9cc703a5a67e8aa167621f5f146c0729dc4f5d5823b2b4a9bb4414/versions/1.03",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "integer",
+      "uav:mapToType": "nsu=http://opcfoundation.org/UA/PlasticsRubber/GeneralTypes/;i=3016",
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.PlasticsRubber.GeneralTypes.ProductionStatus",
+      "uav:typeName": "org.opcfoundation.UA.PlasticsRubber.GeneralTypes.ProductionStatusEnumeration",
+      "oneOf": [
+        {
+          "const": 0,
+          "uav:enumName": "OTHER"
+        },
+        {
+          "const": 1,
+          "uav:enumName": "NO_PRODUCTION"
+        },
+        {
+          "const": 2,
+          "uav:enumName": "START_UP"
+        },
+        {
+          "const": 3,
+          "uav:enumName": "READY_FOR_PRODUCTION"
+        },
+        {
+          "const": 4,
+          "uav:enumName": "PRODUCTION"
+        },
+        {
+          "const": 5,
+          "uav:enumName": "DRY_RUN"
+        }
+      ],
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
   "actions": {
     "DisableAutomaticRun": {
-      "dov:namespace": "http://opcfoundation.org/UA/PlasticsRubber/GeneralTypes/",
-      "description": "Method for disabling the semi-automatic and automatic run of the machine"
+      "@type": "uav:method",
+      "title": "DisableAutomaticRun",
+      "description": "Method for disabling the semi-automatic and automatic run of the machine",
+      "uav:browseName": "ns1:DisableAutomaticRun",
+      "uav:id": "nsu=http://opcfoundation.org/UA/PlasticsRubber/GeneralTypes/;i=7024",
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.PlasticsRubber.GeneralTypes.DisableAutomaticRun"
     },
     "EnableAutomaticRun": {
-      "dov:namespace": "http://opcfoundation.org/UA/PlasticsRubber/GeneralTypes/",
-      "description": "Method for enabling the semi-automatic and automatic run of the machine"
+      "@type": "uav:method",
+      "title": "EnableAutomaticRun",
+      "description": "Method for enabling the semi-automatic and automatic run of the machine",
+      "uav:browseName": "ns1:EnableAutomaticRun",
+      "uav:id": "nsu=http://opcfoundation.org/UA/PlasticsRubber/GeneralTypes/;i=7026",
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.PlasticsRubber.GeneralTypes.EnableAutomaticRun"
     },
     "RequestTestSample": {
-      "dov:namespace": "http://opcfoundation.org/UA/PlasticsRubber/GeneralTypes/",
-      "description": "The machine shall separate a test sample (e.g. for quality check). The size of the test sample depends on the product/machine configuration."
+      "@type": "uav:method",
+      "title": "RequestTestSample",
+      "description": "The machine shall separate a test sample (e.g. for quality check). The size of the test sample depends on the product/machine configuration.",
+      "uav:browseName": "ns1:RequestTestSample",
+      "uav:id": "nsu=http://opcfoundation.org/UA/PlasticsRubber/GeneralTypes/;i=7022",
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.PlasticsRubber.GeneralTypes.RequestTestSample.N_6eefc4ffc3db"
     },
     "ResetWatchDog": {
-      "dov:namespace": "http://opcfoundation.org/UA/PlasticsRubber/GeneralTypes/",
-      "description": "Setting the watch dog timer to the value set by the last calling of SetWatchDogTime"
+      "@type": "uav:method",
+      "title": "ResetWatchDog",
+      "description": "Setting the watch dog timer to the value set by the last calling of SetWatchDogTime",
+      "uav:browseName": "ns1:ResetWatchDog",
+      "uav:id": "nsu=http://opcfoundation.org/UA/PlasticsRubber/GeneralTypes/;i=7028",
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.PlasticsRubber.GeneralTypes.ResetWatchDog"
     },
     "SetWatchDogTime": {
-      "dov:namespace": "http://opcfoundation.org/UA/PlasticsRubber/GeneralTypes/",
+      "@type": "uav:method",
+      "title": "SetWatchDogTime",
       "description": "Release of production for a given time",
+      "uav:browseName": "ns1:SetWatchDogTime",
+      "uav:id": "nsu=http://opcfoundation.org/UA/PlasticsRubber/GeneralTypes/;i=7029",
       "input": {
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.PlasticsRubber.GeneralTypes.InputArguments",
-        "required": [
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "WatchDogTime"
         ],
         "properties": {
           "WatchDogTime": {
             "type": "integer",
-            "minimum": -2147483648,
-            "maximum": 2147483647
+            "uav:mapToType": "i=6",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.Int32"
           }
-        }
-      }
+        },
+        "required": [
+          "WatchDogTime"
+        ]
+      },
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.PlasticsRubber.GeneralTypes.SetWatchDogTime"
     }
   },
-  "properties": {
-    "AutomaticRunEnabled": {
-      "dov:namespace": "http://opcfoundation.org/UA/PlasticsRubber/GeneralTypes/",
-      "type": "boolean",
-      "readOnly": true
+  "tm:optional": [
+    "/properties/ProductionOnlyWithMES",
+    "/actions/RequestTestSample",
+    "/actions/ResetWatchDog",
+    "/actions/SetWatchDogTime"
+  ],
+  "links": [
+    {
+      "rel": "ua:HasSupertype",
+      "href": "i=58",
+      "uav:refId": "i=45"
     },
-    "ProductionOnlyWithMES": {
-      "dov:namespace": "http://opcfoundation.org/UA/PlasticsRubber/GeneralTypes/",
-      "type": "boolean",
-      "readOnly": false
-    },
-    "ProductionReleasedByMES": {
-      "dov:namespace": "http://opcfoundation.org/UA/PlasticsRubber/GeneralTypes/",
-      "type": "boolean",
-      "readOnly": false
-    },
-    "ProductionStatus": {
-      "dov:namespace": "http://opcfoundation.org/UA/PlasticsRubber/GeneralTypes/",
-      "title": "ProductionStatusEnumeration",
-      "description": "Production status when the machine is in automatic or semi-automatic mode",
-      "dov:typeRef": "org.opcfoundation.UA.PlasticsRubber.GeneralTypes.ProductionStatusEnumeration",
-      "type": "integer",
-      "minimum": -2147483648,
-      "maximum": 2147483647,
-      "readOnly": true
+    {
+      "rel": "tm:extends",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/2a48adb38f2881d840a076523f897adfa9c11c122fca25baaadd0bbdfe4e9dbc/versions/1.05.07",
+      "type": "application/tm\u002Bjson"
     }
-  }
+  ],
+  "uav:nodes": {
+    "@type": "uav:NodeModel",
+    "profileVersion": "1.0",
+    "namespaceUris": [
+      "http://opcfoundation.org/UA/PlasticsRubber/GeneralTypes/",
+      "http://opcfoundation.org/UA/DI/"
+    ],
+    "models": [
+      {
+        "modelUri": "http://opcfoundation.org/UA/PlasticsRubber/GeneralTypes/",
+        "version": "1.03",
+        "publicationDate": "2021-05-10T12:00:00Z",
+        "requiredModels": [
+          {
+            "modelUri": "http://opcfoundation.org/UA/",
+            "version": "1.04.7",
+            "publicationDate": "2020-07-15T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/DI/",
+            "version": "1.02.2",
+            "publicationDate": "2020-06-02T00:00:00Z"
+          }
+        ]
+      }
+    ],
+    "aliases": [
+      {
+        "alias": "Boolean",
+        "value": "i=1"
+      },
+      {
+        "alias": "UInt16",
+        "value": "i=5"
+      },
+      {
+        "alias": "UInt32",
+        "value": "i=7"
+      },
+      {
+        "alias": "UInt64",
+        "value": "i=9"
+      },
+      {
+        "alias": "Double",
+        "value": "i=11"
+      },
+      {
+        "alias": "String",
+        "value": "i=12"
+      },
+      {
+        "alias": "DateTime",
+        "value": "i=13"
+      },
+      {
+        "alias": "ByteString",
+        "value": "i=15"
+      },
+      {
+        "alias": "NodeId",
+        "value": "i=17"
+      },
+      {
+        "alias": "LocalizedText",
+        "value": "i=21"
+      },
+      {
+        "alias": "Enumeration",
+        "value": "i=29"
+      },
+      {
+        "alias": "HasModellingRule",
+        "value": "i=37"
+      },
+      {
+        "alias": "HasEncoding",
+        "value": "i=38"
+      },
+      {
+        "alias": "HasDescription",
+        "value": "i=39"
+      },
+      {
+        "alias": "HasTypeDefinition",
+        "value": "i=40"
+      },
+      {
+        "alias": "GeneratesEvent",
+        "value": "i=41"
+      },
+      {
+        "alias": "HasSubtype",
+        "value": "i=45"
+      },
+      {
+        "alias": "HasProperty",
+        "value": "i=46"
+      },
+      {
+        "alias": "HasComponent",
+        "value": "i=47"
+      },
+      {
+        "alias": "IdType",
+        "value": "i=256"
+      },
+      {
+        "alias": "Duration",
+        "value": "i=290"
+      },
+      {
+        "alias": "NumericRange",
+        "value": "i=291"
+      },
+      {
+        "alias": "LocaleId",
+        "value": "i=295"
+      },
+      {
+        "alias": "Argument",
+        "value": "i=296"
+      },
+      {
+        "alias": "Range",
+        "value": "i=884"
+      },
+      {
+        "alias": "EUInformation",
+        "value": "i=887"
+      },
+      {
+        "alias": "EnumValueType",
+        "value": "i=7594"
+      },
+      {
+        "alias": "TimeZoneDataType",
+        "value": "i=8912"
+      },
+      {
+        "alias": "ControlModeEnumeration",
+        "value": "ns=1;i=3001"
+      },
+      {
+        "alias": "StorageEnumeration",
+        "value": "ns=1;i=3005"
+      },
+      {
+        "alias": "ProductionDatasetInformationType",
+        "value": "ns=1;i=3006"
+      },
+      {
+        "alias": "MouldStatusEnumeration",
+        "value": "ns=1;i=3008"
+      },
+      {
+        "alias": "LogbookEventsEnumeration",
+        "value": "ns=1;i=3009"
+      },
+      {
+        "alias": "UserChangeEnumeration",
+        "value": "ns=1;i=3010"
+      },
+      {
+        "alias": "MachineModeEnumeration",
+        "value": "ns=1;i=3011"
+      },
+      {
+        "alias": "SequenceChangeEnumeration",
+        "value": "ns=1;i=3012"
+      },
+      {
+        "alias": "MaintenanceStatusEnumeration",
+        "value": "ns=1;i=3013"
+      },
+      {
+        "alias": "PageEntryDataType",
+        "value": "ns=1;i=3014"
+      },
+      {
+        "alias": "StandstillReasonType",
+        "value": "ns=1;i=3015"
+      },
+      {
+        "alias": "ProductionStatusEnumeration",
+        "value": "ns=1;i=3016"
+      },
+      {
+        "alias": "JobStatusEnumeration",
+        "value": "ns=1;i=3017"
+      },
+      {
+        "alias": "EventOriginatorEnumeration",
+        "value": "ns=1;i=3018"
+      },
+      {
+        "alias": "CycleQualityEnumeration",
+        "value": "ns=1;i=3019"
+      },
+      {
+        "alias": "CavityCycleQualityEnumeration",
+        "value": "ns=1;i=3020"
+      },
+      {
+        "alias": "PIDParametersDataType",
+        "value": "ns=1;i=3023"
+      },
+      {
+        "alias": "StartEnumeration",
+        "value": "ns=1;i=3025"
+      },
+      {
+        "alias": "DiagnosticsStatusEnumeration",
+        "value": "ns=1;i=3027"
+      },
+      {
+        "alias": "TemperatureZoneClassificationEnumeration",
+        "value": "ns=1;i=3029"
+      }
+    ],
+    "nodes": [
+      {
+        "nodeClass": "ObjectType",
+        "nodeId": "ns=1;i=1017",
+        "browseName": "1:ProductionControlType",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ProductionControlType"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Control of the production of the machine by MES"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6218"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=7024"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=7026"
+          },
+          {
+            "referenceType": "HasSubtype",
+            "isForward": false,
+            "target": "i=58"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6220"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6021"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6221"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=7022"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=7028"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=7029"
+          }
+        ],
+        "superType": "i=58"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6218",
+        "browseName": "1:AutomaticRunEnabled",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "AutomaticRunEnabled"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1017"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1017",
+        "dataType": "Boolean",
+        "arrayDimensions": "",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=7024",
+        "browseName": "1:DisableAutomaticRun",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "DisableAutomaticRun"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Method for disabling the semi-automatic and automatic run of the machine"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1017"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1017",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=7026",
+        "browseName": "1:EnableAutomaticRun",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "EnableAutomaticRun"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Method for enabling the semi-automatic and automatic run of the machine"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1017"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1017",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6220",
+        "browseName": "1:ProductionOnlyWithMES",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ProductionOnlyWithMES"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1017"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1017",
+        "dataType": "Boolean",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "modellingRule": "Optional",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6021",
+        "browseName": "1:ProductionReleasedByMES",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ProductionReleasedByMES"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1017"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1017",
+        "dataType": "Boolean",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6221",
+        "browseName": "1:ProductionStatus",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ProductionStatus"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Production status when the machine is in automatic or semi-automatic mode"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1017"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1017",
+        "valueXml": "\u003Cuax:Int32 xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E0\u003C/uax:Int32\u003E",
+        "dataType": "ProductionStatusEnumeration",
+        "arrayDimensions": "",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=7022",
+        "browseName": "1:RequestTestSample",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "RequestTestSample"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "The machine shall separate a test sample (e.g. for quality check). The size of the test sample depends on the product/machine configuration."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1017"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1017",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=7028",
+        "browseName": "1:ResetWatchDog",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ResetWatchDog"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Setting the watch dog timer to the value set by the last calling of SetWatchDogTime"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1017"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1017",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=7029",
+        "browseName": "1:SetWatchDogTime",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "SetWatchDogTime"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Release of production for a given time"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6222"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1017"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1017",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6222",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7029"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7029",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EWatchDogTime\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=6\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n            \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      }
+    ]
+  },
+  "uav:fullName": "org.opcfoundation.UA.PlasticsRubber.GeneralTypes.ProductionControlType",
+  "uav:typeName": "org.opcfoundation.UA.PlasticsRubber.GeneralTypes.ProductionControlType"
 }

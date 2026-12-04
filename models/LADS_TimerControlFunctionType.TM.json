@@ -1,20 +1,770 @@
 {
+  "id": "urn:org.opcfoundation.UA.LADS.TimerControlFunctionType",
+  "version": {
+    "model": "1.0.0"
+  },
   "@context": [
     "https://www.w3.org/2022/wot/td/v1.1",
     {
-      "dov": "http://azure.com/DigitalOperations/vocab#"
+      "uav": "http://opcfoundation.org/UA/WoT-Binding/",
+      "ua": "http://opcfoundation.org/UA/",
+      "qudt": "http://qudt.org/schema/qudt/",
+      "ns1": "http://opcfoundation.org/UA/DI/",
+      "ns2": "http://opcfoundation.org/UA/AMB/",
+      "ns3": "http://opcfoundation.org/UA/Machinery/",
+      "ns4": "http://opcfoundation.org/UA/LADS/"
+    },
+    "http://opcfoundation.org/UA/WoT-Binding/v1.1/opc-ua-wot-binding.context.jsonld",
+    {
+      "title": {
+        "@id": "https://www.w3.org/2019/wot/td#title",
+        "@language": null
+      },
+      "description": {
+        "@id": "https://www.w3.org/2019/wot/td#description",
+        "@language": null
+      }
     }
   ],
-  "@type": "tm:ThingModel",
-  "id": "urn:org.opcfoundation.UA.LADS.TimerControlFunctionType",
-  "title": "LADS_TimerControlFunctionType",
-  "dov:typeRef": "org.opcfoundation.UA.LADS.TimerControlFunctionType",
-  "dov:isComposite": true,
+  "@type": [
+    "tm:ThingModel",
+    "uav:objectType"
+  ],
+  "uav:bindingVersion": "1.1",
+  "title": "TimerControlFunctionType",
+  "uav:browseName": "ns4:TimerControlFunctionType",
+  "uav:id": "nsu=http://opcfoundation.org/UA/LADS/;i=1013",
+  "description": "The TimerControlFunctionType defines a simple \u201Cone shot\u201D Timer which stops once it has elapsed. It follows the design of other LADS ControlFunctions, utilizing the same state machine and similar variable definitions. As soon as the CurrentValue reaches the TargetValue, the CurrentState of the TimerFunction automatically transitions to Off. This is typically accompanied by some (internal) action/effect, such as stopping the execution of a Function or similar. In the SuspendedState the CurrentValue holds its current value and does not count further until the state switches back to On, either due to a Client command or an internal state change.",
+  "properties": {
+    "DifferenceValue": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "Remaining time",
+      "description": "The DifferenceValue (aka remaining time) is calculated by subtracting the CurrentValue from the TargetValue. Thus, it counts downwards from the TargetValue to zero.",
+      "uav:browseName": "ns4:DifferenceValue",
+      "uav:id": "nsu=http://opcfoundation.org/UA/LADS/;i=6012",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/2bcdbaed00865464e7664869930edcacd921280ad2d83f2cb844b5d2938d0c65/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "number",
+      "uav:mapToType": "i=290",
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.LADS.DifferenceValue",
+      "uav:typeName": "org.opcfoundation.UA.Duration"
+    },
+    "TargetValue": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "Target time",
+      "description": "The timer\u0027s target time. As soon as the CurrentValue reaches the TargetValue, the CurrentState of the TimerFunction automatically transitions to Off. This is typically accompanied by some (internal) action/effect, such as stopping the execution of a Function or similar.",
+      "uav:browseName": "ns4:TargetValue",
+      "uav:id": "nsu=http://opcfoundation.org/UA/LADS/;i=6034",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/2bcdbaed00865464e7664869930edcacd921280ad2d83f2cb844b5d2938d0c65/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "number",
+      "uav:mapToType": "i=290",
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.LADS.TargetValue.N_1167b9d753f2",
+      "uav:typeName": "org.opcfoundation.UA.Duration"
+    },
+    "CurrentValue": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "Elapsed time",
+      "description": "Once started, the CurrentValue (aka elapsed time) counts upwards from zero until it reaches the TargetValue (aka target time).",
+      "uav:browseName": "ns4:CurrentValue",
+      "uav:id": "nsu=http://opcfoundation.org/UA/LADS/;i=6035",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/2bcdbaed00865464e7664869930edcacd921280ad2d83f2cb844b5d2938d0c65/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "number",
+      "uav:mapToType": "i=290",
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.LADS.CurrentValue.N_02808e0d098f",
+      "uav:typeName": "org.opcfoundation.UA.Duration"
+    },
+    "EngineeringUnits_2": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "EngineeringUnits",
+      "uav:browseName": "EngineeringUnits",
+      "uav:id": "nsu=http://opcfoundation.org/UA/LADS/;i=6148",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "nsu=http://opcfoundation.org/UA/LADS/;i=6012",
+          "uav:refId": "i=46"
+        }
+      ],
+      "type": "string",
+      "uav:mapToType": "i=887",
+      "uav:engineeringUnits": {
+        "namespaceUri": "http://www.opcfoundation.org/UA/units/un/cefact",
+        "unitId": 4403766,
+        "displayName": "ms",
+        "description": "millisecond"
+      },
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.LADS.EngineeringUnits.N_7b6dfe2af0cb",
+      "uav:typeName": "org.opcfoundation.UA.EUInformation.N_3ee29279e3d6",
+      "uav:unitCodeSystem": "http://www.opcfoundation.org/UA/units/un/cefact",
+      "default": "C26"
+    },
+    "EngineeringUnits_3": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "EngineeringUnits",
+      "uav:browseName": "EngineeringUnits",
+      "uav:id": "nsu=http://opcfoundation.org/UA/LADS/;i=6161",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "nsu=http://opcfoundation.org/UA/LADS/;i=6034",
+          "uav:refId": "i=46"
+        }
+      ],
+      "type": "string",
+      "uav:mapToType": "i=887",
+      "uav:engineeringUnits": {
+        "namespaceUri": "http://www.opcfoundation.org/UA/units/un/cefact",
+        "unitId": 4403766,
+        "displayName": "ms",
+        "description": "millisecond"
+      },
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.LADS.EngineeringUnits.N_c21e19376cd6",
+      "uav:typeName": "org.opcfoundation.UA.EUInformation.N_3ee29279e3d6",
+      "uav:unitCodeSystem": "http://www.opcfoundation.org/UA/units/un/cefact",
+      "default": "C26"
+    },
+    "EngineeringUnits": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "EngineeringUnits",
+      "uav:browseName": "EngineeringUnits",
+      "uav:id": "nsu=http://opcfoundation.org/UA/LADS/;i=6147",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "nsu=http://opcfoundation.org/UA/LADS/;i=6035",
+          "uav:refId": "i=46"
+        }
+      ],
+      "type": "string",
+      "uav:mapToType": "i=887",
+      "uav:engineeringUnits": {
+        "namespaceUri": "http://www.opcfoundation.org/UA/units/un/cefact",
+        "unitId": 4403766,
+        "displayName": "ms",
+        "description": "millisecond"
+      },
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.LADS.EngineeringUnits",
+      "uav:typeName": "org.opcfoundation.UA.EUInformation.N_3ee29279e3d6",
+      "uav:unitCodeSystem": "http://www.opcfoundation.org/UA/units/un/cefact",
+      "default": "C26"
+    }
+  },
+  "tm:optional": [
+    "/properties/DifferenceValue",
+    "/properties/TargetValue",
+    "/properties/CurrentValue"
+  ],
   "links": [
     {
+      "rel": "ua:HasSupertype",
+      "href": "nsu=http://opcfoundation.org/UA/LADS/;i=1007",
+      "uav:refId": "i=45",
+      "uav:refName": "BaseControlFunctionType"
+    },
+    {
       "rel": "tm:extends",
-      "href": "urn:org.opcfoundation.UA.LADS.BaseControlFunctionType",
-      "type": "application/tm+json"
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/ff4470d18519d21ff1c25dc16b7fdda5447117b98e9597a24599f2d9bfe5dac4/versions/1.0.0",
+      "type": "application/tm\u002Bjson"
+    },
+    {
+      "rel": "ua:HasComponent",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/ab27d399d37d1a8eb836c76e6ce1df77850e5fc95f7e3d6dc8e0cee25888cd7b/versions/1.05.0",
+      "uav:refId": "i=47",
+      "uav:declaration": {
+        "uav:id": "nsu=http://opcfoundation.org/UA/LADS/;i=5113",
+        "uav:browseName": "ns4:Operational",
+        "uav:modellingRule": "Mandatory"
+      },
+      "type": "application/tm\u002Bjson"
     }
-  ]
+  ],
+  "uav:nodes": {
+    "@type": "uav:NodeModel",
+    "profileVersion": "1.0",
+    "namespaceUris": [
+      "http://opcfoundation.org/UA/DI/",
+      "http://opcfoundation.org/UA/AMB/",
+      "http://opcfoundation.org/UA/Machinery/",
+      "http://opcfoundation.org/UA/LADS/"
+    ],
+    "models": [
+      {
+        "modelUri": "http://opcfoundation.org/UA/LADS/",
+        "version": "1.0.0",
+        "publicationDate": "2023-11-30T00:00:00Z",
+        "requiredModels": [
+          {
+            "modelUri": "http://opcfoundation.org/UA/",
+            "version": "1.05.02",
+            "publicationDate": "2022-11-01T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/DI/",
+            "version": "1.04.0",
+            "publicationDate": "2022-11-03T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/AMB/",
+            "version": "1.01.0",
+            "publicationDate": "2022-11-01T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/Machinery/",
+            "version": "1.03.0",
+            "publicationDate": "2023-08-01T00:00:00Z"
+          }
+        ]
+      }
+    ],
+    "aliases": [
+      {
+        "alias": "Boolean",
+        "value": "i=1"
+      },
+      {
+        "alias": "UInt16",
+        "value": "i=5"
+      },
+      {
+        "alias": "Int32",
+        "value": "i=6"
+      },
+      {
+        "alias": "UInt32",
+        "value": "i=7"
+      },
+      {
+        "alias": "Double",
+        "value": "i=11"
+      },
+      {
+        "alias": "DateTime",
+        "value": "i=13"
+      },
+      {
+        "alias": "String",
+        "value": "i=12"
+      },
+      {
+        "alias": "ByteString",
+        "value": "i=15"
+      },
+      {
+        "alias": "NodeId",
+        "value": "i=17"
+      },
+      {
+        "alias": "LocalizedText",
+        "value": "i=21"
+      },
+      {
+        "alias": "StatusCode",
+        "value": "i=19"
+      },
+      {
+        "alias": "Number",
+        "value": "i=26"
+      },
+      {
+        "alias": "HasComponent",
+        "value": "i=47"
+      },
+      {
+        "alias": "HasProperty",
+        "value": "i=46"
+      },
+      {
+        "alias": "Organizes",
+        "value": "i=35"
+      },
+      {
+        "alias": "HasSubtype",
+        "value": "i=45"
+      },
+      {
+        "alias": "HasTypeDefinition",
+        "value": "i=40"
+      },
+      {
+        "alias": "HasModellingRule",
+        "value": "i=37"
+      },
+      {
+        "alias": "HasEncoding",
+        "value": "i=38"
+      },
+      {
+        "alias": "HasDescription",
+        "value": "i=39"
+      },
+      {
+        "alias": "HasCause",
+        "value": "i=53"
+      },
+      {
+        "alias": "ToState",
+        "value": "i=52"
+      },
+      {
+        "alias": "FromState",
+        "value": "i=51"
+      },
+      {
+        "alias": "HasEffect",
+        "value": "i=54"
+      },
+      {
+        "alias": "HasTrueSubState",
+        "value": "i=9004"
+      },
+      {
+        "alias": "HasAddIn",
+        "value": "i=17604"
+      },
+      {
+        "alias": "HasInterface",
+        "value": "i=17603"
+      },
+      {
+        "alias": "IdType",
+        "value": "i=256"
+      },
+      {
+        "alias": "NumericRange",
+        "value": "i=291"
+      },
+      {
+        "alias": "GeneratesEvent",
+        "value": "i=41"
+      },
+      {
+        "alias": "Duration",
+        "value": "i=290"
+      },
+      {
+        "alias": "UtcTime",
+        "value": "i=294"
+      },
+      {
+        "alias": "Argument",
+        "value": "i=296"
+      },
+      {
+        "alias": "EUInformation",
+        "value": "i=887"
+      },
+      {
+        "alias": "AlwaysGeneratesEvent",
+        "value": "i=3065"
+      },
+      {
+        "alias": "EnumValueType",
+        "value": "i=7594"
+      },
+      {
+        "alias": "HasSubStateMachine",
+        "value": "i=117"
+      },
+      {
+        "alias": "DeviceHealthEnumeration",
+        "value": "ns=1;i=6244"
+      },
+      {
+        "alias": "NameNodeIdDataType",
+        "value": "ns=2;i=3003"
+      },
+      {
+        "alias": "MaintenanceMethodEnum",
+        "value": "ns=2;i=3004"
+      },
+      {
+        "alias": "SampleInfoType",
+        "value": "ns=4;i=3002"
+      },
+      {
+        "alias": "KeyValueType",
+        "value": "ns=4;i=3003"
+      }
+    ],
+    "lastModified": "2023-11-28T10:47:57.562Z",
+    "nodes": [
+      {
+        "nodeClass": "ObjectType",
+        "nodeId": "ns=4;i=1013",
+        "browseName": "4:TimerControlFunctionType",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "TimerControlFunctionType"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "The TimerControlFunctionType defines a simple \u201Cone shot\u201D Timer which stops once it has elapsed. It follows the design of other LADS ControlFunctions, utilizing the same state machine and similar variable definitions. As soon as the CurrentValue reaches the TargetValue, the CurrentState of the TimerFunction automatically transitions to Off. This is typically accompanied by some (internal) action/effect, such as stopping the execution of a Function or similar. In the SuspendedState the CurrentValue holds its current value and does not count further until the state switches back to On, either due to a Client command or an internal state change."
+          }
+        ],
+        "category": [
+          "LADS TimerControlFunctionType"
+        ],
+        "documentation": "https://reference.opcfoundation.org/LADS/v100/docs/7.6.14",
+        "references": [
+          {
+            "referenceType": "HasSubtype",
+            "isForward": false,
+            "target": "ns=4;i=1007"
+          }
+        ],
+        "superType": "ns=4;i=1007"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=4;i=6012",
+        "browseName": "4:DifferenceValue",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Remaining time"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "The DifferenceValue (aka remaining time) is calculated by subtracting the CurrentValue from the TargetValue. Thus, it counts downwards from the TargetValue to zero."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=4;i=1013"
+          },
+          {
+            "referenceType": "Organizes",
+            "isForward": false,
+            "target": "ns=4;i=5113"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=17570"
+          }
+        ],
+        "parentNodeId": "ns=4;i=1013",
+        "dataType": "Duration",
+        "arrayDimensions": "",
+        "modellingRule": "Optional",
+        "typeDefinition": "i=17570"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=4;i=6034",
+        "browseName": "4:TargetValue",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Target time"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "The timer\u0027s target time. As soon as the CurrentValue reaches the TargetValue, the CurrentState of the TimerFunction automatically transitions to Off. This is typically accompanied by some (internal) action/effect, such as stopping the execution of a Function or similar."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=4;i=1013"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=17570"
+          }
+        ],
+        "parentNodeId": "ns=4;i=1013",
+        "dataType": "Duration",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "userAccessLevel": 3,
+        "modellingRule": "Optional",
+        "typeDefinition": "i=17570"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=4;i=6035",
+        "browseName": "4:CurrentValue",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Elapsed time"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Once started, the CurrentValue (aka elapsed time) counts upwards from zero until it reaches the TargetValue (aka target time)."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=4;i=1013"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=17570"
+          }
+        ],
+        "parentNodeId": "ns=4;i=1013",
+        "dataType": "Duration",
+        "arrayDimensions": "",
+        "modellingRule": "Optional",
+        "typeDefinition": "i=17570"
+      },
+      {
+        "nodeClass": "Object",
+        "nodeId": "ns=4;i=5113",
+        "browseName": "4:Operational",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Operational"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Operational is a FunctionalGroup that shall organize the CurrentState property of the StateMachine and all its remote invocable Methods. Furthermore, it shall organize at least the CurrentValue and TargetValue variables."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=4;i=1013"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "ns=1;i=1005"
+          }
+        ],
+        "parentNodeId": "ns=4;i=1013",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "ns=1;i=1005"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=4;i=6147",
+        "browseName": "EngineeringUnits",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "EngineeringUnits"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=4;i=6035"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          }
+        ],
+        "parentNodeId": "ns=4;i=6035",
+        "valueXml": "\u003Cuax:ExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:TypeId\u003E\n                    \u003Cuax:Identifier\u003Ei=888\u003C/uax:Identifier\u003E\n                \u003C/uax:TypeId\u003E\n                \u003Cuax:Body\u003E\n                    \u003Cuax:EUInformation\u003E\n                        \u003Cuax:NamespaceUri\u003Ehttp://www.opcfoundation.org/UA/units/un/cefact\u003C/uax:NamespaceUri\u003E\n                        \u003Cuax:UnitId\u003E4403766\u003C/uax:UnitId\u003E\n                        \u003Cuax:DisplayName\u003E\n                            \u003Cuax:Text\u003Ems\u003C/uax:Text\u003E\n                        \u003C/uax:DisplayName\u003E\n                        \u003Cuax:Description\u003E\n                            \u003Cuax:Text\u003Emillisecond\u003C/uax:Text\u003E\n                        \u003C/uax:Description\u003E\n                    \u003C/uax:EUInformation\u003E\n                \u003C/uax:Body\u003E\n            \u003C/uax:ExtensionObject\u003E",
+        "dataType": "EUInformation",
+        "arrayDimensions": "",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=4;i=6148",
+        "browseName": "EngineeringUnits",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "EngineeringUnits"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=4;i=6012"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          }
+        ],
+        "parentNodeId": "ns=4;i=6012",
+        "valueXml": "\u003Cuax:ExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:TypeId\u003E\n                    \u003Cuax:Identifier\u003Ei=888\u003C/uax:Identifier\u003E\n                \u003C/uax:TypeId\u003E\n                \u003Cuax:Body\u003E\n                    \u003Cuax:EUInformation\u003E\n                        \u003Cuax:NamespaceUri\u003Ehttp://www.opcfoundation.org/UA/units/un/cefact\u003C/uax:NamespaceUri\u003E\n                        \u003Cuax:UnitId\u003E4403766\u003C/uax:UnitId\u003E\n                        \u003Cuax:DisplayName\u003E\n                            \u003Cuax:Text\u003Ems\u003C/uax:Text\u003E\n                        \u003C/uax:DisplayName\u003E\n                        \u003Cuax:Description\u003E\n                            \u003Cuax:Text\u003Emillisecond\u003C/uax:Text\u003E\n                        \u003C/uax:Description\u003E\n                    \u003C/uax:EUInformation\u003E\n                \u003C/uax:Body\u003E\n            \u003C/uax:ExtensionObject\u003E",
+        "dataType": "EUInformation",
+        "arrayDimensions": "",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=4;i=6161",
+        "browseName": "EngineeringUnits",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "EngineeringUnits"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=4;i=6034"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          }
+        ],
+        "parentNodeId": "ns=4;i=6034",
+        "valueXml": "\u003Cuax:ExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:TypeId\u003E\n                    \u003Cuax:Identifier\u003Ei=888\u003C/uax:Identifier\u003E\n                \u003C/uax:TypeId\u003E\n                \u003Cuax:Body\u003E\n                    \u003Cuax:EUInformation\u003E\n                        \u003Cuax:NamespaceUri\u003Ehttp://www.opcfoundation.org/UA/units/un/cefact\u003C/uax:NamespaceUri\u003E\n                        \u003Cuax:UnitId\u003E4403766\u003C/uax:UnitId\u003E\n                        \u003Cuax:DisplayName\u003E\n                            \u003Cuax:Text\u003Ems\u003C/uax:Text\u003E\n                        \u003C/uax:DisplayName\u003E\n                        \u003Cuax:Description\u003E\n                            \u003Cuax:Text\u003Emillisecond\u003C/uax:Text\u003E\n                        \u003C/uax:Description\u003E\n                    \u003C/uax:EUInformation\u003E\n                \u003C/uax:Body\u003E\n            \u003C/uax:ExtensionObject\u003E",
+        "dataType": "EUInformation",
+        "arrayDimensions": "",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      }
+    ]
+  },
+  "uav:fullName": "org.opcfoundation.UA.LADS.TimerControlFunctionType",
+  "uav:typeName": "org.opcfoundation.UA.LADS.TimerControlFunctionType"
 }

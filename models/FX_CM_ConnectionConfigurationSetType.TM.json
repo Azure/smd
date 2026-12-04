@@ -1,421 +1,433 @@
 {
+  "id": "urn:org.opcfoundation.UA.FX.CM.ConnectionConfigurationSetType",
+  "version": {
+    "model": "1.00.04"
+  },
   "@context": [
     "https://www.w3.org/2022/wot/td/v1.1",
     {
-      "dov": "http://azure.com/DigitalOperations/vocab#"
+      "uav": "http://opcfoundation.org/UA/WoT-Binding/",
+      "ua": "http://opcfoundation.org/UA/",
+      "qudt": "http://qudt.org/schema/qudt/",
+      "ns1": "http://opcfoundation.org/UA/FX/CM/",
+      "ns2": "http://opcfoundation.org/UA/DI/",
+      "ns3": "http://opcfoundation.org/UA/FX/Data/"
+    },
+    "http://opcfoundation.org/UA/WoT-Binding/v1.1/opc-ua-wot-binding.context.jsonld",
+    {
+      "title": {
+        "@id": "https://www.w3.org/2019/wot/td#title",
+        "@language": null
+      }
     }
   ],
-  "@type": "tm:ThingModel",
-  "id": "urn:org.opcfoundation.UA.FX.CM.ConnectionConfigurationSetType",
-  "title": "FX_CM_ConnectionConfigurationSetType",
-  "dov:typeRef": "org.opcfoundation.UA.FX.CM.ConnectionConfigurationSetType",
-  "links": [
-    {
-      "rel": "tm:extends",
-      "href": "urn:org.opcfoundation.UA.BaseObjectType",
-      "type": "application/tm+json"
-    },
-    {
-      "rel": "dov:typedReference",
-      "dov:refName": "AutomationComponentConfiguration",
-      "dov:refType": "HasAutomationComponentConfiguration",
-      "href": "urn:org.opcfoundation.UA.FX.CM.AutomationComponentConfigurationType",
-      "type": "application/tm+json"
-    },
-    {
-      "rel": "dov:typedReference",
-      "dov:refName": "CommunicationFlow",
-      "dov:refType": "HasCommunicationFlowConfiguration",
-      "href": "urn:org.opcfoundation.UA.FX.CM.CommunicationFlowConfigurationType",
-      "type": "application/tm+json"
-    },
-    {
-      "rel": "dov:typedReference",
-      "dov:refName": "Connection",
-      "dov:refType": "HasConnectionConfiguration",
-      "href": "urn:org.opcfoundation.UA.FX.CM.ConnectionConfigurationType",
-      "type": "application/tm+json"
-    },
-    {
-      "rel": "dov:capability",
-      "dov:refName": "ConnectionConfigurationSetStateMachine",
-      "href": "urn:org.opcfoundation.UA.FX.CM.ConnectionConfigurationSetStateMachineType",
-      "type": "application/tm+json"
-    },
-    {
-      "rel": "dov:capability",
-      "dov:refName": "Lock",
-      "href": "urn:org.opcfoundation.UA.DI.LockingServicesType",
-      "type": "application/tm+json"
-    }
+  "@type": [
+    "tm:ThingModel",
+    "uav:objectType"
   ],
-  "schemaDefinitions": {
-    "ConnectionStateEnum": {
-      "type": "object",
-      "dov:typeRef": "org.opcfoundation.UA.FX.CM.ConnectionStateEnum",
-      "const": {
-        "ConnectionNotMonitored": 0,
-        "ConnectionNotEstablished": 1,
-        "ConnectionInitial": 2,
-        "ConnectionReady": 3,
-        "ConnectionPreOperational": 4,
-        "ConnectionOperational": 5,
-        "ConnectionError": 6
-      },
-      "properties": {
-        "ConnectionNotMonitored": {
-          "description": "ConnectionManager does not monitor the state of the Connection",
-          "type": "integer"
-        },
-        "ConnectionNotEstablished": {
-          "description": "Connection does not exist",
-          "type": "integer"
-        },
-        "ConnectionInitial": {
-          "description": "Connection is being established, but communication model is not linked to ConnectionEndpoint",
-          "type": "integer"
-        },
-        "ConnectionReady": {
-          "description": "Connection is established but communication model is disabled",
-          "type": "integer"
-        },
-        "ConnectionPreOperational": {
-          "description": "Connection is established and enabled, but communication has not started",
-          "type": "integer"
-        },
-        "ConnectionOperational": {
-          "description": "Connection is established and communication is flowing",
-          "type": "integer"
-        },
-        "ConnectionError": {
-          "description": "Connection is established and enabled, but communication is not possible due to an endpoint error",
-          "type": "integer"
+  "uav:bindingVersion": "1.1",
+  "title": "ConnectionConfigurationSetType",
+  "uav:browseName": "ns1:ConnectionConfigurationSetType",
+  "uav:id": "nsu=http://opcfoundation.org/UA/FX/CM/;i=1012",
+  "properties": {
+    "ServerAddress": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
         }
-      }
-    },
-    "FxErrorEnum": {
-      "type": "object",
-      "dov:typeRef": "org.opcfoundation.UA.FX.CM.FxErrorEnum",
-      "const": {
-        "NoError": 0,
-        "UnknownStatus": 1,
-        "Rollback": 2,
-        "ProcessingStopped": 3,
-        "ConnectionConfigurationSetInvalid": 4,
-        "GdsConnectionError": 5,
-        "GdsProcessingError": 6,
-        "AliasNameProcessingError": 7,
-        "ExternalSksConnectionError": 8,
-        "ExternalSksProcessingError": 9,
-        "TargetServerConnectionError": 10,
-        "ResolvingNamespacesError": 11,
-        "ResolvingPathsError": 12,
-        "VerifyAssetError": 13,
-        "VerifyFunctionalEntityError": 14,
-        "CreateConnectionEndpointError": 15,
-        "EstablishControlError": 16,
-        "SetConfigurationDataError": 17,
-        "ReassignControlError": 18,
-        "ReserveCommunicationIdsError": 19,
-        "SetCommunicationConfigurationError": 20,
-        "EnableCommunicationError": 21,
-        "CloseConnectionError": 22,
-        "LocalSksKeyPushError": 23,
-        "RuntimeError": 24
       },
-      "properties": {
-        "NoError": {
-          "description": "This is returned if no processing has been done or no error exists",
-          "type": "integer"
+      "title": "\u003CServerAddress\u003E",
+      "uav:browseName": "ns1:\u003CServerAddress\u003E",
+      "uav:id": "nsu=http://opcfoundation.org/UA/FX/CM/;i=6038",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/578fe2c7937355952b53042148fc791d4c6522e2308727c3484caf130b8dde44/versions/1.00.04",
+          "type": "application/tm\u002Bjson"
         },
-        "UnknownStatus": {
-          "description": "The Connection is not monitored and its status is unknown",
-          "type": "integer"
-        },
-        "Rollback": {
-          "description": "The Connection was successfully established but was rolled back due to errors in related Connections in this ConnectionConfigurationSet",
-          "type": "integer"
-        },
-        "ProcessingStopped": {
-          "description": "This Connection processing was stopped due to some other error in the ConnectionConfigurationSet",
-          "type": "integer"
-        },
-        "ConnectionConfigurationSetInvalid": {
-          "description": "The ConnectionManager could not process this ConnectionConfigurationSet due to a configuration error",
-          "type": "integer"
-        },
-        "GdsConnectionError": {
-          "description": "There was an error related to establishing a session to the GDS",
-          "type": "integer"
-        },
-        "GdsProcessingError": {
-          "description": "There was an error related to processing commands with the GDS",
-          "type": "integer"
-        },
-        "AliasNameProcessingError": {
-          "description": "There was an error related to resolving AliasNames",
-          "type": "integer"
-        },
-        "ExternalSksConnectionError": {
-          "description": "There was an error related to establishing a session to the SKS",
-          "type": "integer"
-        },
-        "ExternalSksProcessingError": {
-          "description": "There was an error related to configuring the SKS",
-          "type": "integer"
-        },
-        "TargetServerConnectionError": {
-          "description": "There was an error related to establishing a session to the target Server",
-          "type": "integer"
-        },
-        "ResolvingNamespacesError": {
-          "description": "There was an error resolving Namespaces",
-          "type": "integer"
-        },
-        "ResolvingPathsError": {
-          "description": "There was an error resolving BrowsePaths",
-          "type": "integer"
-        },
-        "VerifyAssetError": {
-          "description": "There was a verification error on an Asset",
-          "type": "integer"
-        },
-        "VerifyFunctionalEntityError": {
-          "description": "There was a verification error on a FunctionalEntity",
-          "type": "integer"
-        },
-        "CreateConnectionEndpointError": {
-          "description": "There was an error creating a ConnectionEndpoint",
-          "type": "integer"
-        },
-        "EstablishControlError": {
-          "description": "There was an error establishing control of a FunctionalEntity",
-          "type": "integer"
-        },
-        "SetConfigurationDataError": {
-          "description": "There was an error setting configuration information in the FunctionalEntity",
-          "type": "integer"
-        },
-        "ReassignControlError": {
-          "description": "There was an error reassigning the control of a FunctionalEntity",
-          "type": "integer"
-        },
-        "ReserveCommunicationIdsError": {
-          "description": "There was an error related to reserving ids",
-          "type": "integer"
-        },
-        "SetCommunicationConfigurationError": {
-          "description": "There was an error related to configuring communication",
-          "type": "integer"
-        },
-        "EnableCommunicationError": {
-          "description": "There was an error enabling communication",
-          "type": "integer"
-        },
-        "CloseConnectionError": {
-          "description": "There was an error closing a connection",
-          "type": "integer"
-        },
-        "LocalSksKeyPushError": {
-          "description": "The internal SKS is having a problem with pushing keys to a target Server",
-          "type": "integer"
-        },
-        "RuntimeError": {
-          "description": "There was an error in a running operation",
-          "type": "integer"
+        {
+          "rel": "ns1:ServerAddressOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/6004142e6c9500b84d5829993b42cff401ae0e109177ce6ef9cac32ea83be99c/versions/1.00.04",
+          "uav:refId": "nsu=http://opcfoundation.org/UA/FX/CM/;i=1053",
+          "type": "application/tm\u002Bjson"
         }
-      }
-    },
-    "LastActivityMask": {
-      "type": "object",
-      "dov:typeRef": "org.opcfoundation.UA.FX.CM.LastActivityMask",
-      "const": {
-        "EstablishEnabled": 0,
-        "EstablishDisabled": 1,
-        "Establish": 2,
-        "Remove": 3,
-        "Enable": 4,
-        "Disable": 5,
-        "Error": 15
-      },
-      "properties": {
-        "EstablishEnabled": {
-          "description": "The last activity of the ConnectionManager was establishing a connection (enabled).",
-          "type": "integer"
-        },
-        "EstablishDisabled": {
-          "description": "The last activity of the ConnectionManager was establishing a connection (disabled).",
-          "type": "integer"
-        },
-        "Establish": {
-          "description": "The last activity of the ConnectionManager was establishing a connection.",
-          "type": "integer"
-        },
-        "Remove": {
-          "description": "The last activity of the ConnectionManager was to remove a connection.",
-          "type": "integer"
-        },
-        "Enable": {
-          "description": "The last activity of the ConnectionManager was to enable a connection.",
-          "type": "integer"
-        },
-        "Disable": {
-          "description": "The last activity of the ConnectionManager was to disable a connection.",
-          "type": "integer"
-        },
-        "Error": {
-          "description": "If this bit is set, then the last activity of the ConnectionManager failed; if this bit is cleared, then the last activity of the ConnectionManager was a success.",
-          "type": "integer"
-        }
-      }
-    },
-    "PermissionType": {
-      "type": "object",
-      "dov:typeRef": "org.opcfoundation.UA.PermissionType",
-      "const": {
-        "Browse": 0,
-        "ReadRolePermissions": 1,
-        "WriteAttribute": 2,
-        "WriteRolePermissions": 3,
-        "WriteHistorizing": 4,
-        "Read": 5,
-        "Write": 6,
-        "ReadHistory": 7,
-        "InsertHistory": 8,
-        "ModifyHistory": 9,
-        "DeleteHistory": 10,
-        "ReceiveEvents": 11,
-        "Call": 12,
-        "AddReference": 13,
-        "RemoveReference": 14,
-        "DeleteNode": 15,
-        "AddNode": 16
-      },
-      "properties": {
-        "Browse": {
-          "type": "integer"
-        },
-        "ReadRolePermissions": {
-          "type": "integer"
-        },
-        "WriteAttribute": {
-          "type": "integer"
-        },
-        "WriteRolePermissions": {
-          "type": "integer"
-        },
-        "WriteHistorizing": {
-          "type": "integer"
-        },
-        "Read": {
-          "type": "integer"
-        },
-        "Write": {
-          "type": "integer"
-        },
-        "ReadHistory": {
-          "type": "integer"
-        },
-        "InsertHistory": {
-          "type": "integer"
-        },
-        "ModifyHistory": {
-          "type": "integer"
-        },
-        "DeleteHistory": {
-          "type": "integer"
-        },
-        "ReceiveEvents": {
-          "type": "integer"
-        },
-        "Call": {
-          "type": "integer"
-        },
-        "AddReference": {
-          "type": "integer"
-        },
-        "RemoveReference": {
-          "type": "integer"
-        },
-        "DeleteNode": {
-          "type": "integer"
-        },
-        "AddNode": {
-          "type": "integer"
-        }
-      }
-    },
-    "UserTokenType": {
-      "type": "object",
-      "dov:typeRef": "org.opcfoundation.UA.UserTokenType",
-      "const": {
-        "Anonymous": 0,
-        "UserName": 1,
-        "Certificate": 2,
-        "IssuedToken": 3
-      },
-      "properties": {
-        "Anonymous": {
-          "type": "integer"
-        },
-        "UserName": {
-          "type": "integer"
-        },
-        "Certificate": {
-          "type": "integer"
-        },
-        "IssuedToken": {
-          "type": "integer"
-        }
-      }
-    },
-    "SecurityKeyServerAddressType": {
-      "title": "SecurityKeyServerAddressDataType",
-      "type": "object",
-      "dov:typeRef": "org.opcfoundation.UA.FX.CM.SecurityKeyServerAddressType",
-      "required": [
-        "Address",
-        "SecurityPolicyUri",
-        "ServerUri",
-        "UsePushModel"
       ],
+      "type": "object",
       "properties": {
         "Address": {
-          "type": "string"
+          "type": "string",
+          "format": "uri",
+          "uav:mapToType": "i=23751",
+          "uav:valueRank": -1,
+          "uav:typeName": "org.opcfoundation.UA.UriString"
+        },
+        "SecurityMode": {
+          "uav:mapToType": "i=302",
+          "uav:valueRank": -1,
+          "uav:typeName": "org.opcfoundation.UA.MessageSecurityMode",
+          "type": "integer",
+          "oneOf": [
+            {
+              "const": 0,
+              "uav:enumName": "Invalid"
+            },
+            {
+              "const": 1,
+              "uav:enumName": "None"
+            },
+            {
+              "const": 2,
+              "uav:enumName": "Sign"
+            },
+            {
+              "const": 3,
+              "uav:enumName": "SignAndEncrypt"
+            }
+          ]
         },
         "SecurityPolicyUri": {
-          "type": "string"
+          "type": "string",
+          "uav:mapToType": "i=12",
+          "uav:valueRank": -1,
+          "uav:typeName": "org.opcfoundation.UA.String"
         },
         "ServerUri": {
-          "type": "string"
-        },
-        "UsePushModel": {
-          "type": "boolean"
+          "type": "string",
+          "format": "uri",
+          "uav:mapToType": "i=23751",
+          "uav:valueRank": -1,
+          "uav:typeName": "org.opcfoundation.UA.UriString"
         }
-      }
-    }
-  },
-  "tm:optional": [
-    "/properties/ConnectionsDiagnostics",
-    "/properties/Edit",
-    "/properties/PubSubKeyPushTargets",
-    "/properties/SecurityGroups",
-    "/properties/SecurityKeyServer",
-    "/properties/Version",
-    "/events/ConnectionsDiagnostics",
-    "/events/PubSubKeyPushTargets",
-    "/events/SecurityGroups",
-    "/events/SecurityKeyServer",
-    "/events/Version"
-  ],
-  "properties": {
+      },
+      "required": [
+        "Address",
+        "SecurityMode",
+        "SecurityPolicyUri",
+        "ServerUri"
+      ],
+      "uav:mapToType": "nsu=http://opcfoundation.org/UA/FX/CM/;i=1036",
+      "observable": true,
+      "uav:modellingRule": "MandatoryPlaceholder",
+      "uav:fullName": "org.opcfoundation.UA.FX.CM._ServerAddress_",
+      "uav:typeName": "org.opcfoundation.UA.FX.CM.ServerAddressDataType",
+      "additionalProperties": false,
+      "uav:fieldOrder": [
+        "Address",
+        "SecurityMode",
+        "SecurityPolicyUri",
+        "ServerUri"
+      ]
+    },
     "ConnectionsDiagnostics": {
-      "dov:namespace": "http://opcfoundation.org/UA/FX/CM/",
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "ConnectionsDiagnostics",
+      "uav:browseName": "ns1:ConnectionsDiagnostics",
+      "uav:id": "nsu=http://opcfoundation.org/UA/FX/CM/;i=6239",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/a03c9b153d966a3a1a426f92f74baaac3f42c7950bcba9a61743ae0952fdda73/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
       "type": "array",
       "items": {
-        "title": "ConnectionDiagnosticsDataType",
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.FX.CM.ConnectionDiagnosticsDataType",
+        "properties": {
+          "Name": {
+            "type": "string",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "description": "BrowseName of the related \u003CConnection\u003E Node in the ConnectionConfigurationSet",
+            "uav:mapToType": "i=20",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.QualifiedName"
+          },
+          "LastActivity": {
+            "type": "integer",
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/FX/CM/;i=3009",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.FX.CM.LastActivityMask",
+            "minimum": 0,
+            "maximum": 65535
+          },
+          "ConnectionState": {
+            "type": "integer",
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/FX/CM/;i=3011",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.FX.CM.ConnectionStateEnum",
+            "oneOf": [
+              {
+                "const": 0,
+                "uav:enumName": "ConnectionNotMonitored"
+              },
+              {
+                "const": 1,
+                "uav:enumName": "ConnectionNotEstablished"
+              },
+              {
+                "const": 2,
+                "uav:enumName": "ConnectionInitial"
+              },
+              {
+                "const": 3,
+                "uav:enumName": "ConnectionReady"
+              },
+              {
+                "const": 4,
+                "uav:enumName": "ConnectionPreOperational"
+              },
+              {
+                "const": 5,
+                "uav:enumName": "ConnectionOperational"
+              },
+              {
+                "const": 6,
+                "uav:enumName": "ConnectionError"
+              }
+            ]
+          },
+          "ErrorEndpoint1": {
+            "type": "integer",
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/FX/CM/;i=3015",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.FX.CM.FxErrorEnum",
+            "oneOf": [
+              {
+                "const": 0,
+                "uav:enumName": "NoError"
+              },
+              {
+                "const": 1,
+                "uav:enumName": "UnknownStatus"
+              },
+              {
+                "const": 2,
+                "uav:enumName": "Rollback"
+              },
+              {
+                "const": 3,
+                "uav:enumName": "ProcessingStopped"
+              },
+              {
+                "const": 4,
+                "uav:enumName": "ConnectionConfigurationSetInvalid"
+              },
+              {
+                "const": 5,
+                "uav:enumName": "GdsConnectionError"
+              },
+              {
+                "const": 6,
+                "uav:enumName": "GdsProcessingError"
+              },
+              {
+                "const": 7,
+                "uav:enumName": "AliasNameProcessingError"
+              },
+              {
+                "const": 8,
+                "uav:enumName": "ExternalSksConnectionError"
+              },
+              {
+                "const": 9,
+                "uav:enumName": "ExternalSksProcessingError"
+              },
+              {
+                "const": 10,
+                "uav:enumName": "TargetServerConnectionError"
+              },
+              {
+                "const": 11,
+                "uav:enumName": "ResolvingNamespacesError"
+              },
+              {
+                "const": 12,
+                "uav:enumName": "ResolvingPathsError"
+              },
+              {
+                "const": 13,
+                "uav:enumName": "VerifyAssetError"
+              },
+              {
+                "const": 14,
+                "uav:enumName": "VerifyFunctionalEntityError"
+              },
+              {
+                "const": 15,
+                "uav:enumName": "CreateConnectionEndpointError"
+              },
+              {
+                "const": 16,
+                "uav:enumName": "EstablishControlError"
+              },
+              {
+                "const": 17,
+                "uav:enumName": "SetConfigurationDataError"
+              },
+              {
+                "const": 18,
+                "uav:enumName": "ReassignControlError"
+              },
+              {
+                "const": 19,
+                "uav:enumName": "ReserveCommunicationIdsError"
+              },
+              {
+                "const": 20,
+                "uav:enumName": "SetCommunicationConfigurationError"
+              },
+              {
+                "const": 21,
+                "uav:enumName": "EnableCommunicationError"
+              },
+              {
+                "const": 22,
+                "uav:enumName": "CloseConnectionError"
+              },
+              {
+                "const": 23,
+                "uav:enumName": "LocalSksKeyPushError"
+              },
+              {
+                "const": 24,
+                "uav:enumName": "RuntimeError"
+              }
+            ]
+          },
+          "Endpoint1Status": {
+            "uav:mapToType": "i=19",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.StatusCode",
+            "type": "integer"
+          },
+          "ErrorEndpoint2": {
+            "type": "integer",
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/FX/CM/;i=3015",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.FX.CM.FxErrorEnum",
+            "oneOf": [
+              {
+                "const": 0,
+                "uav:enumName": "NoError"
+              },
+              {
+                "const": 1,
+                "uav:enumName": "UnknownStatus"
+              },
+              {
+                "const": 2,
+                "uav:enumName": "Rollback"
+              },
+              {
+                "const": 3,
+                "uav:enumName": "ProcessingStopped"
+              },
+              {
+                "const": 4,
+                "uav:enumName": "ConnectionConfigurationSetInvalid"
+              },
+              {
+                "const": 5,
+                "uav:enumName": "GdsConnectionError"
+              },
+              {
+                "const": 6,
+                "uav:enumName": "GdsProcessingError"
+              },
+              {
+                "const": 7,
+                "uav:enumName": "AliasNameProcessingError"
+              },
+              {
+                "const": 8,
+                "uav:enumName": "ExternalSksConnectionError"
+              },
+              {
+                "const": 9,
+                "uav:enumName": "ExternalSksProcessingError"
+              },
+              {
+                "const": 10,
+                "uav:enumName": "TargetServerConnectionError"
+              },
+              {
+                "const": 11,
+                "uav:enumName": "ResolvingNamespacesError"
+              },
+              {
+                "const": 12,
+                "uav:enumName": "ResolvingPathsError"
+              },
+              {
+                "const": 13,
+                "uav:enumName": "VerifyAssetError"
+              },
+              {
+                "const": 14,
+                "uav:enumName": "VerifyFunctionalEntityError"
+              },
+              {
+                "const": 15,
+                "uav:enumName": "CreateConnectionEndpointError"
+              },
+              {
+                "const": 16,
+                "uav:enumName": "EstablishControlError"
+              },
+              {
+                "const": 17,
+                "uav:enumName": "SetConfigurationDataError"
+              },
+              {
+                "const": 18,
+                "uav:enumName": "ReassignControlError"
+              },
+              {
+                "const": 19,
+                "uav:enumName": "ReserveCommunicationIdsError"
+              },
+              {
+                "const": 20,
+                "uav:enumName": "SetCommunicationConfigurationError"
+              },
+              {
+                "const": 21,
+                "uav:enumName": "EnableCommunicationError"
+              },
+              {
+                "const": 22,
+                "uav:enumName": "CloseConnectionError"
+              },
+              {
+                "const": 23,
+                "uav:enumName": "LocalSksKeyPushError"
+              },
+              {
+                "const": 24,
+                "uav:enumName": "RuntimeError"
+              }
+            ]
+          },
+          "Endpoint2Status": {
+            "uav:mapToType": "i=19",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.StatusCode",
+            "type": "integer"
+          }
+        },
         "required": [
           "Name",
           "LastActivity",
@@ -425,62 +437,249 @@
           "ErrorEndpoint2",
           "Endpoint2Status"
         ],
-        "properties": {
-          "Name": {
-            "description": "BrowseName of the related <Connection> Node in the ConnectionConfigurationSet",
-            "type": "string"
-          },
-          "LastActivity": {
-            "title": "LastActivityMask",
-            "dov:typeRef": "org.opcfoundation.UA.FX.CM.LastActivityMask",
-            "type": "integer",
-            "minimum": -2147483648,
-            "maximum": 2147483647
-          },
-          "ConnectionState": {
-            "title": "ConnectionStateEnum",
-            "dov:typeRef": "org.opcfoundation.UA.FX.CM.ConnectionStateEnum",
-            "type": "integer",
-            "minimum": -2147483648,
-            "maximum": 2147483647
-          },
-          "ErrorEndpoint1": {
-            "title": "FxErrorEnum",
-            "dov:typeRef": "org.opcfoundation.UA.FX.CM.FxErrorEnum",
-            "type": "integer",
-            "minimum": -2147483648,
-            "maximum": 2147483647
-          },
-          "Endpoint1Status": {
-            "type": "string"
-          },
-          "ErrorEndpoint2": {
-            "title": "FxErrorEnum",
-            "dov:typeRef": "org.opcfoundation.UA.FX.CM.FxErrorEnum",
-            "type": "integer",
-            "minimum": -2147483648,
-            "maximum": 2147483647
-          },
-          "Endpoint2Status": {
-            "type": "string"
-          }
-        }
+        "uav:typeName": "org.opcfoundation.UA.FX.CM.ConnectionDiagnosticsDataType",
+        "additionalProperties": false,
+        "uav:fieldOrder": [
+          "Name",
+          "LastActivity",
+          "ConnectionState",
+          "ErrorEndpoint1",
+          "Endpoint1Status",
+          "ErrorEndpoint2",
+          "Endpoint2Status"
+        ]
       },
-      "readOnly": true
+      "uav:mapToType": "nsu=http://opcfoundation.org/UA/FX/CM/;i=3008",
+      "uav:valueRank": 1,
+      "uav:arrayDimensions": [
+        0
+      ],
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.FX.CM.ConnectionsDiagnostics",
+      "uav:typeName": "org.opcfoundation.UA.FX.CM.ConnectionDiagnosticsDataType"
     },
     "Edit": {
-      "dov:namespace": "http://opcfoundation.org/UA/FX/CM/",
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "Edit",
+      "uav:browseName": "ns1:Edit",
+      "uav:id": "nsu=http://opcfoundation.org/UA/FX/CM/;i=6487",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/6004142e6c9500b84d5829993b42cff401ae0e109177ce6ef9cac32ea83be99c/versions/1.00.04",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
       "type": "boolean",
-      "readOnly": true
+      "uav:mapToType": "i=1",
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.FX.CM.Edit",
+      "uav:typeName": "org.opcfoundation.UA.Boolean"
     },
     "PubSubKeyPushTargets": {
-      "dov:namespace": "http://opcfoundation.org/UA/FX/CM/",
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "PubSubKeyPushTargets",
+      "uav:browseName": "ns1:PubSubKeyPushTargets",
+      "uav:id": "nsu=http://opcfoundation.org/UA/FX/CM/;i=6209",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/a03c9b153d966a3a1a426f92f74baaac3f42c7950bcba9a61743ae0952fdda73/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
       "type": "array",
+      "uav:mapToType": "i=25270",
+      "uav:valueRank": 1,
+      "uav:arrayDimensions": [
+        0
+      ],
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.FX.CM.PubSubKeyPushTargets",
+      "uav:typeName": "org.opcfoundation.UA.PubSubKeyPushTargetDataType",
       "items": {
-        "title": "PubSubKeyPushTargetDataType",
+        "uav:typeName": "org.opcfoundation.UA.PubSubKeyPushTargetDataType",
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.PubSubKeyPushTargetDataType",
-        "required": [
+        "additionalProperties": false,
+        "properties": {
+          "ApplicationUri": {
+            "uav:typeName": "org.opcfoundation.UA.String",
+            "type": "string",
+            "uav:mapToType": "i=12",
+            "uav:valueRank": -1
+          },
+          "PushTargetFolder": {
+            "uav:typeName": "org.opcfoundation.UA.String",
+            "type": "array",
+            "items": {
+              "uav:typeName": "org.opcfoundation.UA.String",
+              "type": "string"
+            },
+            "uav:mapToType": "i=12",
+            "uav:valueRank": 1
+          },
+          "EndpointUrl": {
+            "uav:typeName": "org.opcfoundation.UA.String",
+            "type": "string",
+            "uav:mapToType": "i=12",
+            "uav:valueRank": -1
+          },
+          "SecurityPolicyUri": {
+            "uav:typeName": "org.opcfoundation.UA.String",
+            "type": "string",
+            "uav:mapToType": "i=12",
+            "uav:valueRank": -1
+          },
+          "UserTokenType": {
+            "uav:typeName": "org.opcfoundation.UA.UserTokenPolicy",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "PolicyId": {
+                "uav:typeName": "org.opcfoundation.UA.String",
+                "type": "string",
+                "uav:mapToType": "i=12",
+                "uav:valueRank": -1
+              },
+              "TokenType": {
+                "uav:typeName": "org.opcfoundation.UA.UserTokenType.N_fa65348c11e0",
+                "type": "integer",
+                "oneOf": [
+                  {
+                    "const": 0,
+                    "uav:enumName": "Anonymous"
+                  },
+                  {
+                    "const": 1,
+                    "uav:enumName": "UserName"
+                  },
+                  {
+                    "const": 2,
+                    "uav:enumName": "Certificate"
+                  },
+                  {
+                    "const": 3,
+                    "uav:enumName": "IssuedToken"
+                  }
+                ],
+                "uav:mapToType": "i=303",
+                "uav:valueRank": -1
+              },
+              "IssuedTokenType": {
+                "uav:typeName": "org.opcfoundation.UA.String",
+                "type": "string",
+                "uav:mapToType": "i=12",
+                "uav:valueRank": -1
+              },
+              "IssuerEndpointUrl": {
+                "uav:typeName": "org.opcfoundation.UA.String",
+                "type": "string",
+                "uav:mapToType": "i=12",
+                "uav:valueRank": -1
+              },
+              "SecurityPolicyUri": {
+                "uav:typeName": "org.opcfoundation.UA.String",
+                "type": "string",
+                "uav:mapToType": "i=12",
+                "uav:valueRank": -1
+              }
+            },
+            "uav:fieldOrder": [
+              "PolicyId",
+              "TokenType",
+              "IssuedTokenType",
+              "IssuerEndpointUrl",
+              "SecurityPolicyUri"
+            ],
+            "required": [
+              "PolicyId",
+              "TokenType",
+              "IssuedTokenType",
+              "IssuerEndpointUrl",
+              "SecurityPolicyUri"
+            ],
+            "uav:mapToType": "i=304",
+            "uav:valueRank": -1
+          },
+          "RequestedKeyCount": {
+            "uav:typeName": "org.opcfoundation.UA.UInt16",
+            "type": "integer",
+            "uav:mapToType": "i=5",
+            "uav:valueRank": -1
+          },
+          "RetryInterval": {
+            "uav:typeName": "org.opcfoundation.UA.Duration",
+            "type": "number",
+            "uav:mapToType": "i=290",
+            "uav:valueRank": -1
+          },
+          "PushTargetProperties": {
+            "uav:typeName": "org.opcfoundation.UA.KeyValuePair",
+            "type": "array",
+            "items": {
+              "uav:typeName": "org.opcfoundation.UA.KeyValuePair",
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "Key": {
+                  "uav:typeName": "org.opcfoundation.UA.QualifiedName",
+                  "type": "string",
+                  "uav:mapToType": "i=20",
+                  "uav:valueRank": -1
+                },
+                "Value": {
+                  "uav:typeName": "org.opcfoundation.UA.BaseDataType",
+                  "uav:mapToType": "i=24",
+                  "uav:valueRank": -1
+                }
+              },
+              "uav:fieldOrder": [
+                "Key",
+                "Value"
+              ],
+              "required": [
+                "Key",
+                "Value"
+              ]
+            },
+            "uav:mapToType": "i=14533",
+            "uav:valueRank": 1
+          },
+          "SecurityGroups": {
+            "uav:typeName": "org.opcfoundation.UA.String",
+            "type": "array",
+            "items": {
+              "uav:typeName": "org.opcfoundation.UA.String",
+              "type": "string"
+            },
+            "uav:mapToType": "i=12",
+            "uav:valueRank": 1
+          }
+        },
+        "uav:fieldOrder": [
           "ApplicationUri",
           "PushTargetFolder",
           "EndpointUrl",
@@ -491,108 +690,198 @@
           "PushTargetProperties",
           "SecurityGroups"
         ],
+        "required": [
+          "ApplicationUri",
+          "PushTargetFolder",
+          "EndpointUrl",
+          "SecurityPolicyUri",
+          "UserTokenType",
+          "RequestedKeyCount",
+          "RetryInterval",
+          "PushTargetProperties",
+          "SecurityGroups"
+        ]
+      }
+    },
+    "RollbackOnError": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "RollbackOnError",
+      "uav:browseName": "ns1:RollbackOnError",
+      "uav:id": "nsu=http://opcfoundation.org/UA/FX/CM/;i=1272",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/6004142e6c9500b84d5829993b42cff401ae0e109177ce6ef9cac32ea83be99c/versions/1.00.04",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "boolean",
+      "uav:mapToType": "i=1",
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.FX.CM.RollbackOnError",
+      "uav:typeName": "org.opcfoundation.UA.Boolean"
+    },
+    "SecurityGroups": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "SecurityGroups",
+      "uav:browseName": "ns1:SecurityGroups",
+      "uav:id": "nsu=http://opcfoundation.org/UA/FX/CM/;i=6208",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/a03c9b153d966a3a1a426f92f74baaac3f42c7950bcba9a61743ae0952fdda73/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "array",
+      "uav:mapToType": "i=23601",
+      "uav:valueRank": 1,
+      "uav:arrayDimensions": [
+        0
+      ],
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.FX.CM.SecurityGroups",
+      "uav:typeName": "org.opcfoundation.UA.SecurityGroupDataType",
+      "items": {
+        "uav:typeName": "org.opcfoundation.UA.SecurityGroupDataType",
+        "type": "object",
+        "additionalProperties": false,
         "properties": {
-          "ApplicationUri": {
-            "type": "string"
+          "Name": {
+            "uav:typeName": "org.opcfoundation.UA.String",
+            "type": "string",
+            "uav:mapToType": "i=12",
+            "uav:valueRank": -1
           },
-          "PushTargetFolder": {
+          "SecurityGroupFolder": {
+            "uav:typeName": "org.opcfoundation.UA.String",
             "type": "array",
             "items": {
+              "uav:typeName": "org.opcfoundation.UA.String",
               "type": "string"
-            }
+            },
+            "uav:mapToType": "i=12",
+            "uav:valueRank": 1
           },
-          "EndpointUrl": {
-            "type": "string"
+          "KeyLifetime": {
+            "uav:typeName": "org.opcfoundation.UA.Duration",
+            "type": "number",
+            "uav:mapToType": "i=290",
+            "uav:valueRank": -1
           },
           "SecurityPolicyUri": {
-            "type": "string"
-          },
-          "UserTokenType": {
-            "title": "UserTokenPolicy",
-            "type": "object",
-            "dov:typeRef": "org.opcfoundation.UA.UserTokenPolicy",
-            "required": [
-              "PolicyId",
-              "TokenType",
-              "IssuedTokenType",
-              "IssuerEndpointUrl",
-              "SecurityPolicyUri"
-            ],
-            "properties": {
-              "PolicyId": {
-                "type": "string"
-              },
-              "TokenType": {
-                "title": "UserTokenType",
-                "dov:typeRef": "org.opcfoundation.UA.UserTokenType",
-                "type": "integer",
-                "minimum": -2147483648,
-                "maximum": 2147483647
-              },
-              "IssuedTokenType": {
-                "type": "string"
-              },
-              "IssuerEndpointUrl": {
-                "type": "string"
-              },
-              "SecurityPolicyUri": {
-                "type": "string"
-              }
-            }
-          },
-          "RequestedKeyCount": {
-            "type": "integer",
-            "minimum": 0,
-            "maximum": 65535
-          },
-          "RetryInterval": {
+            "uav:typeName": "org.opcfoundation.UA.String",
             "type": "string",
-            "pattern": "^P(?!$)(?:(?:(?:(?:\\d+Y)|(?:\\d+\\.\\d+Y$))?(?:(?:\\d+M)|(?:\\d+\\.\\d+M$))?)|(?:(?:(?:\\d+W)|(?:\\d+\\.\\d+W$))?))(?:(?:\\d+D)|(?:\\d+\\.\\d+D$))?(?:T(?!$)(?:(?:\\d+H)|(?:\\d+\\.\\d+H$))?(?:(?:\\d+M)|(?:\\d+\\.\\d+M$))?(?:\\d+(?:\\.\\d+)?S)?)?$"
+            "uav:mapToType": "i=12",
+            "uav:valueRank": -1
           },
-          "PushTargetProperties": {
+          "MaxFutureKeyCount": {
+            "uav:typeName": "org.opcfoundation.UA.UInt32",
+            "type": "integer",
+            "uav:mapToType": "i=7",
+            "uav:valueRank": -1
+          },
+          "MaxPastKeyCount": {
+            "uav:typeName": "org.opcfoundation.UA.UInt32",
+            "type": "integer",
+            "uav:mapToType": "i=7",
+            "uav:valueRank": -1
+          },
+          "SecurityGroupId": {
+            "uav:typeName": "org.opcfoundation.UA.String",
+            "type": "string",
+            "uav:mapToType": "i=12",
+            "uav:valueRank": -1
+          },
+          "RolePermissions": {
+            "uav:typeName": "org.opcfoundation.UA.RolePermissionType.N_c3dc2dd7a92e",
             "type": "array",
             "items": {
-              "title": "KeyValuePair",
+              "uav:typeName": "org.opcfoundation.UA.RolePermissionType.N_c3dc2dd7a92e",
               "type": "object",
-              "dov:typeRef": "org.opcfoundation.UA.KeyValuePair",
+              "additionalProperties": false,
+              "properties": {
+                "RoleId": {
+                  "uav:typeName": "org.opcfoundation.UA.NodeId",
+                  "type": "string",
+                  "uav:mapToType": "i=17",
+                  "uav:valueRank": -1
+                },
+                "Permissions": {
+                  "uav:typeName": "org.opcfoundation.UA.PermissionType",
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 4294967295,
+                  "uav:mapToType": "i=94",
+                  "uav:valueRank": -1
+                }
+              },
+              "uav:fieldOrder": [
+                "RoleId",
+                "Permissions"
+              ],
               "required": [
+                "RoleId",
+                "Permissions"
+              ]
+            },
+            "uav:mapToType": "i=96",
+            "uav:valueRank": 1
+          },
+          "GroupProperties": {
+            "uav:typeName": "org.opcfoundation.UA.KeyValuePair",
+            "type": "array",
+            "items": {
+              "uav:typeName": "org.opcfoundation.UA.KeyValuePair",
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "Key": {
+                  "uav:typeName": "org.opcfoundation.UA.QualifiedName",
+                  "type": "string",
+                  "uav:mapToType": "i=20",
+                  "uav:valueRank": -1
+                },
+                "Value": {
+                  "uav:typeName": "org.opcfoundation.UA.BaseDataType",
+                  "uav:mapToType": "i=24",
+                  "uav:valueRank": -1
+                }
+              },
+              "uav:fieldOrder": [
                 "Key",
                 "Value"
               ],
-              "properties": {
-                "Key": {
-                  "type": "string"
-                },
-                "Value": {
-                  "description": "Stand-in for an unspecified data type.",
-                  "type": "string"
-                }
-              }
-            }
-          },
-          "SecurityGroups": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
+              "required": [
+                "Key",
+                "Value"
+              ]
+            },
+            "uav:mapToType": "i=14533",
+            "uav:valueRank": 1
           }
-        }
-      },
-      "readOnly": false
-    },
-    "RollbackOnError": {
-      "dov:namespace": "http://opcfoundation.org/UA/FX/CM/",
-      "type": "boolean",
-      "readOnly": false
-    },
-    "SecurityGroups": {
-      "dov:namespace": "http://opcfoundation.org/UA/FX/CM/",
-      "type": "array",
-      "items": {
-        "title": "SecurityGroupDataType",
-        "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.SecurityGroupDataType",
-        "required": [
+        },
+        "uav:fieldOrder": [
           "Name",
           "SecurityGroupFolder",
           "KeyLifetime",
@@ -603,442 +892,4036 @@
           "RolePermissions",
           "GroupProperties"
         ],
-        "properties": {
-          "Name": {
-            "type": "string"
-          },
-          "SecurityGroupFolder": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "KeyLifetime": {
-            "type": "string",
-            "pattern": "^P(?!$)(?:(?:(?:(?:\\d+Y)|(?:\\d+\\.\\d+Y$))?(?:(?:\\d+M)|(?:\\d+\\.\\d+M$))?)|(?:(?:(?:\\d+W)|(?:\\d+\\.\\d+W$))?))(?:(?:\\d+D)|(?:\\d+\\.\\d+D$))?(?:T(?!$)(?:(?:\\d+H)|(?:\\d+\\.\\d+H$))?(?:(?:\\d+M)|(?:\\d+\\.\\d+M$))?(?:\\d+(?:\\.\\d+)?S)?)?$"
-          },
-          "SecurityPolicyUri": {
-            "type": "string"
-          },
-          "MaxFutureKeyCount": {
-            "type": "integer",
-            "minimum": 0,
-            "maximum": 4294967295
-          },
-          "MaxPastKeyCount": {
-            "type": "integer",
-            "minimum": 0,
-            "maximum": 4294967295
-          },
-          "SecurityGroupId": {
-            "type": "string"
-          },
-          "RolePermissions": {
-            "type": "array",
-            "items": {
-              "title": "RolePermissionType",
-              "type": "object",
-              "dov:typeRef": "org.opcfoundation.UA.RolePermissionType",
-              "required": [
-                "RoleId",
-                "Permissions"
-              ],
-              "properties": {
-                "RoleId": {
-                  "type": "string"
-                },
-                "Permissions": {
-                  "title": "PermissionType",
-                  "dov:typeRef": "org.opcfoundation.UA.PermissionType",
-                  "type": "integer",
-                  "minimum": -2147483648,
-                  "maximum": 2147483647
-                }
-              }
-            }
-          },
-          "GroupProperties": {
-            "type": "array",
-            "items": {
-              "title": "KeyValuePair",
-              "type": "object",
-              "dov:typeRef": "org.opcfoundation.UA.KeyValuePair",
-              "required": [
-                "Key",
-                "Value"
-              ],
-              "properties": {
-                "Key": {
-                  "type": "string"
-                },
-                "Value": {
-                  "description": "Stand-in for an unspecified data type.",
-                  "type": "string"
-                }
-              }
-            }
-          }
-        }
-      },
-      "readOnly": false
+        "required": [
+          "Name",
+          "SecurityGroupFolder",
+          "KeyLifetime",
+          "SecurityPolicyUri",
+          "MaxFutureKeyCount",
+          "MaxPastKeyCount",
+          "SecurityGroupId",
+          "RolePermissions",
+          "GroupProperties"
+        ]
+      }
     },
     "SecurityKeyServer": {
-      "dov:namespace": "http://opcfoundation.org/UA/FX/CM/",
-      "tm:ref": "#/schemaDefinitions/SecurityKeyServerAddressType",
-      "readOnly": false,
-      "dov:contains": [
-        "SecurityKeyServer_Address",
-        "SecurityKeyServer_SecurityPolicyUri",
-        "SecurityKeyServer_ServerUri",
-        "SecurityKeyServer_UsePushModel"
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "SecurityKeyServer",
+      "uav:browseName": "ns1:SecurityKeyServer",
+      "uav:id": "nsu=http://opcfoundation.org/UA/FX/CM/;i=6102",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/f9ec4483be32828fec87819a6e4c312e5d2190cfb72a9ef388854fe402d8e42b/versions/1.00.04",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "object",
+      "properties": {
+        "Address": {
+          "type": "string",
+          "format": "uri",
+          "uav:mapToType": "i=23751",
+          "uav:valueRank": -1,
+          "uav:typeName": "org.opcfoundation.UA.UriString"
+        },
+        "SecurityPolicyUri": {
+          "type": "string",
+          "uav:mapToType": "i=12",
+          "uav:valueRank": -1,
+          "uav:typeName": "org.opcfoundation.UA.String"
+        },
+        "ServerUri": {
+          "type": "string",
+          "format": "uri",
+          "uav:mapToType": "i=23751",
+          "uav:valueRank": -1,
+          "uav:typeName": "org.opcfoundation.UA.UriString"
+        },
+        "UsePushModel": {
+          "type": "boolean",
+          "uav:mapToType": "i=1",
+          "uav:valueRank": -1,
+          "uav:typeName": "org.opcfoundation.UA.Boolean"
+        }
+      },
+      "required": [
+        "Address",
+        "SecurityPolicyUri",
+        "ServerUri",
+        "UsePushModel"
+      ],
+      "uav:mapToType": "nsu=http://opcfoundation.org/UA/FX/CM/;i=3021",
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.FX.CM.SecurityKeyServer",
+      "uav:typeName": "org.opcfoundation.UA.FX.CM.SecurityKeyServerAddressDataType",
+      "additionalProperties": false,
+      "uav:fieldOrder": [
+        "Address",
+        "SecurityPolicyUri",
+        "ServerUri",
+        "UsePushModel"
       ]
     },
-    "SecurityKeyServer_Address": {
-      "dov:namespace": "http://opcfoundation.org/UA/FX/CM/",
-      "type": "string",
-      "readOnly": false,
-      "dov:containedIn": "SecurityKeyServer"
-    },
-    "SecurityKeyServer_SecurityPolicyUri": {
-      "dov:namespace": "http://opcfoundation.org/UA/FX/CM/",
-      "type": "string",
-      "readOnly": false,
-      "dov:containedIn": "SecurityKeyServer"
-    },
-    "SecurityKeyServer_ServerUri": {
-      "dov:namespace": "http://opcfoundation.org/UA/FX/CM/",
-      "type": "string",
-      "readOnly": false,
-      "dov:containedIn": "SecurityKeyServer"
-    },
-    "SecurityKeyServer_UsePushModel": {
-      "dov:namespace": "http://opcfoundation.org/UA/FX/CM/",
-      "type": "boolean",
-      "readOnly": false,
-      "dov:containedIn": "SecurityKeyServer"
-    },
     "Version": {
-      "dov:namespace": "http://opcfoundation.org/UA/FX/CM/",
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "Version",
+      "uav:browseName": "ns1:Version",
+      "uav:id": "nsu=http://opcfoundation.org/UA/FX/CM/;i=6219",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/a03c9b153d966a3a1a426f92f74baaac3f42c7950bcba9a61743ae0952fdda73/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
       "type": "integer",
+      "uav:mapToType": "i=7",
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.FX.CM.Version",
+      "uav:typeName": "org.opcfoundation.UA.UInt32",
       "minimum": 0,
-      "maximum": 4294967295,
-      "readOnly": true
+      "maximum": 4294967295
+    },
+    "Address": {
+      "@type": "uav:variable",
+      "uav:componentOf": [
+        "nsu=http://opcfoundation.org/UA/FX/CM/;i=6038"
+      ],
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "Address",
+      "uav:browseName": "ns1:Address",
+      "uav:id": "nsu=http://opcfoundation.org/UA/FX/CM/;i=6085",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/dee5b64867ed037c8f798e61533fa14856fb6ecf370e26cb697912acd40e393b/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "string",
+      "format": "uri",
+      "uav:mapToType": "i=23751",
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.FX.CM.Address.N_a39613871fd1",
+      "uav:typeName": "org.opcfoundation.UA.UriString"
+    },
+    "SecurityMode": {
+      "@type": "uav:variable",
+      "uav:componentOf": [
+        "nsu=http://opcfoundation.org/UA/FX/CM/;i=6038"
+      ],
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "SecurityMode",
+      "uav:browseName": "ns1:SecurityMode",
+      "uav:id": "nsu=http://opcfoundation.org/UA/FX/CM/;i=6087",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/dee5b64867ed037c8f798e61533fa14856fb6ecf370e26cb697912acd40e393b/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "uav:mapToType": "i=302",
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.FX.CM.SecurityMode.N_66ded594eb2c",
+      "uav:typeName": "org.opcfoundation.UA.MessageSecurityMode",
+      "type": "integer",
+      "oneOf": [
+        {
+          "const": 0,
+          "uav:enumName": "Invalid"
+        },
+        {
+          "const": 1,
+          "uav:enumName": "None"
+        },
+        {
+          "const": 2,
+          "uav:enumName": "Sign"
+        },
+        {
+          "const": 3,
+          "uav:enumName": "SignAndEncrypt"
+        }
+      ],
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "SecurityPolicyUri": {
+      "@type": "uav:variable",
+      "uav:componentOf": [
+        "nsu=http://opcfoundation.org/UA/FX/CM/;i=6038"
+      ],
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "SecurityPolicyUri",
+      "uav:browseName": "ns1:SecurityPolicyUri",
+      "uav:id": "nsu=http://opcfoundation.org/UA/FX/CM/;i=6089",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/dee5b64867ed037c8f798e61533fa14856fb6ecf370e26cb697912acd40e393b/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "string",
+      "uav:mapToType": "i=12",
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.FX.CM.SecurityPolicyUri.N_32222b8eddb8",
+      "uav:typeName": "org.opcfoundation.UA.String"
+    },
+    "ServerUri": {
+      "@type": "uav:variable",
+      "uav:componentOf": [
+        "nsu=http://opcfoundation.org/UA/FX/CM/;i=6038"
+      ],
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "ServerUri",
+      "uav:browseName": "ns1:ServerUri",
+      "uav:id": "nsu=http://opcfoundation.org/UA/FX/CM/;i=6100",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/dee5b64867ed037c8f798e61533fa14856fb6ecf370e26cb697912acd40e393b/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "string",
+      "format": "uri",
+      "uav:mapToType": "i=23751",
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.FX.CM.ServerUri.N_f6444576e2ef",
+      "uav:typeName": "org.opcfoundation.UA.UriString"
+    },
+    "Address_2": {
+      "@type": "uav:variable",
+      "uav:componentOf": [
+        "nsu=http://opcfoundation.org/UA/FX/CM/;i=6102"
+      ],
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "Address",
+      "uav:browseName": "ns1:Address",
+      "uav:id": "nsu=http://opcfoundation.org/UA/FX/CM/;i=6103",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/dee5b64867ed037c8f798e61533fa14856fb6ecf370e26cb697912acd40e393b/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "string",
+      "format": "uri",
+      "uav:mapToType": "i=23751",
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.FX.CM.Address.N_724df4974b94",
+      "uav:typeName": "org.opcfoundation.UA.UriString"
+    },
+    "SecurityPolicyUri_2": {
+      "@type": "uav:variable",
+      "uav:componentOf": [
+        "nsu=http://opcfoundation.org/UA/FX/CM/;i=6102"
+      ],
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "SecurityPolicyUri",
+      "uav:browseName": "ns1:SecurityPolicyUri",
+      "uav:id": "nsu=http://opcfoundation.org/UA/FX/CM/;i=6105",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/dee5b64867ed037c8f798e61533fa14856fb6ecf370e26cb697912acd40e393b/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "string",
+      "uav:mapToType": "i=12",
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.FX.CM.SecurityPolicyUri.N_d1537914aece",
+      "uav:typeName": "org.opcfoundation.UA.String"
+    },
+    "ServerUri_2": {
+      "@type": "uav:variable",
+      "uav:componentOf": [
+        "nsu=http://opcfoundation.org/UA/FX/CM/;i=6102"
+      ],
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "ServerUri",
+      "uav:browseName": "ns1:ServerUri",
+      "uav:id": "nsu=http://opcfoundation.org/UA/FX/CM/;i=6112",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/dee5b64867ed037c8f798e61533fa14856fb6ecf370e26cb697912acd40e393b/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "string",
+      "format": "uri",
+      "uav:mapToType": "i=23751",
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.FX.CM.ServerUri.N_c764fcb57ab7",
+      "uav:typeName": "org.opcfoundation.UA.UriString"
+    },
+    "UsePushModel": {
+      "@type": "uav:variable",
+      "uav:componentOf": [
+        "nsu=http://opcfoundation.org/UA/FX/CM/;i=6102"
+      ],
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "UsePushModel",
+      "uav:browseName": "ns1:UsePushModel",
+      "uav:id": "nsu=http://opcfoundation.org/UA/FX/CM/;i=6116",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/a03c9b153d966a3a1a426f92f74baaac3f42c7950bcba9a61743ae0952fdda73/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "boolean",
+      "uav:mapToType": "i=1",
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.FX.CM.UsePushModel.N_867e3240af44",
+      "uav:typeName": "org.opcfoundation.UA.Boolean"
+    },
+    "Selections": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "Selections",
+      "uav:browseName": "Selections",
+      "uav:id": "nsu=http://opcfoundation.org/UA/FX/CM/;i=6086",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "nsu=http://opcfoundation.org/UA/FX/CM/;i=6085",
+          "uav:refId": "i=46"
+        }
+      ],
+      "type": "array",
+      "uav:mapToType": "i=24",
+      "uav:valueRank": 1,
+      "uav:arrayDimensions": [
+        0
+      ],
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.FX.CM.Selections.N_d6495ba2a5ed",
+      "uav:typeName": "org.opcfoundation.UA.BaseDataType",
+      "items": {
+        "uav:typeName": "org.opcfoundation.UA.BaseDataType"
+      }
+    },
+    "Selections_2": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "Selections",
+      "uav:browseName": "Selections",
+      "uav:id": "nsu=http://opcfoundation.org/UA/FX/CM/;i=6088",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "nsu=http://opcfoundation.org/UA/FX/CM/;i=6087",
+          "uav:refId": "i=46"
+        }
+      ],
+      "type": "array",
+      "uav:mapToType": "i=24",
+      "uav:valueRank": 1,
+      "uav:arrayDimensions": [
+        0
+      ],
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.FX.CM.Selections.N_5363b420e54d",
+      "uav:typeName": "org.opcfoundation.UA.BaseDataType",
+      "items": {
+        "uav:typeName": "org.opcfoundation.UA.BaseDataType"
+      }
+    },
+    "Selections_3": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "Selections",
+      "uav:browseName": "Selections",
+      "uav:id": "nsu=http://opcfoundation.org/UA/FX/CM/;i=6099",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "nsu=http://opcfoundation.org/UA/FX/CM/;i=6089",
+          "uav:refId": "i=46"
+        }
+      ],
+      "type": "array",
+      "uav:mapToType": "i=24",
+      "uav:valueRank": 1,
+      "uav:arrayDimensions": [
+        0
+      ],
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.FX.CM.Selections.N_d38b3ea87fcd",
+      "uav:typeName": "org.opcfoundation.UA.BaseDataType",
+      "items": {
+        "uav:typeName": "org.opcfoundation.UA.BaseDataType"
+      }
+    },
+    "Selections_4": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "Selections",
+      "uav:browseName": "Selections",
+      "uav:id": "nsu=http://opcfoundation.org/UA/FX/CM/;i=6101",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "nsu=http://opcfoundation.org/UA/FX/CM/;i=6100",
+          "uav:refId": "i=46"
+        }
+      ],
+      "type": "array",
+      "uav:mapToType": "i=24",
+      "uav:valueRank": 1,
+      "uav:arrayDimensions": [
+        0
+      ],
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.FX.CM.Selections.N_411dd274d256",
+      "uav:typeName": "org.opcfoundation.UA.BaseDataType",
+      "items": {
+        "uav:typeName": "org.opcfoundation.UA.BaseDataType"
+      }
+    },
+    "Selections_5": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "Selections",
+      "uav:browseName": "Selections",
+      "uav:id": "nsu=http://opcfoundation.org/UA/FX/CM/;i=6104",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "nsu=http://opcfoundation.org/UA/FX/CM/;i=6103",
+          "uav:refId": "i=46"
+        }
+      ],
+      "type": "array",
+      "uav:mapToType": "i=24",
+      "uav:valueRank": 1,
+      "uav:arrayDimensions": [
+        0
+      ],
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.FX.CM.Selections.N_1093a120606b",
+      "uav:typeName": "org.opcfoundation.UA.BaseDataType",
+      "items": {
+        "uav:typeName": "org.opcfoundation.UA.BaseDataType"
+      }
+    },
+    "Selections_6": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "Selections",
+      "uav:browseName": "Selections",
+      "uav:id": "nsu=http://opcfoundation.org/UA/FX/CM/;i=6106",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "nsu=http://opcfoundation.org/UA/FX/CM/;i=6105",
+          "uav:refId": "i=46"
+        }
+      ],
+      "type": "array",
+      "uav:mapToType": "i=24",
+      "uav:valueRank": 1,
+      "uav:arrayDimensions": [
+        0
+      ],
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.FX.CM.Selections.N_16195f24781b",
+      "uav:typeName": "org.opcfoundation.UA.BaseDataType",
+      "items": {
+        "uav:typeName": "org.opcfoundation.UA.BaseDataType"
+      }
+    },
+    "Selections_7": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "Selections",
+      "uav:browseName": "Selections",
+      "uav:id": "nsu=http://opcfoundation.org/UA/FX/CM/;i=6115",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "nsu=http://opcfoundation.org/UA/FX/CM/;i=6112",
+          "uav:refId": "i=46"
+        }
+      ],
+      "type": "array",
+      "uav:mapToType": "i=24",
+      "uav:valueRank": 1,
+      "uav:arrayDimensions": [
+        0
+      ],
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.FX.CM.Selections.N_9117ce400018",
+      "uav:typeName": "org.opcfoundation.UA.BaseDataType",
+      "items": {
+        "uav:typeName": "org.opcfoundation.UA.BaseDataType"
+      }
     }
   },
-  "events": {
-    "ConnectionsDiagnostics": {
-      "dov:namespace": "http://opcfoundation.org/UA/FX/CM/",
-      "data": {
-        "type": "array",
-        "items": {
-          "title": "ConnectionDiagnosticsDataType",
-          "type": "object",
-          "dov:typeRef": "org.opcfoundation.UA.FX.CM.ConnectionDiagnosticsDataType",
-          "required": [
-            "Name",
-            "LastActivity",
-            "ConnectionState",
-            "ErrorEndpoint1",
-            "Endpoint1Status",
-            "ErrorEndpoint2",
-            "Endpoint2Status"
-          ],
-          "properties": {
-            "Name": {
-              "description": "BrowseName of the related <Connection> Node in the ConnectionConfigurationSet",
-              "type": "string"
-            },
-            "LastActivity": {
-              "title": "LastActivityMask",
-              "dov:typeRef": "org.opcfoundation.UA.FX.CM.LastActivityMask",
-              "type": "integer",
-              "minimum": -2147483648,
-              "maximum": 2147483647
-            },
-            "ConnectionState": {
-              "title": "ConnectionStateEnum",
-              "dov:typeRef": "org.opcfoundation.UA.FX.CM.ConnectionStateEnum",
-              "type": "integer",
-              "minimum": -2147483648,
-              "maximum": 2147483647
-            },
-            "ErrorEndpoint1": {
-              "title": "FxErrorEnum",
-              "dov:typeRef": "org.opcfoundation.UA.FX.CM.FxErrorEnum",
-              "type": "integer",
-              "minimum": -2147483648,
-              "maximum": 2147483647
-            },
-            "Endpoint1Status": {
-              "type": "string"
-            },
-            "ErrorEndpoint2": {
-              "title": "FxErrorEnum",
-              "dov:typeRef": "org.opcfoundation.UA.FX.CM.FxErrorEnum",
-              "type": "integer",
-              "minimum": -2147483648,
-              "maximum": 2147483647
-            },
-            "Endpoint2Status": {
-              "type": "string"
-            }
-          }
-        }
-      }
+  "tm:optional": [
+    "/properties/ServerAddress",
+    "/properties/ConnectionsDiagnostics",
+    "/properties/Edit",
+    "/properties/PubSubKeyPushTargets",
+    "/properties/SecurityGroups",
+    "/properties/SecurityKeyServer",
+    "/properties/Version"
+  ],
+  "links": [
+    {
+      "rel": "ua:HasSupertype",
+      "href": "i=58",
+      "uav:refId": "i=45"
     },
-    "PubSubKeyPushTargets": {
-      "dov:namespace": "http://opcfoundation.org/UA/FX/CM/",
-      "data": {
-        "type": "array",
-        "items": {
-          "title": "PubSubKeyPushTargetDataType",
-          "type": "object",
-          "dov:typeRef": "org.opcfoundation.UA.PubSubKeyPushTargetDataType",
-          "required": [
-            "ApplicationUri",
-            "PushTargetFolder",
-            "EndpointUrl",
-            "SecurityPolicyUri",
-            "UserTokenType",
-            "RequestedKeyCount",
-            "RetryInterval",
-            "PushTargetProperties",
-            "SecurityGroups"
-          ],
-          "properties": {
-            "ApplicationUri": {
-              "type": "string"
-            },
-            "PushTargetFolder": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            },
-            "EndpointUrl": {
-              "type": "string"
-            },
-            "SecurityPolicyUri": {
-              "type": "string"
-            },
-            "UserTokenType": {
-              "title": "UserTokenPolicy",
-              "type": "object",
-              "dov:typeRef": "org.opcfoundation.UA.UserTokenPolicy",
-              "required": [
-                "PolicyId",
-                "TokenType",
-                "IssuedTokenType",
-                "IssuerEndpointUrl",
-                "SecurityPolicyUri"
-              ],
-              "properties": {
-                "PolicyId": {
-                  "type": "string"
-                },
-                "TokenType": {
-                  "title": "UserTokenType",
-                  "dov:typeRef": "org.opcfoundation.UA.UserTokenType",
-                  "type": "integer",
-                  "minimum": -2147483648,
-                  "maximum": 2147483647
-                },
-                "IssuedTokenType": {
-                  "type": "string"
-                },
-                "IssuerEndpointUrl": {
-                  "type": "string"
-                },
-                "SecurityPolicyUri": {
-                  "type": "string"
-                }
-              }
-            },
-            "RequestedKeyCount": {
-              "type": "integer",
-              "minimum": 0,
-              "maximum": 65535
-            },
-            "RetryInterval": {
-              "type": "string",
-              "pattern": "^P(?!$)(?:(?:(?:(?:\\d+Y)|(?:\\d+\\.\\d+Y$))?(?:(?:\\d+M)|(?:\\d+\\.\\d+M$))?)|(?:(?:(?:\\d+W)|(?:\\d+\\.\\d+W$))?))(?:(?:\\d+D)|(?:\\d+\\.\\d+D$))?(?:T(?!$)(?:(?:\\d+H)|(?:\\d+\\.\\d+H$))?(?:(?:\\d+M)|(?:\\d+\\.\\d+M$))?(?:\\d+(?:\\.\\d+)?S)?)?$"
-            },
-            "PushTargetProperties": {
-              "type": "array",
-              "items": {
-                "title": "KeyValuePair",
-                "type": "object",
-                "dov:typeRef": "org.opcfoundation.UA.KeyValuePair",
-                "required": [
-                  "Key",
-                  "Value"
-                ],
-                "properties": {
-                  "Key": {
-                    "type": "string"
-                  },
-                  "Value": {
-                    "description": "Stand-in for an unspecified data type.",
-                    "type": "string"
-                  }
-                }
-              }
-            },
-            "SecurityGroups": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          }
-        }
-      }
+    {
+      "rel": "tm:extends",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/2a48adb38f2881d840a076523f897adfa9c11c122fca25baaadd0bbdfe4e9dbc/versions/1.05.07",
+      "type": "application/tm\u002Bjson"
     },
-    "SecurityGroups": {
-      "dov:namespace": "http://opcfoundation.org/UA/FX/CM/",
-      "data": {
-        "type": "array",
-        "items": {
-          "title": "SecurityGroupDataType",
-          "type": "object",
-          "dov:typeRef": "org.opcfoundation.UA.SecurityGroupDataType",
-          "required": [
-            "Name",
-            "SecurityGroupFolder",
-            "KeyLifetime",
-            "SecurityPolicyUri",
-            "MaxFutureKeyCount",
-            "MaxPastKeyCount",
-            "SecurityGroupId",
-            "RolePermissions",
-            "GroupProperties"
-          ],
-          "properties": {
-            "Name": {
-              "type": "string"
-            },
-            "SecurityGroupFolder": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            },
-            "KeyLifetime": {
-              "type": "string",
-              "pattern": "^P(?!$)(?:(?:(?:(?:\\d+Y)|(?:\\d+\\.\\d+Y$))?(?:(?:\\d+M)|(?:\\d+\\.\\d+M$))?)|(?:(?:(?:\\d+W)|(?:\\d+\\.\\d+W$))?))(?:(?:\\d+D)|(?:\\d+\\.\\d+D$))?(?:T(?!$)(?:(?:\\d+H)|(?:\\d+\\.\\d+H$))?(?:(?:\\d+M)|(?:\\d+\\.\\d+M$))?(?:\\d+(?:\\.\\d+)?S)?)?$"
-            },
-            "SecurityPolicyUri": {
-              "type": "string"
-            },
-            "MaxFutureKeyCount": {
-              "type": "integer",
-              "minimum": 0,
-              "maximum": 4294967295
-            },
-            "MaxPastKeyCount": {
-              "type": "integer",
-              "minimum": 0,
-              "maximum": 4294967295
-            },
-            "SecurityGroupId": {
-              "type": "string"
-            },
-            "RolePermissions": {
-              "type": "array",
-              "items": {
-                "title": "RolePermissionType",
-                "type": "object",
-                "dov:typeRef": "org.opcfoundation.UA.RolePermissionType",
-                "required": [
-                  "RoleId",
-                  "Permissions"
-                ],
-                "properties": {
-                  "RoleId": {
-                    "type": "string"
-                  },
-                  "Permissions": {
-                    "title": "PermissionType",
-                    "dov:typeRef": "org.opcfoundation.UA.PermissionType",
-                    "type": "integer",
-                    "minimum": -2147483648,
-                    "maximum": 2147483647
-                  }
-                }
-              }
-            },
-            "GroupProperties": {
-              "type": "array",
-              "items": {
-                "title": "KeyValuePair",
-                "type": "object",
-                "dov:typeRef": "org.opcfoundation.UA.KeyValuePair",
-                "required": [
-                  "Key",
-                  "Value"
-                ],
-                "properties": {
-                  "Key": {
-                    "type": "string"
-                  },
-                  "Value": {
-                    "description": "Stand-in for an unspecified data type.",
-                    "type": "string"
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "SecurityKeyServer": {
-      "dov:namespace": "http://opcfoundation.org/UA/FX/CM/",
-      "data": {
-        "tm:ref": "#/schemaDefinitions/SecurityKeyServerAddressType"
+    {
+      "rel": "ns1:HasAutomationComponentConfiguration",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0fa64ea5624d4b9ca07dd274040033dd002b4b32a126e88cfcae829d4db9f2dd/versions/1.00.04",
+      "uav:refId": "nsu=http://opcfoundation.org/UA/FX/CM/;i=1062",
+      "uav:declaration": {
+        "uav:id": "nsu=http://opcfoundation.org/UA/FX/CM/;i=5004",
+        "uav:browseName": "ns1:\u003CAutomationComponentConfiguration\u003E",
+        "uav:modellingRule": "MandatoryPlaceholder"
       },
-      "dov:contains": [
-        "SecurityKeyServer_Address",
-        "SecurityKeyServer_SecurityPolicyUri",
-        "SecurityKeyServer_ServerUri",
-        "SecurityKeyServer_UsePushModel"
-      ]
+      "type": "application/tm\u002Bjson"
     },
-    "SecurityKeyServer_Address": {
-      "dov:namespace": "http://opcfoundation.org/UA/FX/CM/",
-      "data": {
-        "type": "string"
+    {
+      "rel": "ns1:HasCommunicationFlowConfiguration",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/4e93bfa63a7fd4ed0e9e65e6abd3b16646726c3778e8338763f84b0e81e63c99/versions/1.00.04",
+      "uav:refId": "nsu=http://opcfoundation.org/UA/FX/CM/;i=1060",
+      "uav:declaration": {
+        "uav:id": "nsu=http://opcfoundation.org/UA/FX/CM/;i=1202",
+        "uav:browseName": "ns1:\u003CCommunicationFlow\u003E",
+        "uav:modellingRule": "MandatoryPlaceholder"
       },
-      "dov:containedIn": "SecurityKeyServer"
+      "type": "application/tm\u002Bjson"
     },
-    "SecurityKeyServer_SecurityPolicyUri": {
-      "dov:namespace": "http://opcfoundation.org/UA/FX/CM/",
-      "data": {
-        "type": "string"
+    {
+      "rel": "ns1:HasConnectionConfiguration",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/a6a95a8315ede9c6669f874a018bdf21478fee9769dce94e7d3ab0fa20887d4a/versions/1.00.04",
+      "uav:refId": "nsu=http://opcfoundation.org/UA/FX/CM/;i=1057",
+      "uav:declaration": {
+        "uav:id": "nsu=http://opcfoundation.org/UA/FX/CM/;i=5022",
+        "uav:browseName": "ns1:\u003CConnection\u003E",
+        "uav:modellingRule": "MandatoryPlaceholder"
       },
-      "dov:containedIn": "SecurityKeyServer"
+      "type": "application/tm\u002Bjson"
     },
-    "SecurityKeyServer_ServerUri": {
-      "dov:namespace": "http://opcfoundation.org/UA/FX/CM/",
-      "data": {
-        "type": "string"
+    {
+      "rel": "ns1:HasServerAddress",
+      "href": "nsu=http://opcfoundation.org/UA/FX/CM/;i=6038",
+      "uav:refId": "nsu=http://opcfoundation.org/UA/FX/CM/;i=1053",
+      "uav:refName": "\u003CServerAddress\u003E"
+    },
+    {
+      "rel": "ua:HasComponent",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0e2fc3c829cbf875e0cbe2e379c0e9401d59727f7aba05d6a13ad8b6b5b92c68/versions/1.00.04",
+      "uav:refId": "i=47",
+      "uav:declaration": {
+        "uav:id": "nsu=http://opcfoundation.org/UA/FX/CM/;i=5045",
+        "uav:browseName": "ns1:ConnectionConfigurationSetStateMachine",
+        "uav:modellingRule": "Mandatory"
       },
-      "dov:containedIn": "SecurityKeyServer"
+      "type": "application/tm\u002Bjson"
     },
-    "SecurityKeyServer_UsePushModel": {
-      "dov:namespace": "http://opcfoundation.org/UA/FX/CM/",
-      "data": {
-        "type": "boolean"
+    {
+      "rel": "ua:HasComponent",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/ddd73c0beeef328fe23fbc0474b47f67c48a9a36594bc2347d8ee21f55d68bed/versions/1.05.0",
+      "uav:refId": "i=47",
+      "uav:declaration": {
+        "uav:id": "nsu=http://opcfoundation.org/UA/FX/CM/;i=5095",
+        "uav:browseName": "ns2:Lock",
+        "uav:modellingRule": "Mandatory"
       },
-      "dov:containedIn": "SecurityKeyServer"
-    },
-    "Version": {
-      "dov:namespace": "http://opcfoundation.org/UA/FX/CM/",
-      "data": {
-        "type": "integer",
-        "minimum": 0,
-        "maximum": 4294967295
-      }
+      "type": "application/tm\u002Bjson"
     }
-  }
+  ],
+  "uav:nodes": {
+    "@type": "uav:NodeModel",
+    "profileVersion": "1.0",
+    "namespaceUris": [
+      "http://opcfoundation.org/UA/FX/CM/",
+      "http://opcfoundation.org/UA/DI/",
+      "http://opcfoundation.org/UA/FX/Data/"
+    ],
+    "models": [
+      {
+        "modelUri": "http://opcfoundation.org/UA/FX/CM/",
+        "version": "1.00.04",
+        "publicationDate": "2026-07-22T18:52:36Z",
+        "requiredModels": [
+          {
+            "modelUri": "http://opcfoundation.org/UA/",
+            "version": "1.05.06",
+            "publicationDate": "2025-11-08T00:00:00Z",
+            "modelVersion": "1.5.6"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/DI/",
+            "version": "1.05.0",
+            "publicationDate": "2025-11-15T00:00:00Z",
+            "modelVersion": "1.5.0"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/FX/Data/",
+            "version": "1.00.04",
+            "publicationDate": "2026-07-22T18:52:04Z"
+          }
+        ]
+      }
+    ],
+    "aliases": [
+      {
+        "alias": "Boolean",
+        "value": "i=1"
+      },
+      {
+        "alias": "UInt16",
+        "value": "i=5"
+      },
+      {
+        "alias": "Int32",
+        "value": "i=6"
+      },
+      {
+        "alias": "UInt32",
+        "value": "i=7"
+      },
+      {
+        "alias": "UInt64",
+        "value": "i=9"
+      },
+      {
+        "alias": "String",
+        "value": "i=12"
+      },
+      {
+        "alias": "DateTime",
+        "value": "i=13"
+      },
+      {
+        "alias": "ByteString",
+        "value": "i=15"
+      },
+      {
+        "alias": "NodeId",
+        "value": "i=17"
+      },
+      {
+        "alias": "StatusCode",
+        "value": "i=19"
+      },
+      {
+        "alias": "QualifiedName",
+        "value": "i=20"
+      },
+      {
+        "alias": "LocalizedText",
+        "value": "i=21"
+      },
+      {
+        "alias": "Structure",
+        "value": "i=22"
+      },
+      {
+        "alias": "Organizes",
+        "value": "i=35"
+      },
+      {
+        "alias": "HasModellingRule",
+        "value": "i=37"
+      },
+      {
+        "alias": "HasEncoding",
+        "value": "i=38"
+      },
+      {
+        "alias": "HasDescription",
+        "value": "i=39"
+      },
+      {
+        "alias": "HasTypeDefinition",
+        "value": "i=40"
+      },
+      {
+        "alias": "GeneratesEvent",
+        "value": "i=41"
+      },
+      {
+        "alias": "HasSubtype",
+        "value": "i=45"
+      },
+      {
+        "alias": "HasProperty",
+        "value": "i=46"
+      },
+      {
+        "alias": "HasComponent",
+        "value": "i=47"
+      },
+      {
+        "alias": "FromState",
+        "value": "i=51"
+      },
+      {
+        "alias": "ToState",
+        "value": "i=52"
+      },
+      {
+        "alias": "HasCause",
+        "value": "i=53"
+      },
+      {
+        "alias": "HasEffect",
+        "value": "i=54"
+      },
+      {
+        "alias": "IdType",
+        "value": "i=256"
+      },
+      {
+        "alias": "Duration",
+        "value": "i=290"
+      },
+      {
+        "alias": "NumericRange",
+        "value": "i=291"
+      },
+      {
+        "alias": "Argument",
+        "value": "i=296"
+      },
+      {
+        "alias": "MessageSecurityMode",
+        "value": "i=302"
+      },
+      {
+        "alias": "RelativePath",
+        "value": "i=540"
+      },
+      {
+        "alias": "EnumValueType",
+        "value": "i=7594"
+      },
+      {
+        "alias": "KeyValuePair",
+        "value": "i=14533"
+      },
+      {
+        "alias": "NetworkAddressDataType",
+        "value": "i=15502"
+      },
+      {
+        "alias": "PublishedDataSetDataType",
+        "value": "i=15578"
+      },
+      {
+        "alias": "StandaloneSubscribedDataSetDataType",
+        "value": "i=23600"
+      },
+      {
+        "alias": "SecurityGroupDataType",
+        "value": "i=23601"
+      },
+      {
+        "alias": "PubSubConfiguration2DataType",
+        "value": "i=23602"
+      },
+      {
+        "alias": "TransmitQosDataType",
+        "value": "i=23604"
+      },
+      {
+        "alias": "ReceiveQosDataType",
+        "value": "i=23608"
+      },
+      {
+        "alias": "UriString",
+        "value": "i=23751"
+      },
+      {
+        "alias": "PortableQualifiedName",
+        "value": "i=24105"
+      },
+      {
+        "alias": "PortableNodeId",
+        "value": "i=24106"
+      },
+      {
+        "alias": "PubSubKeyPushTargetDataType",
+        "value": "i=25270"
+      },
+      {
+        "alias": "PubSubConfigurationRefDataType",
+        "value": "i=25519"
+      },
+      {
+        "alias": "PubSubConfigurationValueDataType",
+        "value": "i=25520"
+      },
+      {
+        "alias": "AssetVerificationModeEnum",
+        "value": "ns=3;i=1029"
+      },
+      {
+        "alias": "AssetVerificationResultEnum",
+        "value": "ns=3;i=1037"
+      },
+      {
+        "alias": "CommunicationLinkConfigurationDataType",
+        "value": "ns=3;i=3007"
+      },
+      {
+        "alias": "IntervalRange",
+        "value": "ns=3;i=3021"
+      },
+      {
+        "alias": "ServerAddressDataType",
+        "value": "ns=1;i=1036"
+      },
+      {
+        "alias": "PortableRelativePath",
+        "value": "ns=1;i=1047"
+      },
+      {
+        "alias": "PortableRelativePathElement",
+        "value": "ns=1;i=1051"
+      },
+      {
+        "alias": "HasServerAddress",
+        "value": "ns=1;i=1053"
+      },
+      {
+        "alias": "HasConnectionConfiguration",
+        "value": "ns=1;i=1057"
+      },
+      {
+        "alias": "HasCommunicationFlowConfiguration",
+        "value": "ns=1;i=1060"
+      },
+      {
+        "alias": "HasAutomationComponentConfiguration",
+        "value": "ns=1;i=1062"
+      },
+      {
+        "alias": "ToAutomationComponentConfiguration",
+        "value": "ns=1;i=1063"
+      },
+      {
+        "alias": "FxProcessEnum",
+        "value": "ns=1;i=3002"
+      },
+      {
+        "alias": "CommunicationFlowQosDataType",
+        "value": "ns=1;i=3004"
+      },
+      {
+        "alias": "PortableNodeIdentifierValuePair",
+        "value": "ns=1;i=3005"
+      },
+      {
+        "alias": "NodeIdTranslationDataType",
+        "value": "ns=1;i=3006"
+      },
+      {
+        "alias": "ConnectionDiagnosticsDataType",
+        "value": "ns=1;i=3008"
+      },
+      {
+        "alias": "LastActivityMask",
+        "value": "ns=1;i=3009"
+      },
+      {
+        "alias": "ConnectionStateEnum",
+        "value": "ns=1;i=3011"
+      },
+      {
+        "alias": "PortableNodeIdentifier",
+        "value": "ns=1;i=3012"
+      },
+      {
+        "alias": "FxErrorEnum",
+        "value": "ns=1;i=3015"
+      },
+      {
+        "alias": "SecurityKeyServerAddressDataType",
+        "value": "ns=1;i=3021"
+      },
+      {
+        "alias": "ToConnectionEndpointConfiguration",
+        "value": "ns=1;i=4001"
+      },
+      {
+        "alias": "HasCharacteristic",
+        "value": "ns=1;i=4003"
+      },
+      {
+        "alias": "HasAssetToVerify",
+        "value": "ns=1;i=4005"
+      },
+      {
+        "alias": "ToInboundFlow",
+        "value": "ns=1;i=4006"
+      },
+      {
+        "alias": "ToOutboundFlow",
+        "value": "ns=1;i=4007"
+      },
+      {
+        "alias": "HasCMCapability",
+        "value": "ns=1;i=4008"
+      },
+      {
+        "alias": "ConnectionConfigurationConfDataType",
+        "value": "ns=1;i=13006"
+      },
+      {
+        "alias": "ConnectionEndpointConfigurationConfDataType",
+        "value": "ns=1;i=13009"
+      },
+      {
+        "alias": "CommunicationFlowConfigurationConfDataType",
+        "value": "ns=1;i=13012"
+      },
+      {
+        "alias": "SubscriberConfigurationConfDataType",
+        "value": "ns=1;i=13018"
+      },
+      {
+        "alias": "AutomationComponentConfigurationConfDataType",
+        "value": "ns=1;i=13021"
+      },
+      {
+        "alias": "SecurityKeyServerAddressConfDataType",
+        "value": "ns=1;i=13024"
+      },
+      {
+        "alias": "ServerAddressConfDataType",
+        "value": "ns=1;i=13027"
+      },
+      {
+        "alias": "AssetVerificationConfDataType",
+        "value": "ns=1;i=13030"
+      },
+      {
+        "alias": "CommunicationModelConfigurationDataType",
+        "value": "ns=1;i=13033"
+      },
+      {
+        "alias": "NodeIdentifier",
+        "value": "ns=1;i=13039"
+      },
+      {
+        "alias": "NodeIdentifierValuePair",
+        "value": "ns=1;i=13042"
+      },
+      {
+        "alias": "AddressSelectionDataType",
+        "value": "ns=1;i=13048"
+      },
+      {
+        "alias": "ReceiveQosSelectionDataType",
+        "value": "ns=1;i=13051"
+      }
+    ],
+    "nodes": [
+      {
+        "nodeClass": "ObjectType",
+        "nodeId": "ns=1;i=1012",
+        "browseName": "1:ConnectionConfigurationSetType",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ConnectionConfigurationSetType"
+          }
+        ],
+        "category": [
+          "UAFX ConnectionManager Base"
+        ],
+        "documentation": "https://reference.opcfoundation.org/UAFX/Part81/v100/docs/6.8.2",
+        "references": [
+          {
+            "referenceType": "HasSubtype",
+            "isForward": false,
+            "target": "i=58"
+          },
+          {
+            "referenceType": "HasAutomationComponentConfiguration",
+            "target": "ns=1;i=5004"
+          },
+          {
+            "referenceType": "HasCommunicationFlowConfiguration",
+            "target": "ns=1;i=1202"
+          },
+          {
+            "referenceType": "HasConnectionConfiguration",
+            "target": "ns=1;i=5022"
+          },
+          {
+            "referenceType": "HasServerAddress",
+            "target": "ns=1;i=6038"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=5045"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6239"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6487"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=5095"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6209"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=1272"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6208"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6102"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6219"
+          }
+        ],
+        "superType": "i=58"
+      },
+      {
+        "nodeClass": "Object",
+        "nodeId": "ns=1;i=5004",
+        "browseName": "1:\u003CAutomationComponentConfiguration\u003E",
+        "symbolicName": "AutomationComponentConfiguration",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "\u003CAutomationComponentConfiguration\u003E"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=11510"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "ns=1;i=1246"
+          },
+          {
+            "referenceType": "HasAutomationComponentConfiguration",
+            "isForward": false,
+            "target": "ns=1;i=1012"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6057"
+          },
+          {
+            "referenceType": "HasCharacteristic",
+            "target": "ns=1;i=6010"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=5101"
+          },
+          {
+            "referenceType": "ToConnectionEndpointConfiguration",
+            "target": "ns=1;i=5023"
+          },
+          {
+            "referenceType": "ToConnectionEndpointConfiguration",
+            "target": "ns=1;i=5028"
+          },
+          {
+            "referenceType": "ToAutomationComponentConfiguration",
+            "isForward": false,
+            "target": "ns=1;i=6038"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1012",
+        "modellingRule": "MandatoryPlaceholder",
+        "typeDefinition": "ns=1;i=1246"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6057",
+        "browseName": "1:AutomationComponentNode",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "AutomationComponentNode"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=16309"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5004"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6058"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5004",
+        "dataType": "PortableNodeIdentifier",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "typeDefinition": "i=16309",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6058",
+        "browseName": "Selections",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Selections"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=6057"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6057",
+        "dataType": "i=24",
+        "valueRank": 1,
+        "arrayDimensions": "0",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6010",
+        "browseName": "1:CommandBundleRequired",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "CommandBundleRequired"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasCharacteristic",
+            "isForward": false,
+            "target": "ns=1;i=5004"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5004",
+        "dataType": "Boolean",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=63"
+      },
+      {
+        "nodeClass": "Object",
+        "nodeId": "ns=1;i=5101",
+        "browseName": "1:CommunicationModelConfig",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "CommunicationModelConfig"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "ns=1;i=1016"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5004"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5004",
+        "modellingRule": "Optional",
+        "typeDefinition": "ns=1;i=1016"
+      },
+      {
+        "nodeClass": "Object",
+        "nodeId": "ns=1;i=1202",
+        "browseName": "1:\u003CCommunicationFlow\u003E",
+        "symbolicName": "CommunicationFlow",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "\u003CCommunicationFlow\u003E"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=11510"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "ns=1;i=1003"
+          },
+          {
+            "referenceType": "HasCommunicationFlowConfiguration",
+            "isForward": false,
+            "target": "ns=1;i=1012"
+          },
+          {
+            "referenceType": "ToInboundFlow",
+            "isForward": false,
+            "target": "ns=1;i=5028"
+          },
+          {
+            "referenceType": "ToOutboundFlow",
+            "isForward": false,
+            "target": "ns=1;i=5028"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1012",
+        "modellingRule": "MandatoryPlaceholder",
+        "typeDefinition": "ns=1;i=1003"
+      },
+      {
+        "nodeClass": "Object",
+        "nodeId": "ns=1;i=5022",
+        "browseName": "1:\u003CConnection\u003E",
+        "symbolicName": "Connection",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "\u003CConnection\u003E"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=11510"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "ns=1;i=1013"
+          },
+          {
+            "referenceType": "HasConnectionConfiguration",
+            "isForward": false,
+            "target": "ns=1;i=1012"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=5023"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=5028"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1012",
+        "modellingRule": "MandatoryPlaceholder",
+        "typeDefinition": "ns=1;i=1013"
+      },
+      {
+        "nodeClass": "Object",
+        "nodeId": "ns=1;i=5023",
+        "browseName": "1:Endpoint1",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Endpoint1"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "ns=1;i=1129"
+          },
+          {
+            "referenceType": "ToConnectionEndpointConfiguration",
+            "isForward": false,
+            "target": "ns=1;i=5004"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5022"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6283"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=5020"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6284"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6285"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6135"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5022",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "ns=1;i=1129"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6283",
+        "browseName": "1:ConfigurationData",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ConfigurationData"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5023"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5023",
+        "dataType": "PortableNodeIdentifierValuePair",
+        "valueRank": 1,
+        "arrayDimensions": "0",
+        "accessLevel": 3,
+        "modellingRule": "Optional",
+        "typeDefinition": "i=63"
+      },
+      {
+        "nodeClass": "Object",
+        "nodeId": "ns=1;i=5020",
+        "browseName": "1:ConnectionEndpoint",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ConnectionEndpoint"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "ns=1;i=1261"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6145"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6177"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6147"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6149"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6150"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5023"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5023",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "ns=1;i=1261"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6145",
+        "browseName": "1:CleanupTimeout",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "CleanupTimeout"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=16309"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5020"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6146"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5020",
+        "dataType": "Duration",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "typeDefinition": "i=16309",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6146",
+        "browseName": "Selections",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Selections"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=6145"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6145",
+        "dataType": "i=24",
+        "valueRank": 1,
+        "arrayDimensions": "0",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6177",
+        "browseName": "1:ConnectionEndpointTypeId",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ConnectionEndpointTypeId"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5020"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5020",
+        "dataType": "PortableNodeId",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=63"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6147",
+        "browseName": "1:IsPersistent",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "IsPersistent"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=16309"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5020"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6148"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5020",
+        "dataType": "Boolean",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "typeDefinition": "i=16309",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6148",
+        "browseName": "Selections",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Selections"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=6147"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6147",
+        "dataType": "i=24",
+        "valueRank": 1,
+        "arrayDimensions": "0",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6149",
+        "browseName": "1:IsPreconfigured",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "IsPreconfigured"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5020"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5020",
+        "dataType": "Boolean",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=63"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6150",
+        "browseName": "1:Name",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Name"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=16309"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5020"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6151"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5020",
+        "dataType": "String",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "typeDefinition": "i=16309",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6151",
+        "browseName": "Selections",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Selections"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=6150"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6150",
+        "dataType": "i=24",
+        "valueRank": 1,
+        "arrayDimensions": "0",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6284",
+        "browseName": "1:ControlGroups",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ControlGroups"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5023"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5023",
+        "dataType": "PortableNodeIdentifier",
+        "valueRank": 1,
+        "arrayDimensions": "0",
+        "accessLevel": 3,
+        "modellingRule": "Optional",
+        "typeDefinition": "i=63"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6285",
+        "browseName": "1:ExpectedVerificationVariables",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ExpectedVerificationVariables"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5023"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5023",
+        "dataType": "PortableNodeIdentifierValuePair",
+        "valueRank": 1,
+        "arrayDimensions": "0",
+        "accessLevel": 3,
+        "modellingRule": "Optional",
+        "typeDefinition": "i=63"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6135",
+        "browseName": "1:FunctionalEntityNode",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "FunctionalEntityNode"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=16309"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5023"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6136"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5023",
+        "dataType": "PortableNodeIdentifier",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "typeDefinition": "i=16309",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6136",
+        "browseName": "Selections",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Selections"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=6135"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6135",
+        "dataType": "i=24",
+        "valueRank": 1,
+        "arrayDimensions": "0",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Object",
+        "nodeId": "ns=1;i=5028",
+        "browseName": "1:Endpoint2",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Endpoint2"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "ns=1;i=1129"
+          },
+          {
+            "referenceType": "ToConnectionEndpointConfiguration",
+            "isForward": false,
+            "target": "ns=1;i=5004"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5022"
+          },
+          {
+            "referenceType": "ToInboundFlow",
+            "target": "ns=1;i=1202"
+          },
+          {
+            "referenceType": "ToOutboundFlow",
+            "target": "ns=1;i=1202"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6299"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=5021"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6300"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6301"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6176"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5022",
+        "modellingRule": "Optional",
+        "typeDefinition": "ns=1;i=1129"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6299",
+        "browseName": "1:ConfigurationData",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ConfigurationData"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5028"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5028",
+        "dataType": "PortableNodeIdentifierValuePair",
+        "valueRank": 1,
+        "arrayDimensions": "0",
+        "accessLevel": 3,
+        "modellingRule": "Optional",
+        "typeDefinition": "i=63"
+      },
+      {
+        "nodeClass": "Object",
+        "nodeId": "ns=1;i=5021",
+        "browseName": "1:ConnectionEndpoint",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ConnectionEndpoint"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "ns=1;i=1261"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6152"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6178"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6154"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6162"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6163"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5028"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5028",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "ns=1;i=1261"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6152",
+        "browseName": "1:CleanupTimeout",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "CleanupTimeout"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=16309"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5021"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6153"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5021",
+        "dataType": "Duration",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "typeDefinition": "i=16309",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6153",
+        "browseName": "Selections",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Selections"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=6152"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6152",
+        "dataType": "i=24",
+        "valueRank": 1,
+        "arrayDimensions": "0",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6178",
+        "browseName": "1:ConnectionEndpointTypeId",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ConnectionEndpointTypeId"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5021"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5021",
+        "dataType": "PortableNodeId",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=63"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6154",
+        "browseName": "1:IsPersistent",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "IsPersistent"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=16309"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5021"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6161"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5021",
+        "dataType": "Boolean",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "typeDefinition": "i=16309",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6161",
+        "browseName": "Selections",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Selections"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=6154"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6154",
+        "dataType": "i=24",
+        "valueRank": 1,
+        "arrayDimensions": "0",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6162",
+        "browseName": "1:IsPreconfigured",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "IsPreconfigured"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5021"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5021",
+        "dataType": "Boolean",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=63"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6163",
+        "browseName": "1:Name",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Name"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=16309"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5021"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6164"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5021",
+        "dataType": "String",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "typeDefinition": "i=16309",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6164",
+        "browseName": "Selections",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Selections"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=6163"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6163",
+        "dataType": "i=24",
+        "valueRank": 1,
+        "arrayDimensions": "0",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6300",
+        "browseName": "1:ControlGroups",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ControlGroups"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5028"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5028",
+        "dataType": "PortableNodeIdentifier",
+        "valueRank": 1,
+        "arrayDimensions": "0",
+        "accessLevel": 3,
+        "modellingRule": "Optional",
+        "typeDefinition": "i=63"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6301",
+        "browseName": "1:ExpectedVerificationVariables",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ExpectedVerificationVariables"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5028"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5028",
+        "dataType": "PortableNodeIdentifierValuePair",
+        "valueRank": 1,
+        "arrayDimensions": "0",
+        "accessLevel": 3,
+        "modellingRule": "Optional",
+        "typeDefinition": "i=63"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6176",
+        "browseName": "1:FunctionalEntityNode",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "FunctionalEntityNode"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=16309"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5028"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6229"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5028",
+        "dataType": "PortableNodeIdentifier",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "typeDefinition": "i=16309",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6229",
+        "browseName": "Selections",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Selections"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=6176"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6176",
+        "dataType": "i=24",
+        "valueRank": 1,
+        "arrayDimensions": "0",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6038",
+        "browseName": "1:\u003CServerAddress\u003E",
+        "symbolicName": "ServerAddress",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "\u003CServerAddress\u003E"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "ns=1;i=2003"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=11510"
+          },
+          {
+            "referenceType": "HasServerAddress",
+            "isForward": false,
+            "target": "ns=1;i=1012"
+          },
+          {
+            "referenceType": "ToAutomationComponentConfiguration",
+            "target": "ns=1;i=5004"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6085"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6087"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6089"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6100"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1012",
+        "valueXml": "\u003Cuax:ExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:TypeId\u003E\n                    \u003Cuax:Identifier\u003Ens=1;i=1118\u003C/uax:Identifier\u003E\n                \u003C/uax:TypeId\u003E\n                \u003Cuax:Body\u003E\n                    \u003CServerAddressDataType xmlns=\u0022http://opcfoundation.org/UA/FX/CM/Types.xsd\u0022\u003E\n                        \u003CAddress\u003E\u003C/Address\u003E\n                        \u003CSecurityMode\u003EInvalid_0\u003C/SecurityMode\u003E\n                        \u003CSecurityPolicyUri\u003E\u003C/SecurityPolicyUri\u003E\n                        \u003CServerUri\u003E\u003C/ServerUri\u003E\n                    \u003C/ServerAddressDataType\u003E\n                \u003C/uax:Body\u003E\n            \u003C/uax:ExtensionObject\u003E",
+        "dataType": "ServerAddressDataType",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "typeDefinition": "ns=1;i=2003",
+        "modellingRule": "MandatoryPlaceholder"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6085",
+        "browseName": "1:Address",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Address"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=16309"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=6038"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6086"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6038",
+        "dataType": "UriString",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "typeDefinition": "i=16309",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6086",
+        "browseName": "Selections",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Selections"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=6085"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6085",
+        "dataType": "i=24",
+        "valueRank": 1,
+        "arrayDimensions": "0",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6087",
+        "browseName": "1:SecurityMode",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "SecurityMode"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=16309"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=6038"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6088"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6038",
+        "dataType": "MessageSecurityMode",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "typeDefinition": "i=16309",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6088",
+        "browseName": "Selections",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Selections"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=6087"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6087",
+        "dataType": "i=24",
+        "valueRank": 1,
+        "arrayDimensions": "0",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6089",
+        "browseName": "1:SecurityPolicyUri",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "SecurityPolicyUri"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=16309"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=6038"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6099"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6038",
+        "dataType": "String",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "typeDefinition": "i=16309",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6099",
+        "browseName": "Selections",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Selections"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=6089"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6089",
+        "dataType": "i=24",
+        "valueRank": 1,
+        "arrayDimensions": "0",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6100",
+        "browseName": "1:ServerUri",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ServerUri"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=16309"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=6038"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6101"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6038",
+        "dataType": "UriString",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "typeDefinition": "i=16309",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6101",
+        "browseName": "Selections",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Selections"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=6100"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6100",
+        "dataType": "i=24",
+        "valueRank": 1,
+        "arrayDimensions": "0",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Object",
+        "nodeId": "ns=1;i=5045",
+        "browseName": "1:ConnectionConfigurationSetStateMachine",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ConnectionConfigurationSetStateMachine"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "ns=1;i=1018"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1012"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6236"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6237"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6019"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6017"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1012",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "ns=1;i=1018"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6236",
+        "browseName": "AvailableStates",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "AvailableStates"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5045"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5045",
+        "dataType": "NodeId",
+        "valueRank": 1,
+        "arrayDimensions": "0",
+        "modellingRule": "Optional",
+        "typeDefinition": "i=63"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6237",
+        "browseName": "AvailableTransitions",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "AvailableTransitions"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5045"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5045",
+        "dataType": "NodeId",
+        "valueRank": 1,
+        "arrayDimensions": "0",
+        "modellingRule": "Optional",
+        "typeDefinition": "i=63"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6019",
+        "browseName": "CurrentState",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "CurrentState"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=2760"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5045"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6083"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5045",
+        "dataType": "LocalizedText",
+        "arrayDimensions": "",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=2760"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6083",
+        "browseName": "Id",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Id"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=6019"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6019",
+        "dataType": "NodeId",
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6017",
+        "browseName": "LastTransition",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "LastTransition"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=2767"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5045"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6018"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5045",
+        "dataType": "LocalizedText",
+        "arrayDimensions": "",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=2767"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6018",
+        "browseName": "Id",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Id"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=6017"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6017",
+        "dataType": "NodeId",
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6239",
+        "browseName": "1:ConnectionsDiagnostics",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ConnectionsDiagnostics"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1012"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1012",
+        "dataType": "ConnectionDiagnosticsDataType",
+        "valueRank": 1,
+        "arrayDimensions": "0",
+        "modellingRule": "Optional",
+        "typeDefinition": "i=63"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6487",
+        "browseName": "1:Edit",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Edit"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1012"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1012",
+        "dataType": "Boolean",
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Object",
+        "nodeId": "ns=1;i=5095",
+        "browseName": "2:Lock",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Lock"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "ns=2;i=6388"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1012"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=7037"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=7038"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=7039"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6386"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6387"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6388"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6389"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=7040"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1012",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "ns=2;i=6388"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=7037",
+        "browseName": "2:BreakLock",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "BreakLock"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5095"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6382"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5095",
+        "methodDeclarationId": "ns=2;i=6400",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6382",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7037"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7037",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EBreakLockStatus\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=6\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n            \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=7038",
+        "browseName": "2:ExitLock",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ExitLock"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5095"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6383"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5095",
+        "methodDeclarationId": "ns=2;i=6398",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6383",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7038"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7038",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EExitLockStatus\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=6\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n            \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=7039",
+        "browseName": "2:InitLock",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InitLock"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5095"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6384"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6385"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5095",
+        "methodDeclarationId": "ns=2;i=6393",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6384",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7039"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7039",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EContext\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=12\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n            \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6385",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7039"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7039",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EInitLockStatus\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=6\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n            \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6386",
+        "browseName": "2:Locked",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Locked"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=5095"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5095",
+        "dataType": "Boolean",
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6387",
+        "browseName": "2:LockingClient",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "LockingClient"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=5095"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5095",
+        "dataType": "String",
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6388",
+        "browseName": "2:LockingUser",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "LockingUser"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=5095"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5095",
+        "dataType": "String",
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6389",
+        "browseName": "2:RemainingLockTime",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "RemainingLockTime"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=5095"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5095",
+        "dataType": "Duration",
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=7040",
+        "browseName": "2:RenewLock",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "RenewLock"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5095"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6390"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5095",
+        "methodDeclarationId": "ns=2;i=6396",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6390",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7040"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7040",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003ERenewLockStatus\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=6\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n            \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6209",
+        "browseName": "1:PubSubKeyPushTargets",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "PubSubKeyPushTargets"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1012"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1012",
+        "dataType": "PubSubKeyPushTargetDataType",
+        "valueRank": 1,
+        "arrayDimensions": "0",
+        "accessLevel": 3,
+        "typeDefinition": "i=63",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=1272",
+        "browseName": "1:RollbackOnError",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "RollbackOnError"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1012"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1012",
+        "dataType": "Boolean",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6208",
+        "browseName": "1:SecurityGroups",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "SecurityGroups"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1012"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1012",
+        "dataType": "SecurityGroupDataType",
+        "valueRank": 1,
+        "arrayDimensions": "0",
+        "accessLevel": 3,
+        "typeDefinition": "i=63",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6102",
+        "browseName": "1:SecurityKeyServer",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "SecurityKeyServer"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "ns=1;i=2002"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1012"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6103"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6105"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6112"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6116"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1012",
+        "valueXml": "\u003Cuax:ExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:TypeId\u003E\n                    \u003Cuax:Identifier\u003Ens=1;i=5092\u003C/uax:Identifier\u003E\n                \u003C/uax:TypeId\u003E\n                \u003Cuax:Body\u003E\n                    \u003CSecurityKeyServerAddressDataType xmlns=\u0022http://opcfoundation.org/UA/FX/CM/Types.xsd\u0022\u003E\n                        \u003CAddress\u003E\u003C/Address\u003E\n                        \u003CSecurityPolicyUri\u003E\u003C/SecurityPolicyUri\u003E\n                        \u003CServerUri\u003E\u003C/ServerUri\u003E\n                        \u003CUsePushModel\u003Efalse\u003C/UsePushModel\u003E\n                    \u003C/SecurityKeyServerAddressDataType\u003E\n                \u003C/uax:Body\u003E\n            \u003C/uax:ExtensionObject\u003E",
+        "dataType": "SecurityKeyServerAddressDataType",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "typeDefinition": "ns=1;i=2002",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6103",
+        "browseName": "1:Address",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Address"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=16309"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=6102"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6104"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6102",
+        "dataType": "UriString",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "typeDefinition": "i=16309",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6104",
+        "browseName": "Selections",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Selections"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=6103"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6103",
+        "dataType": "i=24",
+        "valueRank": 1,
+        "arrayDimensions": "0",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6105",
+        "browseName": "1:SecurityPolicyUri",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "SecurityPolicyUri"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=16309"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=6102"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6106"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6102",
+        "dataType": "String",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "typeDefinition": "i=16309",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6106",
+        "browseName": "Selections",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Selections"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=6105"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6105",
+        "dataType": "i=24",
+        "valueRank": 1,
+        "arrayDimensions": "0",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6112",
+        "browseName": "1:ServerUri",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ServerUri"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=16309"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=6102"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6115"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6102",
+        "dataType": "UriString",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "typeDefinition": "i=16309",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6115",
+        "browseName": "Selections",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Selections"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=6112"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6112",
+        "dataType": "i=24",
+        "valueRank": 1,
+        "arrayDimensions": "0",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6116",
+        "browseName": "1:UsePushModel",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "UsePushModel"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=6102"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6102",
+        "dataType": "Boolean",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=63"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6219",
+        "browseName": "1:Version",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Version"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1012"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1012",
+        "dataType": "UInt32",
+        "arrayDimensions": "",
+        "typeDefinition": "i=63",
+        "modellingRule": "Optional"
+      }
+    ]
+  },
+  "uav:fullName": "org.opcfoundation.UA.FX.CM.ConnectionConfigurationSetType",
+  "uav:typeName": "org.opcfoundation.UA.FX.CM.ConnectionConfigurationSetType"
 }

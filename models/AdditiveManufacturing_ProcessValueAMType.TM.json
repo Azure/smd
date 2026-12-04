@@ -1,88 +1,446 @@
 {
+  "id": "urn:org.opcfoundation.UA.AdditiveManufacturing.ProcessValueAMType",
+  "version": {
+    "model": "1.0.0"
+  },
   "@context": [
     "https://www.w3.org/2022/wot/td/v1.1",
     {
-      "dov": "http://azure.com/DigitalOperations/vocab#"
-    }
-  ],
-  "@type": "tm:ThingModel",
-  "id": "urn:org.opcfoundation.UA.AdditiveManufacturing.ProcessValueAMType",
-  "title": "AdditiveManufacturing_ProcessValueAMType",
-  "dov:typeRef": "org.opcfoundation.UA.AdditiveManufacturing.ProcessValueAMType",
-  "dov:isComposite": true,
-  "links": [
-    {
-      "rel": "tm:extends",
-      "href": "urn:org.opcfoundation.UA.Machinery.ProcessValues.ProcessValueType",
-      "type": "application/tm+json"
-    }
-  ],
-  "schemaDefinitions": {
-    "SensorCategory": {
-      "type": "object",
-      "dov:typeRef": "org.opcfoundation.UA.AdditiveManufacturing.SensorCategory",
-      "const": {
-        "MachineHealth": 0,
-        "MaintenanceTracking": 1,
-        "ProcessMonitoring": 2
-      },
-      "description": "This enumeration indicates the severity of a specific sensor.",
-      "properties": {
-        "MachineHealth": {
-          "description": "The sensor is mainly relevant to indicate the current AM machine’s health.",
-          "type": "integer"
-        },
-        "MaintenanceTracking": {
-          "description": "The sensor is mainly relevant to track serviceable components.",
-          "type": "integer"
-        },
-        "ProcessMonitoring": {
-          "description": "The sensor is mainly relevant to monitor the production operability.",
-          "type": "integer"
-        }
-      }
+      "uav": "http://opcfoundation.org/UA/WoT-Binding/",
+      "ua": "http://opcfoundation.org/UA/",
+      "qudt": "http://qudt.org/schema/qudt/",
+      "ns1": "http://opcfoundation.org/UA/AdditiveManufacturing/",
+      "ns2": "http://opcfoundation.org/UA/MachineTool/",
+      "ns3": "http://opcfoundation.org/UA/DI/",
+      "ns4": "http://opcfoundation.org/UA/Machinery/",
+      "ns5": "http://opcfoundation.org/UA/Machinery/Jobs/",
+      "ns6": "http://opcfoundation.org/UA/ISA95-JOBCONTROL_V2/",
+      "ns7": "http://opcfoundation.org/UA/Machinery/ProcessValues/",
+      "@language": "en"
     },
-    "SensorSeverity": {
-      "type": "object",
-      "dov:typeRef": "org.opcfoundation.UA.AdditiveManufacturing.SensorSeverity",
-      "const": {
-        "Info": 0,
-        "Critical": 1
-      },
-      "description": "This enumeration indicates the severity of a specific sensor.",
-      "properties": {
-        "Info": {
-          "description": "This sensor’s current value is not critical for the overall production.",
-          "type": "integer"
-        },
-        "Critical": {
-          "description": "This sensor’s current value is critical for the overall production.",
-          "type": "integer"
-        }
+    "http://opcfoundation.org/UA/WoT-Binding/v1.1/opc-ua-wot-binding.context.jsonld",
+    {
+      "title": {
+        "@id": "https://www.w3.org/2019/wot/td#title",
+        "@language": null
       }
+    }
+  ],
+  "@type": [
+    "tm:ThingModel",
+    "uav:objectType"
+  ],
+  "uav:bindingVersion": "1.1",
+  "title": "ProcessValueAMType",
+  "uav:browseName": "ns1:ProcessValueAMType",
+  "uav:id": "nsu=http://opcfoundation.org/UA/AdditiveManufacturing/;i=1002",
+  "description": "The ProcessValueAMType provides sensor monitoring information of an AM machine.",
+  "properties": {
+    "Category": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "Category",
+      "uav:browseName": "ns1:Category",
+      "uav:id": "nsu=http://opcfoundation.org/UA/AdditiveManufacturing/;i=6063",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/37da4dc7dc7160c52e9bf40fea35ecb957fa652b5a49215e462fac68e74b97cf/versions/1.0.0",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "integer",
+      "uav:mapToType": "nsu=http://opcfoundation.org/UA/AdditiveManufacturing/;i=3003",
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.AdditiveManufacturing.Category",
+      "uav:typeName": "org.opcfoundation.UA.AdditiveManufacturing.SensorCategory",
+      "oneOf": [
+        {
+          "const": 0,
+          "uav:enumName": "MachineHealth"
+        },
+        {
+          "const": 1,
+          "uav:enumName": "MaintenanceTracking"
+        },
+        {
+          "const": 2,
+          "uav:enumName": "ProcessMonitoring"
+        }
+      ],
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "Severity": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "Severity",
+      "uav:browseName": "ns1:Severity",
+      "uav:id": "nsu=http://opcfoundation.org/UA/AdditiveManufacturing/;i=6064",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/37da4dc7dc7160c52e9bf40fea35ecb957fa652b5a49215e462fac68e74b97cf/versions/1.0.0",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "integer",
+      "uav:mapToType": "nsu=http://opcfoundation.org/UA/AdditiveManufacturing/;i=3002",
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.AdditiveManufacturing.Severity",
+      "uav:typeName": "org.opcfoundation.UA.AdditiveManufacturing.SensorSeverity",
+      "oneOf": [
+        {
+          "const": 0,
+          "uav:enumName": "Info"
+        },
+        {
+          "const": 1,
+          "uav:enumName": "Critical"
+        }
+      ],
+      "minimum": -2147483648,
+      "maximum": 2147483647
     }
   },
   "tm:optional": [
     "/properties/Severity"
   ],
-  "properties": {
-    "Category": {
-      "dov:namespace": "http://opcfoundation.org/UA/AdditiveManufacturing/",
-      "title": "SensorCategory",
-      "dov:typeRef": "org.opcfoundation.UA.AdditiveManufacturing.SensorCategory",
-      "type": "integer",
-      "minimum": -2147483648,
-      "maximum": 2147483647,
-      "readOnly": false
+  "links": [
+    {
+      "rel": "ua:HasSupertype",
+      "href": "nsu=http://opcfoundation.org/UA/Machinery/ProcessValues/;i=1003",
+      "uav:refId": "i=45"
     },
-    "Severity": {
-      "dov:namespace": "http://opcfoundation.org/UA/AdditiveManufacturing/",
-      "title": "SensorSeverity",
-      "dov:typeRef": "org.opcfoundation.UA.AdditiveManufacturing.SensorSeverity",
-      "type": "integer",
-      "minimum": -2147483648,
-      "maximum": 2147483647,
-      "readOnly": false
+    {
+      "rel": "tm:extends",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/093480cde73ccef8816d2370bb7eaf4795ec7b815a37e674c7dfaf23448e6909/versions/1.00.0",
+      "type": "application/tm\u002Bjson"
     }
-  }
+  ],
+  "uav:nodes": {
+    "@type": "uav:NodeModel",
+    "profileVersion": "1.0",
+    "namespaceUris": [
+      "http://opcfoundation.org/UA/AdditiveManufacturing/",
+      "http://opcfoundation.org/UA/MachineTool/",
+      "http://opcfoundation.org/UA/DI/",
+      "http://opcfoundation.org/UA/Machinery/",
+      "http://opcfoundation.org/UA/Machinery/Jobs/",
+      "http://opcfoundation.org/UA/ISA95-JOBCONTROL_V2/",
+      "http://opcfoundation.org/UA/Machinery/ProcessValues/"
+    ],
+    "models": [
+      {
+        "modelUri": "http://opcfoundation.org/UA/AdditiveManufacturing/",
+        "version": "1.0.0",
+        "publicationDate": "2025-02-01T00:00:00Z",
+        "modelVersion": "1.0.0",
+        "requiredModels": [
+          {
+            "modelUri": "http://opcfoundation.org/UA/",
+            "version": "1.05.02",
+            "publicationDate": "2022-11-01T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/DI/",
+            "version": "1.04.0",
+            "publicationDate": "2022-11-03T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/Machinery/",
+            "version": "1.03.0",
+            "publicationDate": "2023-08-01T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/Dictionary/IRDI",
+            "version": "1.00",
+            "publicationDate": "2020-02-04T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/PADIM/",
+            "version": "1.0.3",
+            "publicationDate": "2022-06-27T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/Machinery/ProcessValues/",
+            "version": "1.00.0",
+            "publicationDate": "2023-05-01T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/IA/",
+            "version": "1.01.2",
+            "publicationDate": "2024-02-28T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/ISA95-JOBCONTROL_V2/",
+            "version": "2.0.0",
+            "publicationDate": "2024-01-31T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/Machinery/Jobs/",
+            "version": "1.0.1",
+            "publicationDate": "2024-05-01T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/MachineTool/",
+            "version": "1.02.0",
+            "publicationDate": "2024-11-01T00:00:00Z"
+          }
+        ]
+      }
+    ],
+    "aliases": [
+      {
+        "alias": "Boolean",
+        "value": "i=1"
+      },
+      {
+        "alias": "UInt16",
+        "value": "i=5"
+      },
+      {
+        "alias": "UInt32",
+        "value": "i=7"
+      },
+      {
+        "alias": "String",
+        "value": "i=12"
+      },
+      {
+        "alias": "DateTime",
+        "value": "i=13"
+      },
+      {
+        "alias": "ByteString",
+        "value": "i=15"
+      },
+      {
+        "alias": "NodeId",
+        "value": "i=17"
+      },
+      {
+        "alias": "LocalizedText",
+        "value": "i=21"
+      },
+      {
+        "alias": "Number",
+        "value": "i=26"
+      },
+      {
+        "alias": "HasModellingRule",
+        "value": "i=37"
+      },
+      {
+        "alias": "HasEncoding",
+        "value": "i=38"
+      },
+      {
+        "alias": "HasDescription",
+        "value": "i=39"
+      },
+      {
+        "alias": "HasTypeDefinition",
+        "value": "i=40"
+      },
+      {
+        "alias": "HasSubtype",
+        "value": "i=45"
+      },
+      {
+        "alias": "HasProperty",
+        "value": "i=46"
+      },
+      {
+        "alias": "HasComponent",
+        "value": "i=47"
+      },
+      {
+        "alias": "IdType",
+        "value": "i=256"
+      },
+      {
+        "alias": "Duration",
+        "value": "i=290"
+      },
+      {
+        "alias": "NumericRange",
+        "value": "i=291"
+      },
+      {
+        "alias": "Argument",
+        "value": "i=296"
+      },
+      {
+        "alias": "EUInformation",
+        "value": "i=887"
+      },
+      {
+        "alias": "EnumValueType",
+        "value": "i=7594"
+      },
+      {
+        "alias": "HasAddIn",
+        "value": "i=17604"
+      },
+      {
+        "alias": "ISA95StateDataType",
+        "value": "ns=6;i=3006"
+      },
+      {
+        "alias": "ISA95WorkMasterDataType",
+        "value": "ns=6;i=3007"
+      },
+      {
+        "alias": "ISA95JobOrderAndStateDataType",
+        "value": "ns=6;i=3015"
+      },
+      {
+        "alias": "MachineOperationMode",
+        "value": "ns=2;i=65"
+      },
+      {
+        "alias": "FeedstockFunction",
+        "value": "ns=1;i=3000"
+      },
+      {
+        "alias": "SensorSeverity",
+        "value": "ns=1;i=3002"
+      },
+      {
+        "alias": "SensorCategory",
+        "value": "ns=1;i=3003"
+      }
+    ],
+    "nodes": [
+      {
+        "nodeClass": "ObjectType",
+        "nodeId": "ns=1;i=1002",
+        "browseName": "1:ProcessValueAMType",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ProcessValueAMType"
+          }
+        ],
+        "description": [
+          {
+            "locale": "en",
+            "value": "The ProcessValueAMType provides sensor monitoring information of an AM machine."
+          }
+        ],
+        "category": [
+          "AdditiveManufacturing Monitoring - Process",
+          "AdditiveManufacturing Monitoring - Health"
+        ],
+        "documentation": "https://reference.opcfoundation.org/AdditiveManufacturing/v100/docs/8.4",
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6063"
+          },
+          {
+            "referenceType": "HasSubtype",
+            "isForward": false,
+            "target": "ns=7;i=1003"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6064"
+          }
+        ],
+        "superType": "ns=7;i=1003"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6063",
+        "browseName": "1:Category",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Category"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1002"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1002",
+        "dataType": "SensorCategory",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6064",
+        "browseName": "1:Severity",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Severity"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1002"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1002",
+        "dataType": "SensorSeverity",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "typeDefinition": "i=68",
+        "modellingRule": "Optional"
+      }
+    ]
+  },
+  "uav:fullName": "org.opcfoundation.UA.AdditiveManufacturing.ProcessValueAMType",
+  "uav:typeName": "org.opcfoundation.UA.AdditiveManufacturing.ProcessValueAMType"
 }

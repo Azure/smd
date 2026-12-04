@@ -1,1605 +1,3069 @@
 {
+  "id": "urn:org.opcfoundation.UA.WireHarness.PartManagementType",
+  "version": {
+    "model": "1.0.0"
+  },
   "@context": [
     "https://www.w3.org/2022/wot/td/v1.1",
     {
-      "dov": "http://azure.com/DigitalOperations/vocab#"
-    }
-  ],
-  "@type": "tm:ThingModel",
-  "id": "urn:org.opcfoundation.UA.WireHarness.PartManagementType",
-  "title": "WireHarness_PartManagementType",
-  "dov:typeRef": "org.opcfoundation.UA.WireHarness.PartManagementType",
-  "links": [
-    {
-      "rel": "tm:extends",
-      "href": "urn:org.opcfoundation.UA.BaseObjectType",
-      "type": "application/tm+json"
-    }
-  ],
-  "tm:optional": [
-    "/actions/FindPartsByType",
-    "/properties/Seals",
-    "/properties/Sleeves",
-    "/properties/Terminals",
-    "/properties/Wires",
-    "/events/Seals",
-    "/events/Sleeves",
-    "/events/Terminals",
-    "/events/Wires"
-  ],
-  "actions": {
-    "ClearPart": {
-      "dov:namespace": "http://opcfoundation.org/UA/WireHarness/",
-      "input": {
-        "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.WireHarness.InputArguments",
-        "required": [
-          "Part"
-        ],
-        "properties": {
-          "Part": {
-            "title": "ISA95MaterialDataType",
-            "description": "Defines a material resource, a quantity, an optional description, and an optional collection of properties.",
-            "type": "object",
-            "dov:typeRef": "org.opcfoundation.UA.ISA95-JOBCONTROL_V2.ISA95MaterialDataType",
-            "properties": {
-              "MaterialClassID": {
-                "description": "An identification of the resource, or null if the Material Class is not used to identify the material.",
-                "type": "string"
-              },
-              "MaterialDefinitionID": {
-                "description": "An identification of the resource, or null if the Material Definition is not used to identify the material.",
-                "type": "string"
-              },
-              "MaterialLotID": {
-                "description": "An identification of the resource, or null if the Material Lot is not used to identify the material.",
-                "type": "string"
-              },
-              "MaterialSublotID": {
-                "description": "An identification of the resource, or null if the Material Sublot is not used to identify the material.",
-                "type": "string"
-              },
-              "Description": {
-                "description": "Additional information and description about the resource.",
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              },
-              "MaterialUse": {
-                "description": "Information about the expected use of the material, see the ISA 95 Part 2 standard for defined values.",
-                "type": "string"
-              },
-              "Quantity": {
-                "description": "The quantity of the resource",
-                "type": "string",
-                "pattern": "^(?:\\+|-)?(?:[1-9][0-9]*|0)(?:\\.[0-9]*)?$"
-              },
-              "EngineeringUnits": {
-                "title": "EUInformation",
-                "description": "The Unit Of Measure of the quantity",
-                "type": "object",
-                "dov:typeRef": "org.opcfoundation.UA.EUInformation",
-                "required": [
-                  "NamespaceUri",
-                  "UnitId",
-                  "DisplayName",
-                  "Description"
-                ],
-                "properties": {
-                  "NamespaceUri": {
-                    "type": "string"
-                  },
-                  "UnitId": {
-                    "type": "integer",
-                    "minimum": -2147483648,
-                    "maximum": 2147483647
-                  },
-                  "DisplayName": {
-                    "type": "string"
-                  },
-                  "Description": {
-                    "type": "string"
-                  }
-                }
-              },
-              "Properties": {
-                "description": "Any associated properties, or empty if there are no properties defined.",
-                "type": "array",
-                "items": {
-                  "title": "ISA95PropertyDataType",
-                  "description": "A subtype of OPC UA Structure that defines two linked data items: an ID, which is a unique identifier for a property within the scope of the associated resource, and the value, which is the data for the property.",
-                  "type": "object",
-                  "dov:typeRef": "org.opcfoundation.UA.ISA95-JOBCONTROL_V2.ISA95PropertyDataType",
-                  "required": [
-                    "ID",
-                    "Value"
-                  ],
-                  "properties": {
-                    "ID": {
-                      "description": "Unique identifier for a property within the scope of the associated resource",
-                      "type": "string"
-                    },
-                    "Value": {
-                      "description": "Value for the property",
-                      "type": "string"
-                    },
-                    "Description": {
-                      "description": "An optional description of the parameter.",
-                      "type": "array",
-                      "items": {
-                        "type": "string"
-                      }
-                    },
-                    "EngineeringUnits": {
-                      "title": "EUInformation",
-                      "description": "The Unit Of Measure of the value",
-                      "type": "object",
-                      "dov:typeRef": "org.opcfoundation.UA.EUInformation",
-                      "required": [
-                        "NamespaceUri",
-                        "UnitId",
-                        "DisplayName",
-                        "Description"
-                      ],
-                      "properties": {
-                        "NamespaceUri": {
-                          "type": "string"
-                        },
-                        "UnitId": {
-                          "type": "integer",
-                          "minimum": -2147483648,
-                          "maximum": 2147483647
-                        },
-                        "DisplayName": {
-                          "type": "string"
-                        },
-                        "Description": {
-                          "type": "string"
-                        }
-                      }
-                    },
-                    "Subproperties": {
-                      "type": "array",
-                      "items": {
-                        "description": "Stand-in for the infinite remainder of this data structure, which is recursively defined.",
-                        "type": "string"
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
+      "uav": "http://opcfoundation.org/UA/WoT-Binding/",
+      "ua": "http://opcfoundation.org/UA/",
+      "qudt": "http://qudt.org/schema/qudt/",
+      "ns1": "http://opcfoundation.org/UA/WireHarness/",
+      "ns2": "http://opcfoundation.org/UA/ISA95-JOBCONTROL_V2/",
+      "ns3": "http://opcfoundation.org/UA/Machinery/",
+      "ns4": "http://opcfoundation.org/UA/DI/",
+      "ns5": "http://opcfoundation.org/UA/Machinery/Jobs/",
+      "ns6": "http://opcfoundation.org/UA/Machinery/Result/",
+      "ns7": "http://opcfoundation.org/UA/WireHarness/VEC/"
     },
-    "FindPartsByType": {
-      "dov:namespace": "http://opcfoundation.org/UA/WireHarness/",
-      "input": {
-        "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.WireHarness.InputArguments",
-        "required": [
-          "TypeNodeId"
-        ],
-        "properties": {
-          "TypeNodeId": {
-            "type": "string"
-          }
+    "http://opcfoundation.org/UA/WoT-Binding/v1.1/opc-ua-wot-binding.context.jsonld",
+    {
+      "title": {
+        "@id": "https://www.w3.org/2019/wot/td#title",
+        "@language": null
+      }
+    }
+  ],
+  "@type": [
+    "tm:ThingModel",
+    "uav:objectType"
+  ],
+  "uav:bindingVersion": "1.1",
+  "title": "PartManagementType",
+  "uav:browseName": "ns1:PartManagementType",
+  "uav:id": "nsu=http://opcfoundation.org/UA/WireHarness/;i=1004",
+  "properties": {
+    "Seals": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
         }
       },
-      "output": {
+      "title": "Seals",
+      "uav:browseName": "ns1:Seals",
+      "uav:id": "nsu=http://opcfoundation.org/UA/WireHarness/;i=6022",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/a03c9b153d966a3a1a426f92f74baaac3f42c7950bcba9a61743ae0952fdda73/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "array",
+      "uav:mapToType": "nsu=http://opcfoundation.org/UA/ISA95-JOBCONTROL_V2/;i=3010",
+      "uav:valueRank": 1,
+      "uav:arrayDimensions": [
+        0
+      ],
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.WireHarness.Seals",
+      "uav:typeName": "org.opcfoundation.UA.ISA95_JOBCONTROL_V2.ISA95MaterialDataType",
+      "items": {
+        "uav:typeName": "org.opcfoundation.UA.ISA95_JOBCONTROL_V2.ISA95MaterialDataType",
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.WireHarness.OutputArguments",
-        "required": [
-          "Parts"
-        ],
+        "additionalProperties": false,
         "properties": {
-          "Parts": {
+          "MaterialClassID": {
+            "uav:typeName": "org.opcfoundation.UA.String",
+            "type": "string",
+            "uav:mapToType": "i=12",
+            "uav:valueRank": -1,
+            "description": "An identification of the resource, or null if the Material Class is not used to identify the material.",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            }
+          },
+          "MaterialDefinitionID": {
+            "uav:typeName": "org.opcfoundation.UA.String",
+            "type": "string",
+            "uav:mapToType": "i=12",
+            "uav:valueRank": -1,
+            "description": "An identification of the resource, or null if the Material Definition is not used to identify the material.",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            }
+          },
+          "MaterialLotID": {
+            "uav:typeName": "org.opcfoundation.UA.String",
+            "type": "string",
+            "uav:mapToType": "i=12",
+            "uav:valueRank": -1,
+            "description": "An identification of the resource, or null if the Material Lot is not used to identify the material.",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            }
+          },
+          "MaterialSublotID": {
+            "uav:typeName": "org.opcfoundation.UA.String",
+            "type": "string",
+            "uav:mapToType": "i=12",
+            "uav:valueRank": -1,
+            "description": "An identification of the resource, or null if the Material Sublot is not used to identify the material.",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            }
+          },
+          "Description": {
+            "uav:typeName": "org.opcfoundation.UA.LocalizedText",
             "type": "array",
             "items": {
-              "title": "ISA95MaterialDataType",
-              "description": "Defines a material resource, a quantity, an optional description, and an optional collection of properties.",
+              "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+              "type": "string"
+            },
+            "uav:mapToType": "i=21",
+            "uav:valueRank": 1,
+            "uav:arrayDimensions": [
+              0
+            ],
+            "description": "Additional information and description about the resource.",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            }
+          },
+          "MaterialUse": {
+            "uav:typeName": "org.opcfoundation.UA.String",
+            "type": "string",
+            "uav:mapToType": "i=12",
+            "uav:valueRank": -1,
+            "description": "Information about the expected use of the material, see the ISA 95 Part 2 standard for defined values.",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            }
+          },
+          "Quantity": {
+            "uav:typeName": "org.opcfoundation.UA.DecimalString",
+            "type": "string",
+            "uav:mapToType": "i=12878",
+            "uav:valueRank": -1,
+            "description": "The quantity of the resource",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            }
+          },
+          "EngineeringUnits": {
+            "uav:typeName": "org.opcfoundation.UA.EUInformation.N_3ee29279e3d6",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "NamespaceUri": {
+                "uav:typeName": "org.opcfoundation.UA.String",
+                "type": "string",
+                "uav:mapToType": "i=12",
+                "uav:valueRank": -1
+              },
+              "UnitId": {
+                "uav:typeName": "org.opcfoundation.UA.Int32",
+                "type": "integer",
+                "uav:mapToType": "i=6",
+                "uav:valueRank": -1
+              },
+              "DisplayName": {
+                "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+                "type": "string",
+                "uav:mapToType": "i=21",
+                "uav:valueRank": -1
+              },
+              "Description": {
+                "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+                "type": "string",
+                "uav:mapToType": "i=21",
+                "uav:valueRank": -1
+              }
+            },
+            "uav:fieldOrder": [
+              "NamespaceUri",
+              "UnitId",
+              "DisplayName",
+              "Description"
+            ],
+            "required": [
+              "NamespaceUri",
+              "UnitId",
+              "DisplayName",
+              "Description"
+            ],
+            "uav:mapToType": "i=887",
+            "uav:valueRank": -1,
+            "description": "The Unit Of Measure of the quantity",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            }
+          },
+          "Properties": {
+            "uav:typeName": "org.opcfoundation.UA.ISA95_JOBCONTROL_V2.ISA95PropertyDataType",
+            "type": "array",
+            "items": {
+              "uav:typeName": "org.opcfoundation.UA.ISA95_JOBCONTROL_V2.ISA95PropertyDataType",
               "type": "object",
-              "dov:typeRef": "org.opcfoundation.UA.ISA95-JOBCONTROL_V2.ISA95MaterialDataType",
+              "additionalProperties": false,
               "properties": {
-                "MaterialClassID": {
-                  "description": "An identification of the resource, or null if the Material Class is not used to identify the material.",
-                  "type": "string"
-                },
-                "MaterialDefinitionID": {
-                  "description": "An identification of the resource, or null if the Material Definition is not used to identify the material.",
-                  "type": "string"
-                },
-                "MaterialLotID": {
-                  "description": "An identification of the resource, or null if the Material Lot is not used to identify the material.",
-                  "type": "string"
-                },
-                "MaterialSublotID": {
-                  "description": "An identification of the resource, or null if the Material Sublot is not used to identify the material.",
-                  "type": "string"
-                },
-                "Description": {
-                  "description": "Additional information and description about the resource.",
-                  "type": "array",
-                  "items": {
-                    "type": "string"
+                "ID": {
+                  "uav:typeName": "org.opcfoundation.UA.String",
+                  "type": "string",
+                  "uav:mapToType": "i=12",
+                  "uav:valueRank": -1,
+                  "description": "Unique identifier for a property within the scope of the associated resource",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
                   }
                 },
-                "MaterialUse": {
-                  "description": "Information about the expected use of the material, see the ISA 95 Part 2 standard for defined values.",
-                  "type": "string"
+                "Value": {
+                  "uav:typeName": "org.opcfoundation.UA.BaseDataType",
+                  "uav:mapToType": "i=24",
+                  "uav:valueRank": -1,
+                  "description": "Value for the property",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  }
                 },
-                "Quantity": {
-                  "description": "The quantity of the resource",
-                  "type": "string",
-                  "pattern": "^(?:\\+|-)?(?:[1-9][0-9]*|0)(?:\\.[0-9]*)?$"
+                "Description": {
+                  "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+                  "type": "array",
+                  "items": {
+                    "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+                    "type": "string"
+                  },
+                  "uav:mapToType": "i=21",
+                  "uav:valueRank": 1,
+                  "uav:arrayDimensions": [
+                    0
+                  ],
+                  "description": "An optional description of the parameter.",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  }
                 },
                 "EngineeringUnits": {
-                  "title": "EUInformation",
-                  "description": "The Unit Of Measure of the quantity",
+                  "uav:typeName": "org.opcfoundation.UA.EUInformation.N_3ee29279e3d6",
                   "type": "object",
-                  "dov:typeRef": "org.opcfoundation.UA.EUInformation",
+                  "additionalProperties": false,
+                  "properties": {
+                    "NamespaceUri": {
+                      "uav:typeName": "org.opcfoundation.UA.String",
+                      "type": "string",
+                      "uav:mapToType": "i=12",
+                      "uav:valueRank": -1
+                    },
+                    "UnitId": {
+                      "uav:typeName": "org.opcfoundation.UA.Int32",
+                      "type": "integer",
+                      "uav:mapToType": "i=6",
+                      "uav:valueRank": -1
+                    },
+                    "DisplayName": {
+                      "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+                      "type": "string",
+                      "uav:mapToType": "i=21",
+                      "uav:valueRank": -1
+                    },
+                    "Description": {
+                      "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+                      "type": "string",
+                      "uav:mapToType": "i=21",
+                      "uav:valueRank": -1
+                    }
+                  },
+                  "uav:fieldOrder": [
+                    "NamespaceUri",
+                    "UnitId",
+                    "DisplayName",
+                    "Description"
+                  ],
                   "required": [
                     "NamespaceUri",
                     "UnitId",
                     "DisplayName",
                     "Description"
                   ],
+                  "uav:mapToType": "i=887",
+                  "uav:valueRank": -1,
+                  "description": "The Unit Of Measure of the value",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  }
+                },
+                "Subproperties": {
+                  "uav:typeName": "org.opcfoundation.UA.ISA95_JOBCONTROL_V2.ISA95PropertyDataType",
+                  "type": "array",
+                  "items": {
+                    "uav:typeName": "org.opcfoundation.UA.ISA95_JOBCONTROL_V2.ISA95PropertyDataType"
+                  },
+                  "uav:mapToType": "nsu=http://opcfoundation.org/UA/ISA95-JOBCONTROL_V2/;i=3002",
+                  "uav:valueRank": 1,
+                  "uav:arrayDimensions": [
+                    0
+                  ]
+                }
+              },
+              "uav:fieldOrder": [
+                "ID",
+                "Value",
+                "Description",
+                "EngineeringUnits",
+                "Subproperties"
+              ],
+              "required": [
+                "ID",
+                "Value"
+              ]
+            },
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/ISA95-JOBCONTROL_V2/;i=3002",
+            "uav:valueRank": 1,
+            "uav:arrayDimensions": [
+              0
+            ],
+            "description": "Any associated properties, or empty if there are no properties defined.",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            }
+          }
+        },
+        "uav:fieldOrder": [
+          "MaterialClassID",
+          "MaterialDefinitionID",
+          "MaterialLotID",
+          "MaterialSublotID",
+          "Description",
+          "MaterialUse",
+          "Quantity",
+          "EngineeringUnits",
+          "Properties"
+        ]
+      }
+    },
+    "Sleeves": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "Sleeves",
+      "uav:browseName": "ns1:Sleeves",
+      "uav:id": "nsu=http://opcfoundation.org/UA/WireHarness/;i=6026",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/a03c9b153d966a3a1a426f92f74baaac3f42c7950bcba9a61743ae0952fdda73/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "array",
+      "uav:mapToType": "nsu=http://opcfoundation.org/UA/ISA95-JOBCONTROL_V2/;i=3010",
+      "uav:valueRank": 1,
+      "uav:arrayDimensions": [
+        0
+      ],
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.WireHarness.Sleeves",
+      "uav:typeName": "org.opcfoundation.UA.ISA95_JOBCONTROL_V2.ISA95MaterialDataType",
+      "items": {
+        "uav:typeName": "org.opcfoundation.UA.ISA95_JOBCONTROL_V2.ISA95MaterialDataType",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "MaterialClassID": {
+            "uav:typeName": "org.opcfoundation.UA.String",
+            "type": "string",
+            "uav:mapToType": "i=12",
+            "uav:valueRank": -1,
+            "description": "An identification of the resource, or null if the Material Class is not used to identify the material.",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            }
+          },
+          "MaterialDefinitionID": {
+            "uav:typeName": "org.opcfoundation.UA.String",
+            "type": "string",
+            "uav:mapToType": "i=12",
+            "uav:valueRank": -1,
+            "description": "An identification of the resource, or null if the Material Definition is not used to identify the material.",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            }
+          },
+          "MaterialLotID": {
+            "uav:typeName": "org.opcfoundation.UA.String",
+            "type": "string",
+            "uav:mapToType": "i=12",
+            "uav:valueRank": -1,
+            "description": "An identification of the resource, or null if the Material Lot is not used to identify the material.",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            }
+          },
+          "MaterialSublotID": {
+            "uav:typeName": "org.opcfoundation.UA.String",
+            "type": "string",
+            "uav:mapToType": "i=12",
+            "uav:valueRank": -1,
+            "description": "An identification of the resource, or null if the Material Sublot is not used to identify the material.",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            }
+          },
+          "Description": {
+            "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+            "type": "array",
+            "items": {
+              "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+              "type": "string"
+            },
+            "uav:mapToType": "i=21",
+            "uav:valueRank": 1,
+            "uav:arrayDimensions": [
+              0
+            ],
+            "description": "Additional information and description about the resource.",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            }
+          },
+          "MaterialUse": {
+            "uav:typeName": "org.opcfoundation.UA.String",
+            "type": "string",
+            "uav:mapToType": "i=12",
+            "uav:valueRank": -1,
+            "description": "Information about the expected use of the material, see the ISA 95 Part 2 standard for defined values.",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            }
+          },
+          "Quantity": {
+            "uav:typeName": "org.opcfoundation.UA.DecimalString",
+            "type": "string",
+            "uav:mapToType": "i=12878",
+            "uav:valueRank": -1,
+            "description": "The quantity of the resource",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            }
+          },
+          "EngineeringUnits": {
+            "uav:typeName": "org.opcfoundation.UA.EUInformation.N_3ee29279e3d6",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "NamespaceUri": {
+                "uav:typeName": "org.opcfoundation.UA.String",
+                "type": "string",
+                "uav:mapToType": "i=12",
+                "uav:valueRank": -1
+              },
+              "UnitId": {
+                "uav:typeName": "org.opcfoundation.UA.Int32",
+                "type": "integer",
+                "uav:mapToType": "i=6",
+                "uav:valueRank": -1
+              },
+              "DisplayName": {
+                "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+                "type": "string",
+                "uav:mapToType": "i=21",
+                "uav:valueRank": -1
+              },
+              "Description": {
+                "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+                "type": "string",
+                "uav:mapToType": "i=21",
+                "uav:valueRank": -1
+              }
+            },
+            "uav:fieldOrder": [
+              "NamespaceUri",
+              "UnitId",
+              "DisplayName",
+              "Description"
+            ],
+            "required": [
+              "NamespaceUri",
+              "UnitId",
+              "DisplayName",
+              "Description"
+            ],
+            "uav:mapToType": "i=887",
+            "uav:valueRank": -1,
+            "description": "The Unit Of Measure of the quantity",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            }
+          },
+          "Properties": {
+            "uav:typeName": "org.opcfoundation.UA.ISA95_JOBCONTROL_V2.ISA95PropertyDataType",
+            "type": "array",
+            "items": {
+              "uav:typeName": "org.opcfoundation.UA.ISA95_JOBCONTROL_V2.ISA95PropertyDataType",
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "ID": {
+                  "uav:typeName": "org.opcfoundation.UA.String",
+                  "type": "string",
+                  "uav:mapToType": "i=12",
+                  "uav:valueRank": -1,
+                  "description": "Unique identifier for a property within the scope of the associated resource",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  }
+                },
+                "Value": {
+                  "uav:typeName": "org.opcfoundation.UA.BaseDataType",
+                  "uav:mapToType": "i=24",
+                  "uav:valueRank": -1,
+                  "description": "Value for the property",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  }
+                },
+                "Description": {
+                  "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+                  "type": "array",
+                  "items": {
+                    "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+                    "type": "string"
+                  },
+                  "uav:mapToType": "i=21",
+                  "uav:valueRank": 1,
+                  "uav:arrayDimensions": [
+                    0
+                  ],
+                  "description": "An optional description of the parameter.",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  }
+                },
+                "EngineeringUnits": {
+                  "uav:typeName": "org.opcfoundation.UA.EUInformation.N_3ee29279e3d6",
+                  "type": "object",
+                  "additionalProperties": false,
                   "properties": {
                     "NamespaceUri": {
-                      "type": "string"
+                      "uav:typeName": "org.opcfoundation.UA.String",
+                      "type": "string",
+                      "uav:mapToType": "i=12",
+                      "uav:valueRank": -1
                     },
                     "UnitId": {
+                      "uav:typeName": "org.opcfoundation.UA.Int32",
                       "type": "integer",
-                      "minimum": -2147483648,
-                      "maximum": 2147483647
+                      "uav:mapToType": "i=6",
+                      "uav:valueRank": -1
                     },
                     "DisplayName": {
-                      "type": "string"
+                      "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+                      "type": "string",
+                      "uav:mapToType": "i=21",
+                      "uav:valueRank": -1
                     },
                     "Description": {
-                      "type": "string"
+                      "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+                      "type": "string",
+                      "uav:mapToType": "i=21",
+                      "uav:valueRank": -1
+                    }
+                  },
+                  "uav:fieldOrder": [
+                    "NamespaceUri",
+                    "UnitId",
+                    "DisplayName",
+                    "Description"
+                  ],
+                  "required": [
+                    "NamespaceUri",
+                    "UnitId",
+                    "DisplayName",
+                    "Description"
+                  ],
+                  "uav:mapToType": "i=887",
+                  "uav:valueRank": -1,
+                  "description": "The Unit Of Measure of the value",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  }
+                },
+                "Subproperties": {
+                  "uav:typeName": "org.opcfoundation.UA.ISA95_JOBCONTROL_V2.ISA95PropertyDataType",
+                  "type": "array",
+                  "items": {
+                    "uav:typeName": "org.opcfoundation.UA.ISA95_JOBCONTROL_V2.ISA95PropertyDataType"
+                  },
+                  "uav:mapToType": "nsu=http://opcfoundation.org/UA/ISA95-JOBCONTROL_V2/;i=3002",
+                  "uav:valueRank": 1,
+                  "uav:arrayDimensions": [
+                    0
+                  ]
+                }
+              },
+              "uav:fieldOrder": [
+                "ID",
+                "Value",
+                "Description",
+                "EngineeringUnits",
+                "Subproperties"
+              ],
+              "required": [
+                "ID",
+                "Value"
+              ]
+            },
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/ISA95-JOBCONTROL_V2/;i=3002",
+            "uav:valueRank": 1,
+            "uav:arrayDimensions": [
+              0
+            ],
+            "description": "Any associated properties, or empty if there are no properties defined.",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            }
+          }
+        },
+        "uav:fieldOrder": [
+          "MaterialClassID",
+          "MaterialDefinitionID",
+          "MaterialLotID",
+          "MaterialSublotID",
+          "Description",
+          "MaterialUse",
+          "Quantity",
+          "EngineeringUnits",
+          "Properties"
+        ]
+      }
+    },
+    "Terminals": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "Terminals",
+      "uav:browseName": "ns1:Terminals",
+      "uav:id": "nsu=http://opcfoundation.org/UA/WireHarness/;i=6017",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/a03c9b153d966a3a1a426f92f74baaac3f42c7950bcba9a61743ae0952fdda73/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "array",
+      "uav:mapToType": "nsu=http://opcfoundation.org/UA/ISA95-JOBCONTROL_V2/;i=3010",
+      "uav:valueRank": 1,
+      "uav:arrayDimensions": [
+        0
+      ],
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.WireHarness.Terminals",
+      "uav:typeName": "org.opcfoundation.UA.ISA95_JOBCONTROL_V2.ISA95MaterialDataType",
+      "items": {
+        "uav:typeName": "org.opcfoundation.UA.ISA95_JOBCONTROL_V2.ISA95MaterialDataType",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "MaterialClassID": {
+            "uav:typeName": "org.opcfoundation.UA.String",
+            "type": "string",
+            "uav:mapToType": "i=12",
+            "uav:valueRank": -1,
+            "description": "An identification of the resource, or null if the Material Class is not used to identify the material.",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            }
+          },
+          "MaterialDefinitionID": {
+            "uav:typeName": "org.opcfoundation.UA.String",
+            "type": "string",
+            "uav:mapToType": "i=12",
+            "uav:valueRank": -1,
+            "description": "An identification of the resource, or null if the Material Definition is not used to identify the material.",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            }
+          },
+          "MaterialLotID": {
+            "uav:typeName": "org.opcfoundation.UA.String",
+            "type": "string",
+            "uav:mapToType": "i=12",
+            "uav:valueRank": -1,
+            "description": "An identification of the resource, or null if the Material Lot is not used to identify the material.",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            }
+          },
+          "MaterialSublotID": {
+            "uav:typeName": "org.opcfoundation.UA.String",
+            "type": "string",
+            "uav:mapToType": "i=12",
+            "uav:valueRank": -1,
+            "description": "An identification of the resource, or null if the Material Sublot is not used to identify the material.",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            }
+          },
+          "Description": {
+            "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+            "type": "array",
+            "items": {
+              "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+              "type": "string"
+            },
+            "uav:mapToType": "i=21",
+            "uav:valueRank": 1,
+            "uav:arrayDimensions": [
+              0
+            ],
+            "description": "Additional information and description about the resource.",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            }
+          },
+          "MaterialUse": {
+            "uav:typeName": "org.opcfoundation.UA.String",
+            "type": "string",
+            "uav:mapToType": "i=12",
+            "uav:valueRank": -1,
+            "description": "Information about the expected use of the material, see the ISA 95 Part 2 standard for defined values.",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            }
+          },
+          "Quantity": {
+            "uav:typeName": "org.opcfoundation.UA.DecimalString",
+            "type": "string",
+            "uav:mapToType": "i=12878",
+            "uav:valueRank": -1,
+            "description": "The quantity of the resource",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            }
+          },
+          "EngineeringUnits": {
+            "uav:typeName": "org.opcfoundation.UA.EUInformation.N_3ee29279e3d6",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "NamespaceUri": {
+                "uav:typeName": "org.opcfoundation.UA.String",
+                "type": "string",
+                "uav:mapToType": "i=12",
+                "uav:valueRank": -1
+              },
+              "UnitId": {
+                "uav:typeName": "org.opcfoundation.UA.Int32",
+                "type": "integer",
+                "uav:mapToType": "i=6",
+                "uav:valueRank": -1
+              },
+              "DisplayName": {
+                "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+                "type": "string",
+                "uav:mapToType": "i=21",
+                "uav:valueRank": -1
+              },
+              "Description": {
+                "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+                "type": "string",
+                "uav:mapToType": "i=21",
+                "uav:valueRank": -1
+              }
+            },
+            "uav:fieldOrder": [
+              "NamespaceUri",
+              "UnitId",
+              "DisplayName",
+              "Description"
+            ],
+            "required": [
+              "NamespaceUri",
+              "UnitId",
+              "DisplayName",
+              "Description"
+            ],
+            "uav:mapToType": "i=887",
+            "uav:valueRank": -1,
+            "description": "The Unit Of Measure of the quantity",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            }
+          },
+          "Properties": {
+            "uav:typeName": "org.opcfoundation.UA.ISA95_JOBCONTROL_V2.ISA95PropertyDataType",
+            "type": "array",
+            "items": {
+              "uav:typeName": "org.opcfoundation.UA.ISA95_JOBCONTROL_V2.ISA95PropertyDataType",
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "ID": {
+                  "uav:typeName": "org.opcfoundation.UA.String",
+                  "type": "string",
+                  "uav:mapToType": "i=12",
+                  "uav:valueRank": -1,
+                  "description": "Unique identifier for a property within the scope of the associated resource",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  }
+                },
+                "Value": {
+                  "uav:typeName": "org.opcfoundation.UA.BaseDataType",
+                  "uav:mapToType": "i=24",
+                  "uav:valueRank": -1,
+                  "description": "Value for the property",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  }
+                },
+                "Description": {
+                  "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+                  "type": "array",
+                  "items": {
+                    "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+                    "type": "string"
+                  },
+                  "uav:mapToType": "i=21",
+                  "uav:valueRank": 1,
+                  "uav:arrayDimensions": [
+                    0
+                  ],
+                  "description": "An optional description of the parameter.",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  }
+                },
+                "EngineeringUnits": {
+                  "uav:typeName": "org.opcfoundation.UA.EUInformation.N_3ee29279e3d6",
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "NamespaceUri": {
+                      "uav:typeName": "org.opcfoundation.UA.String",
+                      "type": "string",
+                      "uav:mapToType": "i=12",
+                      "uav:valueRank": -1
+                    },
+                    "UnitId": {
+                      "uav:typeName": "org.opcfoundation.UA.Int32",
+                      "type": "integer",
+                      "uav:mapToType": "i=6",
+                      "uav:valueRank": -1
+                    },
+                    "DisplayName": {
+                      "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+                      "type": "string",
+                      "uav:mapToType": "i=21",
+                      "uav:valueRank": -1
+                    },
+                    "Description": {
+                      "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+                      "type": "string",
+                      "uav:mapToType": "i=21",
+                      "uav:valueRank": -1
+                    }
+                  },
+                  "uav:fieldOrder": [
+                    "NamespaceUri",
+                    "UnitId",
+                    "DisplayName",
+                    "Description"
+                  ],
+                  "required": [
+                    "NamespaceUri",
+                    "UnitId",
+                    "DisplayName",
+                    "Description"
+                  ],
+                  "uav:mapToType": "i=887",
+                  "uav:valueRank": -1,
+                  "description": "The Unit Of Measure of the value",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  }
+                },
+                "Subproperties": {
+                  "uav:typeName": "org.opcfoundation.UA.ISA95_JOBCONTROL_V2.ISA95PropertyDataType",
+                  "type": "array",
+                  "items": {
+                    "uav:typeName": "org.opcfoundation.UA.ISA95_JOBCONTROL_V2.ISA95PropertyDataType"
+                  },
+                  "uav:mapToType": "nsu=http://opcfoundation.org/UA/ISA95-JOBCONTROL_V2/;i=3002",
+                  "uav:valueRank": 1,
+                  "uav:arrayDimensions": [
+                    0
+                  ]
+                }
+              },
+              "uav:fieldOrder": [
+                "ID",
+                "Value",
+                "Description",
+                "EngineeringUnits",
+                "Subproperties"
+              ],
+              "required": [
+                "ID",
+                "Value"
+              ]
+            },
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/ISA95-JOBCONTROL_V2/;i=3002",
+            "uav:valueRank": 1,
+            "uav:arrayDimensions": [
+              0
+            ],
+            "description": "Any associated properties, or empty if there are no properties defined.",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            }
+          }
+        },
+        "uav:fieldOrder": [
+          "MaterialClassID",
+          "MaterialDefinitionID",
+          "MaterialLotID",
+          "MaterialSublotID",
+          "Description",
+          "MaterialUse",
+          "Quantity",
+          "EngineeringUnits",
+          "Properties"
+        ]
+      }
+    },
+    "Wires": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "Wires",
+      "uav:browseName": "ns1:Wires",
+      "uav:id": "nsu=http://opcfoundation.org/UA/WireHarness/;i=6027",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/a03c9b153d966a3a1a426f92f74baaac3f42c7950bcba9a61743ae0952fdda73/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "array",
+      "uav:mapToType": "nsu=http://opcfoundation.org/UA/ISA95-JOBCONTROL_V2/;i=3010",
+      "uav:valueRank": 1,
+      "uav:arrayDimensions": [
+        0
+      ],
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.WireHarness.Wires",
+      "uav:typeName": "org.opcfoundation.UA.ISA95_JOBCONTROL_V2.ISA95MaterialDataType",
+      "items": {
+        "uav:typeName": "org.opcfoundation.UA.ISA95_JOBCONTROL_V2.ISA95MaterialDataType",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "MaterialClassID": {
+            "uav:typeName": "org.opcfoundation.UA.String",
+            "type": "string",
+            "uav:mapToType": "i=12",
+            "uav:valueRank": -1,
+            "description": "An identification of the resource, or null if the Material Class is not used to identify the material.",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            }
+          },
+          "MaterialDefinitionID": {
+            "uav:typeName": "org.opcfoundation.UA.String",
+            "type": "string",
+            "uav:mapToType": "i=12",
+            "uav:valueRank": -1,
+            "description": "An identification of the resource, or null if the Material Definition is not used to identify the material.",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            }
+          },
+          "MaterialLotID": {
+            "uav:typeName": "org.opcfoundation.UA.String",
+            "type": "string",
+            "uav:mapToType": "i=12",
+            "uav:valueRank": -1,
+            "description": "An identification of the resource, or null if the Material Lot is not used to identify the material.",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            }
+          },
+          "MaterialSublotID": {
+            "uav:typeName": "org.opcfoundation.UA.String",
+            "type": "string",
+            "uav:mapToType": "i=12",
+            "uav:valueRank": -1,
+            "description": "An identification of the resource, or null if the Material Sublot is not used to identify the material.",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            }
+          },
+          "Description": {
+            "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+            "type": "array",
+            "items": {
+              "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+              "type": "string"
+            },
+            "uav:mapToType": "i=21",
+            "uav:valueRank": 1,
+            "uav:arrayDimensions": [
+              0
+            ],
+            "description": "Additional information and description about the resource.",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            }
+          },
+          "MaterialUse": {
+            "uav:typeName": "org.opcfoundation.UA.String",
+            "type": "string",
+            "uav:mapToType": "i=12",
+            "uav:valueRank": -1,
+            "description": "Information about the expected use of the material, see the ISA 95 Part 2 standard for defined values.",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            }
+          },
+          "Quantity": {
+            "uav:typeName": "org.opcfoundation.UA.DecimalString",
+            "type": "string",
+            "uav:mapToType": "i=12878",
+            "uav:valueRank": -1,
+            "description": "The quantity of the resource",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            }
+          },
+          "EngineeringUnits": {
+            "uav:typeName": "org.opcfoundation.UA.EUInformation.N_3ee29279e3d6",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "NamespaceUri": {
+                "uav:typeName": "org.opcfoundation.UA.String",
+                "type": "string",
+                "uav:mapToType": "i=12",
+                "uav:valueRank": -1
+              },
+              "UnitId": {
+                "uav:typeName": "org.opcfoundation.UA.Int32",
+                "type": "integer",
+                "uav:mapToType": "i=6",
+                "uav:valueRank": -1
+              },
+              "DisplayName": {
+                "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+                "type": "string",
+                "uav:mapToType": "i=21",
+                "uav:valueRank": -1
+              },
+              "Description": {
+                "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+                "type": "string",
+                "uav:mapToType": "i=21",
+                "uav:valueRank": -1
+              }
+            },
+            "uav:fieldOrder": [
+              "NamespaceUri",
+              "UnitId",
+              "DisplayName",
+              "Description"
+            ],
+            "required": [
+              "NamespaceUri",
+              "UnitId",
+              "DisplayName",
+              "Description"
+            ],
+            "uav:mapToType": "i=887",
+            "uav:valueRank": -1,
+            "description": "The Unit Of Measure of the quantity",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            }
+          },
+          "Properties": {
+            "uav:typeName": "org.opcfoundation.UA.ISA95_JOBCONTROL_V2.ISA95PropertyDataType",
+            "type": "array",
+            "items": {
+              "uav:typeName": "org.opcfoundation.UA.ISA95_JOBCONTROL_V2.ISA95PropertyDataType",
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "ID": {
+                  "uav:typeName": "org.opcfoundation.UA.String",
+                  "type": "string",
+                  "uav:mapToType": "i=12",
+                  "uav:valueRank": -1,
+                  "description": "Unique identifier for a property within the scope of the associated resource",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  }
+                },
+                "Value": {
+                  "uav:typeName": "org.opcfoundation.UA.BaseDataType",
+                  "uav:mapToType": "i=24",
+                  "uav:valueRank": -1,
+                  "description": "Value for the property",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  }
+                },
+                "Description": {
+                  "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+                  "type": "array",
+                  "items": {
+                    "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+                    "type": "string"
+                  },
+                  "uav:mapToType": "i=21",
+                  "uav:valueRank": 1,
+                  "uav:arrayDimensions": [
+                    0
+                  ],
+                  "description": "An optional description of the parameter.",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  }
+                },
+                "EngineeringUnits": {
+                  "uav:typeName": "org.opcfoundation.UA.EUInformation.N_3ee29279e3d6",
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "NamespaceUri": {
+                      "uav:typeName": "org.opcfoundation.UA.String",
+                      "type": "string",
+                      "uav:mapToType": "i=12",
+                      "uav:valueRank": -1
+                    },
+                    "UnitId": {
+                      "uav:typeName": "org.opcfoundation.UA.Int32",
+                      "type": "integer",
+                      "uav:mapToType": "i=6",
+                      "uav:valueRank": -1
+                    },
+                    "DisplayName": {
+                      "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+                      "type": "string",
+                      "uav:mapToType": "i=21",
+                      "uav:valueRank": -1
+                    },
+                    "Description": {
+                      "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+                      "type": "string",
+                      "uav:mapToType": "i=21",
+                      "uav:valueRank": -1
+                    }
+                  },
+                  "uav:fieldOrder": [
+                    "NamespaceUri",
+                    "UnitId",
+                    "DisplayName",
+                    "Description"
+                  ],
+                  "required": [
+                    "NamespaceUri",
+                    "UnitId",
+                    "DisplayName",
+                    "Description"
+                  ],
+                  "uav:mapToType": "i=887",
+                  "uav:valueRank": -1,
+                  "description": "The Unit Of Measure of the value",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  }
+                },
+                "Subproperties": {
+                  "uav:typeName": "org.opcfoundation.UA.ISA95_JOBCONTROL_V2.ISA95PropertyDataType",
+                  "type": "array",
+                  "items": {
+                    "uav:typeName": "org.opcfoundation.UA.ISA95_JOBCONTROL_V2.ISA95PropertyDataType"
+                  },
+                  "uav:mapToType": "nsu=http://opcfoundation.org/UA/ISA95-JOBCONTROL_V2/;i=3002",
+                  "uav:valueRank": 1,
+                  "uav:arrayDimensions": [
+                    0
+                  ]
+                }
+              },
+              "uav:fieldOrder": [
+                "ID",
+                "Value",
+                "Description",
+                "EngineeringUnits",
+                "Subproperties"
+              ],
+              "required": [
+                "ID",
+                "Value"
+              ]
+            },
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/ISA95-JOBCONTROL_V2/;i=3002",
+            "uav:valueRank": 1,
+            "uav:arrayDimensions": [
+              0
+            ],
+            "description": "Any associated properties, or empty if there are no properties defined.",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            }
+          }
+        },
+        "uav:fieldOrder": [
+          "MaterialClassID",
+          "MaterialDefinitionID",
+          "MaterialLotID",
+          "MaterialSublotID",
+          "Description",
+          "MaterialUse",
+          "Quantity",
+          "EngineeringUnits",
+          "Properties"
+        ]
+      }
+    }
+  },
+  "actions": {
+    "ClearPart": {
+      "@type": "uav:method",
+      "title": "ClearPart",
+      "uav:browseName": "ns1:ClearPart",
+      "uav:id": "nsu=http://opcfoundation.org/UA/WireHarness/;i=7016",
+      "links": [
+        {
+          "rel": "ua:ComponentOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/179abf21c1e61f83e651206ecb5006dc62e76c56558f40c6c223f64568756fb6/versions/1.0.0",
+          "uav:refId": "i=47",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:ComponentOf",
+          "href": "nsu=http://opcfoundation.org/UA/WireHarness/;i=5045",
+          "uav:refId": "i=47"
+        }
+      ],
+      "input": {
+        "type": "object",
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
+          "Part"
+        ],
+        "properties": {
+          "Part": {
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/ISA95-JOBCONTROL_V2/;i=3010",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.ISA95_JOBCONTROL_V2.ISA95MaterialDataType",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "MaterialClassID": {
+                "uav:typeName": "org.opcfoundation.UA.String",
+                "type": "string",
+                "uav:mapToType": "i=12",
+                "uav:valueRank": -1,
+                "description": "An identification of the resource, or null if the Material Class is not used to identify the material.",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                }
+              },
+              "MaterialDefinitionID": {
+                "uav:typeName": "org.opcfoundation.UA.String",
+                "type": "string",
+                "uav:mapToType": "i=12",
+                "uav:valueRank": -1,
+                "description": "An identification of the resource, or null if the Material Definition is not used to identify the material.",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                }
+              },
+              "MaterialLotID": {
+                "uav:typeName": "org.opcfoundation.UA.String",
+                "type": "string",
+                "uav:mapToType": "i=12",
+                "uav:valueRank": -1,
+                "description": "An identification of the resource, or null if the Material Lot is not used to identify the material.",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                }
+              },
+              "MaterialSublotID": {
+                "uav:typeName": "org.opcfoundation.UA.String",
+                "type": "string",
+                "uav:mapToType": "i=12",
+                "uav:valueRank": -1,
+                "description": "An identification of the resource, or null if the Material Sublot is not used to identify the material.",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                }
+              },
+              "Description": {
+                "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+                "type": "array",
+                "items": {
+                  "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+                  "type": "string"
+                },
+                "uav:mapToType": "i=21",
+                "uav:valueRank": 1,
+                "uav:arrayDimensions": [
+                  0
+                ],
+                "description": "Additional information and description about the resource.",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                }
+              },
+              "MaterialUse": {
+                "uav:typeName": "org.opcfoundation.UA.String",
+                "type": "string",
+                "uav:mapToType": "i=12",
+                "uav:valueRank": -1,
+                "description": "Information about the expected use of the material, see the ISA 95 Part 2 standard for defined values.",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                }
+              },
+              "Quantity": {
+                "uav:typeName": "org.opcfoundation.UA.DecimalString",
+                "type": "string",
+                "uav:mapToType": "i=12878",
+                "uav:valueRank": -1,
+                "description": "The quantity of the resource",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                }
+              },
+              "EngineeringUnits": {
+                "uav:typeName": "org.opcfoundation.UA.EUInformation.N_3ee29279e3d6",
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "NamespaceUri": {
+                    "uav:typeName": "org.opcfoundation.UA.String",
+                    "type": "string",
+                    "uav:mapToType": "i=12",
+                    "uav:valueRank": -1
+                  },
+                  "UnitId": {
+                    "uav:typeName": "org.opcfoundation.UA.Int32",
+                    "type": "integer",
+                    "uav:mapToType": "i=6",
+                    "uav:valueRank": -1
+                  },
+                  "DisplayName": {
+                    "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+                    "type": "string",
+                    "uav:mapToType": "i=21",
+                    "uav:valueRank": -1
+                  },
+                  "Description": {
+                    "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+                    "type": "string",
+                    "uav:mapToType": "i=21",
+                    "uav:valueRank": -1
+                  }
+                },
+                "uav:fieldOrder": [
+                  "NamespaceUri",
+                  "UnitId",
+                  "DisplayName",
+                  "Description"
+                ],
+                "required": [
+                  "NamespaceUri",
+                  "UnitId",
+                  "DisplayName",
+                  "Description"
+                ],
+                "uav:mapToType": "i=887",
+                "uav:valueRank": -1,
+                "description": "The Unit Of Measure of the quantity",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                }
+              },
+              "Properties": {
+                "uav:typeName": "org.opcfoundation.UA.ISA95_JOBCONTROL_V2.ISA95PropertyDataType",
+                "type": "array",
+                "items": {
+                  "uav:typeName": "org.opcfoundation.UA.ISA95_JOBCONTROL_V2.ISA95PropertyDataType",
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "ID": {
+                      "uav:typeName": "org.opcfoundation.UA.String",
+                      "type": "string",
+                      "uav:mapToType": "i=12",
+                      "uav:valueRank": -1,
+                      "description": "Unique identifier for a property within the scope of the associated resource",
+                      "@context": {
+                        "description": {
+                          "@id": "https://www.w3.org/2019/wot/td#description",
+                          "@language": null
+                        }
+                      }
+                    },
+                    "Value": {
+                      "uav:typeName": "org.opcfoundation.UA.BaseDataType",
+                      "uav:mapToType": "i=24",
+                      "uav:valueRank": -1,
+                      "description": "Value for the property",
+                      "@context": {
+                        "description": {
+                          "@id": "https://www.w3.org/2019/wot/td#description",
+                          "@language": null
+                        }
+                      }
+                    },
+                    "Description": {
+                      "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+                      "type": "array",
+                      "items": {
+                        "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+                        "type": "string"
+                      },
+                      "uav:mapToType": "i=21",
+                      "uav:valueRank": 1,
+                      "uav:arrayDimensions": [
+                        0
+                      ],
+                      "description": "An optional description of the parameter.",
+                      "@context": {
+                        "description": {
+                          "@id": "https://www.w3.org/2019/wot/td#description",
+                          "@language": null
+                        }
+                      }
+                    },
+                    "EngineeringUnits": {
+                      "uav:typeName": "org.opcfoundation.UA.EUInformation.N_3ee29279e3d6",
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "NamespaceUri": {
+                          "uav:typeName": "org.opcfoundation.UA.String",
+                          "type": "string",
+                          "uav:mapToType": "i=12",
+                          "uav:valueRank": -1
+                        },
+                        "UnitId": {
+                          "uav:typeName": "org.opcfoundation.UA.Int32",
+                          "type": "integer",
+                          "uav:mapToType": "i=6",
+                          "uav:valueRank": -1
+                        },
+                        "DisplayName": {
+                          "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+                          "type": "string",
+                          "uav:mapToType": "i=21",
+                          "uav:valueRank": -1
+                        },
+                        "Description": {
+                          "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+                          "type": "string",
+                          "uav:mapToType": "i=21",
+                          "uav:valueRank": -1
+                        }
+                      },
+                      "uav:fieldOrder": [
+                        "NamespaceUri",
+                        "UnitId",
+                        "DisplayName",
+                        "Description"
+                      ],
+                      "required": [
+                        "NamespaceUri",
+                        "UnitId",
+                        "DisplayName",
+                        "Description"
+                      ],
+                      "uav:mapToType": "i=887",
+                      "uav:valueRank": -1,
+                      "description": "The Unit Of Measure of the value",
+                      "@context": {
+                        "description": {
+                          "@id": "https://www.w3.org/2019/wot/td#description",
+                          "@language": null
+                        }
+                      }
+                    },
+                    "Subproperties": {
+                      "uav:typeName": "org.opcfoundation.UA.ISA95_JOBCONTROL_V2.ISA95PropertyDataType",
+                      "type": "array",
+                      "items": {
+                        "uav:typeName": "org.opcfoundation.UA.ISA95_JOBCONTROL_V2.ISA95PropertyDataType"
+                      },
+                      "uav:mapToType": "nsu=http://opcfoundation.org/UA/ISA95-JOBCONTROL_V2/;i=3002",
+                      "uav:valueRank": 1,
+                      "uav:arrayDimensions": [
+                        0
+                      ]
+                    }
+                  },
+                  "uav:fieldOrder": [
+                    "ID",
+                    "Value",
+                    "Description",
+                    "EngineeringUnits",
+                    "Subproperties"
+                  ],
+                  "required": [
+                    "ID",
+                    "Value"
+                  ]
+                },
+                "uav:mapToType": "nsu=http://opcfoundation.org/UA/ISA95-JOBCONTROL_V2/;i=3002",
+                "uav:valueRank": 1,
+                "uav:arrayDimensions": [
+                  0
+                ],
+                "description": "Any associated properties, or empty if there are no properties defined.",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                }
+              }
+            },
+            "uav:fieldOrder": [
+              "MaterialClassID",
+              "MaterialDefinitionID",
+              "MaterialLotID",
+              "MaterialSublotID",
+              "Description",
+              "MaterialUse",
+              "Quantity",
+              "EngineeringUnits",
+              "Properties"
+            ]
+          }
+        },
+        "required": [
+          "Part"
+        ]
+      },
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.WireHarness.ClearPart"
+    },
+    "FindPartsByType": {
+      "@type": "uav:method",
+      "title": "FindPartsByType",
+      "uav:browseName": "ns1:FindPartsByType",
+      "uav:id": "nsu=http://opcfoundation.org/UA/WireHarness/;i=7009",
+      "input": {
+        "type": "object",
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
+          "TypeNodeId"
+        ],
+        "properties": {
+          "TypeNodeId": {
+            "type": "string",
+            "uav:mapToType": "i=17",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.NodeId"
+          }
+        },
+        "required": [
+          "TypeNodeId"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
+          "Parts"
+        ],
+        "properties": {
+          "Parts": {
+            "type": "array",
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/ISA95-JOBCONTROL_V2/;i=3010",
+            "uav:valueRank": 1,
+            "uav:arrayDimensions": [
+              0
+            ],
+            "uav:typeName": "org.opcfoundation.UA.ISA95_JOBCONTROL_V2.ISA95MaterialDataType",
+            "items": {
+              "uav:typeName": "org.opcfoundation.UA.ISA95_JOBCONTROL_V2.ISA95MaterialDataType",
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "MaterialClassID": {
+                  "uav:typeName": "org.opcfoundation.UA.String",
+                  "type": "string",
+                  "uav:mapToType": "i=12",
+                  "uav:valueRank": -1,
+                  "description": "An identification of the resource, or null if the Material Class is not used to identify the material.",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  }
+                },
+                "MaterialDefinitionID": {
+                  "uav:typeName": "org.opcfoundation.UA.String",
+                  "type": "string",
+                  "uav:mapToType": "i=12",
+                  "uav:valueRank": -1,
+                  "description": "An identification of the resource, or null if the Material Definition is not used to identify the material.",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  }
+                },
+                "MaterialLotID": {
+                  "uav:typeName": "org.opcfoundation.UA.String",
+                  "type": "string",
+                  "uav:mapToType": "i=12",
+                  "uav:valueRank": -1,
+                  "description": "An identification of the resource, or null if the Material Lot is not used to identify the material.",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  }
+                },
+                "MaterialSublotID": {
+                  "uav:typeName": "org.opcfoundation.UA.String",
+                  "type": "string",
+                  "uav:mapToType": "i=12",
+                  "uav:valueRank": -1,
+                  "description": "An identification of the resource, or null if the Material Sublot is not used to identify the material.",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  }
+                },
+                "Description": {
+                  "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+                  "type": "array",
+                  "items": {
+                    "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+                    "type": "string"
+                  },
+                  "uav:mapToType": "i=21",
+                  "uav:valueRank": 1,
+                  "uav:arrayDimensions": [
+                    0
+                  ],
+                  "description": "Additional information and description about the resource.",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  }
+                },
+                "MaterialUse": {
+                  "uav:typeName": "org.opcfoundation.UA.String",
+                  "type": "string",
+                  "uav:mapToType": "i=12",
+                  "uav:valueRank": -1,
+                  "description": "Information about the expected use of the material, see the ISA 95 Part 2 standard for defined values.",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  }
+                },
+                "Quantity": {
+                  "uav:typeName": "org.opcfoundation.UA.DecimalString",
+                  "type": "string",
+                  "uav:mapToType": "i=12878",
+                  "uav:valueRank": -1,
+                  "description": "The quantity of the resource",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  }
+                },
+                "EngineeringUnits": {
+                  "uav:typeName": "org.opcfoundation.UA.EUInformation.N_3ee29279e3d6",
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "NamespaceUri": {
+                      "uav:typeName": "org.opcfoundation.UA.String",
+                      "type": "string",
+                      "uav:mapToType": "i=12",
+                      "uav:valueRank": -1
+                    },
+                    "UnitId": {
+                      "uav:typeName": "org.opcfoundation.UA.Int32",
+                      "type": "integer",
+                      "uav:mapToType": "i=6",
+                      "uav:valueRank": -1
+                    },
+                    "DisplayName": {
+                      "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+                      "type": "string",
+                      "uav:mapToType": "i=21",
+                      "uav:valueRank": -1
+                    },
+                    "Description": {
+                      "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+                      "type": "string",
+                      "uav:mapToType": "i=21",
+                      "uav:valueRank": -1
+                    }
+                  },
+                  "uav:fieldOrder": [
+                    "NamespaceUri",
+                    "UnitId",
+                    "DisplayName",
+                    "Description"
+                  ],
+                  "required": [
+                    "NamespaceUri",
+                    "UnitId",
+                    "DisplayName",
+                    "Description"
+                  ],
+                  "uav:mapToType": "i=887",
+                  "uav:valueRank": -1,
+                  "description": "The Unit Of Measure of the quantity",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
                     }
                   }
                 },
                 "Properties": {
-                  "description": "Any associated properties, or empty if there are no properties defined.",
+                  "uav:typeName": "org.opcfoundation.UA.ISA95_JOBCONTROL_V2.ISA95PropertyDataType",
                   "type": "array",
                   "items": {
-                    "title": "ISA95PropertyDataType",
-                    "description": "A subtype of OPC UA Structure that defines two linked data items: an ID, which is a unique identifier for a property within the scope of the associated resource, and the value, which is the data for the property.",
+                    "uav:typeName": "org.opcfoundation.UA.ISA95_JOBCONTROL_V2.ISA95PropertyDataType",
                     "type": "object",
-                    "dov:typeRef": "org.opcfoundation.UA.ISA95-JOBCONTROL_V2.ISA95PropertyDataType",
-                    "required": [
-                      "ID",
-                      "Value"
-                    ],
+                    "additionalProperties": false,
                     "properties": {
                       "ID": {
+                        "uav:typeName": "org.opcfoundation.UA.String",
+                        "type": "string",
+                        "uav:mapToType": "i=12",
+                        "uav:valueRank": -1,
                         "description": "Unique identifier for a property within the scope of the associated resource",
-                        "type": "string"
+                        "@context": {
+                          "description": {
+                            "@id": "https://www.w3.org/2019/wot/td#description",
+                            "@language": null
+                          }
+                        }
                       },
                       "Value": {
+                        "uav:typeName": "org.opcfoundation.UA.BaseDataType",
+                        "uav:mapToType": "i=24",
+                        "uav:valueRank": -1,
                         "description": "Value for the property",
-                        "type": "string"
+                        "@context": {
+                          "description": {
+                            "@id": "https://www.w3.org/2019/wot/td#description",
+                            "@language": null
+                          }
+                        }
                       },
                       "Description": {
-                        "description": "An optional description of the parameter.",
+                        "uav:typeName": "org.opcfoundation.UA.LocalizedText",
                         "type": "array",
                         "items": {
+                          "uav:typeName": "org.opcfoundation.UA.LocalizedText",
                           "type": "string"
+                        },
+                        "uav:mapToType": "i=21",
+                        "uav:valueRank": 1,
+                        "uav:arrayDimensions": [
+                          0
+                        ],
+                        "description": "An optional description of the parameter.",
+                        "@context": {
+                          "description": {
+                            "@id": "https://www.w3.org/2019/wot/td#description",
+                            "@language": null
+                          }
                         }
                       },
                       "EngineeringUnits": {
-                        "title": "EUInformation",
-                        "description": "The Unit Of Measure of the value",
+                        "uav:typeName": "org.opcfoundation.UA.EUInformation.N_3ee29279e3d6",
                         "type": "object",
-                        "dov:typeRef": "org.opcfoundation.UA.EUInformation",
+                        "additionalProperties": false,
+                        "properties": {
+                          "NamespaceUri": {
+                            "uav:typeName": "org.opcfoundation.UA.String",
+                            "type": "string",
+                            "uav:mapToType": "i=12",
+                            "uav:valueRank": -1
+                          },
+                          "UnitId": {
+                            "uav:typeName": "org.opcfoundation.UA.Int32",
+                            "type": "integer",
+                            "uav:mapToType": "i=6",
+                            "uav:valueRank": -1
+                          },
+                          "DisplayName": {
+                            "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+                            "type": "string",
+                            "uav:mapToType": "i=21",
+                            "uav:valueRank": -1
+                          },
+                          "Description": {
+                            "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+                            "type": "string",
+                            "uav:mapToType": "i=21",
+                            "uav:valueRank": -1
+                          }
+                        },
+                        "uav:fieldOrder": [
+                          "NamespaceUri",
+                          "UnitId",
+                          "DisplayName",
+                          "Description"
+                        ],
                         "required": [
                           "NamespaceUri",
                           "UnitId",
                           "DisplayName",
                           "Description"
                         ],
-                        "properties": {
-                          "NamespaceUri": {
-                            "type": "string"
-                          },
-                          "UnitId": {
-                            "type": "integer",
-                            "minimum": -2147483648,
-                            "maximum": 2147483647
-                          },
-                          "DisplayName": {
-                            "type": "string"
-                          },
-                          "Description": {
-                            "type": "string"
+                        "uav:mapToType": "i=887",
+                        "uav:valueRank": -1,
+                        "description": "The Unit Of Measure of the value",
+                        "@context": {
+                          "description": {
+                            "@id": "https://www.w3.org/2019/wot/td#description",
+                            "@language": null
                           }
                         }
                       },
                       "Subproperties": {
+                        "uav:typeName": "org.opcfoundation.UA.ISA95_JOBCONTROL_V2.ISA95PropertyDataType",
                         "type": "array",
                         "items": {
-                          "description": "Stand-in for the infinite remainder of this data structure, which is recursively defined.",
-                          "type": "string"
-                        }
+                          "uav:typeName": "org.opcfoundation.UA.ISA95_JOBCONTROL_V2.ISA95PropertyDataType"
+                        },
+                        "uav:mapToType": "nsu=http://opcfoundation.org/UA/ISA95-JOBCONTROL_V2/;i=3002",
+                        "uav:valueRank": 1,
+                        "uav:arrayDimensions": [
+                          0
+                        ]
                       }
+                    },
+                    "uav:fieldOrder": [
+                      "ID",
+                      "Value",
+                      "Description",
+                      "EngineeringUnits",
+                      "Subproperties"
+                    ],
+                    "required": [
+                      "ID",
+                      "Value"
+                    ]
+                  },
+                  "uav:mapToType": "nsu=http://opcfoundation.org/UA/ISA95-JOBCONTROL_V2/;i=3002",
+                  "uav:valueRank": 1,
+                  "uav:arrayDimensions": [
+                    0
+                  ],
+                  "description": "Any associated properties, or empty if there are no properties defined.",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
                     }
                   }
                 }
-              }
+              },
+              "uav:fieldOrder": [
+                "MaterialClassID",
+                "MaterialDefinitionID",
+                "MaterialLotID",
+                "MaterialSublotID",
+                "Description",
+                "MaterialUse",
+                "Quantity",
+                "EngineeringUnits",
+                "Properties"
+              ]
             }
           }
-        }
-      }
+        },
+        "required": [
+          "Parts"
+        ]
+      },
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.WireHarness.FindPartsByType"
     },
     "StorePart": {
-      "dov:namespace": "http://opcfoundation.org/UA/WireHarness/",
+      "@type": "uav:method",
+      "title": "StorePart",
+      "uav:browseName": "ns1:StorePart",
+      "uav:id": "nsu=http://opcfoundation.org/UA/WireHarness/;i=7015",
+      "links": [
+        {
+          "rel": "ua:ComponentOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/179abf21c1e61f83e651206ecb5006dc62e76c56558f40c6c223f64568756fb6/versions/1.0.0",
+          "uav:refId": "i=47",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:ComponentOf",
+          "href": "nsu=http://opcfoundation.org/UA/WireHarness/;i=5045",
+          "uav:refId": "i=47"
+        }
+      ],
       "input": {
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.WireHarness.InputArguments",
-        "required": [
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "Part"
         ],
         "properties": {
           "Part": {
-            "title": "ISA95MaterialDataType",
-            "description": "Defines a material resource, a quantity, an optional description, and an optional collection of properties.",
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/ISA95-JOBCONTROL_V2/;i=3010",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.ISA95_JOBCONTROL_V2.ISA95MaterialDataType",
             "type": "object",
-            "dov:typeRef": "org.opcfoundation.UA.ISA95-JOBCONTROL_V2.ISA95MaterialDataType",
+            "additionalProperties": false,
             "properties": {
               "MaterialClassID": {
+                "uav:typeName": "org.opcfoundation.UA.String",
+                "type": "string",
+                "uav:mapToType": "i=12",
+                "uav:valueRank": -1,
                 "description": "An identification of the resource, or null if the Material Class is not used to identify the material.",
-                "type": "string"
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                }
               },
               "MaterialDefinitionID": {
+                "uav:typeName": "org.opcfoundation.UA.String",
+                "type": "string",
+                "uav:mapToType": "i=12",
+                "uav:valueRank": -1,
                 "description": "An identification of the resource, or null if the Material Definition is not used to identify the material.",
-                "type": "string"
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                }
               },
               "MaterialLotID": {
+                "uav:typeName": "org.opcfoundation.UA.String",
+                "type": "string",
+                "uav:mapToType": "i=12",
+                "uav:valueRank": -1,
                 "description": "An identification of the resource, or null if the Material Lot is not used to identify the material.",
-                "type": "string"
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                }
               },
               "MaterialSublotID": {
+                "uav:typeName": "org.opcfoundation.UA.String",
+                "type": "string",
+                "uav:mapToType": "i=12",
+                "uav:valueRank": -1,
                 "description": "An identification of the resource, or null if the Material Sublot is not used to identify the material.",
-                "type": "string"
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                }
               },
               "Description": {
-                "description": "Additional information and description about the resource.",
+                "uav:typeName": "org.opcfoundation.UA.LocalizedText",
                 "type": "array",
                 "items": {
+                  "uav:typeName": "org.opcfoundation.UA.LocalizedText",
                   "type": "string"
+                },
+                "uav:mapToType": "i=21",
+                "uav:valueRank": 1,
+                "uav:arrayDimensions": [
+                  0
+                ],
+                "description": "Additional information and description about the resource.",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
                 }
               },
               "MaterialUse": {
+                "uav:typeName": "org.opcfoundation.UA.String",
+                "type": "string",
+                "uav:mapToType": "i=12",
+                "uav:valueRank": -1,
                 "description": "Information about the expected use of the material, see the ISA 95 Part 2 standard for defined values.",
-                "type": "string"
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                }
               },
               "Quantity": {
-                "description": "The quantity of the resource",
+                "uav:typeName": "org.opcfoundation.UA.DecimalString",
                 "type": "string",
-                "pattern": "^(?:\\+|-)?(?:[1-9][0-9]*|0)(?:\\.[0-9]*)?$"
+                "uav:mapToType": "i=12878",
+                "uav:valueRank": -1,
+                "description": "The quantity of the resource",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                }
               },
               "EngineeringUnits": {
-                "title": "EUInformation",
-                "description": "The Unit Of Measure of the quantity",
+                "uav:typeName": "org.opcfoundation.UA.EUInformation.N_3ee29279e3d6",
                 "type": "object",
-                "dov:typeRef": "org.opcfoundation.UA.EUInformation",
+                "additionalProperties": false,
+                "properties": {
+                  "NamespaceUri": {
+                    "uav:typeName": "org.opcfoundation.UA.String",
+                    "type": "string",
+                    "uav:mapToType": "i=12",
+                    "uav:valueRank": -1
+                  },
+                  "UnitId": {
+                    "uav:typeName": "org.opcfoundation.UA.Int32",
+                    "type": "integer",
+                    "uav:mapToType": "i=6",
+                    "uav:valueRank": -1
+                  },
+                  "DisplayName": {
+                    "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+                    "type": "string",
+                    "uav:mapToType": "i=21",
+                    "uav:valueRank": -1
+                  },
+                  "Description": {
+                    "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+                    "type": "string",
+                    "uav:mapToType": "i=21",
+                    "uav:valueRank": -1
+                  }
+                },
+                "uav:fieldOrder": [
+                  "NamespaceUri",
+                  "UnitId",
+                  "DisplayName",
+                  "Description"
+                ],
                 "required": [
                   "NamespaceUri",
                   "UnitId",
                   "DisplayName",
                   "Description"
                 ],
-                "properties": {
-                  "NamespaceUri": {
-                    "type": "string"
-                  },
-                  "UnitId": {
-                    "type": "integer",
-                    "minimum": -2147483648,
-                    "maximum": 2147483647
-                  },
-                  "DisplayName": {
-                    "type": "string"
-                  },
-                  "Description": {
-                    "type": "string"
+                "uav:mapToType": "i=887",
+                "uav:valueRank": -1,
+                "description": "The Unit Of Measure of the quantity",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
                   }
                 }
               },
               "Properties": {
-                "description": "Any associated properties, or empty if there are no properties defined.",
+                "uav:typeName": "org.opcfoundation.UA.ISA95_JOBCONTROL_V2.ISA95PropertyDataType",
                 "type": "array",
                 "items": {
-                  "title": "ISA95PropertyDataType",
-                  "description": "A subtype of OPC UA Structure that defines two linked data items: an ID, which is a unique identifier for a property within the scope of the associated resource, and the value, which is the data for the property.",
+                  "uav:typeName": "org.opcfoundation.UA.ISA95_JOBCONTROL_V2.ISA95PropertyDataType",
                   "type": "object",
-                  "dov:typeRef": "org.opcfoundation.UA.ISA95-JOBCONTROL_V2.ISA95PropertyDataType",
-                  "required": [
-                    "ID",
-                    "Value"
-                  ],
+                  "additionalProperties": false,
                   "properties": {
                     "ID": {
+                      "uav:typeName": "org.opcfoundation.UA.String",
+                      "type": "string",
+                      "uav:mapToType": "i=12",
+                      "uav:valueRank": -1,
                       "description": "Unique identifier for a property within the scope of the associated resource",
-                      "type": "string"
+                      "@context": {
+                        "description": {
+                          "@id": "https://www.w3.org/2019/wot/td#description",
+                          "@language": null
+                        }
+                      }
                     },
                     "Value": {
+                      "uav:typeName": "org.opcfoundation.UA.BaseDataType",
+                      "uav:mapToType": "i=24",
+                      "uav:valueRank": -1,
                       "description": "Value for the property",
-                      "type": "string"
+                      "@context": {
+                        "description": {
+                          "@id": "https://www.w3.org/2019/wot/td#description",
+                          "@language": null
+                        }
+                      }
                     },
                     "Description": {
-                      "description": "An optional description of the parameter.",
+                      "uav:typeName": "org.opcfoundation.UA.LocalizedText",
                       "type": "array",
                       "items": {
+                        "uav:typeName": "org.opcfoundation.UA.LocalizedText",
                         "type": "string"
+                      },
+                      "uav:mapToType": "i=21",
+                      "uav:valueRank": 1,
+                      "uav:arrayDimensions": [
+                        0
+                      ],
+                      "description": "An optional description of the parameter.",
+                      "@context": {
+                        "description": {
+                          "@id": "https://www.w3.org/2019/wot/td#description",
+                          "@language": null
+                        }
                       }
                     },
                     "EngineeringUnits": {
-                      "title": "EUInformation",
-                      "description": "The Unit Of Measure of the value",
+                      "uav:typeName": "org.opcfoundation.UA.EUInformation.N_3ee29279e3d6",
                       "type": "object",
-                      "dov:typeRef": "org.opcfoundation.UA.EUInformation",
+                      "additionalProperties": false,
+                      "properties": {
+                        "NamespaceUri": {
+                          "uav:typeName": "org.opcfoundation.UA.String",
+                          "type": "string",
+                          "uav:mapToType": "i=12",
+                          "uav:valueRank": -1
+                        },
+                        "UnitId": {
+                          "uav:typeName": "org.opcfoundation.UA.Int32",
+                          "type": "integer",
+                          "uav:mapToType": "i=6",
+                          "uav:valueRank": -1
+                        },
+                        "DisplayName": {
+                          "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+                          "type": "string",
+                          "uav:mapToType": "i=21",
+                          "uav:valueRank": -1
+                        },
+                        "Description": {
+                          "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+                          "type": "string",
+                          "uav:mapToType": "i=21",
+                          "uav:valueRank": -1
+                        }
+                      },
+                      "uav:fieldOrder": [
+                        "NamespaceUri",
+                        "UnitId",
+                        "DisplayName",
+                        "Description"
+                      ],
                       "required": [
                         "NamespaceUri",
                         "UnitId",
                         "DisplayName",
                         "Description"
                       ],
-                      "properties": {
-                        "NamespaceUri": {
-                          "type": "string"
-                        },
-                        "UnitId": {
-                          "type": "integer",
-                          "minimum": -2147483648,
-                          "maximum": 2147483647
-                        },
-                        "DisplayName": {
-                          "type": "string"
-                        },
-                        "Description": {
-                          "type": "string"
+                      "uav:mapToType": "i=887",
+                      "uav:valueRank": -1,
+                      "description": "The Unit Of Measure of the value",
+                      "@context": {
+                        "description": {
+                          "@id": "https://www.w3.org/2019/wot/td#description",
+                          "@language": null
                         }
                       }
                     },
                     "Subproperties": {
+                      "uav:typeName": "org.opcfoundation.UA.ISA95_JOBCONTROL_V2.ISA95PropertyDataType",
                       "type": "array",
                       "items": {
-                        "description": "Stand-in for the infinite remainder of this data structure, which is recursively defined.",
-                        "type": "string"
-                      }
+                        "uav:typeName": "org.opcfoundation.UA.ISA95_JOBCONTROL_V2.ISA95PropertyDataType"
+                      },
+                      "uav:mapToType": "nsu=http://opcfoundation.org/UA/ISA95-JOBCONTROL_V2/;i=3002",
+                      "uav:valueRank": 1,
+                      "uav:arrayDimensions": [
+                        0
+                      ]
                     }
+                  },
+                  "uav:fieldOrder": [
+                    "ID",
+                    "Value",
+                    "Description",
+                    "EngineeringUnits",
+                    "Subproperties"
+                  ],
+                  "required": [
+                    "ID",
+                    "Value"
+                  ]
+                },
+                "uav:mapToType": "nsu=http://opcfoundation.org/UA/ISA95-JOBCONTROL_V2/;i=3002",
+                "uav:valueRank": 1,
+                "uav:arrayDimensions": [
+                  0
+                ],
+                "description": "Any associated properties, or empty if there are no properties defined.",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
                   }
                 }
               }
-            }
+            },
+            "uav:fieldOrder": [
+              "MaterialClassID",
+              "MaterialDefinitionID",
+              "MaterialLotID",
+              "MaterialSublotID",
+              "Description",
+              "MaterialUse",
+              "Quantity",
+              "EngineeringUnits",
+              "Properties"
+            ]
           }
-        }
-      }
+        },
+        "required": [
+          "Part"
+        ]
+      },
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.WireHarness.StorePart"
     }
   },
-  "properties": {
-    "Seals": {
-      "dov:namespace": "http://opcfoundation.org/UA/WireHarness/",
-      "type": "array",
-      "items": {
-        "title": "ISA95MaterialDataType",
-        "description": "Defines a material resource, a quantity, an optional description, and an optional collection of properties.",
-        "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.ISA95-JOBCONTROL_V2.ISA95MaterialDataType",
-        "properties": {
-          "MaterialClassID": {
-            "description": "An identification of the resource, or null if the Material Class is not used to identify the material.",
-            "type": "string"
-          },
-          "MaterialDefinitionID": {
-            "description": "An identification of the resource, or null if the Material Definition is not used to identify the material.",
-            "type": "string"
-          },
-          "MaterialLotID": {
-            "description": "An identification of the resource, or null if the Material Lot is not used to identify the material.",
-            "type": "string"
-          },
-          "MaterialSublotID": {
-            "description": "An identification of the resource, or null if the Material Sublot is not used to identify the material.",
-            "type": "string"
-          },
-          "Description": {
-            "description": "Additional information and description about the resource.",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "MaterialUse": {
-            "description": "Information about the expected use of the material, see the ISA 95 Part 2 standard for defined values.",
-            "type": "string"
-          },
-          "Quantity": {
-            "description": "The quantity of the resource",
-            "type": "string",
-            "pattern": "^(?:\\+|-)?(?:[1-9][0-9]*|0)(?:\\.[0-9]*)?$"
-          },
-          "EngineeringUnits": {
-            "title": "EUInformation",
-            "description": "The Unit Of Measure of the quantity",
-            "type": "object",
-            "dov:typeRef": "org.opcfoundation.UA.EUInformation",
-            "required": [
-              "NamespaceUri",
-              "UnitId",
-              "DisplayName",
-              "Description"
-            ],
-            "properties": {
-              "NamespaceUri": {
-                "type": "string"
-              },
-              "UnitId": {
-                "type": "integer",
-                "minimum": -2147483648,
-                "maximum": 2147483647
-              },
-              "DisplayName": {
-                "type": "string"
-              },
-              "Description": {
-                "type": "string"
-              }
-            }
-          },
-          "Properties": {
-            "description": "Any associated properties, or empty if there are no properties defined.",
-            "type": "array",
-            "items": {
-              "title": "ISA95PropertyDataType",
-              "description": "A subtype of OPC UA Structure that defines two linked data items: an ID, which is a unique identifier for a property within the scope of the associated resource, and the value, which is the data for the property.",
-              "type": "object",
-              "dov:typeRef": "org.opcfoundation.UA.ISA95-JOBCONTROL_V2.ISA95PropertyDataType",
-              "required": [
-                "ID",
-                "Value"
-              ],
-              "properties": {
-                "ID": {
-                  "description": "Unique identifier for a property within the scope of the associated resource",
-                  "type": "string"
-                },
-                "Value": {
-                  "description": "Value for the property",
-                  "type": "string"
-                },
-                "Description": {
-                  "description": "An optional description of the parameter.",
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  }
-                },
-                "EngineeringUnits": {
-                  "title": "EUInformation",
-                  "description": "The Unit Of Measure of the value",
-                  "type": "object",
-                  "dov:typeRef": "org.opcfoundation.UA.EUInformation",
-                  "required": [
-                    "NamespaceUri",
-                    "UnitId",
-                    "DisplayName",
-                    "Description"
-                  ],
-                  "properties": {
-                    "NamespaceUri": {
-                      "type": "string"
-                    },
-                    "UnitId": {
-                      "type": "integer",
-                      "minimum": -2147483648,
-                      "maximum": 2147483647
-                    },
-                    "DisplayName": {
-                      "type": "string"
-                    },
-                    "Description": {
-                      "type": "string"
-                    }
-                  }
-                },
-                "Subproperties": {
-                  "type": "array",
-                  "items": {
-                    "description": "Stand-in for the infinite remainder of this data structure, which is recursively defined.",
-                    "type": "string"
-                  }
-                }
-              }
-            }
-          }
-        }
-      },
-      "readOnly": false
+  "tm:optional": [
+    "/properties/Seals",
+    "/properties/Sleeves",
+    "/properties/Terminals",
+    "/properties/Wires",
+    "/actions/FindPartsByType"
+  ],
+  "links": [
+    {
+      "rel": "ua:HasSupertype",
+      "href": "i=58",
+      "uav:refId": "i=45"
     },
-    "Sleeves": {
-      "dov:namespace": "http://opcfoundation.org/UA/WireHarness/",
-      "type": "array",
-      "items": {
-        "title": "ISA95MaterialDataType",
-        "description": "Defines a material resource, a quantity, an optional description, and an optional collection of properties.",
-        "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.ISA95-JOBCONTROL_V2.ISA95MaterialDataType",
-        "properties": {
-          "MaterialClassID": {
-            "description": "An identification of the resource, or null if the Material Class is not used to identify the material.",
-            "type": "string"
-          },
-          "MaterialDefinitionID": {
-            "description": "An identification of the resource, or null if the Material Definition is not used to identify the material.",
-            "type": "string"
-          },
-          "MaterialLotID": {
-            "description": "An identification of the resource, or null if the Material Lot is not used to identify the material.",
-            "type": "string"
-          },
-          "MaterialSublotID": {
-            "description": "An identification of the resource, or null if the Material Sublot is not used to identify the material.",
-            "type": "string"
-          },
-          "Description": {
-            "description": "Additional information and description about the resource.",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "MaterialUse": {
-            "description": "Information about the expected use of the material, see the ISA 95 Part 2 standard for defined values.",
-            "type": "string"
-          },
-          "Quantity": {
-            "description": "The quantity of the resource",
-            "type": "string",
-            "pattern": "^(?:\\+|-)?(?:[1-9][0-9]*|0)(?:\\.[0-9]*)?$"
-          },
-          "EngineeringUnits": {
-            "title": "EUInformation",
-            "description": "The Unit Of Measure of the quantity",
-            "type": "object",
-            "dov:typeRef": "org.opcfoundation.UA.EUInformation",
-            "required": [
-              "NamespaceUri",
-              "UnitId",
-              "DisplayName",
-              "Description"
-            ],
-            "properties": {
-              "NamespaceUri": {
-                "type": "string"
-              },
-              "UnitId": {
-                "type": "integer",
-                "minimum": -2147483648,
-                "maximum": 2147483647
-              },
-              "DisplayName": {
-                "type": "string"
-              },
-              "Description": {
-                "type": "string"
-              }
-            }
-          },
-          "Properties": {
-            "description": "Any associated properties, or empty if there are no properties defined.",
-            "type": "array",
-            "items": {
-              "title": "ISA95PropertyDataType",
-              "description": "A subtype of OPC UA Structure that defines two linked data items: an ID, which is a unique identifier for a property within the scope of the associated resource, and the value, which is the data for the property.",
-              "type": "object",
-              "dov:typeRef": "org.opcfoundation.UA.ISA95-JOBCONTROL_V2.ISA95PropertyDataType",
-              "required": [
-                "ID",
-                "Value"
-              ],
-              "properties": {
-                "ID": {
-                  "description": "Unique identifier for a property within the scope of the associated resource",
-                  "type": "string"
-                },
-                "Value": {
-                  "description": "Value for the property",
-                  "type": "string"
-                },
-                "Description": {
-                  "description": "An optional description of the parameter.",
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  }
-                },
-                "EngineeringUnits": {
-                  "title": "EUInformation",
-                  "description": "The Unit Of Measure of the value",
-                  "type": "object",
-                  "dov:typeRef": "org.opcfoundation.UA.EUInformation",
-                  "required": [
-                    "NamespaceUri",
-                    "UnitId",
-                    "DisplayName",
-                    "Description"
-                  ],
-                  "properties": {
-                    "NamespaceUri": {
-                      "type": "string"
-                    },
-                    "UnitId": {
-                      "type": "integer",
-                      "minimum": -2147483648,
-                      "maximum": 2147483647
-                    },
-                    "DisplayName": {
-                      "type": "string"
-                    },
-                    "Description": {
-                      "type": "string"
-                    }
-                  }
-                },
-                "Subproperties": {
-                  "type": "array",
-                  "items": {
-                    "description": "Stand-in for the infinite remainder of this data structure, which is recursively defined.",
-                    "type": "string"
-                  }
-                }
-              }
-            }
-          }
-        }
-      },
-      "readOnly": false
-    },
-    "Terminals": {
-      "dov:namespace": "http://opcfoundation.org/UA/WireHarness/",
-      "type": "array",
-      "items": {
-        "title": "ISA95MaterialDataType",
-        "description": "Defines a material resource, a quantity, an optional description, and an optional collection of properties.",
-        "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.ISA95-JOBCONTROL_V2.ISA95MaterialDataType",
-        "properties": {
-          "MaterialClassID": {
-            "description": "An identification of the resource, or null if the Material Class is not used to identify the material.",
-            "type": "string"
-          },
-          "MaterialDefinitionID": {
-            "description": "An identification of the resource, or null if the Material Definition is not used to identify the material.",
-            "type": "string"
-          },
-          "MaterialLotID": {
-            "description": "An identification of the resource, or null if the Material Lot is not used to identify the material.",
-            "type": "string"
-          },
-          "MaterialSublotID": {
-            "description": "An identification of the resource, or null if the Material Sublot is not used to identify the material.",
-            "type": "string"
-          },
-          "Description": {
-            "description": "Additional information and description about the resource.",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "MaterialUse": {
-            "description": "Information about the expected use of the material, see the ISA 95 Part 2 standard for defined values.",
-            "type": "string"
-          },
-          "Quantity": {
-            "description": "The quantity of the resource",
-            "type": "string",
-            "pattern": "^(?:\\+|-)?(?:[1-9][0-9]*|0)(?:\\.[0-9]*)?$"
-          },
-          "EngineeringUnits": {
-            "title": "EUInformation",
-            "description": "The Unit Of Measure of the quantity",
-            "type": "object",
-            "dov:typeRef": "org.opcfoundation.UA.EUInformation",
-            "required": [
-              "NamespaceUri",
-              "UnitId",
-              "DisplayName",
-              "Description"
-            ],
-            "properties": {
-              "NamespaceUri": {
-                "type": "string"
-              },
-              "UnitId": {
-                "type": "integer",
-                "minimum": -2147483648,
-                "maximum": 2147483647
-              },
-              "DisplayName": {
-                "type": "string"
-              },
-              "Description": {
-                "type": "string"
-              }
-            }
-          },
-          "Properties": {
-            "description": "Any associated properties, or empty if there are no properties defined.",
-            "type": "array",
-            "items": {
-              "title": "ISA95PropertyDataType",
-              "description": "A subtype of OPC UA Structure that defines two linked data items: an ID, which is a unique identifier for a property within the scope of the associated resource, and the value, which is the data for the property.",
-              "type": "object",
-              "dov:typeRef": "org.opcfoundation.UA.ISA95-JOBCONTROL_V2.ISA95PropertyDataType",
-              "required": [
-                "ID",
-                "Value"
-              ],
-              "properties": {
-                "ID": {
-                  "description": "Unique identifier for a property within the scope of the associated resource",
-                  "type": "string"
-                },
-                "Value": {
-                  "description": "Value for the property",
-                  "type": "string"
-                },
-                "Description": {
-                  "description": "An optional description of the parameter.",
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  }
-                },
-                "EngineeringUnits": {
-                  "title": "EUInformation",
-                  "description": "The Unit Of Measure of the value",
-                  "type": "object",
-                  "dov:typeRef": "org.opcfoundation.UA.EUInformation",
-                  "required": [
-                    "NamespaceUri",
-                    "UnitId",
-                    "DisplayName",
-                    "Description"
-                  ],
-                  "properties": {
-                    "NamespaceUri": {
-                      "type": "string"
-                    },
-                    "UnitId": {
-                      "type": "integer",
-                      "minimum": -2147483648,
-                      "maximum": 2147483647
-                    },
-                    "DisplayName": {
-                      "type": "string"
-                    },
-                    "Description": {
-                      "type": "string"
-                    }
-                  }
-                },
-                "Subproperties": {
-                  "type": "array",
-                  "items": {
-                    "description": "Stand-in for the infinite remainder of this data structure, which is recursively defined.",
-                    "type": "string"
-                  }
-                }
-              }
-            }
-          }
-        }
-      },
-      "readOnly": false
-    },
-    "Wires": {
-      "dov:namespace": "http://opcfoundation.org/UA/WireHarness/",
-      "type": "array",
-      "items": {
-        "title": "ISA95MaterialDataType",
-        "description": "Defines a material resource, a quantity, an optional description, and an optional collection of properties.",
-        "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.ISA95-JOBCONTROL_V2.ISA95MaterialDataType",
-        "properties": {
-          "MaterialClassID": {
-            "description": "An identification of the resource, or null if the Material Class is not used to identify the material.",
-            "type": "string"
-          },
-          "MaterialDefinitionID": {
-            "description": "An identification of the resource, or null if the Material Definition is not used to identify the material.",
-            "type": "string"
-          },
-          "MaterialLotID": {
-            "description": "An identification of the resource, or null if the Material Lot is not used to identify the material.",
-            "type": "string"
-          },
-          "MaterialSublotID": {
-            "description": "An identification of the resource, or null if the Material Sublot is not used to identify the material.",
-            "type": "string"
-          },
-          "Description": {
-            "description": "Additional information and description about the resource.",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "MaterialUse": {
-            "description": "Information about the expected use of the material, see the ISA 95 Part 2 standard for defined values.",
-            "type": "string"
-          },
-          "Quantity": {
-            "description": "The quantity of the resource",
-            "type": "string",
-            "pattern": "^(?:\\+|-)?(?:[1-9][0-9]*|0)(?:\\.[0-9]*)?$"
-          },
-          "EngineeringUnits": {
-            "title": "EUInformation",
-            "description": "The Unit Of Measure of the quantity",
-            "type": "object",
-            "dov:typeRef": "org.opcfoundation.UA.EUInformation",
-            "required": [
-              "NamespaceUri",
-              "UnitId",
-              "DisplayName",
-              "Description"
-            ],
-            "properties": {
-              "NamespaceUri": {
-                "type": "string"
-              },
-              "UnitId": {
-                "type": "integer",
-                "minimum": -2147483648,
-                "maximum": 2147483647
-              },
-              "DisplayName": {
-                "type": "string"
-              },
-              "Description": {
-                "type": "string"
-              }
-            }
-          },
-          "Properties": {
-            "description": "Any associated properties, or empty if there are no properties defined.",
-            "type": "array",
-            "items": {
-              "title": "ISA95PropertyDataType",
-              "description": "A subtype of OPC UA Structure that defines two linked data items: an ID, which is a unique identifier for a property within the scope of the associated resource, and the value, which is the data for the property.",
-              "type": "object",
-              "dov:typeRef": "org.opcfoundation.UA.ISA95-JOBCONTROL_V2.ISA95PropertyDataType",
-              "required": [
-                "ID",
-                "Value"
-              ],
-              "properties": {
-                "ID": {
-                  "description": "Unique identifier for a property within the scope of the associated resource",
-                  "type": "string"
-                },
-                "Value": {
-                  "description": "Value for the property",
-                  "type": "string"
-                },
-                "Description": {
-                  "description": "An optional description of the parameter.",
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  }
-                },
-                "EngineeringUnits": {
-                  "title": "EUInformation",
-                  "description": "The Unit Of Measure of the value",
-                  "type": "object",
-                  "dov:typeRef": "org.opcfoundation.UA.EUInformation",
-                  "required": [
-                    "NamespaceUri",
-                    "UnitId",
-                    "DisplayName",
-                    "Description"
-                  ],
-                  "properties": {
-                    "NamespaceUri": {
-                      "type": "string"
-                    },
-                    "UnitId": {
-                      "type": "integer",
-                      "minimum": -2147483648,
-                      "maximum": 2147483647
-                    },
-                    "DisplayName": {
-                      "type": "string"
-                    },
-                    "Description": {
-                      "type": "string"
-                    }
-                  }
-                },
-                "Subproperties": {
-                  "type": "array",
-                  "items": {
-                    "description": "Stand-in for the infinite remainder of this data structure, which is recursively defined.",
-                    "type": "string"
-                  }
-                }
-              }
-            }
-          }
-        }
-      },
-      "readOnly": false
+    {
+      "rel": "tm:extends",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/2a48adb38f2881d840a076523f897adfa9c11c122fca25baaadd0bbdfe4e9dbc/versions/1.05.07",
+      "type": "application/tm\u002Bjson"
     }
+  ],
+  "uav:nodes": {
+    "@type": "uav:NodeModel",
+    "profileVersion": "1.0",
+    "namespaceUris": [
+      "http://opcfoundation.org/UA/WireHarness/",
+      "http://opcfoundation.org/UA/ISA95-JOBCONTROL_V2/",
+      "http://opcfoundation.org/UA/Machinery/",
+      "http://opcfoundation.org/UA/DI/",
+      "http://opcfoundation.org/UA/Machinery/Jobs/",
+      "http://opcfoundation.org/UA/Machinery/Result/",
+      "http://opcfoundation.org/UA/WireHarness/VEC/"
+    ],
+    "models": [
+      {
+        "modelUri": "http://opcfoundation.org/UA/WireHarness/",
+        "version": "1.0.0",
+        "publicationDate": "2025-04-01T00:00:00Z",
+        "modelVersion": "1.0.0",
+        "requiredModels": [
+          {
+            "modelUri": "http://opcfoundation.org/UA/",
+            "version": "1.05.03",
+            "publicationDate": "2023-12-15T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/DI/",
+            "version": "1.04.0",
+            "publicationDate": "2022-11-03T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/Machinery/",
+            "version": "1.03.0",
+            "publicationDate": "2023-08-01T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/Machinery/Result/",
+            "version": "1.00.0",
+            "publicationDate": "2023-01-01T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/ISA95-JOBCONTROL_V2/",
+            "version": "2.0.0",
+            "publicationDate": "2024-01-31T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/Machinery/Jobs/",
+            "version": "1.0.0",
+            "publicationDate": "2024-04-01T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/WireHarness/VEC/",
+            "version": "1.0.0",
+            "publicationDate": "2025-04-01T00:00:00Z"
+          }
+        ]
+      }
+    ],
+    "aliases": [
+      {
+        "alias": "Boolean",
+        "value": "i=1"
+      },
+      {
+        "alias": "UInt32",
+        "value": "i=7"
+      },
+      {
+        "alias": "Double",
+        "value": "i=11"
+      },
+      {
+        "alias": "String",
+        "value": "i=12"
+      },
+      {
+        "alias": "DateTime",
+        "value": "i=13"
+      },
+      {
+        "alias": "ByteString",
+        "value": "i=15"
+      },
+      {
+        "alias": "LocalizedText",
+        "value": "i=21"
+      },
+      {
+        "alias": "Organizes",
+        "value": "i=35"
+      },
+      {
+        "alias": "HasModellingRule",
+        "value": "i=37"
+      },
+      {
+        "alias": "HasEncoding",
+        "value": "i=38"
+      },
+      {
+        "alias": "HasDescription",
+        "value": "i=39"
+      },
+      {
+        "alias": "HasTypeDefinition",
+        "value": "i=40"
+      },
+      {
+        "alias": "HasSubtype",
+        "value": "i=45"
+      },
+      {
+        "alias": "HasProperty",
+        "value": "i=46"
+      },
+      {
+        "alias": "HasComponent",
+        "value": "i=47"
+      },
+      {
+        "alias": "RolePermissionType",
+        "value": "i=96"
+      },
+      {
+        "alias": "IdType",
+        "value": "i=256"
+      },
+      {
+        "alias": "NumericRange",
+        "value": "i=291"
+      },
+      {
+        "alias": "Argument",
+        "value": "i=296"
+      },
+      {
+        "alias": "EUInformation",
+        "value": "i=887"
+      },
+      {
+        "alias": "HasAddIn",
+        "value": "i=17604"
+      },
+      {
+        "alias": "TrimmedString",
+        "value": "i=31918"
+      },
+      {
+        "alias": "ISA95MaterialDataType",
+        "value": "ns=2;i=3010"
+      },
+      {
+        "alias": "JobResult",
+        "value": "ns=5;i=3006"
+      },
+      {
+        "alias": "NumericalValue",
+        "value": "ns=7;i=4027"
+      },
+      {
+        "alias": "WireMountingIdDataType",
+        "value": "ns=7;i=6007"
+      },
+      {
+        "alias": "WireElementReferenceIdDataType",
+        "value": "ns=7;i=6730"
+      },
+      {
+        "alias": "WireEndIdDataType",
+        "value": "ns=7;i=6731"
+      },
+      {
+        "alias": "ForceCurvePointDataType",
+        "value": "ns=1;i=3008"
+      },
+      {
+        "alias": "ForceCurveDataType",
+        "value": "ns=1;i=3033"
+      }
+    ],
+    "nodes": [
+      {
+        "nodeClass": "ObjectType",
+        "nodeId": "ns=1;i=1004",
+        "browseName": "1:PartManagementType",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "PartManagementType"
+          }
+        ],
+        "category": [
+          "WireHarness PartManagementType"
+        ],
+        "documentation": "https://reference.opcfoundation.org/WireHarness/v100/docs/10.2.2",
+        "references": [
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=7016"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=7009"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6022"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6026"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=7015"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6017"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6027"
+          },
+          {
+            "referenceType": "HasSubtype",
+            "isForward": false,
+            "target": "i=58"
+          }
+        ],
+        "superType": "i=58"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=7016",
+        "browseName": "1:ClearPart",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ClearPart"
+          }
+        ],
+        "documentation": "https://reference.opcfoundation.org/WireHarness/v100/docs/10.2.5",
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1004"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5045"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6055"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1004",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6055",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7016"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7016",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EPart\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ens=2;i=3010\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n            \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=7009",
+        "browseName": "1:FindPartsByType",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "FindPartsByType"
+          }
+        ],
+        "documentation": "https://reference.opcfoundation.org/WireHarness/v100/docs/10.2.4",
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1004"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6028"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6034"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1004",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6028",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7009"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7009",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003ETypeNodeId\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=17\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n            \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6034",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7009"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7009",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EParts\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ens=2;i=3010\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions\u003E\n                                \u003Cuax:UInt32\u003E0\u003C/uax:UInt32\u003E\n                            \u003C/uax:ArrayDimensions\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n            \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6022",
+        "browseName": "1:Seals",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Seals"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1004"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1004",
+        "dataType": "ISA95MaterialDataType",
+        "valueRank": 1,
+        "arrayDimensions": "0",
+        "accessLevel": 3,
+        "modellingRule": "Optional",
+        "typeDefinition": "i=63"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6026",
+        "browseName": "1:Sleeves",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Sleeves"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1004"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1004",
+        "dataType": "ISA95MaterialDataType",
+        "valueRank": 1,
+        "arrayDimensions": "0",
+        "accessLevel": 3,
+        "modellingRule": "Optional",
+        "typeDefinition": "i=63"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=7015",
+        "browseName": "1:StorePart",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "StorePart"
+          }
+        ],
+        "documentation": "https://reference.opcfoundation.org/WireHarness/v100/docs/10.2.3",
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6054"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1004"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5045"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1004",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6054",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7015"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7015",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EPart\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ens=2;i=3010\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n            \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6017",
+        "browseName": "1:Terminals",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Terminals"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1004"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1004",
+        "dataType": "ISA95MaterialDataType",
+        "valueRank": 1,
+        "arrayDimensions": "0",
+        "accessLevel": 3,
+        "modellingRule": "Optional",
+        "typeDefinition": "i=63"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6027",
+        "browseName": "1:Wires",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Wires"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1004"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1004",
+        "dataType": "ISA95MaterialDataType",
+        "valueRank": 1,
+        "arrayDimensions": "0",
+        "accessLevel": 3,
+        "modellingRule": "Optional",
+        "typeDefinition": "i=63"
+      }
+    ]
   },
-  "events": {
-    "Seals": {
-      "dov:namespace": "http://opcfoundation.org/UA/WireHarness/",
-      "data": {
-        "type": "array",
-        "items": {
-          "title": "ISA95MaterialDataType",
-          "description": "Defines a material resource, a quantity, an optional description, and an optional collection of properties.",
-          "type": "object",
-          "dov:typeRef": "org.opcfoundation.UA.ISA95-JOBCONTROL_V2.ISA95MaterialDataType",
-          "properties": {
-            "MaterialClassID": {
-              "description": "An identification of the resource, or null if the Material Class is not used to identify the material.",
-              "type": "string"
-            },
-            "MaterialDefinitionID": {
-              "description": "An identification of the resource, or null if the Material Definition is not used to identify the material.",
-              "type": "string"
-            },
-            "MaterialLotID": {
-              "description": "An identification of the resource, or null if the Material Lot is not used to identify the material.",
-              "type": "string"
-            },
-            "MaterialSublotID": {
-              "description": "An identification of the resource, or null if the Material Sublot is not used to identify the material.",
-              "type": "string"
-            },
-            "Description": {
-              "description": "Additional information and description about the resource.",
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            },
-            "MaterialUse": {
-              "description": "Information about the expected use of the material, see the ISA 95 Part 2 standard for defined values.",
-              "type": "string"
-            },
-            "Quantity": {
-              "description": "The quantity of the resource",
-              "type": "string",
-              "pattern": "^(?:\\+|-)?(?:[1-9][0-9]*|0)(?:\\.[0-9]*)?$"
-            },
-            "EngineeringUnits": {
-              "title": "EUInformation",
-              "description": "The Unit Of Measure of the quantity",
-              "type": "object",
-              "dov:typeRef": "org.opcfoundation.UA.EUInformation",
-              "required": [
-                "NamespaceUri",
-                "UnitId",
-                "DisplayName",
-                "Description"
-              ],
-              "properties": {
-                "NamespaceUri": {
-                  "type": "string"
-                },
-                "UnitId": {
-                  "type": "integer",
-                  "minimum": -2147483648,
-                  "maximum": 2147483647
-                },
-                "DisplayName": {
-                  "type": "string"
-                },
-                "Description": {
-                  "type": "string"
-                }
-              }
-            },
-            "Properties": {
-              "description": "Any associated properties, or empty if there are no properties defined.",
-              "type": "array",
-              "items": {
-                "title": "ISA95PropertyDataType",
-                "description": "A subtype of OPC UA Structure that defines two linked data items: an ID, which is a unique identifier for a property within the scope of the associated resource, and the value, which is the data for the property.",
-                "type": "object",
-                "dov:typeRef": "org.opcfoundation.UA.ISA95-JOBCONTROL_V2.ISA95PropertyDataType",
-                "required": [
-                  "ID",
-                  "Value"
-                ],
-                "properties": {
-                  "ID": {
-                    "description": "Unique identifier for a property within the scope of the associated resource",
-                    "type": "string"
-                  },
-                  "Value": {
-                    "description": "Value for the property",
-                    "type": "string"
-                  },
-                  "Description": {
-                    "description": "An optional description of the parameter.",
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    }
-                  },
-                  "EngineeringUnits": {
-                    "title": "EUInformation",
-                    "description": "The Unit Of Measure of the value",
-                    "type": "object",
-                    "dov:typeRef": "org.opcfoundation.UA.EUInformation",
-                    "required": [
-                      "NamespaceUri",
-                      "UnitId",
-                      "DisplayName",
-                      "Description"
-                    ],
-                    "properties": {
-                      "NamespaceUri": {
-                        "type": "string"
-                      },
-                      "UnitId": {
-                        "type": "integer",
-                        "minimum": -2147483648,
-                        "maximum": 2147483647
-                      },
-                      "DisplayName": {
-                        "type": "string"
-                      },
-                      "Description": {
-                        "type": "string"
-                      }
-                    }
-                  },
-                  "Subproperties": {
-                    "type": "array",
-                    "items": {
-                      "description": "Stand-in for the infinite remainder of this data structure, which is recursively defined.",
-                      "type": "string"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "Sleeves": {
-      "dov:namespace": "http://opcfoundation.org/UA/WireHarness/",
-      "data": {
-        "type": "array",
-        "items": {
-          "title": "ISA95MaterialDataType",
-          "description": "Defines a material resource, a quantity, an optional description, and an optional collection of properties.",
-          "type": "object",
-          "dov:typeRef": "org.opcfoundation.UA.ISA95-JOBCONTROL_V2.ISA95MaterialDataType",
-          "properties": {
-            "MaterialClassID": {
-              "description": "An identification of the resource, or null if the Material Class is not used to identify the material.",
-              "type": "string"
-            },
-            "MaterialDefinitionID": {
-              "description": "An identification of the resource, or null if the Material Definition is not used to identify the material.",
-              "type": "string"
-            },
-            "MaterialLotID": {
-              "description": "An identification of the resource, or null if the Material Lot is not used to identify the material.",
-              "type": "string"
-            },
-            "MaterialSublotID": {
-              "description": "An identification of the resource, or null if the Material Sublot is not used to identify the material.",
-              "type": "string"
-            },
-            "Description": {
-              "description": "Additional information and description about the resource.",
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            },
-            "MaterialUse": {
-              "description": "Information about the expected use of the material, see the ISA 95 Part 2 standard for defined values.",
-              "type": "string"
-            },
-            "Quantity": {
-              "description": "The quantity of the resource",
-              "type": "string",
-              "pattern": "^(?:\\+|-)?(?:[1-9][0-9]*|0)(?:\\.[0-9]*)?$"
-            },
-            "EngineeringUnits": {
-              "title": "EUInformation",
-              "description": "The Unit Of Measure of the quantity",
-              "type": "object",
-              "dov:typeRef": "org.opcfoundation.UA.EUInformation",
-              "required": [
-                "NamespaceUri",
-                "UnitId",
-                "DisplayName",
-                "Description"
-              ],
-              "properties": {
-                "NamespaceUri": {
-                  "type": "string"
-                },
-                "UnitId": {
-                  "type": "integer",
-                  "minimum": -2147483648,
-                  "maximum": 2147483647
-                },
-                "DisplayName": {
-                  "type": "string"
-                },
-                "Description": {
-                  "type": "string"
-                }
-              }
-            },
-            "Properties": {
-              "description": "Any associated properties, or empty if there are no properties defined.",
-              "type": "array",
-              "items": {
-                "title": "ISA95PropertyDataType",
-                "description": "A subtype of OPC UA Structure that defines two linked data items: an ID, which is a unique identifier for a property within the scope of the associated resource, and the value, which is the data for the property.",
-                "type": "object",
-                "dov:typeRef": "org.opcfoundation.UA.ISA95-JOBCONTROL_V2.ISA95PropertyDataType",
-                "required": [
-                  "ID",
-                  "Value"
-                ],
-                "properties": {
-                  "ID": {
-                    "description": "Unique identifier for a property within the scope of the associated resource",
-                    "type": "string"
-                  },
-                  "Value": {
-                    "description": "Value for the property",
-                    "type": "string"
-                  },
-                  "Description": {
-                    "description": "An optional description of the parameter.",
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    }
-                  },
-                  "EngineeringUnits": {
-                    "title": "EUInformation",
-                    "description": "The Unit Of Measure of the value",
-                    "type": "object",
-                    "dov:typeRef": "org.opcfoundation.UA.EUInformation",
-                    "required": [
-                      "NamespaceUri",
-                      "UnitId",
-                      "DisplayName",
-                      "Description"
-                    ],
-                    "properties": {
-                      "NamespaceUri": {
-                        "type": "string"
-                      },
-                      "UnitId": {
-                        "type": "integer",
-                        "minimum": -2147483648,
-                        "maximum": 2147483647
-                      },
-                      "DisplayName": {
-                        "type": "string"
-                      },
-                      "Description": {
-                        "type": "string"
-                      }
-                    }
-                  },
-                  "Subproperties": {
-                    "type": "array",
-                    "items": {
-                      "description": "Stand-in for the infinite remainder of this data structure, which is recursively defined.",
-                      "type": "string"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "Terminals": {
-      "dov:namespace": "http://opcfoundation.org/UA/WireHarness/",
-      "data": {
-        "type": "array",
-        "items": {
-          "title": "ISA95MaterialDataType",
-          "description": "Defines a material resource, a quantity, an optional description, and an optional collection of properties.",
-          "type": "object",
-          "dov:typeRef": "org.opcfoundation.UA.ISA95-JOBCONTROL_V2.ISA95MaterialDataType",
-          "properties": {
-            "MaterialClassID": {
-              "description": "An identification of the resource, or null if the Material Class is not used to identify the material.",
-              "type": "string"
-            },
-            "MaterialDefinitionID": {
-              "description": "An identification of the resource, or null if the Material Definition is not used to identify the material.",
-              "type": "string"
-            },
-            "MaterialLotID": {
-              "description": "An identification of the resource, or null if the Material Lot is not used to identify the material.",
-              "type": "string"
-            },
-            "MaterialSublotID": {
-              "description": "An identification of the resource, or null if the Material Sublot is not used to identify the material.",
-              "type": "string"
-            },
-            "Description": {
-              "description": "Additional information and description about the resource.",
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            },
-            "MaterialUse": {
-              "description": "Information about the expected use of the material, see the ISA 95 Part 2 standard for defined values.",
-              "type": "string"
-            },
-            "Quantity": {
-              "description": "The quantity of the resource",
-              "type": "string",
-              "pattern": "^(?:\\+|-)?(?:[1-9][0-9]*|0)(?:\\.[0-9]*)?$"
-            },
-            "EngineeringUnits": {
-              "title": "EUInformation",
-              "description": "The Unit Of Measure of the quantity",
-              "type": "object",
-              "dov:typeRef": "org.opcfoundation.UA.EUInformation",
-              "required": [
-                "NamespaceUri",
-                "UnitId",
-                "DisplayName",
-                "Description"
-              ],
-              "properties": {
-                "NamespaceUri": {
-                  "type": "string"
-                },
-                "UnitId": {
-                  "type": "integer",
-                  "minimum": -2147483648,
-                  "maximum": 2147483647
-                },
-                "DisplayName": {
-                  "type": "string"
-                },
-                "Description": {
-                  "type": "string"
-                }
-              }
-            },
-            "Properties": {
-              "description": "Any associated properties, or empty if there are no properties defined.",
-              "type": "array",
-              "items": {
-                "title": "ISA95PropertyDataType",
-                "description": "A subtype of OPC UA Structure that defines two linked data items: an ID, which is a unique identifier for a property within the scope of the associated resource, and the value, which is the data for the property.",
-                "type": "object",
-                "dov:typeRef": "org.opcfoundation.UA.ISA95-JOBCONTROL_V2.ISA95PropertyDataType",
-                "required": [
-                  "ID",
-                  "Value"
-                ],
-                "properties": {
-                  "ID": {
-                    "description": "Unique identifier for a property within the scope of the associated resource",
-                    "type": "string"
-                  },
-                  "Value": {
-                    "description": "Value for the property",
-                    "type": "string"
-                  },
-                  "Description": {
-                    "description": "An optional description of the parameter.",
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    }
-                  },
-                  "EngineeringUnits": {
-                    "title": "EUInformation",
-                    "description": "The Unit Of Measure of the value",
-                    "type": "object",
-                    "dov:typeRef": "org.opcfoundation.UA.EUInformation",
-                    "required": [
-                      "NamespaceUri",
-                      "UnitId",
-                      "DisplayName",
-                      "Description"
-                    ],
-                    "properties": {
-                      "NamespaceUri": {
-                        "type": "string"
-                      },
-                      "UnitId": {
-                        "type": "integer",
-                        "minimum": -2147483648,
-                        "maximum": 2147483647
-                      },
-                      "DisplayName": {
-                        "type": "string"
-                      },
-                      "Description": {
-                        "type": "string"
-                      }
-                    }
-                  },
-                  "Subproperties": {
-                    "type": "array",
-                    "items": {
-                      "description": "Stand-in for the infinite remainder of this data structure, which is recursively defined.",
-                      "type": "string"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "Wires": {
-      "dov:namespace": "http://opcfoundation.org/UA/WireHarness/",
-      "data": {
-        "type": "array",
-        "items": {
-          "title": "ISA95MaterialDataType",
-          "description": "Defines a material resource, a quantity, an optional description, and an optional collection of properties.",
-          "type": "object",
-          "dov:typeRef": "org.opcfoundation.UA.ISA95-JOBCONTROL_V2.ISA95MaterialDataType",
-          "properties": {
-            "MaterialClassID": {
-              "description": "An identification of the resource, or null if the Material Class is not used to identify the material.",
-              "type": "string"
-            },
-            "MaterialDefinitionID": {
-              "description": "An identification of the resource, or null if the Material Definition is not used to identify the material.",
-              "type": "string"
-            },
-            "MaterialLotID": {
-              "description": "An identification of the resource, or null if the Material Lot is not used to identify the material.",
-              "type": "string"
-            },
-            "MaterialSublotID": {
-              "description": "An identification of the resource, or null if the Material Sublot is not used to identify the material.",
-              "type": "string"
-            },
-            "Description": {
-              "description": "Additional information and description about the resource.",
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            },
-            "MaterialUse": {
-              "description": "Information about the expected use of the material, see the ISA 95 Part 2 standard for defined values.",
-              "type": "string"
-            },
-            "Quantity": {
-              "description": "The quantity of the resource",
-              "type": "string",
-              "pattern": "^(?:\\+|-)?(?:[1-9][0-9]*|0)(?:\\.[0-9]*)?$"
-            },
-            "EngineeringUnits": {
-              "title": "EUInformation",
-              "description": "The Unit Of Measure of the quantity",
-              "type": "object",
-              "dov:typeRef": "org.opcfoundation.UA.EUInformation",
-              "required": [
-                "NamespaceUri",
-                "UnitId",
-                "DisplayName",
-                "Description"
-              ],
-              "properties": {
-                "NamespaceUri": {
-                  "type": "string"
-                },
-                "UnitId": {
-                  "type": "integer",
-                  "minimum": -2147483648,
-                  "maximum": 2147483647
-                },
-                "DisplayName": {
-                  "type": "string"
-                },
-                "Description": {
-                  "type": "string"
-                }
-              }
-            },
-            "Properties": {
-              "description": "Any associated properties, or empty if there are no properties defined.",
-              "type": "array",
-              "items": {
-                "title": "ISA95PropertyDataType",
-                "description": "A subtype of OPC UA Structure that defines two linked data items: an ID, which is a unique identifier for a property within the scope of the associated resource, and the value, which is the data for the property.",
-                "type": "object",
-                "dov:typeRef": "org.opcfoundation.UA.ISA95-JOBCONTROL_V2.ISA95PropertyDataType",
-                "required": [
-                  "ID",
-                  "Value"
-                ],
-                "properties": {
-                  "ID": {
-                    "description": "Unique identifier for a property within the scope of the associated resource",
-                    "type": "string"
-                  },
-                  "Value": {
-                    "description": "Value for the property",
-                    "type": "string"
-                  },
-                  "Description": {
-                    "description": "An optional description of the parameter.",
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    }
-                  },
-                  "EngineeringUnits": {
-                    "title": "EUInformation",
-                    "description": "The Unit Of Measure of the value",
-                    "type": "object",
-                    "dov:typeRef": "org.opcfoundation.UA.EUInformation",
-                    "required": [
-                      "NamespaceUri",
-                      "UnitId",
-                      "DisplayName",
-                      "Description"
-                    ],
-                    "properties": {
-                      "NamespaceUri": {
-                        "type": "string"
-                      },
-                      "UnitId": {
-                        "type": "integer",
-                        "minimum": -2147483648,
-                        "maximum": 2147483647
-                      },
-                      "DisplayName": {
-                        "type": "string"
-                      },
-                      "Description": {
-                        "type": "string"
-                      }
-                    }
-                  },
-                  "Subproperties": {
-                    "type": "array",
-                    "items": {
-                      "description": "Stand-in for the infinite remainder of this data structure, which is recursively defined.",
-                      "type": "string"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  }
+  "uav:fullName": "org.opcfoundation.UA.WireHarness.PartManagementType",
+  "uav:typeName": "org.opcfoundation.UA.WireHarness.PartManagementType"
 }

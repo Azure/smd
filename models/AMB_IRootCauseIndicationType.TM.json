@@ -1,47 +1,344 @@
 {
+  "id": "urn:org.opcfoundation.UA.AMB.IRootCauseIndicationType",
+  "version": {
+    "model": "1.01.1"
+  },
   "@context": [
     "https://www.w3.org/2022/wot/td/v1.1",
     {
-      "dov": "http://azure.com/DigitalOperations/vocab#"
-    }
-  ],
-  "@type": "tm:ThingModel",
-  "id": "urn:org.opcfoundation.UA.AMB.IRootCauseIndicationType",
-  "title": "AMB_IRootCauseIndicationType",
-  "dov:typeRef": "org.opcfoundation.UA.AMB.IRootCauseIndicationType",
-  "links": [
+      "uav": "http://opcfoundation.org/UA/WoT-Binding/",
+      "ua": "http://opcfoundation.org/UA/",
+      "qudt": "http://qudt.org/schema/qudt/",
+      "ns1": "http://opcfoundation.org/UA/AMB/"
+    },
+    "http://opcfoundation.org/UA/WoT-Binding/v1.1/opc-ua-wot-binding.context.jsonld",
     {
-      "rel": "tm:extends",
-      "href": "urn:org.opcfoundation.UA.BaseInterfaceType",
-      "type": "application/tm+json"
+      "title": {
+        "@id": "https://www.w3.org/2019/wot/td#title",
+        "@language": null
+      },
+      "description": {
+        "@id": "https://www.w3.org/2019/wot/td#description",
+        "@language": null
+      }
     }
   ],
+  "@type": [
+    "tm:ThingModel",
+    "uav:objectType"
+  ],
+  "uav:bindingVersion": "1.1",
+  "title": "IRootCauseIndicationType",
+  "uav:browseName": "ns1:IRootCauseIndicationType",
+  "uav:id": "nsu=http://opcfoundation.org/UA/AMB/;i=1002",
+  "uav:isAbstract": true,
+  "description": "Information on the root cause of conditions, should be applied to alarms (AlarmType or subtypes)",
   "properties": {
     "PotentialRootCauses": {
-      "dov:namespace": "http://opcfoundation.org/UA/AMB/",
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "PotentialRootCauses",
       "description": "An array of potential root causes of the alarm. This is intended to be a hint to the client and might be a local view on the potential root causes of the alarm. The list might not contain all potential root causes, that is, other potential root causes might exist as well. If the alarm itself is considered to be the root cause, the array shall be empty. If no potential root causes have been identified, there shall be at least one entry in the array indicating that the root cause is unknown.",
+      "uav:browseName": "ns1:PotentialRootCauses",
+      "uav:id": "nsu=http://opcfoundation.org/UA/AMB/;i=6015",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/e922a57f9e52907ce6ac60fbd60b314731c66736986d5b51861aa2ba46ab2f9c/versions/1.01.1",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
       "type": "array",
       "items": {
-        "title": "RootCauseDataType",
-        "description": "Root cause of an alarm",
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.AMB.RootCauseDataType",
+        "properties": {
+          "RootCauseId": {
+            "type": "string",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "description": "The NodeId of the root cause of an alarm. This can point to another Node in the AddressSpace or a ConditionId, that is not necessarily represent as Object in the AddressSpace. Ideally, this points directly to the root cause. Potentially, it points to an alarm that has an additional root cause. Clients shall expect, that they need to follow a path to find the root cause. If the root cause is unknown, the NodeId shall be set to NULL.",
+            "uav:mapToType": "i=17",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.NodeId"
+          },
+          "RootCause": {
+            "type": "string",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "description": "Localized description of the root cause of an alarm. This can be the DisplayName of the Node referenced by RootCauseId or a more descriptive text. If the root cause is unknown, this should be described in the text.",
+            "uav:mapToType": "i=21",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.LocalizedText"
+          }
+        },
         "required": [
           "RootCauseId",
           "RootCause"
         ],
-        "properties": {
-          "RootCauseId": {
-            "description": "The NodeId of the root cause of an alarm. This can point to another Node in the AddressSpace or a ConditionId, that is not necessarily represent as Object in the AddressSpace. Ideally, this points directly to the root cause. Potentially, it points to an alarm that has an additional root cause. Clients shall expect, that they need to follow a path to find the root cause. If the root cause is unknown, the NodeId shall be set to NULL.",
-            "type": "string"
-          },
-          "RootCause": {
-            "description": "Localized description of the root cause of an alarm. This can be the DisplayName of the Node referenced by RootCauseId or a more descriptive text. If the root cause is unknown, this should be described in the text.",
-            "type": "string"
-          }
-        }
+        "uav:typeName": "org.opcfoundation.UA.AMB.RootCauseDataType",
+        "additionalProperties": false,
+        "uav:fieldOrder": [
+          "RootCauseId",
+          "RootCause"
+        ]
       },
-      "readOnly": false
+      "uav:mapToType": "nsu=http://opcfoundation.org/UA/AMB/;i=3002",
+      "uav:valueRank": 1,
+      "uav:arrayDimensions": [
+        0
+      ],
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.AMB.PotentialRootCauses",
+      "uav:typeName": "org.opcfoundation.UA.AMB.RootCauseDataType"
     }
-  }
+  },
+  "links": [
+    {
+      "rel": "ua:HasSupertype",
+      "href": "i=17602",
+      "uav:refId": "i=45"
+    },
+    {
+      "rel": "tm:extends",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/246ae599f7d07985e7671368ffe1a9841c6836c0baaa5680a2dc2a3d12863220/versions/1.05.07",
+      "type": "application/tm\u002Bjson"
+    }
+  ],
+  "uav:nodes": {
+    "@type": "uav:NodeModel",
+    "profileVersion": "1.0",
+    "namespaceUris": [
+      "http://opcfoundation.org/UA/AMB/"
+    ],
+    "models": [
+      {
+        "modelUri": "http://opcfoundation.org/UA/AMB/",
+        "version": "1.01.1",
+        "publicationDate": "2024-02-27T00:00:00Z",
+        "modelVersion": "1.1.1",
+        "requiredModels": [
+          {
+            "modelUri": "http://opcfoundation.org/UA/",
+            "version": "1.05.02",
+            "publicationDate": "2022-11-01T00:00:00Z"
+          }
+        ]
+      }
+    ],
+    "aliases": [
+      {
+        "alias": "Boolean",
+        "value": "i=1"
+      },
+      {
+        "alias": "UInt32",
+        "value": "i=7"
+      },
+      {
+        "alias": "String",
+        "value": "i=12"
+      },
+      {
+        "alias": "DateTime",
+        "value": "i=13"
+      },
+      {
+        "alias": "ByteString",
+        "value": "i=15"
+      },
+      {
+        "alias": "NodeId",
+        "value": "i=17"
+      },
+      {
+        "alias": "QualifiedName",
+        "value": "i=20"
+      },
+      {
+        "alias": "LocalizedText",
+        "value": "i=21"
+      },
+      {
+        "alias": "Organizes",
+        "value": "i=35"
+      },
+      {
+        "alias": "HasModellingRule",
+        "value": "i=37"
+      },
+      {
+        "alias": "HasEncoding",
+        "value": "i=38"
+      },
+      {
+        "alias": "HasDescription",
+        "value": "i=39"
+      },
+      {
+        "alias": "HasTypeDefinition",
+        "value": "i=40"
+      },
+      {
+        "alias": "HasSubtype",
+        "value": "i=45"
+      },
+      {
+        "alias": "HasProperty",
+        "value": "i=46"
+      },
+      {
+        "alias": "HasComponent",
+        "value": "i=47"
+      },
+      {
+        "alias": "FromState",
+        "value": "i=51"
+      },
+      {
+        "alias": "ToState",
+        "value": "i=52"
+      },
+      {
+        "alias": "IdType",
+        "value": "i=256"
+      },
+      {
+        "alias": "Duration",
+        "value": "i=290"
+      },
+      {
+        "alias": "NumericRange",
+        "value": "i=291"
+      },
+      {
+        "alias": "UtcTime",
+        "value": "i=294"
+      },
+      {
+        "alias": "Argument",
+        "value": "i=296"
+      },
+      {
+        "alias": "EnumValueType",
+        "value": "i=7594"
+      },
+      {
+        "alias": "UriString",
+        "value": "i=23751"
+      },
+      {
+        "alias": "RootCauseDataType",
+        "value": "ns=1;i=3002"
+      },
+      {
+        "alias": "NameNodeIdDataType",
+        "value": "ns=1;i=3003"
+      },
+      {
+        "alias": "MaintenanceMethodEnum",
+        "value": "ns=1;i=3004"
+      }
+    ],
+    "nodes": [
+      {
+        "nodeClass": "ObjectType",
+        "nodeId": "ns=1;i=1002",
+        "browseName": "1:IRootCauseIndicationType",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "IRootCauseIndicationType"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Information on the root cause of conditions, should be applied to alarms (AlarmType or subtypes)"
+          }
+        ],
+        "category": [
+          "AMB Asset Health Status Root Causes"
+        ],
+        "documentation": "https://reference.opcfoundation.org/AMB/v101/docs/9.4.2",
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6015"
+          },
+          {
+            "referenceType": "HasSubtype",
+            "isForward": false,
+            "target": "i=17602"
+          }
+        ],
+        "isAbstract": true,
+        "superType": "i=17602"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6015",
+        "browseName": "1:PotentialRootCauses",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "PotentialRootCauses"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "An array of potential root causes of the alarm. This is intended to be a hint to the client and might be a local view on the potential root causes of the alarm. The list might not contain all potential root causes, that is, other potential root causes might exist as well. If the alarm itself is considered to be the root cause, the array shall be empty. If no potential root causes have been identified, there shall be at least one entry in the array indicating that the root cause is unknown."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1002"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1002",
+        "dataType": "RootCauseDataType",
+        "valueRank": 1,
+        "arrayDimensions": "0",
+        "accessLevel": 3,
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      }
+    ]
+  },
+  "uav:fullName": "org.opcfoundation.UA.AMB.IRootCauseIndicationType",
+  "uav:typeName": "org.opcfoundation.UA.AMB.IRootCauseIndicationType"
 }

@@ -1,176 +1,689 @@
 {
+  "id": "urn:org.opcfoundation.UA.TMC.v2.ProductionOrderHeaderType",
+  "version": {
+    "model": "2.00.1"
+  },
   "@context": [
     "https://www.w3.org/2022/wot/td/v1.1",
     {
-      "dov": "http://azure.com/DigitalOperations/vocab#"
-    }
-  ],
-  "@type": "tm:ThingModel",
-  "id": "urn:org.opcfoundation.UA.TMC.v2.ProductionOrderHeaderType",
-  "title": "TMC_v2_ProductionOrderHeaderType",
-  "dov:typeRef": "org.opcfoundation.UA.TMC.v2.ProductionOrderHeaderType",
-  "links": [],
-  "schemaDefinitions": {
-    "ProductionOrderHeaderType": {
-      "description": "The ProductionOrderHeaderType structure contains the header information for a production  order.",
-      "type": "object",
-      "dov:typeRef": "org.opcfoundation.UA.TMC.v2.ProductionOrderHeaderType",
-      "required": [
-        "Number",
-        "ProducedMaterial",
-        "TargetQuantity",
-        "ContinueAtJobEnd",
-        "TargetStartTime",
-        "TargetEndTime",
-        "DataSetID",
-        "DataSetDescription",
-        "MaterialListID",
-        "MaterialListDescription"
-      ],
-      "properties": {
-        "Number": {
-          "description": "The production order number.",
-          "type": "string"
-        },
-        "ProducedMaterial": {
-          "title": "MaterialDefinitionType",
-          "description": "The MaterialDefinitionType structure contains the definition of a material. It is harmonised with  ISA 95 Material Definition.",
-          "type": "object",
-          "dov:typeRef": "org.opcfoundation.UA.TMC.v2.MaterialDefinitionType",
-          "required": [
-            "ID",
-            "MES_ID",
-            "Description",
-            "BaseUnitOfMeasure",
-            "BatchManaged"
-          ],
-          "properties": {
-            "ID": {
-              "description": "Unique identifier for the material definition.",
-              "type": "string"
-            },
-            "MES_ID": {
-              "description": "Unique identifier for the material definition in an external system, e.g.  MES.",
-              "type": "string"
-            },
-            "Description": {
-              "description": "Description of the material definition.",
-              "type": "string"
-            },
-            "BaseUnitOfMeasure": {
-              "title": "EUInformation",
-              "description": "The base unit of measure for the material definition.",
-              "type": "object",
-              "dov:typeRef": "org.opcfoundation.UA.EUInformation",
-              "required": [
-                "NamespaceUri",
-                "UnitId",
-                "DisplayName",
-                "Description"
-              ],
-              "properties": {
-                "NamespaceUri": {
-                  "type": "string"
-                },
-                "UnitId": {
-                  "type": "integer",
-                  "minimum": -2147483648,
-                  "maximum": 2147483647
-                },
-                "DisplayName": {
-                  "type": "string"
-                },
-                "Description": {
-                  "type": "string"
-                }
-              }
-            },
-            "BatchManaged": {
-              "description": "If BatchManaged is True, the material lots of this material definition  require a unique identification, often called BatchID. The material lots are  also called batches in some contexts.",
-              "type": "boolean"
-            },
-            "GroupID": {
-              "description": "The material group the material definition belongs to.",
-              "type": "string"
-            },
-            "ParentGroupID": {
-              "description": "The parent group of the material group the material definition belongs to.",
-              "type": "string"
-            },
-            "ShelfLife": {
-              "description": "The number of days of usable life for the material definition. The usable  life is counted from the production date.",
-              "type": "integer",
-              "minimum": 0,
-              "maximum": 4294967295
-            },
-            "Properties": {
-              "description": "An array containing additional properties that can be additionally  required for the material definition.",
-              "type": "array",
-              "items": {
-                "title": "DataDescriptionType",
-                "description": "The DataDescriptionType structure contains a metadata, i.e. a description.",
-                "type": "object",
-                "dov:typeRef": "org.opcfoundation.UA.TMC.v2.DataDescriptionType",
-                "required": [
-                  "ID",
-                  "MES_ID",
-                  "Description"
-                ],
-                "properties": {
-                  "ID": {
-                    "description": "Unique identifier for the metadata description.",
-                    "type": "string"
-                  },
-                  "MES_ID": {
-                    "description": "Unique identifier for the metadata description in an external system,  e.g. MES.",
-                    "type": "string"
-                  },
-                  "Description": {
-                    "description": "The metadata description.",
-                    "type": "string"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "TargetQuantity": {
-          "description": "The quantity of ProducedMaterial that is requested by the production  order.",
-          "type": "number",
-          "minimum": -1.80e+308,
-          "maximum": 1.80e+308
-        },
-        "ContinueAtJobEnd": {
-          "description": "When ContinueAtJobEnd is True, then the operator may continue  production (overproduction) after fulfilling the required  TargetQuantity.",
-          "type": "boolean"
-        },
-        "TargetStartTime": {
-          "description": "The planned start date and time.",
-          "type": "string",
-          "format": "time"
-        },
-        "TargetEndTime": {
-          "description": "The planned end date and time.",
-          "type": "string",
-          "format": "time"
-        },
-        "DataSetID": {
-          "description": "The identifier of the dataset to be used for the production order,  when the dataset is late-bound. The DatasetID will be NULL when the  dataset is not late-bound.",
-          "type": "string"
-        },
-        "DataSetDescription": {
-          "description": "The description of the dataset.",
-          "type": "string"
-        },
-        "MaterialListID": {
-          "description": "The identifier of the material list to be used for the production order,  when the material list is late-bound. The DatasetID will be NULL when  the dataset is not late-bound.",
-          "type": "string"
-        },
-        "MaterialListDescription": {
-          "description": "The description of the material list.",
-          "type": "string"
-        }
+      "uav": "http://opcfoundation.org/UA/WoT-Binding/",
+      "ua": "http://opcfoundation.org/UA/",
+      "qudt": "http://qudt.org/schema/qudt/",
+      "ns1": "http://opcfoundation.org/UA/TMC/v2/",
+      "ns2": "http://opcfoundation.org/UA/DI/",
+      "ns3": "http://opcfoundation.org/UA/PackML/"
+    },
+    "http://opcfoundation.org/UA/WoT-Binding/v1.1/opc-ua-wot-binding.context.jsonld",
+    {
+      "title": {
+        "@id": "https://www.w3.org/2019/wot/td#title",
+        "@language": null
+      },
+      "description": {
+        "@id": "https://www.w3.org/2019/wot/td#description",
+        "@language": null
       }
     }
-  }
+  ],
+  "@type": [
+    "tm:ThingModel",
+    "uav:dataType"
+  ],
+  "uav:bindingVersion": "1.1",
+  "title": "ProductionOrderHeaderType",
+  "uav:browseName": "ns1:ProductionOrderHeaderType",
+  "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=3016",
+  "description": "The ProductionOrderHeaderType structure contains the header information for a production \norder.",
+  "uav:dataTypeDefinitions": [
+    {
+      "@id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=3016",
+      "@type": "uav:StructureDefinition",
+      "uav:dataTypeName": "ns1:ProductionOrderHeaderType",
+      "uav:dataTypeId": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=3016",
+      "uav:binaryEncodingId": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=5043",
+      "uav:jsonEncodingId": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=21632",
+      "uav:xmlEncodingId": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=5044",
+      "uav:dataTypeSubtypeOf": {
+        "uav:dataTypeId": "i=22"
+      },
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "ProductionOrderHeaderType",
+      "description": "The ProductionOrderHeaderType structure contains the header information for a production \norder.",
+      "uav:structureType": "Structure",
+      "uav:fields": [
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "Number",
+          "uav:fieldDataTypeId": "i=12",
+          "uav:valueRank": -1,
+          "uav:isOptional": false,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "The production order number."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "ProducedMaterial",
+          "uav:fieldDataTypeId": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=3010",
+          "uav:valueRank": -1,
+          "uav:isOptional": false,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "The finished good that the material is produced by the production \norder."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "TargetQuantity",
+          "uav:fieldDataTypeId": "i=11",
+          "uav:valueRank": -1,
+          "uav:isOptional": false,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "The quantity of ProducedMaterial that is requested by the production \norder."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "ContinueAtJobEnd",
+          "uav:fieldDataTypeId": "i=1",
+          "uav:valueRank": -1,
+          "uav:isOptional": false,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "When ContinueAtJobEnd is True, then the operator may continue \nproduction (overproduction) after fulfilling the required \nTargetQuantity."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "TargetStartTime",
+          "uav:fieldDataTypeId": "i=294",
+          "uav:valueRank": -1,
+          "uav:isOptional": false,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "The planned start date and time."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "TargetEndTime",
+          "uav:fieldDataTypeId": "i=294",
+          "uav:valueRank": -1,
+          "uav:isOptional": false,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "The planned end date and time."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "DataSetID",
+          "uav:fieldDataTypeId": "i=12",
+          "uav:valueRank": -1,
+          "uav:isOptional": false,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "The identifier of the dataset to be used for the production order, \nwhen the dataset is late-bound. The DatasetID will be NULL when the \ndataset is not late-bound."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "DataSetDescription",
+          "uav:fieldDataTypeId": "i=21",
+          "uav:valueRank": -1,
+          "uav:isOptional": false,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "The description of the dataset."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "MaterialListID",
+          "uav:fieldDataTypeId": "i=12",
+          "uav:valueRank": -1,
+          "uav:isOptional": false,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "The identifier of the material list to be used for the production order, \nwhen the material list is late-bound. The DatasetID will be NULL when \nthe dataset is not late-bound."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "MaterialListDescription",
+          "uav:fieldDataTypeId": "i=21",
+          "uav:valueRank": -1,
+          "uav:isOptional": false,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "The description of the material list."
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "rel": "ua:HasSupertype",
+      "href": "i=22",
+      "uav:refId": "i=45"
+    },
+    {
+      "rel": "tm:extends",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/94665f1eaae2fc75126e05a4d2dee890ffb7c7357b1238d74b1b1a10cc4c52f5/versions/1.05.07",
+      "type": "application/tm\u002Bjson"
+    }
+  ],
+  "uav:nodes": {
+    "@type": "uav:NodeModel",
+    "profileVersion": "1.0",
+    "namespaceUris": [
+      "http://opcfoundation.org/UA/TMC/v2/",
+      "http://opcfoundation.org/UA/DI/",
+      "http://opcfoundation.org/UA/PackML/"
+    ],
+    "models": [
+      {
+        "modelUri": "http://opcfoundation.org/UA/TMC/v2/",
+        "version": "2.00.1",
+        "publicationDate": "2022-07-25T00:00:00Z",
+        "requiredModels": [
+          {
+            "modelUri": "http://opcfoundation.org/UA/",
+            "version": "1.05.01",
+            "publicationDate": "2022-01-24T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/DI/",
+            "version": "1.03.0",
+            "publicationDate": "2021-03-09T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/PackML/",
+            "version": "1.01",
+            "publicationDate": "2020-10-08T11:08:00Z"
+          }
+        ]
+      }
+    ],
+    "aliases": [
+      {
+        "alias": "Boolean",
+        "value": "i=1"
+      },
+      {
+        "alias": "UInt16",
+        "value": "i=5"
+      },
+      {
+        "alias": "Int32",
+        "value": "i=6"
+      },
+      {
+        "alias": "UInt32",
+        "value": "i=7"
+      },
+      {
+        "alias": "UInt64",
+        "value": "i=9"
+      },
+      {
+        "alias": "Double",
+        "value": "i=11"
+      },
+      {
+        "alias": "String",
+        "value": "i=12"
+      },
+      {
+        "alias": "DateTime",
+        "value": "i=13"
+      },
+      {
+        "alias": "ByteString",
+        "value": "i=15"
+      },
+      {
+        "alias": "NodeId",
+        "value": "i=17"
+      },
+      {
+        "alias": "ExpandedNodeId",
+        "value": "i=18"
+      },
+      {
+        "alias": "StatusCode",
+        "value": "i=19"
+      },
+      {
+        "alias": "LocalizedText",
+        "value": "i=21"
+      },
+      {
+        "alias": "Number",
+        "value": "i=26"
+      },
+      {
+        "alias": "Image",
+        "value": "i=30"
+      },
+      {
+        "alias": "HasModellingRule",
+        "value": "i=37"
+      },
+      {
+        "alias": "HasEncoding",
+        "value": "i=38"
+      },
+      {
+        "alias": "HasDescription",
+        "value": "i=39"
+      },
+      {
+        "alias": "HasTypeDefinition",
+        "value": "i=40"
+      },
+      {
+        "alias": "GeneratesEvent",
+        "value": "i=41"
+      },
+      {
+        "alias": "HasSubtype",
+        "value": "i=45"
+      },
+      {
+        "alias": "HasProperty",
+        "value": "i=46"
+      },
+      {
+        "alias": "HasComponent",
+        "value": "i=47"
+      },
+      {
+        "alias": "FromState",
+        "value": "i=51"
+      },
+      {
+        "alias": "ToState",
+        "value": "i=52"
+      },
+      {
+        "alias": "HasCause",
+        "value": "i=53"
+      },
+      {
+        "alias": "HasEffect",
+        "value": "i=54"
+      },
+      {
+        "alias": "HasSubStateMachine",
+        "value": "i=117"
+      },
+      {
+        "alias": "IdType",
+        "value": "i=256"
+      },
+      {
+        "alias": "Duration",
+        "value": "i=290"
+      },
+      {
+        "alias": "NumericRange",
+        "value": "i=291"
+      },
+      {
+        "alias": "UtcTime",
+        "value": "i=294"
+      },
+      {
+        "alias": "Argument",
+        "value": "i=296"
+      },
+      {
+        "alias": "Range",
+        "value": "i=884"
+      },
+      {
+        "alias": "EUInformation",
+        "value": "i=887"
+      },
+      {
+        "alias": "AlwaysGeneratesEvent",
+        "value": "i=3065"
+      },
+      {
+        "alias": "EnumValueType",
+        "value": "i=7594"
+      },
+      {
+        "alias": "TimeZoneDataType",
+        "value": "i=8912"
+      },
+      {
+        "alias": "HasTrueSubState",
+        "value": "i=9004"
+      },
+      {
+        "alias": "HasGuard",
+        "value": "i=15112"
+      },
+      {
+        "alias": "MessageType",
+        "value": "ns=1;i=3002"
+      },
+      {
+        "alias": "DataDefinitionType",
+        "value": "ns=1;i=3003"
+      },
+      {
+        "alias": "DataSetEntryType",
+        "value": "ns=1;i=3004"
+      },
+      {
+        "alias": "ParameterDependencyEnumeration",
+        "value": "ns=1;i=3005"
+      },
+      {
+        "alias": "StateEnumeration",
+        "value": "ns=1;i=3008"
+      },
+      {
+        "alias": "MaterialDefinitionType",
+        "value": "ns=1;i=3010"
+      },
+      {
+        "alias": "DataValueType",
+        "value": "ns=1;i=3011"
+      },
+      {
+        "alias": "MaterialLotType",
+        "value": "ns=1;i=3012"
+      },
+      {
+        "alias": "MaterialPointType",
+        "value": "ns=1;i=3013"
+      },
+      {
+        "alias": "MaterialStorageBufferDataType",
+        "value": "ns=1;i=3014"
+      },
+      {
+        "alias": "StorageLogicEnumeration",
+        "value": "ns=1;i=3015"
+      },
+      {
+        "alias": "ProductionOrderHeaderType",
+        "value": "ns=1;i=3016"
+      },
+      {
+        "alias": "ProductionStatusEnumeration",
+        "value": "ns=1;i=3017"
+      },
+      {
+        "alias": "DataSetType",
+        "value": "ns=1;i=3018"
+      },
+      {
+        "alias": "MaterialIntegrityAgentEnumeration",
+        "value": "ns=1;i=3020"
+      },
+      {
+        "alias": "DataSetDefinitionType",
+        "value": "ns=1;i=3021"
+      },
+      {
+        "alias": "ControlModeEnumeration",
+        "value": "ns=1;i=3023"
+      },
+      {
+        "alias": "MaterialSublotType",
+        "value": "ns=1;i=3025"
+      },
+      {
+        "alias": "MotorDirectionEnumeration",
+        "value": "ns=1;i=3026"
+      },
+      {
+        "alias": "RootCauseMessageType",
+        "value": "ns=1;i=3029"
+      },
+      {
+        "alias": "RootCauseGroupType",
+        "value": "ns=1;i=3030"
+      },
+      {
+        "alias": "StorageMixingLogicEnumeration",
+        "value": "ns=1;i=3035"
+      },
+      {
+        "alias": "MaterialListItemType",
+        "value": "ns=1;i=3036"
+      },
+      {
+        "alias": "MaterialListType",
+        "value": "ns=1;i=3037"
+      },
+      {
+        "alias": "ProductionOrderType",
+        "value": "ns=1;i=3038"
+      },
+      {
+        "alias": "MaterialStockStatusEnumeration",
+        "value": "ns=1;i=3039"
+      },
+      {
+        "alias": "MaterialValidationStatusEnumeration",
+        "value": "ns=1;i=3040"
+      }
+    ],
+    "nodes": [
+      {
+        "nodeClass": "DataType",
+        "nodeId": "ns=1;i=3016",
+        "browseName": "1:ProductionOrderHeaderType",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ProductionOrderHeaderType"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "The ProductionOrderHeaderType structure contains the header information for a production \norder."
+          }
+        ],
+        "documentation": "https://reference.opcfoundation.org/TMC/v200/docs/11.23",
+        "references": [
+          {
+            "referenceType": "HasEncoding",
+            "target": "ns=1;i=5043"
+          },
+          {
+            "referenceType": "HasEncoding",
+            "target": "ns=1;i=21632"
+          },
+          {
+            "referenceType": "HasEncoding",
+            "target": "ns=1;i=5044"
+          },
+          {
+            "referenceType": "HasSubtype",
+            "isForward": false,
+            "target": "i=22"
+          }
+        ],
+        "definition": {
+          "name": "1:ProductionOrderHeaderType",
+          "baseType": "",
+          "fields": [
+            {
+              "name": "Number",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "The production order number."
+                }
+              ],
+              "dataType": "String",
+              "arrayDimensions": ""
+            },
+            {
+              "name": "ProducedMaterial",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "The finished good that the material is produced by the production \norder."
+                }
+              ],
+              "dataType": "MaterialDefinitionType",
+              "arrayDimensions": ""
+            },
+            {
+              "name": "TargetQuantity",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "The quantity of ProducedMaterial that is requested by the production \norder."
+                }
+              ],
+              "dataType": "Double",
+              "arrayDimensions": ""
+            },
+            {
+              "name": "ContinueAtJobEnd",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "When ContinueAtJobEnd is True, then the operator may continue \nproduction (overproduction) after fulfilling the required \nTargetQuantity."
+                }
+              ],
+              "dataType": "Boolean",
+              "arrayDimensions": ""
+            },
+            {
+              "name": "TargetStartTime",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "The planned start date and time."
+                }
+              ],
+              "dataType": "UtcTime",
+              "arrayDimensions": ""
+            },
+            {
+              "name": "TargetEndTime",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "The planned end date and time."
+                }
+              ],
+              "dataType": "UtcTime",
+              "arrayDimensions": ""
+            },
+            {
+              "name": "DataSetID",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "The identifier of the dataset to be used for the production order, \nwhen the dataset is late-bound. The DatasetID will be NULL when the \ndataset is not late-bound."
+                }
+              ],
+              "dataType": "String",
+              "arrayDimensions": ""
+            },
+            {
+              "name": "DataSetDescription",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "The description of the dataset."
+                }
+              ],
+              "dataType": "LocalizedText",
+              "arrayDimensions": ""
+            },
+            {
+              "name": "MaterialListID",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "The identifier of the material list to be used for the production order, \nwhen the material list is late-bound. The DatasetID will be NULL when \nthe dataset is not late-bound."
+                }
+              ],
+              "dataType": "String",
+              "arrayDimensions": ""
+            },
+            {
+              "name": "MaterialListDescription",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "The description of the material list."
+                }
+              ],
+              "dataType": "LocalizedText",
+              "arrayDimensions": ""
+            }
+          ]
+        },
+        "superType": "i=22"
+      }
+    ]
+  },
+  "uav:fullName": "org.opcfoundation.UA.TMC.v2.ProductionOrderHeaderType",
+  "uav:typeName": "org.opcfoundation.UA.TMC.v2.ProductionOrderHeaderType"
 }

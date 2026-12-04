@@ -1,271 +1,4020 @@
 {
+  "id": "urn:org.opcfoundation.UA.TMC.v2.MachineModuleProductionStateMachineType",
+  "version": {
+    "model": "2.00.1"
+  },
   "@context": [
     "https://www.w3.org/2022/wot/td/v1.1",
     {
-      "dov": "http://azure.com/DigitalOperations/vocab#"
+      "uav": "http://opcfoundation.org/UA/WoT-Binding/",
+      "ua": "http://opcfoundation.org/UA/",
+      "qudt": "http://qudt.org/schema/qudt/",
+      "ns1": "http://opcfoundation.org/UA/TMC/v2/",
+      "ns2": "http://opcfoundation.org/UA/DI/",
+      "ns3": "http://opcfoundation.org/UA/PackML/"
+    },
+    "http://opcfoundation.org/UA/WoT-Binding/v1.1/opc-ua-wot-binding.context.jsonld",
+    {
+      "title": {
+        "@id": "https://www.w3.org/2019/wot/td#title",
+        "@language": null
+      },
+      "description": {
+        "@id": "https://www.w3.org/2019/wot/td#description",
+        "@language": null
+      }
     }
   ],
-  "@type": "tm:ThingModel",
-  "id": "urn:org.opcfoundation.UA.TMC.v2.MachineModuleProductionStateMachineType",
-  "title": "TMC_v2_MachineModuleProductionStateMachineType",
-  "dov:typeRef": "org.opcfoundation.UA.TMC.v2.MachineModuleProductionStateMachineType",
-  "links": [
-    {
-      "rel": "tm:extends",
-      "href": "urn:org.opcfoundation.UA.FiniteStateMachineType",
-      "type": "application/tm+json"
-    },
-    {
-      "rel": "dov:reference",
-      "dov:refName": "Aborted",
-      "href": "urn:org.opcfoundation.UA.StateType",
-      "type": "application/tm+json"
-    },
-    {
-      "rel": "dov:reference",
-      "dov:refName": "AbortedToComplete",
-      "href": "urn:org.opcfoundation.UA.TransitionType",
-      "type": "application/tm+json"
-    },
-    {
-      "rel": "dov:reference",
-      "dov:refName": "Aborting",
-      "href": "urn:org.opcfoundation.UA.StateType",
-      "type": "application/tm+json"
-    },
-    {
-      "rel": "dov:reference",
-      "dov:refName": "AbortingToAborted",
-      "href": "urn:org.opcfoundation.UA.TransitionType",
-      "type": "application/tm+json"
-    },
-    {
-      "rel": "dov:reference",
-      "dov:refName": "Assigned",
-      "href": "urn:org.opcfoundation.UA.StateType",
-      "type": "application/tm+json"
-    },
-    {
-      "rel": "dov:reference",
-      "dov:refName": "AssignedToComplete",
-      "href": "urn:org.opcfoundation.UA.TransitionType",
-      "type": "application/tm+json"
-    },
-    {
-      "rel": "dov:reference",
-      "dov:refName": "AssignedToStarting",
-      "href": "urn:org.opcfoundation.UA.TransitionType",
-      "type": "application/tm+json"
-    },
-    {
-      "rel": "dov:reference",
-      "dov:refName": "Complete",
-      "href": "urn:org.opcfoundation.UA.InitialStateType",
-      "type": "application/tm+json"
-    },
-    {
-      "rel": "dov:reference",
-      "dov:refName": "CompleteToAssigned",
-      "href": "urn:org.opcfoundation.UA.TransitionType",
-      "type": "application/tm+json"
-    },
-    {
-      "rel": "dov:reference",
-      "dov:refName": "Completing",
-      "href": "urn:org.opcfoundation.UA.StateType",
-      "type": "application/tm+json"
-    },
-    {
-      "rel": "dov:reference",
-      "dov:refName": "CompletingToAborting",
-      "href": "urn:org.opcfoundation.UA.TransitionType",
-      "type": "application/tm+json"
-    },
-    {
-      "rel": "dov:reference",
-      "dov:refName": "CompletingToComplete",
-      "href": "urn:org.opcfoundation.UA.TransitionType",
-      "type": "application/tm+json"
-    },
-    {
-      "rel": "dov:reference",
-      "dov:refName": "Execute",
-      "href": "urn:org.opcfoundation.UA.StateType",
-      "type": "application/tm+json"
-    },
-    {
-      "rel": "dov:reference",
-      "dov:refName": "ExecuteToAborting",
-      "href": "urn:org.opcfoundation.UA.TransitionType",
-      "type": "application/tm+json"
-    },
-    {
-      "rel": "dov:reference",
-      "dov:refName": "ExecuteToCompleting",
-      "href": "urn:org.opcfoundation.UA.TransitionType",
-      "type": "application/tm+json"
-    },
-    {
-      "rel": "dov:reference",
-      "dov:refName": "Starting",
-      "href": "urn:org.opcfoundation.UA.StateType",
-      "type": "application/tm+json"
-    },
-    {
-      "rel": "dov:reference",
-      "dov:refName": "StartingToAborting",
-      "href": "urn:org.opcfoundation.UA.TransitionType",
-      "type": "application/tm+json"
-    },
-    {
-      "rel": "dov:reference",
-      "dov:refName": "StartingToExecute",
-      "href": "urn:org.opcfoundation.UA.TransitionType",
-      "type": "application/tm+json"
-    }
+  "@type": [
+    "tm:ThingModel",
+    "uav:objectType"
   ],
-  "schemaDefinitions": {
-    "FiniteTransitionVariableType": {
-      "dov:typeRef": "org.opcfoundation.UA.FiniteTransitionVariableType",
-      "type": "string"
-    },
-    "BooleanGuardVariableType": {
-      "dov:typeRef": "org.opcfoundation.UA.TMC.v2.BooleanGuardVariableType",
-      "type": "string"
-    }
-  },
+  "uav:bindingVersion": "1.1",
+  "title": "MachineModuleProductionStateMachineType",
+  "uav:browseName": "ns1:MachineModuleProductionStateMachineType",
+  "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=1001",
+  "description": "The MachineModuleProductionStateMachineType provides state information about the \nexecution of a production order at a Machine Module.",
   "properties": {
     "AbortedToCompleteGuard": {
-      "dov:namespace": "http://opcfoundation.org/UA/TMC/v2/",
-      "tm:ref": "#/schemaDefinitions/BooleanGuardVariableType",
-      "readOnly": true
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "AbortedToCompleteGuard",
+      "uav:browseName": "ns1:AbortedToCompleteGuard",
+      "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=9143",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/49a14fdb1d71af002174d441264274ab670e991406fcb4e29fe58a3613926866/versions/2.00.1",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "string",
+      "uav:mapToType": "i=21",
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.TMC.v2.AbortedToCompleteGuard",
+      "uav:typeName": "org.opcfoundation.UA.LocalizedText"
     },
     "AbortingToAbortedGuard": {
-      "dov:namespace": "http://opcfoundation.org/UA/TMC/v2/",
-      "tm:ref": "#/schemaDefinitions/BooleanGuardVariableType",
-      "readOnly": true
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "AbortingToAbortedGuard",
+      "uav:browseName": "ns1:AbortingToAbortedGuard",
+      "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=9168",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/49a14fdb1d71af002174d441264274ab670e991406fcb4e29fe58a3613926866/versions/2.00.1",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "string",
+      "uav:mapToType": "i=21",
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.TMC.v2.AbortingToAbortedGuard.N_779307231641",
+      "uav:typeName": "org.opcfoundation.UA.LocalizedText"
     },
     "AssignedToCompleteGuard": {
-      "dov:namespace": "http://opcfoundation.org/UA/TMC/v2/",
-      "tm:ref": "#/schemaDefinitions/BooleanGuardVariableType",
-      "readOnly": true
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "AssignedToCompleteGuard",
+      "uav:browseName": "ns1:AssignedToCompleteGuard",
+      "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=9172",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/49a14fdb1d71af002174d441264274ab670e991406fcb4e29fe58a3613926866/versions/2.00.1",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "string",
+      "uav:mapToType": "i=21",
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.TMC.v2.AssignedToCompleteGuard",
+      "uav:typeName": "org.opcfoundation.UA.LocalizedText"
     },
     "AssignedToStartingGuard": {
-      "dov:namespace": "http://opcfoundation.org/UA/TMC/v2/",
-      "tm:ref": "#/schemaDefinitions/BooleanGuardVariableType",
-      "readOnly": true
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "AssignedToStartingGuard",
+      "uav:browseName": "ns1:AssignedToStartingGuard",
+      "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=9174",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/49a14fdb1d71af002174d441264274ab670e991406fcb4e29fe58a3613926866/versions/2.00.1",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "string",
+      "uav:mapToType": "i=21",
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.TMC.v2.AssignedToStartingGuard.N_b1c605820c7c",
+      "uav:typeName": "org.opcfoundation.UA.LocalizedText"
     },
     "CompleteToAssignedGuard": {
-      "dov:namespace": "http://opcfoundation.org/UA/TMC/v2/",
-      "tm:ref": "#/schemaDefinitions/BooleanGuardVariableType",
-      "readOnly": true
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "CompleteToAssignedGuard",
+      "uav:browseName": "ns1:CompleteToAssignedGuard",
+      "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=9176",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/49a14fdb1d71af002174d441264274ab670e991406fcb4e29fe58a3613926866/versions/2.00.1",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "string",
+      "uav:mapToType": "i=21",
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.TMC.v2.CompleteToAssignedGuard",
+      "uav:typeName": "org.opcfoundation.UA.LocalizedText"
     },
     "CompletingToAbortingGuard": {
-      "dov:namespace": "http://opcfoundation.org/UA/TMC/v2/",
-      "tm:ref": "#/schemaDefinitions/BooleanGuardVariableType",
-      "readOnly": true
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "CompletingToAbortingGuard",
+      "uav:browseName": "ns1:CompletingToAbortingGuard",
+      "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=9179",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/49a14fdb1d71af002174d441264274ab670e991406fcb4e29fe58a3613926866/versions/2.00.1",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "string",
+      "uav:mapToType": "i=21",
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.TMC.v2.CompletingToAbortingGuard.N_adc891186739",
+      "uav:typeName": "org.opcfoundation.UA.LocalizedText"
     },
     "CompletingToCompleteGuard": {
-      "dov:namespace": "http://opcfoundation.org/UA/TMC/v2/",
-      "tm:ref": "#/schemaDefinitions/BooleanGuardVariableType",
-      "readOnly": true
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "CompletingToCompleteGuard",
+      "uav:browseName": "ns1:CompletingToCompleteGuard",
+      "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=9227",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/49a14fdb1d71af002174d441264274ab670e991406fcb4e29fe58a3613926866/versions/2.00.1",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "string",
+      "uav:mapToType": "i=21",
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.TMC.v2.CompletingToCompleteGuard.N_0685a2f3b9f2",
+      "uav:typeName": "org.opcfoundation.UA.LocalizedText"
     },
     "ExecuteToAbortingGuard": {
-      "dov:namespace": "http://opcfoundation.org/UA/TMC/v2/",
-      "tm:ref": "#/schemaDefinitions/BooleanGuardVariableType",
-      "readOnly": true
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "ExecuteToAbortingGuard",
+      "uav:browseName": "ns1:ExecuteToAbortingGuard",
+      "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=9251",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/49a14fdb1d71af002174d441264274ab670e991406fcb4e29fe58a3613926866/versions/2.00.1",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "string",
+      "uav:mapToType": "i=21",
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.TMC.v2.ExecuteToAbortingGuard.N_12bbcc6bcd01",
+      "uav:typeName": "org.opcfoundation.UA.LocalizedText"
     },
     "ExecuteToCompletingGuard": {
-      "dov:namespace": "http://opcfoundation.org/UA/TMC/v2/",
-      "tm:ref": "#/schemaDefinitions/BooleanGuardVariableType",
-      "readOnly": true
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "ExecuteToCompletingGuard",
+      "uav:browseName": "ns1:ExecuteToCompletingGuard",
+      "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=9258",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/49a14fdb1d71af002174d441264274ab670e991406fcb4e29fe58a3613926866/versions/2.00.1",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "string",
+      "uav:mapToType": "i=21",
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.TMC.v2.ExecuteToCompletingGuard.N_8a33cf18c0d3",
+      "uav:typeName": "org.opcfoundation.UA.LocalizedText"
     },
     "LastTransition": {
-      "tm:ref": "#/schemaDefinitions/FiniteTransitionVariableType",
-      "readOnly": true
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "LastTransition",
+      "uav:browseName": "LastTransition",
+      "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=6953",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/9ba23f32069fb997f7ef2a2a946bd9e3078161dc46c43070c8aeae36ecb0e06d/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "string",
+      "uav:mapToType": "i=21",
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.TMC.v2.LastTransition.N_51a62e6e2732",
+      "uav:typeName": "org.opcfoundation.UA.LocalizedText"
     },
     "StartingToAbortingGuard": {
-      "dov:namespace": "http://opcfoundation.org/UA/TMC/v2/",
-      "tm:ref": "#/schemaDefinitions/BooleanGuardVariableType",
-      "readOnly": true
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "StartingToAbortingGuard",
+      "uav:browseName": "ns1:StartingToAbortingGuard",
+      "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=9345",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/49a14fdb1d71af002174d441264274ab670e991406fcb4e29fe58a3613926866/versions/2.00.1",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "string",
+      "uav:mapToType": "i=21",
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.TMC.v2.StartingToAbortingGuard.N_9f9b0bb16d2a",
+      "uav:typeName": "org.opcfoundation.UA.LocalizedText"
     },
     "StartingToExecuteGuard": {
-      "dov:namespace": "http://opcfoundation.org/UA/TMC/v2/",
-      "tm:ref": "#/schemaDefinitions/BooleanGuardVariableType",
-      "readOnly": true
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "StartingToExecuteGuard",
+      "uav:browseName": "ns1:StartingToExecuteGuard",
+      "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=9373",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/49a14fdb1d71af002174d441264274ab670e991406fcb4e29fe58a3613926866/versions/2.00.1",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "string",
+      "uav:mapToType": "i=21",
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.TMC.v2.StartingToExecuteGuard.N_f2da55362650",
+      "uav:typeName": "org.opcfoundation.UA.LocalizedText"
+    },
+    "Condition": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "Condition",
+      "description": "A condition that is necessary to trigger a transition in a state machine. The description is the human-readable identification of the value of the Condition. The browse name is the human-readable identification subject to naming conventions and browse name limitations.",
+      "uav:browseName": "ns1:\u003CCondition\u003E",
+      "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=9146",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=9143",
+          "uav:refId": "i=46"
+        }
+      ],
+      "type": "boolean",
+      "uav:mapToType": "i=1",
+      "observable": true,
+      "uav:modellingRule": "MandatoryPlaceholder",
+      "uav:fullName": "org.opcfoundation.UA.TMC.v2._Condition_.N_858b5ebbe8f2",
+      "uav:typeName": "org.opcfoundation.UA.Boolean"
+    },
+    "Condition_2": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "Condition",
+      "description": "A condition that is necessary to trigger a transition in a state machine. The description is the human-readable identification of the value of the Condition. The browse name is the human-readable identification subject to naming conventions and browse name limitations.",
+      "uav:browseName": "ns1:\u003CCondition\u003E",
+      "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=9169",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=9168",
+          "uav:refId": "i=46"
+        }
+      ],
+      "type": "boolean",
+      "uav:mapToType": "i=1",
+      "observable": true,
+      "uav:modellingRule": "MandatoryPlaceholder",
+      "uav:fullName": "org.opcfoundation.UA.TMC.v2._Condition_.N_bf52c2062231",
+      "uav:typeName": "org.opcfoundation.UA.Boolean"
+    },
+    "Condition_3": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "Condition",
+      "description": "A condition that is necessary to trigger a transition in a state machine. The description is the human-readable identification of the value of the Condition. The browse name is the human-readable identification subject to naming conventions and browse name limitations.",
+      "uav:browseName": "ns1:\u003CCondition\u003E",
+      "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=9173",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=9172",
+          "uav:refId": "i=46"
+        }
+      ],
+      "type": "boolean",
+      "uav:mapToType": "i=1",
+      "observable": true,
+      "uav:modellingRule": "MandatoryPlaceholder",
+      "uav:fullName": "org.opcfoundation.UA.TMC.v2._Condition_.N_51f93ab308e7",
+      "uav:typeName": "org.opcfoundation.UA.Boolean"
+    },
+    "Condition_4": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "Condition",
+      "description": "A condition that is necessary to trigger a transition in a state machine. The description is the human-readable identification of the value of the Condition. The browse name is the human-readable identification subject to naming conventions and browse name limitations.",
+      "uav:browseName": "ns1:\u003CCondition\u003E",
+      "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=9175",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=9174",
+          "uav:refId": "i=46"
+        }
+      ],
+      "type": "boolean",
+      "uav:mapToType": "i=1",
+      "observable": true,
+      "uav:modellingRule": "MandatoryPlaceholder",
+      "uav:fullName": "org.opcfoundation.UA.TMC.v2._Condition_.N_62261a85028c",
+      "uav:typeName": "org.opcfoundation.UA.Boolean"
+    },
+    "Condition_5": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "Condition",
+      "description": "A condition that is necessary to trigger a transition in a state machine. The description is the human-readable identification of the value of the Condition. The browse name is the human-readable identification subject to naming conventions and browse name limitations.",
+      "uav:browseName": "ns1:\u003CCondition\u003E",
+      "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=9177",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=9176",
+          "uav:refId": "i=46"
+        }
+      ],
+      "type": "boolean",
+      "uav:mapToType": "i=1",
+      "observable": true,
+      "uav:modellingRule": "MandatoryPlaceholder",
+      "uav:fullName": "org.opcfoundation.UA.TMC.v2._Condition_.N_6415f1fc6476",
+      "uav:typeName": "org.opcfoundation.UA.Boolean"
+    },
+    "Condition_6": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "Condition",
+      "description": "A condition that is necessary to trigger a transition in a state machine. The description is the human-readable identification of the value of the Condition. The browse name is the human-readable identification subject to naming conventions and browse name limitations.",
+      "uav:browseName": "ns1:\u003CCondition\u003E",
+      "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=9180",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=9179",
+          "uav:refId": "i=46"
+        }
+      ],
+      "type": "boolean",
+      "uav:mapToType": "i=1",
+      "observable": true,
+      "uav:modellingRule": "MandatoryPlaceholder",
+      "uav:fullName": "org.opcfoundation.UA.TMC.v2._Condition_.N_f729930924c7",
+      "uav:typeName": "org.opcfoundation.UA.Boolean"
+    },
+    "Condition_7": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "Condition",
+      "description": "A condition that is necessary to trigger a transition in a state machine. The description is the human-readable identification of the value of the Condition. The browse name is the human-readable identification subject to naming conventions and browse name limitations.",
+      "uav:browseName": "ns1:\u003CCondition\u003E",
+      "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=9235",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=9227",
+          "uav:refId": "i=46"
+        }
+      ],
+      "type": "boolean",
+      "uav:mapToType": "i=1",
+      "observable": true,
+      "uav:modellingRule": "MandatoryPlaceholder",
+      "uav:fullName": "org.opcfoundation.UA.TMC.v2._Condition_.N_0e87f2a0f69a",
+      "uav:typeName": "org.opcfoundation.UA.Boolean"
+    },
+    "Condition_8": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "Condition",
+      "description": "A condition that is necessary to trigger a transition in a state machine. The description is the human-readable identification of the value of the Condition. The browse name is the human-readable identification subject to naming conventions and browse name limitations.",
+      "uav:browseName": "ns1:\u003CCondition\u003E",
+      "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=9252",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=9251",
+          "uav:refId": "i=46"
+        }
+      ],
+      "type": "boolean",
+      "uav:mapToType": "i=1",
+      "observable": true,
+      "uav:modellingRule": "MandatoryPlaceholder",
+      "uav:fullName": "org.opcfoundation.UA.TMC.v2._Condition_.N_15cf9f1bf029",
+      "uav:typeName": "org.opcfoundation.UA.Boolean"
+    },
+    "Condition_9": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "Condition",
+      "description": "A condition that is necessary to trigger a transition in a state machine. The description is the human-readable identification of the value of the Condition. The browse name is the human-readable identification subject to naming conventions and browse name limitations.",
+      "uav:browseName": "ns1:\u003CCondition\u003E",
+      "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=9259",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=9258",
+          "uav:refId": "i=46"
+        }
+      ],
+      "type": "boolean",
+      "uav:mapToType": "i=1",
+      "observable": true,
+      "uav:modellingRule": "MandatoryPlaceholder",
+      "uav:fullName": "org.opcfoundation.UA.TMC.v2._Condition_.N_bcc16e42db84",
+      "uav:typeName": "org.opcfoundation.UA.Boolean"
+    },
+    "Id": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "Id",
+      "uav:browseName": "Id",
+      "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=7150",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=6953",
+          "uav:refId": "i=46"
+        }
+      ],
+      "type": "string",
+      "uav:mapToType": "i=17",
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.TMC.v2.Id.N_220dc959f06a",
+      "uav:typeName": "org.opcfoundation.UA.NodeId"
+    },
+    "TransitionTime": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "TransitionTime",
+      "uav:browseName": "TransitionTime",
+      "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=7188",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=6953",
+          "uav:refId": "i=46"
+        }
+      ],
+      "type": "string",
+      "format": "date-time",
+      "uav:mapToType": "i=294",
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.TMC.v2.TransitionTime.N_8392d5f25839",
+      "uav:typeName": "org.opcfoundation.UA.UtcTime"
+    },
+    "Condition_10": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "Condition",
+      "description": "A condition that is necessary to trigger a transition in a state machine. The description is the human-readable identification of the value of the Condition. The browse name is the human-readable identification subject to naming conventions and browse name limitations.",
+      "uav:browseName": "ns1:\u003CCondition\u003E",
+      "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=9346",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=9345",
+          "uav:refId": "i=46"
+        }
+      ],
+      "type": "boolean",
+      "uav:mapToType": "i=1",
+      "observable": true,
+      "uav:modellingRule": "MandatoryPlaceholder",
+      "uav:fullName": "org.opcfoundation.UA.TMC.v2._Condition_.N_2bad851d99bd",
+      "uav:typeName": "org.opcfoundation.UA.Boolean"
+    },
+    "Condition_11": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "Condition",
+      "description": "A condition that is necessary to trigger a transition in a state machine. The description is the human-readable identification of the value of the Condition. The browse name is the human-readable identification subject to naming conventions and browse name limitations.",
+      "uav:browseName": "ns1:\u003CCondition\u003E",
+      "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=9374",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=9373",
+          "uav:refId": "i=46"
+        }
+      ],
+      "type": "boolean",
+      "uav:mapToType": "i=1",
+      "observable": true,
+      "uav:modellingRule": "MandatoryPlaceholder",
+      "uav:fullName": "org.opcfoundation.UA.TMC.v2._Condition_.N_47b9cb7f407c",
+      "uav:typeName": "org.opcfoundation.UA.Boolean"
     }
   },
   "events": {
-    "AbortedToCompleteGuard": {
-      "dov:namespace": "http://opcfoundation.org/UA/TMC/v2/",
+    "ProductionOrderTransitionLogType": {
+      "@type": "uav:eventType",
+      "title": "ProductionOrderTransitionLogType",
+      "description": "The ProductionOrderTransitionLogType event is generated when there is a state transition in \nthe machine module production order state machine.",
+      "uav:browseName": "ns1:ProductionOrderTransitionLogType",
+      "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=1088",
+      "tm:ref": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0f51d6f880bd60cfe93ea710c454b3305e5e4852c1916a3be7be3bb824ea0e90/versions/2.00.1",
       "data": {
-        "tm:ref": "#/schemaDefinitions/BooleanGuardVariableType"
-      }
-    },
-    "AbortingToAbortedGuard": {
-      "dov:namespace": "http://opcfoundation.org/UA/TMC/v2/",
-      "data": {
-        "tm:ref": "#/schemaDefinitions/BooleanGuardVariableType"
-      }
-    },
-    "AssignedToCompleteGuard": {
-      "dov:namespace": "http://opcfoundation.org/UA/TMC/v2/",
-      "data": {
-        "tm:ref": "#/schemaDefinitions/BooleanGuardVariableType"
-      }
-    },
-    "AssignedToStartingGuard": {
-      "dov:namespace": "http://opcfoundation.org/UA/TMC/v2/",
-      "data": {
-        "tm:ref": "#/schemaDefinitions/BooleanGuardVariableType"
-      }
-    },
-    "CompleteToAssignedGuard": {
-      "dov:namespace": "http://opcfoundation.org/UA/TMC/v2/",
-      "data": {
-        "tm:ref": "#/schemaDefinitions/BooleanGuardVariableType"
-      }
-    },
-    "CompletingToAbortingGuard": {
-      "dov:namespace": "http://opcfoundation.org/UA/TMC/v2/",
-      "data": {
-        "tm:ref": "#/schemaDefinitions/BooleanGuardVariableType"
-      }
-    },
-    "CompletingToCompleteGuard": {
-      "dov:namespace": "http://opcfoundation.org/UA/TMC/v2/",
-      "data": {
-        "tm:ref": "#/schemaDefinitions/BooleanGuardVariableType"
-      }
-    },
-    "ExecuteToAbortingGuard": {
-      "dov:namespace": "http://opcfoundation.org/UA/TMC/v2/",
-      "data": {
-        "tm:ref": "#/schemaDefinitions/BooleanGuardVariableType"
-      }
-    },
-    "ExecuteToCompletingGuard": {
-      "dov:namespace": "http://opcfoundation.org/UA/TMC/v2/",
-      "data": {
-        "tm:ref": "#/schemaDefinitions/BooleanGuardVariableType"
-      }
-    },
-    "LastTransition": {
-      "data": {
-        "tm:ref": "#/schemaDefinitions/FiniteTransitionVariableType"
-      }
-    },
-    "StartingToAbortingGuard": {
-      "dov:namespace": "http://opcfoundation.org/UA/TMC/v2/",
-      "data": {
-        "tm:ref": "#/schemaDefinitions/BooleanGuardVariableType"
-      }
-    },
-    "StartingToExecuteGuard": {
-      "dov:namespace": "http://opcfoundation.org/UA/TMC/v2/",
-      "data": {
-        "tm:ref": "#/schemaDefinitions/BooleanGuardVariableType"
-      }
+        "type": "object",
+        "uav:fieldOrder": [
+          "EventId",
+          "EventType",
+          "SourceNode",
+          "SourceName",
+          "Time",
+          "ReceiveTime",
+          "Message",
+          "Severity",
+          "PONumber",
+          "UserMachineName"
+        ],
+        "properties": {
+          "EventId": {
+            "type": "string",
+            "contentEncoding": "base64"
+          },
+          "EventType": {
+            "type": "string"
+          },
+          "SourceNode": {
+            "type": "string"
+          },
+          "SourceName": {
+            "type": "string"
+          },
+          "Time": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "ReceiveTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "Message": {
+            "type": "string"
+          },
+          "Severity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "PONumber": {
+            "@context": {
+              "title": {
+                "@id": "https://www.w3.org/2019/wot/td#title",
+                "@language": null
+              },
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "type": "string",
+            "title": "PONumber",
+            "description": "The PO active when the production order state machine performed a transition.",
+            "uav:browseName": "ns1:PONumber",
+            "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=13589",
+            "uav:mapToType": "i=12",
+            "uav:valueRank": -1,
+            "uav:modellingRule": "Mandatory",
+            "uav:typeName": "org.opcfoundation.UA.String"
+          },
+          "UserMachineName": {
+            "@context": {
+              "title": {
+                "@id": "https://www.w3.org/2019/wot/td#title",
+                "@language": null
+              },
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "type": "string",
+            "title": "UserMachineName",
+            "description": "The user name for the machine producing the production order.",
+            "uav:browseName": "ns1:UserMachineName",
+            "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=12095",
+            "uav:mapToType": "i=12",
+            "uav:valueRank": -1,
+            "uav:modellingRule": "Mandatory",
+            "uav:typeName": "org.opcfoundation.UA.String"
+          }
+        },
+        "required": [
+          "EventId",
+          "EventType",
+          "SourceNode",
+          "SourceName",
+          "Time",
+          "ReceiveTime",
+          "Message",
+          "Severity",
+          "PONumber",
+          "UserMachineName"
+        ]
+      },
+      "uav:typeName": "org.opcfoundation.UA.TMC.v2.ProductionOrderTransitionLogType"
     }
-  }
+  },
+  "tm:optional": [
+    "/properties/Condition",
+    "/properties/Condition_2",
+    "/properties/Condition_3",
+    "/properties/Condition_4",
+    "/properties/Condition_5",
+    "/properties/Condition_6",
+    "/properties/Condition_7",
+    "/properties/Condition_8",
+    "/properties/Condition_9",
+    "/properties/TransitionTime",
+    "/properties/Condition_10",
+    "/properties/Condition_11"
+  ],
+  "links": [
+    {
+      "rel": "ua:HasComponent",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/3f70f740e9bc3c3f57bcad434a4bc0bba85f94e6aa478201a7b056393fac40b0/versions/1.05.07",
+      "uav:refId": "i=47",
+      "uav:declaration": {
+        "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=22414",
+        "uav:browseName": "ns1:Aborted"
+      },
+      "type": "application/tm\u002Bjson"
+    },
+    {
+      "rel": "ua:HasComponent",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/7cb6debcbdaede772dda40e7ba18fc8afc0d43e9fc0ff79bcc5defbfe23b4725/versions/1.05.07",
+      "uav:refId": "i=47",
+      "uav:declaration": {
+        "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=22416",
+        "uav:browseName": "ns1:AbortedToComplete"
+      },
+      "type": "application/tm\u002Bjson"
+    },
+    {
+      "rel": "ua:HasComponent",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/3f70f740e9bc3c3f57bcad434a4bc0bba85f94e6aa478201a7b056393fac40b0/versions/1.05.07",
+      "uav:refId": "i=47",
+      "uav:declaration": {
+        "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=22420",
+        "uav:browseName": "ns1:Aborting"
+      },
+      "type": "application/tm\u002Bjson"
+    },
+    {
+      "rel": "ua:HasComponent",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/7cb6debcbdaede772dda40e7ba18fc8afc0d43e9fc0ff79bcc5defbfe23b4725/versions/1.05.07",
+      "uav:refId": "i=47",
+      "uav:declaration": {
+        "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=22422",
+        "uav:browseName": "ns1:AbortingToAborted"
+      },
+      "type": "application/tm\u002Bjson"
+    },
+    {
+      "rel": "ua:HasComponent",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/3f70f740e9bc3c3f57bcad434a4bc0bba85f94e6aa478201a7b056393fac40b0/versions/1.05.07",
+      "uav:refId": "i=47",
+      "uav:declaration": {
+        "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=22426",
+        "uav:browseName": "ns1:Assigned"
+      },
+      "type": "application/tm\u002Bjson"
+    },
+    {
+      "rel": "ua:HasComponent",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/7cb6debcbdaede772dda40e7ba18fc8afc0d43e9fc0ff79bcc5defbfe23b4725/versions/1.05.07",
+      "uav:refId": "i=47",
+      "uav:declaration": {
+        "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=22428",
+        "uav:browseName": "ns1:AssignedToComplete"
+      },
+      "type": "application/tm\u002Bjson"
+    },
+    {
+      "rel": "ua:HasComponent",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/7cb6debcbdaede772dda40e7ba18fc8afc0d43e9fc0ff79bcc5defbfe23b4725/versions/1.05.07",
+      "uav:refId": "i=47",
+      "uav:declaration": {
+        "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=22432",
+        "uav:browseName": "ns1:AssignedToStarting"
+      },
+      "type": "application/tm\u002Bjson"
+    },
+    {
+      "rel": "ua:HasComponent",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/5b24da57a2df9ebfcf09b2bd7eb9134e09e2f301f1eb2dde79fbac2ae5f8b2ce/versions/1.05.07",
+      "uav:refId": "i=47",
+      "uav:declaration": {
+        "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=22436",
+        "uav:browseName": "ns1:Complete"
+      },
+      "type": "application/tm\u002Bjson"
+    },
+    {
+      "rel": "ua:HasComponent",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/7cb6debcbdaede772dda40e7ba18fc8afc0d43e9fc0ff79bcc5defbfe23b4725/versions/1.05.07",
+      "uav:refId": "i=47",
+      "uav:declaration": {
+        "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=22438",
+        "uav:browseName": "ns1:CompleteToAssigned"
+      },
+      "type": "application/tm\u002Bjson"
+    },
+    {
+      "rel": "ua:HasComponent",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/3f70f740e9bc3c3f57bcad434a4bc0bba85f94e6aa478201a7b056393fac40b0/versions/1.05.07",
+      "uav:refId": "i=47",
+      "uav:declaration": {
+        "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=22442",
+        "uav:browseName": "ns1:Completing"
+      },
+      "type": "application/tm\u002Bjson"
+    },
+    {
+      "rel": "ua:HasComponent",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/7cb6debcbdaede772dda40e7ba18fc8afc0d43e9fc0ff79bcc5defbfe23b4725/versions/1.05.07",
+      "uav:refId": "i=47",
+      "uav:declaration": {
+        "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=22444",
+        "uav:browseName": "ns1:CompletingToAborting"
+      },
+      "type": "application/tm\u002Bjson"
+    },
+    {
+      "rel": "ua:HasComponent",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/7cb6debcbdaede772dda40e7ba18fc8afc0d43e9fc0ff79bcc5defbfe23b4725/versions/1.05.07",
+      "uav:refId": "i=47",
+      "uav:declaration": {
+        "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=22448",
+        "uav:browseName": "ns1:CompletingToComplete"
+      },
+      "type": "application/tm\u002Bjson"
+    },
+    {
+      "rel": "ua:HasComponent",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/3f70f740e9bc3c3f57bcad434a4bc0bba85f94e6aa478201a7b056393fac40b0/versions/1.05.07",
+      "uav:refId": "i=47",
+      "uav:declaration": {
+        "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=22452",
+        "uav:browseName": "ns1:Execute"
+      },
+      "type": "application/tm\u002Bjson"
+    },
+    {
+      "rel": "ua:HasComponent",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/7cb6debcbdaede772dda40e7ba18fc8afc0d43e9fc0ff79bcc5defbfe23b4725/versions/1.05.07",
+      "uav:refId": "i=47",
+      "uav:declaration": {
+        "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=22454",
+        "uav:browseName": "ns1:ExecuteToAborting"
+      },
+      "type": "application/tm\u002Bjson"
+    },
+    {
+      "rel": "ua:HasComponent",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/7cb6debcbdaede772dda40e7ba18fc8afc0d43e9fc0ff79bcc5defbfe23b4725/versions/1.05.07",
+      "uav:refId": "i=47",
+      "uav:declaration": {
+        "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=22458",
+        "uav:browseName": "ns1:ExecuteToCompleting"
+      },
+      "type": "application/tm\u002Bjson"
+    },
+    {
+      "rel": "ua:HasComponent",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/3f70f740e9bc3c3f57bcad434a4bc0bba85f94e6aa478201a7b056393fac40b0/versions/1.05.07",
+      "uav:refId": "i=47",
+      "uav:declaration": {
+        "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=22462",
+        "uav:browseName": "ns1:Starting"
+      },
+      "type": "application/tm\u002Bjson"
+    },
+    {
+      "rel": "ua:HasComponent",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/7cb6debcbdaede772dda40e7ba18fc8afc0d43e9fc0ff79bcc5defbfe23b4725/versions/1.05.07",
+      "uav:refId": "i=47",
+      "uav:declaration": {
+        "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=22464",
+        "uav:browseName": "ns1:StartingToAborting"
+      },
+      "type": "application/tm\u002Bjson"
+    },
+    {
+      "rel": "ua:HasComponent",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/7cb6debcbdaede772dda40e7ba18fc8afc0d43e9fc0ff79bcc5defbfe23b4725/versions/1.05.07",
+      "uav:refId": "i=47",
+      "uav:declaration": {
+        "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=22468",
+        "uav:browseName": "ns1:StartingToExecute"
+      },
+      "type": "application/tm\u002Bjson"
+    },
+    {
+      "rel": "ua:HasSupertype",
+      "href": "i=2771",
+      "uav:refId": "i=45"
+    },
+    {
+      "rel": "tm:extends",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/ffc3e3c5b668e0b7738cc93045f2ccac80a128bf8bd823363414dab837b3c2ac/versions/1.05.07",
+      "type": "application/tm\u002Bjson"
+    }
+  ],
+  "uav:nodes": {
+    "@type": "uav:NodeModel",
+    "profileVersion": "1.0",
+    "namespaceUris": [
+      "http://opcfoundation.org/UA/TMC/v2/",
+      "http://opcfoundation.org/UA/DI/",
+      "http://opcfoundation.org/UA/PackML/"
+    ],
+    "models": [
+      {
+        "modelUri": "http://opcfoundation.org/UA/TMC/v2/",
+        "version": "2.00.1",
+        "publicationDate": "2022-07-25T00:00:00Z",
+        "requiredModels": [
+          {
+            "modelUri": "http://opcfoundation.org/UA/",
+            "version": "1.05.01",
+            "publicationDate": "2022-01-24T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/DI/",
+            "version": "1.03.0",
+            "publicationDate": "2021-03-09T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/PackML/",
+            "version": "1.01",
+            "publicationDate": "2020-10-08T11:08:00Z"
+          }
+        ]
+      }
+    ],
+    "aliases": [
+      {
+        "alias": "Boolean",
+        "value": "i=1"
+      },
+      {
+        "alias": "UInt16",
+        "value": "i=5"
+      },
+      {
+        "alias": "Int32",
+        "value": "i=6"
+      },
+      {
+        "alias": "UInt32",
+        "value": "i=7"
+      },
+      {
+        "alias": "UInt64",
+        "value": "i=9"
+      },
+      {
+        "alias": "Double",
+        "value": "i=11"
+      },
+      {
+        "alias": "String",
+        "value": "i=12"
+      },
+      {
+        "alias": "DateTime",
+        "value": "i=13"
+      },
+      {
+        "alias": "ByteString",
+        "value": "i=15"
+      },
+      {
+        "alias": "NodeId",
+        "value": "i=17"
+      },
+      {
+        "alias": "ExpandedNodeId",
+        "value": "i=18"
+      },
+      {
+        "alias": "StatusCode",
+        "value": "i=19"
+      },
+      {
+        "alias": "LocalizedText",
+        "value": "i=21"
+      },
+      {
+        "alias": "Number",
+        "value": "i=26"
+      },
+      {
+        "alias": "Image",
+        "value": "i=30"
+      },
+      {
+        "alias": "HasModellingRule",
+        "value": "i=37"
+      },
+      {
+        "alias": "HasEncoding",
+        "value": "i=38"
+      },
+      {
+        "alias": "HasDescription",
+        "value": "i=39"
+      },
+      {
+        "alias": "HasTypeDefinition",
+        "value": "i=40"
+      },
+      {
+        "alias": "GeneratesEvent",
+        "value": "i=41"
+      },
+      {
+        "alias": "HasSubtype",
+        "value": "i=45"
+      },
+      {
+        "alias": "HasProperty",
+        "value": "i=46"
+      },
+      {
+        "alias": "HasComponent",
+        "value": "i=47"
+      },
+      {
+        "alias": "FromState",
+        "value": "i=51"
+      },
+      {
+        "alias": "ToState",
+        "value": "i=52"
+      },
+      {
+        "alias": "HasCause",
+        "value": "i=53"
+      },
+      {
+        "alias": "HasEffect",
+        "value": "i=54"
+      },
+      {
+        "alias": "HasSubStateMachine",
+        "value": "i=117"
+      },
+      {
+        "alias": "IdType",
+        "value": "i=256"
+      },
+      {
+        "alias": "Duration",
+        "value": "i=290"
+      },
+      {
+        "alias": "NumericRange",
+        "value": "i=291"
+      },
+      {
+        "alias": "UtcTime",
+        "value": "i=294"
+      },
+      {
+        "alias": "Argument",
+        "value": "i=296"
+      },
+      {
+        "alias": "Range",
+        "value": "i=884"
+      },
+      {
+        "alias": "EUInformation",
+        "value": "i=887"
+      },
+      {
+        "alias": "AlwaysGeneratesEvent",
+        "value": "i=3065"
+      },
+      {
+        "alias": "EnumValueType",
+        "value": "i=7594"
+      },
+      {
+        "alias": "TimeZoneDataType",
+        "value": "i=8912"
+      },
+      {
+        "alias": "HasTrueSubState",
+        "value": "i=9004"
+      },
+      {
+        "alias": "HasGuard",
+        "value": "i=15112"
+      },
+      {
+        "alias": "MessageType",
+        "value": "ns=1;i=3002"
+      },
+      {
+        "alias": "DataDefinitionType",
+        "value": "ns=1;i=3003"
+      },
+      {
+        "alias": "DataSetEntryType",
+        "value": "ns=1;i=3004"
+      },
+      {
+        "alias": "ParameterDependencyEnumeration",
+        "value": "ns=1;i=3005"
+      },
+      {
+        "alias": "StateEnumeration",
+        "value": "ns=1;i=3008"
+      },
+      {
+        "alias": "MaterialDefinitionType",
+        "value": "ns=1;i=3010"
+      },
+      {
+        "alias": "DataValueType",
+        "value": "ns=1;i=3011"
+      },
+      {
+        "alias": "MaterialLotType",
+        "value": "ns=1;i=3012"
+      },
+      {
+        "alias": "MaterialPointType",
+        "value": "ns=1;i=3013"
+      },
+      {
+        "alias": "MaterialStorageBufferDataType",
+        "value": "ns=1;i=3014"
+      },
+      {
+        "alias": "StorageLogicEnumeration",
+        "value": "ns=1;i=3015"
+      },
+      {
+        "alias": "ProductionOrderHeaderType",
+        "value": "ns=1;i=3016"
+      },
+      {
+        "alias": "ProductionStatusEnumeration",
+        "value": "ns=1;i=3017"
+      },
+      {
+        "alias": "DataSetType",
+        "value": "ns=1;i=3018"
+      },
+      {
+        "alias": "MaterialIntegrityAgentEnumeration",
+        "value": "ns=1;i=3020"
+      },
+      {
+        "alias": "DataSetDefinitionType",
+        "value": "ns=1;i=3021"
+      },
+      {
+        "alias": "ControlModeEnumeration",
+        "value": "ns=1;i=3023"
+      },
+      {
+        "alias": "MaterialSublotType",
+        "value": "ns=1;i=3025"
+      },
+      {
+        "alias": "MotorDirectionEnumeration",
+        "value": "ns=1;i=3026"
+      },
+      {
+        "alias": "RootCauseMessageType",
+        "value": "ns=1;i=3029"
+      },
+      {
+        "alias": "RootCauseGroupType",
+        "value": "ns=1;i=3030"
+      },
+      {
+        "alias": "StorageMixingLogicEnumeration",
+        "value": "ns=1;i=3035"
+      },
+      {
+        "alias": "MaterialListItemType",
+        "value": "ns=1;i=3036"
+      },
+      {
+        "alias": "MaterialListType",
+        "value": "ns=1;i=3037"
+      },
+      {
+        "alias": "ProductionOrderType",
+        "value": "ns=1;i=3038"
+      },
+      {
+        "alias": "MaterialStockStatusEnumeration",
+        "value": "ns=1;i=3039"
+      },
+      {
+        "alias": "MaterialValidationStatusEnumeration",
+        "value": "ns=1;i=3040"
+      }
+    ],
+    "nodes": [
+      {
+        "nodeClass": "ObjectType",
+        "nodeId": "ns=1;i=1001",
+        "browseName": "1:MachineModuleProductionStateMachineType",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "MachineModuleProductionStateMachineType"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "The MachineModuleProductionStateMachineType provides state information about the \nexecution of a production order at a Machine Module."
+          }
+        ],
+        "category": [
+          "TMC Single PO Production"
+        ],
+        "documentation": "https://reference.opcfoundation.org/TMC/v200/docs/8.39",
+        "references": [
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=22414"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=22416"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=9143"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=22420"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=22422"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=9168"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=22426"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=22428"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=9172"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=22432"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=9174"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=22436"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=22438"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=9176"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=22442"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=22444"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=9179"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=22448"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=9227"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=22452"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=22454"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=9251"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=22458"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=9258"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6953"
+          },
+          {
+            "referenceType": "GeneratesEvent",
+            "target": "ns=1;i=1088"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=22462"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=22464"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=9345"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=22468"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=9373"
+          },
+          {
+            "referenceType": "HasSubtype",
+            "isForward": false,
+            "target": "i=2771"
+          }
+        ],
+        "superType": "i=2771"
+      },
+      {
+        "nodeClass": "Object",
+        "nodeId": "ns=1;i=22414",
+        "browseName": "1:Aborted",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Aborted"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "The product(s) or parts present in the machine module are discharged from the machine, either through machine specific automatic sequences or manually by the operators."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=2307"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1001"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=22415"
+          },
+          {
+            "referenceType": "FromState",
+            "isForward": false,
+            "target": "ns=1;i=22416"
+          },
+          {
+            "referenceType": "ToState",
+            "isForward": false,
+            "target": "ns=1;i=22422"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1001",
+        "typeDefinition": "i=2307"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=22415",
+        "browseName": "StateNumber",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "StateNumber"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=22414"
+          }
+        ],
+        "parentNodeId": "ns=1;i=22414",
+        "valueXml": "\u003Cuax:UInt32 xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E1\u003C/uax:UInt32\u003E",
+        "dataType": "UInt32",
+        "arrayDimensions": "",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Object",
+        "nodeId": "ns=1;i=22416",
+        "browseName": "1:AbortedToComplete",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "AbortedToComplete"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "It represents the transition from Aborted to Complete."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=2310"
+          },
+          {
+            "referenceType": "FromState",
+            "target": "ns=1;i=22414"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1001"
+          },
+          {
+            "referenceType": "HasGuard",
+            "target": "ns=1;i=9143"
+          },
+          {
+            "referenceType": "ToState",
+            "target": "ns=1;i=22436"
+          },
+          {
+            "referenceType": "HasEffect",
+            "target": "ns=1;i=1088"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=7747"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1001",
+        "typeDefinition": "i=2310"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=9143",
+        "browseName": "1:AbortedToCompleteGuard",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "AbortedToCompleteGuard"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "ns=1;i=2007"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1001"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=9146"
+          },
+          {
+            "referenceType": "HasGuard",
+            "isForward": false,
+            "target": "ns=1;i=22416"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1001",
+        "valueXml": "\u003Cuax:LocalizedText xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:Text\u003EAllConditionsTrue\u003C/uax:Text\u003E\n            \u003C/uax:LocalizedText\u003E",
+        "dataType": "LocalizedText",
+        "arrayDimensions": "",
+        "typeDefinition": "ns=1;i=2007",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=9146",
+        "browseName": "1:\u003CCondition\u003E",
+        "symbolicName": "Condition",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Condition"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "A condition that is necessary to trigger a transition in a state machine. The description is the human-readable identification of the value of the Condition. The browse name is the human-readable identification subject to naming conventions and browse name limitations."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=11510"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=9143"
+          }
+        ],
+        "parentNodeId": "ns=1;i=9143",
+        "dataType": "Boolean",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "modellingRule": "MandatoryPlaceholder",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=7747",
+        "browseName": "TransitionNumber",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "TransitionNumber"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=22416"
+          }
+        ],
+        "parentNodeId": "ns=1;i=22416",
+        "dataType": "UInt32",
+        "arrayDimensions": "",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Object",
+        "nodeId": "ns=1;i=22420",
+        "browseName": "1:Aborting",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Aborting"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "The underlying system performs the preparation to complete the production order which is complete in the active upstream machine modules."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=2307"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1001"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=22421"
+          },
+          {
+            "referenceType": "FromState",
+            "isForward": false,
+            "target": "ns=1;i=22422"
+          },
+          {
+            "referenceType": "ToState",
+            "isForward": false,
+            "target": "ns=1;i=22444"
+          },
+          {
+            "referenceType": "ToState",
+            "isForward": false,
+            "target": "ns=1;i=22454"
+          },
+          {
+            "referenceType": "ToState",
+            "isForward": false,
+            "target": "ns=1;i=22464"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1001",
+        "typeDefinition": "i=2307"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=22421",
+        "browseName": "StateNumber",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "StateNumber"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=22420"
+          }
+        ],
+        "parentNodeId": "ns=1;i=22420",
+        "valueXml": "\u003Cuax:UInt32 xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E2\u003C/uax:UInt32\u003E",
+        "dataType": "UInt32",
+        "arrayDimensions": "",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Object",
+        "nodeId": "ns=1;i=22422",
+        "browseName": "1:AbortingToAborted",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "AbortingToAborted"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "It represents the transition from Aborting to Aborted."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=2310"
+          },
+          {
+            "referenceType": "ToState",
+            "target": "ns=1;i=22414"
+          },
+          {
+            "referenceType": "FromState",
+            "target": "ns=1;i=22420"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1001"
+          },
+          {
+            "referenceType": "HasGuard",
+            "target": "ns=1;i=9168"
+          },
+          {
+            "referenceType": "HasEffect",
+            "target": "ns=1;i=1088"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=7817"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1001",
+        "typeDefinition": "i=2310"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=9168",
+        "browseName": "1:AbortingToAbortedGuard",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "AbortingToAbortedGuard"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "ns=1;i=2007"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1001"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=9169"
+          },
+          {
+            "referenceType": "HasGuard",
+            "isForward": false,
+            "target": "ns=1;i=22422"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1001",
+        "valueXml": "\u003Cuax:LocalizedText xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:Text\u003EAllConditionsTrue\u003C/uax:Text\u003E\n            \u003C/uax:LocalizedText\u003E",
+        "dataType": "LocalizedText",
+        "arrayDimensions": "",
+        "typeDefinition": "ns=1;i=2007",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=9169",
+        "browseName": "1:\u003CCondition\u003E",
+        "symbolicName": "Condition",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Condition"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "A condition that is necessary to trigger a transition in a state machine. The description is the human-readable identification of the value of the Condition. The browse name is the human-readable identification subject to naming conventions and browse name limitations."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=11510"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=9168"
+          }
+        ],
+        "parentNodeId": "ns=1;i=9168",
+        "dataType": "Boolean",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "modellingRule": "MandatoryPlaceholder",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=7817",
+        "browseName": "TransitionNumber",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "TransitionNumber"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=22422"
+          }
+        ],
+        "parentNodeId": "ns=1;i=22422",
+        "dataType": "UInt32",
+        "arrayDimensions": "",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Object",
+        "nodeId": "ns=1;i=22426",
+        "browseName": "1:Assigned",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Assigned"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "The information for at least one production order  to be started is available."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=2307"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1001"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=22427"
+          },
+          {
+            "referenceType": "FromState",
+            "isForward": false,
+            "target": "ns=1;i=22428"
+          },
+          {
+            "referenceType": "FromState",
+            "isForward": false,
+            "target": "ns=1;i=22432"
+          },
+          {
+            "referenceType": "ToState",
+            "isForward": false,
+            "target": "ns=1;i=22438"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1001",
+        "typeDefinition": "i=2307"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=22427",
+        "browseName": "StateNumber",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "StateNumber"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=22426"
+          }
+        ],
+        "parentNodeId": "ns=1;i=22426",
+        "valueXml": "\u003Cuax:UInt32 xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E3\u003C/uax:UInt32\u003E",
+        "dataType": "UInt32",
+        "arrayDimensions": "",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Object",
+        "nodeId": "ns=1;i=22428",
+        "browseName": "1:AssignedToComplete",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "AssignedToComplete"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "It represents the transition from Assigned to Complete."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=2310"
+          },
+          {
+            "referenceType": "FromState",
+            "target": "ns=1;i=22426"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1001"
+          },
+          {
+            "referenceType": "HasGuard",
+            "target": "ns=1;i=9172"
+          },
+          {
+            "referenceType": "ToState",
+            "target": "ns=1;i=22436"
+          },
+          {
+            "referenceType": "HasEffect",
+            "target": "ns=1;i=1088"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=8900"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1001",
+        "typeDefinition": "i=2310"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=9172",
+        "browseName": "1:AssignedToCompleteGuard",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "AssignedToCompleteGuard"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "ns=1;i=2007"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1001"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=9173"
+          },
+          {
+            "referenceType": "HasGuard",
+            "isForward": false,
+            "target": "ns=1;i=22428"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1001",
+        "valueXml": "\u003Cuax:LocalizedText xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:Text\u003EAllConditionsTrue\u003C/uax:Text\u003E\n            \u003C/uax:LocalizedText\u003E",
+        "dataType": "LocalizedText",
+        "arrayDimensions": "",
+        "typeDefinition": "ns=1;i=2007",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=9173",
+        "browseName": "1:\u003CCondition\u003E",
+        "symbolicName": "Condition",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Condition"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "A condition that is necessary to trigger a transition in a state machine. The description is the human-readable identification of the value of the Condition. The browse name is the human-readable identification subject to naming conventions and browse name limitations."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=11510"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=9172"
+          }
+        ],
+        "parentNodeId": "ns=1;i=9172",
+        "dataType": "Boolean",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "modellingRule": "MandatoryPlaceholder",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=8900",
+        "browseName": "TransitionNumber",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "TransitionNumber"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=22428"
+          }
+        ],
+        "parentNodeId": "ns=1;i=22428",
+        "dataType": "UInt32",
+        "arrayDimensions": "",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Object",
+        "nodeId": "ns=1;i=22432",
+        "browseName": "1:AssignedToStarting",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "AssignedToStarting"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "It represents the transition from Assigned to Starting."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=2310"
+          },
+          {
+            "referenceType": "FromState",
+            "target": "ns=1;i=22426"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1001"
+          },
+          {
+            "referenceType": "HasGuard",
+            "target": "ns=1;i=9174"
+          },
+          {
+            "referenceType": "HasEffect",
+            "target": "ns=1;i=1088"
+          },
+          {
+            "referenceType": "ToState",
+            "target": "ns=1;i=22462"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=8901"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1001",
+        "typeDefinition": "i=2310"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=9174",
+        "browseName": "1:AssignedToStartingGuard",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "AssignedToStartingGuard"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "ns=1;i=2007"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1001"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=9175"
+          },
+          {
+            "referenceType": "HasGuard",
+            "isForward": false,
+            "target": "ns=1;i=22432"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1001",
+        "valueXml": "\u003Cuax:LocalizedText xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:Text\u003EAllConditionsTrue\u003C/uax:Text\u003E\n            \u003C/uax:LocalizedText\u003E",
+        "dataType": "LocalizedText",
+        "arrayDimensions": "",
+        "typeDefinition": "ns=1;i=2007",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=9175",
+        "browseName": "1:\u003CCondition\u003E",
+        "symbolicName": "Condition",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Condition"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "A condition that is necessary to trigger a transition in a state machine. The description is the human-readable identification of the value of the Condition. The browse name is the human-readable identification subject to naming conventions and browse name limitations."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=11510"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=9174"
+          }
+        ],
+        "parentNodeId": "ns=1;i=9174",
+        "dataType": "Boolean",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "modellingRule": "MandatoryPlaceholder",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=8901",
+        "browseName": "TransitionNumber",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "TransitionNumber"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=22432"
+          }
+        ],
+        "parentNodeId": "ns=1;i=22432",
+        "dataType": "UInt32",
+        "arrayDimensions": "",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Object",
+        "nodeId": "ns=1;i=22436",
+        "browseName": "1:Complete",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Complete"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "The machine module does not accept any more input product(s) or parts, the ProductionOrder is nulled and the machine is ready to execute a new production order."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=2309"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1001"
+          },
+          {
+            "referenceType": "ToState",
+            "isForward": false,
+            "target": "ns=1;i=22416"
+          },
+          {
+            "referenceType": "ToState",
+            "isForward": false,
+            "target": "ns=1;i=22428"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=22437"
+          },
+          {
+            "referenceType": "FromState",
+            "isForward": false,
+            "target": "ns=1;i=22438"
+          },
+          {
+            "referenceType": "ToState",
+            "isForward": false,
+            "target": "ns=1;i=22448"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1001",
+        "typeDefinition": "i=2309"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=22437",
+        "browseName": "StateNumber",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "StateNumber"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=22436"
+          }
+        ],
+        "parentNodeId": "ns=1;i=22436",
+        "valueXml": "\u003Cuax:UInt32 xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E4\u003C/uax:UInt32\u003E",
+        "dataType": "UInt32",
+        "arrayDimensions": "",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Object",
+        "nodeId": "ns=1;i=22438",
+        "browseName": "1:CompleteToAssigned",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "CompleteToAssigned"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "It represents the transition from Complete to Assigned."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=2310"
+          },
+          {
+            "referenceType": "ToState",
+            "target": "ns=1;i=22426"
+          },
+          {
+            "referenceType": "FromState",
+            "target": "ns=1;i=22436"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1001"
+          },
+          {
+            "referenceType": "HasGuard",
+            "target": "ns=1;i=9176"
+          },
+          {
+            "referenceType": "HasEffect",
+            "target": "ns=1;i=1088"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=8902"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1001",
+        "typeDefinition": "i=2310"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=9176",
+        "browseName": "1:CompleteToAssignedGuard",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "CompleteToAssignedGuard"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "ns=1;i=2007"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1001"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=9177"
+          },
+          {
+            "referenceType": "HasGuard",
+            "isForward": false,
+            "target": "ns=1;i=22438"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1001",
+        "valueXml": "\u003Cuax:LocalizedText xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:Text\u003EAllConditionsTrue\u003C/uax:Text\u003E\n            \u003C/uax:LocalizedText\u003E",
+        "dataType": "LocalizedText",
+        "arrayDimensions": "",
+        "typeDefinition": "ns=1;i=2007",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=9177",
+        "browseName": "1:\u003CCondition\u003E",
+        "symbolicName": "Condition",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Condition"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "A condition that is necessary to trigger a transition in a state machine. The description is the human-readable identification of the value of the Condition. The browse name is the human-readable identification subject to naming conventions and browse name limitations."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=11510"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=9176"
+          }
+        ],
+        "parentNodeId": "ns=1;i=9176",
+        "dataType": "Boolean",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "modellingRule": "MandatoryPlaceholder",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=8902",
+        "browseName": "TransitionNumber",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "TransitionNumber"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=22438"
+          }
+        ],
+        "parentNodeId": "ns=1;i=22438",
+        "dataType": "UInt32",
+        "arrayDimensions": "",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Object",
+        "nodeId": "ns=1;i=22442",
+        "browseName": "1:Completing",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Completing"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "The underlying system performs the preparation to complete the production order which is complete in the active upstream machine modules."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=2307"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1001"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=22443"
+          },
+          {
+            "referenceType": "FromState",
+            "isForward": false,
+            "target": "ns=1;i=22444"
+          },
+          {
+            "referenceType": "FromState",
+            "isForward": false,
+            "target": "ns=1;i=22448"
+          },
+          {
+            "referenceType": "ToState",
+            "isForward": false,
+            "target": "ns=1;i=22458"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1001",
+        "typeDefinition": "i=2307"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=22443",
+        "browseName": "StateNumber",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "StateNumber"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=22442"
+          }
+        ],
+        "parentNodeId": "ns=1;i=22442",
+        "valueXml": "\u003Cuax:UInt32 xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E5\u003C/uax:UInt32\u003E",
+        "dataType": "UInt32",
+        "arrayDimensions": "",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Object",
+        "nodeId": "ns=1;i=22444",
+        "browseName": "1:CompletingToAborting",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "CompletingToAborting"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "It represents the transition from Completing to Aborting."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=2310"
+          },
+          {
+            "referenceType": "ToState",
+            "target": "ns=1;i=22420"
+          },
+          {
+            "referenceType": "FromState",
+            "target": "ns=1;i=22442"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1001"
+          },
+          {
+            "referenceType": "HasGuard",
+            "target": "ns=1;i=9179"
+          },
+          {
+            "referenceType": "HasEffect",
+            "target": "ns=1;i=1088"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=8903"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1001",
+        "typeDefinition": "i=2310"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=9179",
+        "browseName": "1:CompletingToAbortingGuard",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "CompletingToAbortingGuard"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "ns=1;i=2007"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1001"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=9180"
+          },
+          {
+            "referenceType": "HasGuard",
+            "isForward": false,
+            "target": "ns=1;i=22444"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1001",
+        "valueXml": "\u003Cuax:LocalizedText xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:Text\u003EAllConditionsTrue\u003C/uax:Text\u003E\n            \u003C/uax:LocalizedText\u003E",
+        "dataType": "LocalizedText",
+        "arrayDimensions": "",
+        "typeDefinition": "ns=1;i=2007",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=9180",
+        "browseName": "1:\u003CCondition\u003E",
+        "symbolicName": "Condition",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Condition"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "A condition that is necessary to trigger a transition in a state machine. The description is the human-readable identification of the value of the Condition. The browse name is the human-readable identification subject to naming conventions and browse name limitations."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=11510"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=9179"
+          }
+        ],
+        "parentNodeId": "ns=1;i=9179",
+        "dataType": "Boolean",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "modellingRule": "MandatoryPlaceholder",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=8903",
+        "browseName": "TransitionNumber",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "TransitionNumber"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=22444"
+          }
+        ],
+        "parentNodeId": "ns=1;i=22444",
+        "dataType": "UInt32",
+        "arrayDimensions": "",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Object",
+        "nodeId": "ns=1;i=22448",
+        "browseName": "1:CompletingToComplete",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "CompletingToComplete"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "It represents the transition from Completing to Complete."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=2310"
+          },
+          {
+            "referenceType": "ToState",
+            "target": "ns=1;i=22436"
+          },
+          {
+            "referenceType": "FromState",
+            "target": "ns=1;i=22442"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1001"
+          },
+          {
+            "referenceType": "HasGuard",
+            "target": "ns=1;i=9227"
+          },
+          {
+            "referenceType": "HasEffect",
+            "target": "ns=1;i=1088"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=8904"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1001",
+        "typeDefinition": "i=2310"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=9227",
+        "browseName": "1:CompletingToCompleteGuard",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "CompletingToCompleteGuard"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "ns=1;i=2007"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1001"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=9235"
+          },
+          {
+            "referenceType": "HasGuard",
+            "isForward": false,
+            "target": "ns=1;i=22448"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1001",
+        "valueXml": "\u003Cuax:LocalizedText xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:Text\u003EAllConditionsTrue\u003C/uax:Text\u003E\n            \u003C/uax:LocalizedText\u003E",
+        "dataType": "LocalizedText",
+        "arrayDimensions": "",
+        "typeDefinition": "ns=1;i=2007",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=9235",
+        "browseName": "1:\u003CCondition\u003E",
+        "symbolicName": "Condition",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Condition"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "A condition that is necessary to trigger a transition in a state machine. The description is the human-readable identification of the value of the Condition. The browse name is the human-readable identification subject to naming conventions and browse name limitations."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=11510"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=9227"
+          }
+        ],
+        "parentNodeId": "ns=1;i=9227",
+        "dataType": "Boolean",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "modellingRule": "MandatoryPlaceholder",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=8904",
+        "browseName": "TransitionNumber",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "TransitionNumber"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=22448"
+          }
+        ],
+        "parentNodeId": "ns=1;i=22448",
+        "dataType": "UInt32",
+        "arrayDimensions": "",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Object",
+        "nodeId": "ns=1;i=22452",
+        "browseName": "1:Execute",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Execute"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "The production order is processed and input product(s) or parts are received."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=2307"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1001"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=22453"
+          },
+          {
+            "referenceType": "FromState",
+            "isForward": false,
+            "target": "ns=1;i=22454"
+          },
+          {
+            "referenceType": "FromState",
+            "isForward": false,
+            "target": "ns=1;i=22458"
+          },
+          {
+            "referenceType": "ToState",
+            "isForward": false,
+            "target": "ns=1;i=22468"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1001",
+        "typeDefinition": "i=2307"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=22453",
+        "browseName": "StateNumber",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "StateNumber"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=22452"
+          }
+        ],
+        "parentNodeId": "ns=1;i=22452",
+        "valueXml": "\u003Cuax:UInt32 xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E6\u003C/uax:UInt32\u003E",
+        "dataType": "UInt32",
+        "arrayDimensions": "",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Object",
+        "nodeId": "ns=1;i=22454",
+        "browseName": "1:ExecuteToAborting",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ExecuteToAborting"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "It represents the transition from Execute to Aborting."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=2310"
+          },
+          {
+            "referenceType": "ToState",
+            "target": "ns=1;i=22420"
+          },
+          {
+            "referenceType": "FromState",
+            "target": "ns=1;i=22452"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1001"
+          },
+          {
+            "referenceType": "HasGuard",
+            "target": "ns=1;i=9251"
+          },
+          {
+            "referenceType": "HasEffect",
+            "target": "ns=1;i=1088"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=8905"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1001",
+        "typeDefinition": "i=2310"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=9251",
+        "browseName": "1:ExecuteToAbortingGuard",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ExecuteToAbortingGuard"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "ns=1;i=2007"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=9252"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1001"
+          },
+          {
+            "referenceType": "HasGuard",
+            "isForward": false,
+            "target": "ns=1;i=22454"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1001",
+        "valueXml": "\u003Cuax:LocalizedText xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:Text\u003EAllConditionsTrue\u003C/uax:Text\u003E\n            \u003C/uax:LocalizedText\u003E",
+        "dataType": "LocalizedText",
+        "arrayDimensions": "",
+        "typeDefinition": "ns=1;i=2007",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=9252",
+        "browseName": "1:\u003CCondition\u003E",
+        "symbolicName": "Condition",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Condition"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "A condition that is necessary to trigger a transition in a state machine. The description is the human-readable identification of the value of the Condition. The browse name is the human-readable identification subject to naming conventions and browse name limitations."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=11510"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=9251"
+          }
+        ],
+        "parentNodeId": "ns=1;i=9251",
+        "dataType": "Boolean",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "modellingRule": "MandatoryPlaceholder",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=8905",
+        "browseName": "TransitionNumber",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "TransitionNumber"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=22454"
+          }
+        ],
+        "parentNodeId": "ns=1;i=22454",
+        "dataType": "UInt32",
+        "arrayDimensions": "",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Object",
+        "nodeId": "ns=1;i=22458",
+        "browseName": "1:ExecuteToCompleting",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ExecuteToCompleting"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "It represents the transition from Execute to Completing."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=2310"
+          },
+          {
+            "referenceType": "ToState",
+            "target": "ns=1;i=22442"
+          },
+          {
+            "referenceType": "FromState",
+            "target": "ns=1;i=22452"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1001"
+          },
+          {
+            "referenceType": "HasGuard",
+            "target": "ns=1;i=9258"
+          },
+          {
+            "referenceType": "HasEffect",
+            "target": "ns=1;i=1088"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=8906"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1001",
+        "typeDefinition": "i=2310"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=9258",
+        "browseName": "1:ExecuteToCompletingGuard",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ExecuteToCompletingGuard"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "ns=1;i=2007"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=9259"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1001"
+          },
+          {
+            "referenceType": "HasGuard",
+            "isForward": false,
+            "target": "ns=1;i=22458"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1001",
+        "valueXml": "\u003Cuax:LocalizedText xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:Text\u003EAllConditionsTrue\u003C/uax:Text\u003E\n            \u003C/uax:LocalizedText\u003E",
+        "dataType": "LocalizedText",
+        "arrayDimensions": "",
+        "typeDefinition": "ns=1;i=2007",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=9259",
+        "browseName": "1:\u003CCondition\u003E",
+        "symbolicName": "Condition",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Condition"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "A condition that is necessary to trigger a transition in a state machine. The description is the human-readable identification of the value of the Condition. The browse name is the human-readable identification subject to naming conventions and browse name limitations."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=11510"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=9258"
+          }
+        ],
+        "parentNodeId": "ns=1;i=9258",
+        "dataType": "Boolean",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "modellingRule": "MandatoryPlaceholder",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=8906",
+        "browseName": "TransitionNumber",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "TransitionNumber"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=22458"
+          }
+        ],
+        "parentNodeId": "ns=1;i=22458",
+        "dataType": "UInt32",
+        "arrayDimensions": "",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6953",
+        "browseName": "LastTransition",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "LastTransition"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=2767"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=7150"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1001"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=7188"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1001",
+        "dataType": "LocalizedText",
+        "arrayDimensions": "",
+        "typeDefinition": "i=2767",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=7150",
+        "browseName": "Id",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Id"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=6953"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6953",
+        "dataType": "NodeId",
+        "arrayDimensions": "",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=7188",
+        "browseName": "TransitionTime",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "TransitionTime"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=6953"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6953",
+        "dataType": "UtcTime",
+        "arrayDimensions": "",
+        "modellingRule": "Optional",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Object",
+        "nodeId": "ns=1;i=22462",
+        "browseName": "1:Starting",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Starting"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "The underlying system performs the preparation to process product or parts according to the started production order."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=2307"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1001"
+          },
+          {
+            "referenceType": "ToState",
+            "isForward": false,
+            "target": "ns=1;i=22432"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=22463"
+          },
+          {
+            "referenceType": "FromState",
+            "isForward": false,
+            "target": "ns=1;i=22464"
+          },
+          {
+            "referenceType": "FromState",
+            "isForward": false,
+            "target": "ns=1;i=22468"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1001",
+        "typeDefinition": "i=2307"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=22463",
+        "browseName": "StateNumber",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "StateNumber"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=22462"
+          }
+        ],
+        "parentNodeId": "ns=1;i=22462",
+        "valueXml": "\u003Cuax:UInt32 xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E7\u003C/uax:UInt32\u003E",
+        "dataType": "UInt32",
+        "arrayDimensions": "",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Object",
+        "nodeId": "ns=1;i=22464",
+        "browseName": "1:StartingToAborting",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "StartingToAborting"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "It represents the transition from Starting to Aborting."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=2310"
+          },
+          {
+            "referenceType": "ToState",
+            "target": "ns=1;i=22420"
+          },
+          {
+            "referenceType": "HasEffect",
+            "target": "ns=1;i=1088"
+          },
+          {
+            "referenceType": "FromState",
+            "target": "ns=1;i=22462"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1001"
+          },
+          {
+            "referenceType": "HasGuard",
+            "target": "ns=1;i=9345"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=9022"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1001",
+        "typeDefinition": "i=2310"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=9345",
+        "browseName": "1:StartingToAbortingGuard",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "StartingToAbortingGuard"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "ns=1;i=2007"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=9346"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1001"
+          },
+          {
+            "referenceType": "HasGuard",
+            "isForward": false,
+            "target": "ns=1;i=22464"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1001",
+        "valueXml": "\u003Cuax:LocalizedText xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:Text\u003EAllConditionsTrue\u003C/uax:Text\u003E\n            \u003C/uax:LocalizedText\u003E",
+        "dataType": "LocalizedText",
+        "arrayDimensions": "",
+        "typeDefinition": "ns=1;i=2007",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=9346",
+        "browseName": "1:\u003CCondition\u003E",
+        "symbolicName": "Condition",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Condition"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "A condition that is necessary to trigger a transition in a state machine. The description is the human-readable identification of the value of the Condition. The browse name is the human-readable identification subject to naming conventions and browse name limitations."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=11510"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=9345"
+          }
+        ],
+        "parentNodeId": "ns=1;i=9345",
+        "dataType": "Boolean",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "modellingRule": "MandatoryPlaceholder",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=9022",
+        "browseName": "TransitionNumber",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "TransitionNumber"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=22464"
+          }
+        ],
+        "parentNodeId": "ns=1;i=22464",
+        "dataType": "UInt32",
+        "arrayDimensions": "",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Object",
+        "nodeId": "ns=1;i=22468",
+        "browseName": "1:StartingToExecute",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "StartingToExecute"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "It represents the transition from Starting to Execute."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=2310"
+          },
+          {
+            "referenceType": "ToState",
+            "target": "ns=1;i=22452"
+          },
+          {
+            "referenceType": "HasEffect",
+            "target": "ns=1;i=1088"
+          },
+          {
+            "referenceType": "FromState",
+            "target": "ns=1;i=22462"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1001"
+          },
+          {
+            "referenceType": "HasGuard",
+            "target": "ns=1;i=9373"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=9023"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1001",
+        "typeDefinition": "i=2310"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=9373",
+        "browseName": "1:StartingToExecuteGuard",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "StartingToExecuteGuard"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "ns=1;i=2007"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=9374"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1001"
+          },
+          {
+            "referenceType": "HasGuard",
+            "isForward": false,
+            "target": "ns=1;i=22468"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1001",
+        "valueXml": "\u003Cuax:LocalizedText xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:Text\u003EAllConditionsTrue\u003C/uax:Text\u003E\n            \u003C/uax:LocalizedText\u003E",
+        "dataType": "LocalizedText",
+        "arrayDimensions": "",
+        "typeDefinition": "ns=1;i=2007",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=9374",
+        "browseName": "1:\u003CCondition\u003E",
+        "symbolicName": "Condition",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Condition"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "A condition that is necessary to trigger a transition in a state machine. The description is the human-readable identification of the value of the Condition. The browse name is the human-readable identification subject to naming conventions and browse name limitations."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=11510"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=9373"
+          }
+        ],
+        "parentNodeId": "ns=1;i=9373",
+        "dataType": "Boolean",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "modellingRule": "MandatoryPlaceholder",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=9023",
+        "browseName": "TransitionNumber",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "TransitionNumber"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=22468"
+          }
+        ],
+        "parentNodeId": "ns=1;i=22468",
+        "dataType": "UInt32",
+        "arrayDimensions": "",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      }
+    ]
+  },
+  "uav:fullName": "org.opcfoundation.UA.TMC.v2.MachineModuleProductionStateMachineType",
+  "uav:typeName": "org.opcfoundation.UA.TMC.v2.MachineModuleProductionStateMachineType"
 }

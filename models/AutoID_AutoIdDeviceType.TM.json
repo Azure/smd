@@ -1,223 +1,212 @@
 {
+  "id": "urn:org.opcfoundation.UA.AutoID.AutoIdDeviceType",
+  "version": {
+    "model": "1.01"
+  },
   "@context": [
     "https://www.w3.org/2022/wot/td/v1.1",
     {
-      "dov": "http://azure.com/DigitalOperations/vocab#"
+      "uav": "http://opcfoundation.org/UA/WoT-Binding/",
+      "ua": "http://opcfoundation.org/UA/",
+      "qudt": "http://qudt.org/schema/qudt/",
+      "ns1": "http://opcfoundation.org/UA/AutoID/",
+      "ns2": "http://opcfoundation.org/UA/DI/"
+    },
+    "http://opcfoundation.org/UA/WoT-Binding/v1.1/opc-ua-wot-binding.context.jsonld",
+    {
+      "title": {
+        "@id": "https://www.w3.org/2019/wot/td#title",
+        "@language": null
+      }
     }
   ],
-  "@type": "tm:ThingModel",
-  "id": "urn:org.opcfoundation.UA.AutoID.AutoIdDeviceType",
-  "title": "AutoID_AutoIdDeviceType",
-  "dov:typeRef": "org.opcfoundation.UA.AutoID.AutoIdDeviceType",
-  "links": [
-    {
-      "rel": "tm:extends",
-      "href": "urn:org.opcfoundation.UA.DI.DeviceType",
-      "type": "application/tm+json"
-    },
-    {
-      "rel": "dov:capability",
-      "dov:refName": "Diagnostics",
-      "href": "urn:org.opcfoundation.UA.DI.FunctionalGroupType",
-      "type": "application/tm+json"
-    },
-    {
-      "rel": "dov:capability",
-      "dov:refName": "IOData",
-      "href": "urn:org.opcfoundation.UA.DI.FunctionalGroupType",
-      "type": "application/tm+json"
-    },
-    {
-      "rel": "dov:capability",
-      "dov:refName": "RuntimeParameters",
-      "href": "urn:org.opcfoundation.UA.DI.FunctionalGroupType",
-      "type": "application/tm+json"
-    }
+  "@type": [
+    "tm:ThingModel",
+    "uav:objectType"
   ],
-  "schemaDefinitions": {
-    "AutoIdOperationStatusEnumeration": {
-      "type": "object",
-      "dov:typeRef": "org.opcfoundation.UA.AutoID.AutoIdOperationStatusEnumeration",
-      "const": {
-        "SUCCESS": 0,
-        "MISC_ERROR_TOTAL": 1,
-        "MISC_ERROR_PARTIAL": 2,
-        "PERMISSON_ERROR": 3,
-        "PASSWORD_ERROR": 4,
-        "REGION_NOT_FOUND_ERROR": 5,
-        "OP_NOT_POSSIBLE_ERROR": 6,
-        "OUT_OF_RANGE_ERROR": 7,
-        "NO_IDENTIFIER": 8,
-        "MULTIPLE_IDENTIFIERS": 9,
-        "READ_ERROR": 10,
-        "DECODING_ERROR": 11,
-        "MATCH_ERROR": 12,
-        "CODE_NOT_SUPPORTED": 13,
-        "WRITE_ERROR": 14,
-        "NOT_SUPPORTED_BY_DEVICE": 15,
-        "NOT_SUPPORTED_BY_TAG": 16,
-        "DEVICE_NOT_READY": 17,
-        "INVALID_CONFIGURATION": 18,
-        "RF_COMMUNICATION_ERROR": 19,
-        "DEVICE_FAULT": 20,
-        "TAG_HAS_LOW_BATTERY": 21
-      },
-      "properties": {
-        "SUCCESS": {
-          "description": "Successful operation",
-          "type": "integer"
-        },
-        "MISC_ERROR_TOTAL": {
-          "description": "The operation has not be executed in total.",
-          "type": "integer"
-        },
-        "MISC_ERROR_PARTIAL": {
-          "description": "The operation has been executed only partial.",
-          "type": "integer"
-        },
-        "PERMISSON_ERROR": {
-          "description": "Password required",
-          "type": "integer"
-        },
-        "PASSWORD_ERROR": {
-          "description": "Password is wrong.",
-          "type": "integer"
-        },
-        "REGION_NOT_FOUND_ERROR": {
-          "description": "Memory region not available for the actual tag.",
-          "type": "integer"
-        },
-        "OP_NOT_POSSIBLE_ERROR": {
-          "description": "Operation not supported by the actual tag.",
-          "type": "integer"
-        },
-        "OUT_OF_RANGE_ERROR": {
-          "description": "Addressed memory not available for the actual tag.",
-          "type": "integer"
-        },
-        "NO_IDENTIFIER": {
-          "description": "The operation cannot be executed because no tag or code was inside the range of the AutoID Device or the tag or code has been moved out of the range during execution.",
-          "type": "integer"
-        },
-        "MULTIPLE_IDENTIFIERS": {
-          "description": "Multiple tags or codes have been selected, but the command can only be used with a single tag or code.",
-          "type": "integer"
-        },
-        "READ_ERROR": {
-          "description": "The tag or code exists and has a valid format, but there was a problem reading the data (e.g. still CRC error after maximum number of retries).",
-          "type": "integer"
-        },
-        "DECODING_ERROR": {
-          "description": "The (optical) code or plain text has too many failures and cannot be detected.",
-          "type": "integer"
-        },
-        "MATCH_ERROR": {
-          "description": "The code doesn’t match the given target value.",
-          "type": "integer"
-        },
-        "CODE_NOT_SUPPORTED": {
-          "description": "The code format is not supported by the AutoID Device.",
-          "type": "integer"
-        },
-        "WRITE_ERROR": {
-          "description": "The tag exists, but there was a problem writing the data.",
-          "type": "integer"
-        },
-        "NOT_SUPPORTED_BY_DEVICE": {
-          "description": "The command or a parameter combination is not supported by the AutoID Device.",
-          "type": "integer"
-        },
-        "NOT_SUPPORTED_BY_TAG": {
-          "description": "The command or a parameter combination is not supported by the tag.",
-          "type": "integer"
-        },
-        "DEVICE_NOT_READY": {
-          "description": "The AutoID Device is in a state not ready to execute the command.",
-          "type": "integer"
-        },
-        "INVALID_CONFIGURATION": {
-          "description": "The AutoID Device configuration is not valid.",
-          "type": "integer"
-        },
-        "RF_COMMUNICATION_ERROR": {
-          "description": "This error indicates that there is a general error in the communication between the transponder and the reader.",
-          "type": "integer"
-        },
-        "DEVICE_FAULT": {
-          "description": "The AutoID Device has a hardware fault.",
-          "type": "integer"
-        },
-        "TAG_HAS_LOW_BATTERY": {
-          "description": "The battery of the (active) tag is low.",
-          "type": "integer"
+  "uav:bindingVersion": "1.1",
+  "title": "AutoIdDeviceType",
+  "uav:browseName": "ns1:AutoIdDeviceType",
+  "uav:id": "nsu=http://opcfoundation.org/UA/AutoID/;i=1001",
+  "uav:isAbstract": true,
+  "properties": {
+    "AutoIdModelVersion": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
         }
-      }
-    },
-    "DeviceStatusEnumeration": {
-      "type": "object",
-      "dov:typeRef": "org.opcfoundation.UA.AutoID.DeviceStatusEnumeration",
-      "const": {
-        "Idle": 0,
-        "Error": 1,
-        "Scanning": 2,
-        "Busy": 3
       },
-      "properties": {
-        "Idle": {
-          "type": "integer"
+      "title": "AutoIdModelVersion",
+      "uav:browseName": "ns1:AutoIdModelVersion",
+      "uav:id": "nsu=http://opcfoundation.org/UA/AutoID/;i=6193",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
         },
-        "Error": {
-          "type": "integer"
-        },
-        "Scanning": {
-          "type": "integer"
-        },
-        "Busy": {
-          "type": "integer"
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/daf95d8fce36345c8f9c515981c2f3d7c8c98a36597b4c2b07f1be36729da49c/versions/1.01",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
         }
-      }
+      ],
+      "type": "string",
+      "uav:mapToType": "i=12",
+      "default": "1.01",
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.AutoID.AutoIdModelVersion",
+      "uav:typeName": "org.opcfoundation.UA.String"
     },
-    "LocationTypeEnumeration": {
-      "type": "object",
-      "dov:typeRef": "org.opcfoundation.UA.AutoID.LocationTypeEnumeration",
-      "const": {
-        "NMEA": 0,
-        "LOCAL": 1,
-        "WGS84": 2,
-        "NAME": 3
+    "DeviceInfo": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
       },
+      "title": "DeviceInfo",
+      "description": "Device status information.",
+      "uav:browseName": "ns1:DeviceInfo",
+      "uav:id": "nsu=http://opcfoundation.org/UA/AutoID/;i=6026",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/daf95d8fce36345c8f9c515981c2f3d7c8c98a36597b4c2b07f1be36729da49c/versions/1.01",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "string",
+      "uav:mapToType": "i=12",
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.AutoID.DeviceInfo",
+      "uav:typeName": "org.opcfoundation.UA.String"
+    },
+    "DeviceLocation": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "DeviceLocation",
+      "description": "Union of GPS, UTM, Local.",
+      "uav:browseName": "ns1:DeviceLocation",
+      "uav:id": "nsu=http://opcfoundation.org/UA/AutoID/;i=6128",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/530bc935e3b05859b92c6e370ee74aa077491a577f2a981253e7decff6ce4c13/versions/1.01",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "object",
+      "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3008",
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.AutoID.DeviceLocation",
+      "uav:typeName": "org.opcfoundation.UA.AutoID.Location",
+      "additionalProperties": false,
       "properties": {
         "NMEA": {
-          "type": "integer"
-        },
-        "LOCAL": {
-          "type": "integer"
-        },
-        "WGS84": {
-          "type": "integer"
-        },
-        "NAME": {
-          "type": "integer"
-        }
-      }
-    },
-    "BaseDataVariableType": {
-      "description": "Stand-in for an unspecified data type.",
-      "dov:typeRef": "org.opcfoundation.UA.BaseDataVariableType",
-      "type": "string"
-    },
-    "LocationVariableType": {
-      "title": "Location",
-      "type": "object",
-      "dov:typeRef": "org.opcfoundation.UA.AutoID.LocationVariableType",
-      "properties": {
-        "NMEA": {
-          "type": "string"
+          "uav:typeName": "org.opcfoundation.UA.AutoID.NmeaCoordinateString",
+          "type": "string",
+          "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3012",
+          "uav:valueRank": -1
         },
         "Local": {
-          "title": "LocalCoordinate",
+          "uav:typeName": "org.opcfoundation.UA.AutoID.LocalCoordinate",
           "type": "object",
-          "dov:typeRef": "org.opcfoundation.UA.AutoID.LocalCoordinate",
+          "additionalProperties": false,
+          "properties": {
+            "X": {
+              "uav:typeName": "org.opcfoundation.UA.Double",
+              "type": "number",
+              "uav:mapToType": "i=11",
+              "uav:valueRank": -1
+            },
+            "Y": {
+              "uav:typeName": "org.opcfoundation.UA.Double",
+              "type": "number",
+              "uav:mapToType": "i=11",
+              "uav:valueRank": -1
+            },
+            "Z": {
+              "uav:typeName": "org.opcfoundation.UA.Double",
+              "type": "number",
+              "uav:mapToType": "i=11",
+              "uav:valueRank": -1
+            },
+            "Timestamp": {
+              "uav:typeName": "org.opcfoundation.UA.UtcTime",
+              "type": "string",
+              "format": "date-time",
+              "uav:mapToType": "i=294",
+              "uav:valueRank": -1,
+              "description": "Optional",
+              "@context": {
+                "description": {
+                  "@id": "https://www.w3.org/2019/wot/td#description",
+                  "@language": null
+                }
+              }
+            },
+            "DilutionOfPrecision": {
+              "uav:typeName": "org.opcfoundation.UA.Double",
+              "type": "number",
+              "uav:mapToType": "i=11",
+              "uav:valueRank": -1,
+              "description": "Optional",
+              "@context": {
+                "description": {
+                  "@id": "https://www.w3.org/2019/wot/td#description",
+                  "@language": null
+                }
+              }
+            },
+            "UsefulPrecision": {
+              "uav:typeName": "org.opcfoundation.UA.Int32",
+              "type": "integer",
+              "uav:mapToType": "i=6",
+              "uav:valueRank": -1,
+              "description": "Optional",
+              "@context": {
+                "description": {
+                  "@id": "https://www.w3.org/2019/wot/td#description",
+                  "@language": null
+                }
+              }
+            }
+          },
+          "uav:fieldOrder": [
+            "X",
+            "Y",
+            "Z",
+            "Timestamp",
+            "DilutionOfPrecision",
+            "UsefulPrecision"
+          ],
           "required": [
             "X",
             "Y",
@@ -226,45 +215,81 @@
             "DilutionOfPrecision",
             "UsefulPrecision"
           ],
-          "properties": {
-            "X": {
-              "type": "number",
-              "minimum": -1.80e+308,
-              "maximum": 1.80e+308
-            },
-            "Y": {
-              "type": "number",
-              "minimum": -1.80e+308,
-              "maximum": 1.80e+308
-            },
-            "Z": {
-              "type": "number",
-              "minimum": -1.80e+308,
-              "maximum": 1.80e+308
-            },
-            "Timestamp": {
-              "description": "Optional",
-              "type": "string",
-              "format": "time"
-            },
-            "DilutionOfPrecision": {
-              "description": "Optional",
-              "type": "number",
-              "minimum": -1.80e+308,
-              "maximum": 1.80e+308
-            },
-            "UsefulPrecision": {
-              "description": "Optional",
-              "type": "integer",
-              "minimum": -2147483648,
-              "maximum": 2147483647
-            }
-          }
+          "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3019",
+          "uav:valueRank": -1
         },
         "WGS84": {
-          "title": "WGS84Coordinate",
+          "uav:typeName": "org.opcfoundation.UA.AutoID.WGS84Coordinate",
           "type": "object",
-          "dov:typeRef": "org.opcfoundation.UA.AutoID.WGS84Coordinate",
+          "additionalProperties": false,
+          "properties": {
+            "N/S Hemisphere": {
+              "uav:typeName": "org.opcfoundation.UA.String",
+              "type": "string",
+              "uav:mapToType": "i=12",
+              "uav:valueRank": -1
+            },
+            "Latitude": {
+              "uav:typeName": "org.opcfoundation.UA.Double",
+              "type": "number",
+              "uav:mapToType": "i=11",
+              "uav:valueRank": -1
+            },
+            "E/W Hemisphere": {
+              "uav:typeName": "org.opcfoundation.UA.String",
+              "type": "string",
+              "uav:mapToType": "i=12",
+              "uav:valueRank": -1
+            },
+            "Longitude": {
+              "uav:typeName": "org.opcfoundation.UA.Double",
+              "type": "number",
+              "uav:mapToType": "i=11",
+              "uav:valueRank": -1
+            },
+            "Altitude": {
+              "uav:typeName": "org.opcfoundation.UA.Double",
+              "type": "number",
+              "uav:mapToType": "i=11",
+              "uav:valueRank": -1
+            },
+            "Timestamp": {
+              "uav:typeName": "org.opcfoundation.UA.UtcTime",
+              "type": "string",
+              "format": "date-time",
+              "uav:mapToType": "i=294",
+              "uav:valueRank": -1
+            },
+            "DilutionOfPrecision": {
+              "uav:typeName": "org.opcfoundation.UA.Double",
+              "type": "number",
+              "uav:mapToType": "i=11",
+              "uav:valueRank": -1
+            },
+            "UsefulPrecisionLatLon": {
+              "uav:typeName": "org.opcfoundation.UA.Int32",
+              "type": "integer",
+              "uav:mapToType": "i=6",
+              "uav:valueRank": -1
+            },
+            "UsefulPrecisionAlt": {
+              "uav:typeName": "org.opcfoundation.UA.Int32",
+              "type": "integer",
+              "uav:mapToType": "i=6",
+              "uav:valueRank": -1
+            }
+          },
+          "uav:fieldOrder": [
+            "N/S Hemisphere",
+            "Latitude",
+            "E/W Hemisphere",
+            "Longitude",
+            "Altitude",
+            "Timestamp",
+            "DilutionOfPrecision",
+            "UsefulPrecisionLatLon",
+            "UsefulPrecisionAlt"
+          ],
           "required": [
             "N/S Hemisphere",
             "Latitude",
@@ -276,110 +301,400 @@
             "UsefulPrecisionLatLon",
             "UsefulPrecisionAlt"
           ],
-          "properties": {
-            "N/S Hemisphere": {
-              "type": "string"
-            },
-            "Latitude": {
-              "type": "number",
-              "minimum": -1.80e+308,
-              "maximum": 1.80e+308
-            },
-            "E/W Hemisphere": {
-              "type": "string"
-            },
-            "Longitude": {
-              "type": "number",
-              "minimum": -1.80e+308,
-              "maximum": 1.80e+308
-            },
-            "Altitude": {
-              "type": "number",
-              "minimum": -1.80e+308,
-              "maximum": 1.80e+308
-            },
-            "Timestamp": {
-              "type": "string",
-              "format": "time"
-            },
-            "DilutionOfPrecision": {
-              "type": "number",
-              "minimum": -1.80e+308,
-              "maximum": 1.80e+308
-            },
-            "UsefulPrecisionLatLon": {
-              "type": "integer",
-              "minimum": -2147483648,
-              "maximum": 2147483647
-            },
-            "UsefulPrecisionAlt": {
-              "type": "integer",
-              "minimum": -2147483648,
-              "maximum": 2147483647
-            }
-          }
+          "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3027",
+          "uav:valueRank": -1
         },
         "Name": {
-          "type": "string"
+          "uav:typeName": "org.opcfoundation.UA.AutoID.LocationName",
+          "type": "string",
+          "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3021",
+          "uav:valueRank": -1
         }
-      }
+      },
+      "uav:fieldOrder": [
+        "NMEA",
+        "Local",
+        "WGS84",
+        "Name"
+      ],
+      "uav:structureType": "Union",
+      "maxProperties": 1,
+      "oneOf": [
+        {
+          "required": [
+            "NMEA"
+          ]
+        },
+        {
+          "required": [
+            "Local"
+          ]
+        },
+        {
+          "required": [
+            "WGS84"
+          ]
+        },
+        {
+          "required": [
+            "Name"
+          ]
+        },
+        {
+          "const": {}
+        }
+      ]
+    },
+    "DeviceLocationName": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "DeviceLocationName",
+      "description": "Symbolic name of the device location.",
+      "uav:browseName": "ns1:DeviceLocationName",
+      "uav:id": "nsu=http://opcfoundation.org/UA/AutoID/;i=6127",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/daf95d8fce36345c8f9c515981c2f3d7c8c98a36597b4c2b07f1be36729da49c/versions/1.01",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "string",
+      "uav:mapToType": "i=12",
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.AutoID.DeviceLocationName",
+      "uav:typeName": "org.opcfoundation.UA.String"
+    },
+    "DeviceName": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "DeviceName",
+      "description": "Default could be also host name, IP address or MAC. This should be a field that can be configured for a device.",
+      "uav:browseName": "ns1:DeviceName",
+      "uav:id": "nsu=http://opcfoundation.org/UA/AutoID/;i=6124",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/daf95d8fce36345c8f9c515981c2f3d7c8c98a36597b4c2b07f1be36729da49c/versions/1.01",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "string",
+      "uav:mapToType": "i=12",
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.AutoID.DeviceName.N_0a4ce774a63f",
+      "uav:typeName": "org.opcfoundation.UA.String"
+    },
+    "DeviceStatus": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "DeviceStatus",
+      "uav:browseName": "ns1:DeviceStatus",
+      "uav:id": "nsu=http://opcfoundation.org/UA/AutoID/;i=6030",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/a03c9b153d966a3a1a426f92f74baaac3f42c7950bcba9a61743ae0952fdda73/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "integer",
+      "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3003",
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.AutoID.DeviceStatus",
+      "uav:typeName": "org.opcfoundation.UA.AutoID.DeviceStatusEnumeration",
+      "oneOf": [
+        {
+          "const": 0,
+          "uav:enumName": "Idle"
+        },
+        {
+          "const": 1,
+          "uav:enumName": "Error"
+        },
+        {
+          "const": 2,
+          "uav:enumName": "Scanning"
+        },
+        {
+          "const": 3,
+          "uav:enumName": "Busy"
+        }
+      ],
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "LastScanData": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "LastScanData",
+      "description": "The last scanned AutoID Identifier.",
+      "uav:browseName": "ns1:LastScanData",
+      "uav:id": "nsu=http://opcfoundation.org/UA/AutoID/;i=6055",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/a03c9b153d966a3a1a426f92f74baaac3f42c7950bcba9a61743ae0952fdda73/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "uav:mapToType": "i=24",
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.AutoID.LastScanData",
+      "uav:typeName": "org.opcfoundation.UA.BaseDataType"
+    },
+    "LastScanTimestamp": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "LastScanTimestamp",
+      "description": "Point of time the last AutoID Identifier was scanned.",
+      "uav:browseName": "ns1:LastScanTimestamp",
+      "uav:id": "nsu=http://opcfoundation.org/UA/AutoID/;i=6096",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/a03c9b153d966a3a1a426f92f74baaac3f42c7950bcba9a61743ae0952fdda73/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "string",
+      "format": "date-time",
+      "uav:mapToType": "i=294",
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.AutoID.LastScanTimestamp",
+      "uav:typeName": "org.opcfoundation.UA.UtcTime"
+    },
+    "ScanActive": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "ScanActive",
+      "description": "Triggers the scan process.",
+      "uav:browseName": "ns1:ScanActive",
+      "uav:id": "nsu=http://opcfoundation.org/UA/AutoID/;i=6099",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/a03c9b153d966a3a1a426f92f74baaac3f42c7950bcba9a61743ae0952fdda73/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "boolean",
+      "uav:mapToType": "i=1",
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.AutoID.ScanActive",
+      "uav:typeName": "org.opcfoundation.UA.Boolean"
     }
   },
-  "tm:optional": [
-    "/actions/GetDeviceLocation",
-    "/actions/Scan",
-    "/actions/ScanStart",
-    "/actions/ScanStop",
-    "/properties/DeviceInfo",
-    "/properties/DeviceLocation",
-    "/properties/DeviceLocationName",
-    "/properties/LastScanData",
-    "/properties/LastScanTimestamp",
-    "/properties/ScanActive",
-    "/events/DeviceLocation",
-    "/events/LastScanData",
-    "/events/LastScanTimestamp",
-    "/events/ScanActive"
-  ],
   "actions": {
     "GetDeviceLocation": {
-      "dov:namespace": "http://opcfoundation.org/UA/AutoID/",
+      "@type": "uav:method",
+      "title": "GetDeviceLocation",
+      "uav:browseName": "ns1:GetDeviceLocation",
+      "uav:id": "nsu=http://opcfoundation.org/UA/AutoID/;i=7042",
       "input": {
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.AutoID.InputArguments",
-        "required": [
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "LocationType"
         ],
         "properties": {
           "LocationType": {
-            "title": "LocationTypeEnumeration",
-            "dov:typeRef": "org.opcfoundation.UA.AutoID.LocationTypeEnumeration",
             "type": "integer",
-            "minimum": -2147483648,
-            "maximum": 2147483647
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3009",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.AutoID.LocationTypeEnumeration",
+            "oneOf": [
+              {
+                "const": 0,
+                "uav:enumName": "NMEA"
+              },
+              {
+                "const": 1,
+                "uav:enumName": "LOCAL"
+              },
+              {
+                "const": 2,
+                "uav:enumName": "WGS84"
+              },
+              {
+                "const": 3,
+                "uav:enumName": "NAME"
+              }
+            ]
           }
-        }
+        },
+        "required": [
+          "LocationType"
+        ]
       },
       "output": {
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.AutoID.OutputArguments",
-        "required": [
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "Location"
         ],
         "properties": {
           "Location": {
-            "title": "Location",
-            "description": "Union of GPS, UTM or Local",
             "type": "object",
-            "dov:typeRef": "org.opcfoundation.UA.AutoID.Location",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "description": "Union of GPS, UTM or Local",
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3008",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.AutoID.Location",
+            "additionalProperties": false,
             "properties": {
               "NMEA": {
-                "type": "string"
+                "uav:typeName": "org.opcfoundation.UA.AutoID.NmeaCoordinateString",
+                "type": "string",
+                "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3012",
+                "uav:valueRank": -1
               },
               "Local": {
-                "title": "LocalCoordinate",
+                "uav:typeName": "org.opcfoundation.UA.AutoID.LocalCoordinate",
                 "type": "object",
-                "dov:typeRef": "org.opcfoundation.UA.AutoID.LocalCoordinate",
+                "additionalProperties": false,
+                "properties": {
+                  "X": {
+                    "uav:typeName": "org.opcfoundation.UA.Double",
+                    "type": "number",
+                    "uav:mapToType": "i=11",
+                    "uav:valueRank": -1
+                  },
+                  "Y": {
+                    "uav:typeName": "org.opcfoundation.UA.Double",
+                    "type": "number",
+                    "uav:mapToType": "i=11",
+                    "uav:valueRank": -1
+                  },
+                  "Z": {
+                    "uav:typeName": "org.opcfoundation.UA.Double",
+                    "type": "number",
+                    "uav:mapToType": "i=11",
+                    "uav:valueRank": -1
+                  },
+                  "Timestamp": {
+                    "uav:typeName": "org.opcfoundation.UA.UtcTime",
+                    "type": "string",
+                    "format": "date-time",
+                    "uav:mapToType": "i=294",
+                    "uav:valueRank": -1,
+                    "description": "Optional",
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
+                    }
+                  },
+                  "DilutionOfPrecision": {
+                    "uav:typeName": "org.opcfoundation.UA.Double",
+                    "type": "number",
+                    "uav:mapToType": "i=11",
+                    "uav:valueRank": -1,
+                    "description": "Optional",
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
+                    }
+                  },
+                  "UsefulPrecision": {
+                    "uav:typeName": "org.opcfoundation.UA.Int32",
+                    "type": "integer",
+                    "uav:mapToType": "i=6",
+                    "uav:valueRank": -1,
+                    "description": "Optional",
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
+                    }
+                  }
+                },
+                "uav:fieldOrder": [
+                  "X",
+                  "Y",
+                  "Z",
+                  "Timestamp",
+                  "DilutionOfPrecision",
+                  "UsefulPrecision"
+                ],
                 "required": [
                   "X",
                   "Y",
@@ -388,45 +703,81 @@
                   "DilutionOfPrecision",
                   "UsefulPrecision"
                 ],
-                "properties": {
-                  "X": {
-                    "type": "number",
-                    "minimum": -1.80e+308,
-                    "maximum": 1.80e+308
-                  },
-                  "Y": {
-                    "type": "number",
-                    "minimum": -1.80e+308,
-                    "maximum": 1.80e+308
-                  },
-                  "Z": {
-                    "type": "number",
-                    "minimum": -1.80e+308,
-                    "maximum": 1.80e+308
-                  },
-                  "Timestamp": {
-                    "description": "Optional",
-                    "type": "string",
-                    "format": "time"
-                  },
-                  "DilutionOfPrecision": {
-                    "description": "Optional",
-                    "type": "number",
-                    "minimum": -1.80e+308,
-                    "maximum": 1.80e+308
-                  },
-                  "UsefulPrecision": {
-                    "description": "Optional",
-                    "type": "integer",
-                    "minimum": -2147483648,
-                    "maximum": 2147483647
-                  }
-                }
+                "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3019",
+                "uav:valueRank": -1
               },
               "WGS84": {
-                "title": "WGS84Coordinate",
+                "uav:typeName": "org.opcfoundation.UA.AutoID.WGS84Coordinate",
                 "type": "object",
-                "dov:typeRef": "org.opcfoundation.UA.AutoID.WGS84Coordinate",
+                "additionalProperties": false,
+                "properties": {
+                  "N/S Hemisphere": {
+                    "uav:typeName": "org.opcfoundation.UA.String",
+                    "type": "string",
+                    "uav:mapToType": "i=12",
+                    "uav:valueRank": -1
+                  },
+                  "Latitude": {
+                    "uav:typeName": "org.opcfoundation.UA.Double",
+                    "type": "number",
+                    "uav:mapToType": "i=11",
+                    "uav:valueRank": -1
+                  },
+                  "E/W Hemisphere": {
+                    "uav:typeName": "org.opcfoundation.UA.String",
+                    "type": "string",
+                    "uav:mapToType": "i=12",
+                    "uav:valueRank": -1
+                  },
+                  "Longitude": {
+                    "uav:typeName": "org.opcfoundation.UA.Double",
+                    "type": "number",
+                    "uav:mapToType": "i=11",
+                    "uav:valueRank": -1
+                  },
+                  "Altitude": {
+                    "uav:typeName": "org.opcfoundation.UA.Double",
+                    "type": "number",
+                    "uav:mapToType": "i=11",
+                    "uav:valueRank": -1
+                  },
+                  "Timestamp": {
+                    "uav:typeName": "org.opcfoundation.UA.UtcTime",
+                    "type": "string",
+                    "format": "date-time",
+                    "uav:mapToType": "i=294",
+                    "uav:valueRank": -1
+                  },
+                  "DilutionOfPrecision": {
+                    "uav:typeName": "org.opcfoundation.UA.Double",
+                    "type": "number",
+                    "uav:mapToType": "i=11",
+                    "uav:valueRank": -1
+                  },
+                  "UsefulPrecisionLatLon": {
+                    "uav:typeName": "org.opcfoundation.UA.Int32",
+                    "type": "integer",
+                    "uav:mapToType": "i=6",
+                    "uav:valueRank": -1
+                  },
+                  "UsefulPrecisionAlt": {
+                    "uav:typeName": "org.opcfoundation.UA.Int32",
+                    "type": "integer",
+                    "uav:mapToType": "i=6",
+                    "uav:valueRank": -1
+                  }
+                },
+                "uav:fieldOrder": [
+                  "N/S Hemisphere",
+                  "Latitude",
+                  "E/W Hemisphere",
+                  "Longitude",
+                  "Altitude",
+                  "Timestamp",
+                  "DilutionOfPrecision",
+                  "UsefulPrecisionLatLon",
+                  "UsefulPrecisionAlt"
+                ],
                 "required": [
                   "N/S Hemisphere",
                   "Latitude",
@@ -438,103 +789,141 @@
                   "UsefulPrecisionLatLon",
                   "UsefulPrecisionAlt"
                 ],
-                "properties": {
-                  "N/S Hemisphere": {
-                    "type": "string"
-                  },
-                  "Latitude": {
-                    "type": "number",
-                    "minimum": -1.80e+308,
-                    "maximum": 1.80e+308
-                  },
-                  "E/W Hemisphere": {
-                    "type": "string"
-                  },
-                  "Longitude": {
-                    "type": "number",
-                    "minimum": -1.80e+308,
-                    "maximum": 1.80e+308
-                  },
-                  "Altitude": {
-                    "type": "number",
-                    "minimum": -1.80e+308,
-                    "maximum": 1.80e+308
-                  },
-                  "Timestamp": {
-                    "type": "string",
-                    "format": "time"
-                  },
-                  "DilutionOfPrecision": {
-                    "type": "number",
-                    "minimum": -1.80e+308,
-                    "maximum": 1.80e+308
-                  },
-                  "UsefulPrecisionLatLon": {
-                    "type": "integer",
-                    "minimum": -2147483648,
-                    "maximum": 2147483647
-                  },
-                  "UsefulPrecisionAlt": {
-                    "type": "integer",
-                    "minimum": -2147483648,
-                    "maximum": 2147483647
-                  }
-                }
+                "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3027",
+                "uav:valueRank": -1
               },
               "Name": {
-                "type": "string"
+                "uav:typeName": "org.opcfoundation.UA.AutoID.LocationName",
+                "type": "string",
+                "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3021",
+                "uav:valueRank": -1
               }
-            }
+            },
+            "uav:fieldOrder": [
+              "NMEA",
+              "Local",
+              "WGS84",
+              "Name"
+            ],
+            "uav:structureType": "Union",
+            "maxProperties": 1,
+            "oneOf": [
+              {
+                "required": [
+                  "NMEA"
+                ]
+              },
+              {
+                "required": [
+                  "Local"
+                ]
+              },
+              {
+                "required": [
+                  "WGS84"
+                ]
+              },
+              {
+                "required": [
+                  "Name"
+                ]
+              },
+              {
+                "const": {}
+              }
+            ]
           }
-        }
-      }
+        },
+        "required": [
+          "Location"
+        ]
+      },
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.AutoID.GetDeviceLocation"
     },
     "Scan": {
-      "dov:namespace": "http://opcfoundation.org/UA/AutoID/",
+      "@type": "uav:method",
+      "title": "Scan",
+      "uav:browseName": "ns1:Scan",
+      "uav:id": "nsu=http://opcfoundation.org/UA/AutoID/;i=7008",
       "input": {
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.AutoID.InputArguments",
-        "required": [
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "Settings"
         ],
         "properties": {
           "Settings": {
-            "title": "ScanSettings",
             "type": "object",
-            "dov:typeRef": "org.opcfoundation.UA.AutoID.ScanSettings",
+            "properties": {
+              "Duration": {
+                "type": "number",
+                "uav:mapToType": "i=290",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.Duration"
+              },
+              "Cycles": {
+                "type": "integer",
+                "uav:mapToType": "i=6",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.Int32"
+              },
+              "DataAvailable": {
+                "type": "boolean",
+                "uav:mapToType": "i=1",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.Boolean"
+              },
+              "LocationType": {
+                "type": "integer",
+                "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3009",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.AutoID.LocationTypeEnumeration",
+                "oneOf": [
+                  {
+                    "const": 0,
+                    "uav:enumName": "NMEA"
+                  },
+                  {
+                    "const": 1,
+                    "uav:enumName": "LOCAL"
+                  },
+                  {
+                    "const": 2,
+                    "uav:enumName": "WGS84"
+                  },
+                  {
+                    "const": 3,
+                    "uav:enumName": "NAME"
+                  }
+                ]
+              }
+            },
             "required": [
               "Duration",
               "Cycles",
               "DataAvailable"
             ],
-            "properties": {
-              "Duration": {
-                "type": "string",
-                "pattern": "^P(?!$)(?:(?:(?:(?:\\d+Y)|(?:\\d+\\.\\d+Y$))?(?:(?:\\d+M)|(?:\\d+\\.\\d+M$))?)|(?:(?:(?:\\d+W)|(?:\\d+\\.\\d+W$))?))(?:(?:\\d+D)|(?:\\d+\\.\\d+D$))?(?:T(?!$)(?:(?:\\d+H)|(?:\\d+\\.\\d+H$))?(?:(?:\\d+M)|(?:\\d+\\.\\d+M$))?(?:\\d+(?:\\.\\d+)?S)?)?$"
-              },
-              "Cycles": {
-                "type": "integer",
-                "minimum": -2147483648,
-                "maximum": 2147483647
-              },
-              "DataAvailable": {
-                "type": "boolean"
-              },
-              "LocationType": {
-                "title": "LocationTypeEnumeration",
-                "dov:typeRef": "org.opcfoundation.UA.AutoID.LocationTypeEnumeration",
-                "type": "integer",
-                "minimum": -2147483648,
-                "maximum": 2147483647
-              }
-            }
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3010",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.AutoID.ScanSettings",
+            "additionalProperties": false,
+            "uav:fieldOrder": [
+              "Duration",
+              "Cycles",
+              "DataAvailable",
+              "LocationType"
+            ]
           }
-        }
+        },
+        "required": [
+          "Settings"
+        ]
       },
       "output": {
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.AutoID.OutputArguments",
-        "required": [
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "Results",
           "Status"
         ],
@@ -542,88 +931,247 @@
           "Results": {
             "type": "array",
             "items": {
-              "title": "ScanResult",
               "type": "object",
-              "dov:typeRef": "org.opcfoundation.UA.AutoID.ScanResult",
-              "required": [
-                "CodeType",
-                "ScanData",
-                "Timestamp"
-              ],
+              "@context": {
+                "title": {
+                  "@id": "https://www.w3.org/2019/wot/td#title",
+                  "@language": null
+                }
+              },
+              "title": "ScanResult",
               "properties": {
                 "CodeType": {
+                  "type": "string",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  },
                   "description": "Defines the format of the ScanData as string.",
-                  "type": "string"
+                  "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3031",
+                  "uav:valueRank": -1,
+                  "uav:typeName": "org.opcfoundation.UA.AutoID.CodeTypeDataType"
                 },
                 "ScanData": {
-                  "title": "ScanData",
-                  "description": "Holds the information about the detected objects e.g. the detected transponders.",
                   "type": "object",
-                  "dov:typeRef": "org.opcfoundation.UA.AutoID.ScanData",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  },
+                  "description": "Holds the information about the detected objects e.g. the detected transponders.",
+                  "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3020",
+                  "uav:valueRank": -1,
+                  "uav:typeName": "org.opcfoundation.UA.AutoID.ScanData",
+                  "additionalProperties": false,
                   "properties": {
                     "ByteString": {
+                      "uav:typeName": "org.opcfoundation.UA.ByteString",
                       "type": "string",
-                      "contentEncoding": "base64"
+                      "contentEncoding": "base64",
+                      "uav:mapToType": "i=15",
+                      "uav:valueRank": -1
                     },
                     "String": {
-                      "type": "string"
+                      "uav:typeName": "org.opcfoundation.UA.String",
+                      "type": "string",
+                      "uav:mapToType": "i=12",
+                      "uav:valueRank": -1
                     },
                     "Epc": {
-                      "title": "ScanDataEpc",
+                      "uav:typeName": "org.opcfoundation.UA.AutoID.ScanDataEpc",
                       "type": "object",
-                      "dov:typeRef": "org.opcfoundation.UA.AutoID.ScanDataEpc",
+                      "additionalProperties": false,
+                      "properties": {
+                        "PC": {
+                          "uav:typeName": "org.opcfoundation.UA.UInt16",
+                          "type": "integer",
+                          "uav:mapToType": "i=5",
+                          "uav:valueRank": -1
+                        },
+                        "UId": {
+                          "uav:typeName": "org.opcfoundation.UA.ByteString",
+                          "type": "string",
+                          "contentEncoding": "base64",
+                          "uav:mapToType": "i=15",
+                          "uav:valueRank": -1
+                        },
+                        "XPC_W1": {
+                          "uav:typeName": "org.opcfoundation.UA.UInt16",
+                          "type": "integer",
+                          "uav:mapToType": "i=5",
+                          "uav:valueRank": -1
+                        },
+                        "XPC_W2": {
+                          "uav:typeName": "org.opcfoundation.UA.UInt16",
+                          "type": "integer",
+                          "uav:mapToType": "i=5",
+                          "uav:valueRank": -1
+                        }
+                      },
+                      "uav:fieldOrder": [
+                        "PC",
+                        "UId",
+                        "XPC_W1",
+                        "XPC_W2"
+                      ],
                       "required": [
                         "PC",
                         "UId",
                         "XPC_W1",
                         "XPC_W2"
                       ],
-                      "properties": {
-                        "PC": {
-                          "type": "integer",
-                          "minimum": 0,
-                          "maximum": 65535
-                        },
-                        "UId": {
-                          "type": "string",
-                          "contentEncoding": "base64"
-                        },
-                        "XPC_W1": {
-                          "type": "integer",
-                          "minimum": 0,
-                          "maximum": 65535
-                        },
-                        "XPC_W2": {
-                          "type": "integer",
-                          "minimum": 0,
-                          "maximum": 65535
-                        }
-                      }
+                      "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3024",
+                      "uav:valueRank": -1
                     },
                     "Custom": {
-                      "description": "Stand-in for an unspecified data type.",
-                      "type": "string"
+                      "uav:typeName": "org.opcfoundation.UA.BaseDataType",
+                      "uav:mapToType": "i=24",
+                      "uav:valueRank": -1
                     }
-                  }
+                  },
+                  "uav:fieldOrder": [
+                    "ByteString",
+                    "String",
+                    "Epc",
+                    "Custom"
+                  ],
+                  "uav:structureType": "Union",
+                  "maxProperties": 1,
+                  "oneOf": [
+                    {
+                      "required": [
+                        "ByteString"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "String"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "Epc"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "Custom"
+                      ]
+                    },
+                    {
+                      "const": {}
+                    }
+                  ]
                 },
                 "Timestamp": {
-                  "description": "Timestamp of the ScanResult creation.",
                   "type": "string",
-                  "format": "time"
+                  "format": "date-time",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  },
+                  "description": "Timestamp of the ScanResult creation.",
+                  "uav:mapToType": "i=294",
+                  "uav:valueRank": -1,
+                  "uav:typeName": "org.opcfoundation.UA.UtcTime"
                 },
                 "Location": {
-                  "title": "Location",
-                  "description": "Returns the location of the object detection.",
                   "type": "object",
-                  "dov:typeRef": "org.opcfoundation.UA.AutoID.Location",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  },
+                  "description": "Returns the location of the object detection.",
+                  "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3008",
+                  "uav:valueRank": -1,
+                  "uav:typeName": "org.opcfoundation.UA.AutoID.Location",
+                  "additionalProperties": false,
                   "properties": {
                     "NMEA": {
-                      "type": "string"
+                      "uav:typeName": "org.opcfoundation.UA.AutoID.NmeaCoordinateString",
+                      "type": "string",
+                      "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3012",
+                      "uav:valueRank": -1
                     },
                     "Local": {
-                      "title": "LocalCoordinate",
+                      "uav:typeName": "org.opcfoundation.UA.AutoID.LocalCoordinate",
                       "type": "object",
-                      "dov:typeRef": "org.opcfoundation.UA.AutoID.LocalCoordinate",
+                      "additionalProperties": false,
+                      "properties": {
+                        "X": {
+                          "uav:typeName": "org.opcfoundation.UA.Double",
+                          "type": "number",
+                          "uav:mapToType": "i=11",
+                          "uav:valueRank": -1
+                        },
+                        "Y": {
+                          "uav:typeName": "org.opcfoundation.UA.Double",
+                          "type": "number",
+                          "uav:mapToType": "i=11",
+                          "uav:valueRank": -1
+                        },
+                        "Z": {
+                          "uav:typeName": "org.opcfoundation.UA.Double",
+                          "type": "number",
+                          "uav:mapToType": "i=11",
+                          "uav:valueRank": -1
+                        },
+                        "Timestamp": {
+                          "uav:typeName": "org.opcfoundation.UA.UtcTime",
+                          "type": "string",
+                          "format": "date-time",
+                          "uav:mapToType": "i=294",
+                          "uav:valueRank": -1,
+                          "description": "Optional",
+                          "@context": {
+                            "description": {
+                              "@id": "https://www.w3.org/2019/wot/td#description",
+                              "@language": null
+                            }
+                          }
+                        },
+                        "DilutionOfPrecision": {
+                          "uav:typeName": "org.opcfoundation.UA.Double",
+                          "type": "number",
+                          "uav:mapToType": "i=11",
+                          "uav:valueRank": -1,
+                          "description": "Optional",
+                          "@context": {
+                            "description": {
+                              "@id": "https://www.w3.org/2019/wot/td#description",
+                              "@language": null
+                            }
+                          }
+                        },
+                        "UsefulPrecision": {
+                          "uav:typeName": "org.opcfoundation.UA.Int32",
+                          "type": "integer",
+                          "uav:mapToType": "i=6",
+                          "uav:valueRank": -1,
+                          "description": "Optional",
+                          "@context": {
+                            "description": {
+                              "@id": "https://www.w3.org/2019/wot/td#description",
+                              "@language": null
+                            }
+                          }
+                        }
+                      },
+                      "uav:fieldOrder": [
+                        "X",
+                        "Y",
+                        "Z",
+                        "Timestamp",
+                        "DilutionOfPrecision",
+                        "UsefulPrecision"
+                      ],
                       "required": [
                         "X",
                         "Y",
@@ -632,45 +1180,81 @@
                         "DilutionOfPrecision",
                         "UsefulPrecision"
                       ],
-                      "properties": {
-                        "X": {
-                          "type": "number",
-                          "minimum": -1.80e+308,
-                          "maximum": 1.80e+308
-                        },
-                        "Y": {
-                          "type": "number",
-                          "minimum": -1.80e+308,
-                          "maximum": 1.80e+308
-                        },
-                        "Z": {
-                          "type": "number",
-                          "minimum": -1.80e+308,
-                          "maximum": 1.80e+308
-                        },
-                        "Timestamp": {
-                          "description": "Optional",
-                          "type": "string",
-                          "format": "time"
-                        },
-                        "DilutionOfPrecision": {
-                          "description": "Optional",
-                          "type": "number",
-                          "minimum": -1.80e+308,
-                          "maximum": 1.80e+308
-                        },
-                        "UsefulPrecision": {
-                          "description": "Optional",
-                          "type": "integer",
-                          "minimum": -2147483648,
-                          "maximum": 2147483647
-                        }
-                      }
+                      "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3019",
+                      "uav:valueRank": -1
                     },
                     "WGS84": {
-                      "title": "WGS84Coordinate",
+                      "uav:typeName": "org.opcfoundation.UA.AutoID.WGS84Coordinate",
                       "type": "object",
-                      "dov:typeRef": "org.opcfoundation.UA.AutoID.WGS84Coordinate",
+                      "additionalProperties": false,
+                      "properties": {
+                        "N/S Hemisphere": {
+                          "uav:typeName": "org.opcfoundation.UA.String",
+                          "type": "string",
+                          "uav:mapToType": "i=12",
+                          "uav:valueRank": -1
+                        },
+                        "Latitude": {
+                          "uav:typeName": "org.opcfoundation.UA.Double",
+                          "type": "number",
+                          "uav:mapToType": "i=11",
+                          "uav:valueRank": -1
+                        },
+                        "E/W Hemisphere": {
+                          "uav:typeName": "org.opcfoundation.UA.String",
+                          "type": "string",
+                          "uav:mapToType": "i=12",
+                          "uav:valueRank": -1
+                        },
+                        "Longitude": {
+                          "uav:typeName": "org.opcfoundation.UA.Double",
+                          "type": "number",
+                          "uav:mapToType": "i=11",
+                          "uav:valueRank": -1
+                        },
+                        "Altitude": {
+                          "uav:typeName": "org.opcfoundation.UA.Double",
+                          "type": "number",
+                          "uav:mapToType": "i=11",
+                          "uav:valueRank": -1
+                        },
+                        "Timestamp": {
+                          "uav:typeName": "org.opcfoundation.UA.UtcTime",
+                          "type": "string",
+                          "format": "date-time",
+                          "uav:mapToType": "i=294",
+                          "uav:valueRank": -1
+                        },
+                        "DilutionOfPrecision": {
+                          "uav:typeName": "org.opcfoundation.UA.Double",
+                          "type": "number",
+                          "uav:mapToType": "i=11",
+                          "uav:valueRank": -1
+                        },
+                        "UsefulPrecisionLatLon": {
+                          "uav:typeName": "org.opcfoundation.UA.Int32",
+                          "type": "integer",
+                          "uav:mapToType": "i=6",
+                          "uav:valueRank": -1
+                        },
+                        "UsefulPrecisionAlt": {
+                          "uav:typeName": "org.opcfoundation.UA.Int32",
+                          "type": "integer",
+                          "uav:mapToType": "i=6",
+                          "uav:valueRank": -1
+                        }
+                      },
+                      "uav:fieldOrder": [
+                        "N/S Hemisphere",
+                        "Latitude",
+                        "E/W Hemisphere",
+                        "Longitude",
+                        "Altitude",
+                        "Timestamp",
+                        "DilutionOfPrecision",
+                        "UsefulPrecisionLatLon",
+                        "UsefulPrecisionAlt"
+                      ],
                       "required": [
                         "N/S Hemisphere",
                         "Latitude",
@@ -682,224 +1266,3161 @@
                         "UsefulPrecisionLatLon",
                         "UsefulPrecisionAlt"
                       ],
-                      "properties": {
-                        "N/S Hemisphere": {
-                          "type": "string"
-                        },
-                        "Latitude": {
-                          "type": "number",
-                          "minimum": -1.80e+308,
-                          "maximum": 1.80e+308
-                        },
-                        "E/W Hemisphere": {
-                          "type": "string"
-                        },
-                        "Longitude": {
-                          "type": "number",
-                          "minimum": -1.80e+308,
-                          "maximum": 1.80e+308
-                        },
-                        "Altitude": {
-                          "type": "number",
-                          "minimum": -1.80e+308,
-                          "maximum": 1.80e+308
-                        },
-                        "Timestamp": {
-                          "type": "string",
-                          "format": "time"
-                        },
-                        "DilutionOfPrecision": {
-                          "type": "number",
-                          "minimum": -1.80e+308,
-                          "maximum": 1.80e+308
-                        },
-                        "UsefulPrecisionLatLon": {
-                          "type": "integer",
-                          "minimum": -2147483648,
-                          "maximum": 2147483647
-                        },
-                        "UsefulPrecisionAlt": {
-                          "type": "integer",
-                          "minimum": -2147483648,
-                          "maximum": 2147483647
-                        }
-                      }
+                      "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3027",
+                      "uav:valueRank": -1
                     },
                     "Name": {
-                      "type": "string"
+                      "uav:typeName": "org.opcfoundation.UA.AutoID.LocationName",
+                      "type": "string",
+                      "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3021",
+                      "uav:valueRank": -1
                     }
-                  }
+                  },
+                  "uav:fieldOrder": [
+                    "NMEA",
+                    "Local",
+                    "WGS84",
+                    "Name"
+                  ],
+                  "uav:structureType": "Union",
+                  "maxProperties": 1,
+                  "oneOf": [
+                    {
+                      "required": [
+                        "NMEA"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "Local"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "WGS84"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "Name"
+                      ]
+                    },
+                    {
+                      "const": {}
+                    }
+                  ]
                 }
-              }
-            }
+              },
+              "required": [
+                "CodeType",
+                "ScanData",
+                "Timestamp"
+              ],
+              "uav:typeName": "org.opcfoundation.UA.AutoID.ScanResult",
+              "additionalProperties": true,
+              "uav:fieldOrder": [
+                "CodeType",
+                "ScanData",
+                "Timestamp",
+                "Location"
+              ]
+            },
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3001",
+            "uav:valueRank": 1,
+            "uav:typeName": "org.opcfoundation.UA.AutoID.ScanResult"
           },
           "Status": {
-            "title": "AutoIdOperationStatusEnumeration",
-            "dov:typeRef": "org.opcfoundation.UA.AutoID.AutoIdOperationStatusEnumeration",
             "type": "integer",
-            "minimum": -2147483648,
-            "maximum": 2147483647
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3013",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.AutoID.AutoIdOperationStatusEnumeration",
+            "oneOf": [
+              {
+                "const": 0,
+                "uav:enumName": "SUCCESS"
+              },
+              {
+                "const": 1,
+                "uav:enumName": "MISC_ERROR_TOTAL"
+              },
+              {
+                "const": 2,
+                "uav:enumName": "MISC_ERROR_PARTIAL"
+              },
+              {
+                "const": 3,
+                "uav:enumName": "PERMISSON_ERROR"
+              },
+              {
+                "const": 4,
+                "uav:enumName": "PASSWORD_ERROR"
+              },
+              {
+                "const": 5,
+                "uav:enumName": "REGION_NOT_FOUND_ERROR"
+              },
+              {
+                "const": 6,
+                "uav:enumName": "OP_NOT_POSSIBLE_ERROR"
+              },
+              {
+                "const": 7,
+                "uav:enumName": "OUT_OF_RANGE_ERROR"
+              },
+              {
+                "const": 8,
+                "uav:enumName": "NO_IDENTIFIER"
+              },
+              {
+                "const": 9,
+                "uav:enumName": "MULTIPLE_IDENTIFIERS"
+              },
+              {
+                "const": 10,
+                "uav:enumName": "READ_ERROR"
+              },
+              {
+                "const": 11,
+                "uav:enumName": "DECODING_ERROR"
+              },
+              {
+                "const": 12,
+                "uav:enumName": "MATCH_ERROR"
+              },
+              {
+                "const": 13,
+                "uav:enumName": "CODE_NOT_SUPPORTED"
+              },
+              {
+                "const": 14,
+                "uav:enumName": "WRITE_ERROR"
+              },
+              {
+                "const": 15,
+                "uav:enumName": "NOT_SUPPORTED_BY_DEVICE"
+              },
+              {
+                "const": 16,
+                "uav:enumName": "NOT_SUPPORTED_BY_TAG"
+              },
+              {
+                "const": 17,
+                "uav:enumName": "DEVICE_NOT_READY"
+              },
+              {
+                "const": 18,
+                "uav:enumName": "INVALID_CONFIGURATION"
+              },
+              {
+                "const": 19,
+                "uav:enumName": "RF_COMMUNICATION_ERROR"
+              },
+              {
+                "const": 20,
+                "uav:enumName": "DEVICE_FAULT"
+              },
+              {
+                "const": 21,
+                "uav:enumName": "TAG_HAS_LOW_BATTERY"
+              }
+            ]
           }
-        }
-      }
+        },
+        "required": [
+          "Results",
+          "Status"
+        ]
+      },
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.AutoID.Scan.N_e223851085e5"
     },
     "ScanStart": {
-      "dov:namespace": "http://opcfoundation.org/UA/AutoID/",
+      "@type": "uav:method",
+      "title": "ScanStart",
+      "uav:browseName": "ns1:ScanStart",
+      "uav:id": "nsu=http://opcfoundation.org/UA/AutoID/;i=7009",
       "input": {
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.AutoID.InputArguments",
-        "required": [
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "Settings"
         ],
         "properties": {
           "Settings": {
-            "title": "ScanSettings",
             "type": "object",
-            "dov:typeRef": "org.opcfoundation.UA.AutoID.ScanSettings",
+            "properties": {
+              "Duration": {
+                "type": "number",
+                "uav:mapToType": "i=290",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.Duration"
+              },
+              "Cycles": {
+                "type": "integer",
+                "uav:mapToType": "i=6",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.Int32"
+              },
+              "DataAvailable": {
+                "type": "boolean",
+                "uav:mapToType": "i=1",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.Boolean"
+              },
+              "LocationType": {
+                "type": "integer",
+                "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3009",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.AutoID.LocationTypeEnumeration",
+                "oneOf": [
+                  {
+                    "const": 0,
+                    "uav:enumName": "NMEA"
+                  },
+                  {
+                    "const": 1,
+                    "uav:enumName": "LOCAL"
+                  },
+                  {
+                    "const": 2,
+                    "uav:enumName": "WGS84"
+                  },
+                  {
+                    "const": 3,
+                    "uav:enumName": "NAME"
+                  }
+                ]
+              }
+            },
             "required": [
               "Duration",
               "Cycles",
               "DataAvailable"
             ],
-            "properties": {
-              "Duration": {
-                "type": "string",
-                "pattern": "^P(?!$)(?:(?:(?:(?:\\d+Y)|(?:\\d+\\.\\d+Y$))?(?:(?:\\d+M)|(?:\\d+\\.\\d+M$))?)|(?:(?:(?:\\d+W)|(?:\\d+\\.\\d+W$))?))(?:(?:\\d+D)|(?:\\d+\\.\\d+D$))?(?:T(?!$)(?:(?:\\d+H)|(?:\\d+\\.\\d+H$))?(?:(?:\\d+M)|(?:\\d+\\.\\d+M$))?(?:\\d+(?:\\.\\d+)?S)?)?$"
-              },
-              "Cycles": {
-                "type": "integer",
-                "minimum": -2147483648,
-                "maximum": 2147483647
-              },
-              "DataAvailable": {
-                "type": "boolean"
-              },
-              "LocationType": {
-                "title": "LocationTypeEnumeration",
-                "dov:typeRef": "org.opcfoundation.UA.AutoID.LocationTypeEnumeration",
-                "type": "integer",
-                "minimum": -2147483648,
-                "maximum": 2147483647
-              }
-            }
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3010",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.AutoID.ScanSettings",
+            "additionalProperties": false,
+            "uav:fieldOrder": [
+              "Duration",
+              "Cycles",
+              "DataAvailable",
+              "LocationType"
+            ]
           }
-        }
+        },
+        "required": [
+          "Settings"
+        ]
       },
       "output": {
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.AutoID.OutputArguments",
-        "required": [
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "Status"
         ],
         "properties": {
           "Status": {
-            "title": "AutoIdOperationStatusEnumeration",
-            "dov:typeRef": "org.opcfoundation.UA.AutoID.AutoIdOperationStatusEnumeration",
             "type": "integer",
-            "minimum": -2147483648,
-            "maximum": 2147483647
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3013",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.AutoID.AutoIdOperationStatusEnumeration",
+            "oneOf": [
+              {
+                "const": 0,
+                "uav:enumName": "SUCCESS"
+              },
+              {
+                "const": 1,
+                "uav:enumName": "MISC_ERROR_TOTAL"
+              },
+              {
+                "const": 2,
+                "uav:enumName": "MISC_ERROR_PARTIAL"
+              },
+              {
+                "const": 3,
+                "uav:enumName": "PERMISSON_ERROR"
+              },
+              {
+                "const": 4,
+                "uav:enumName": "PASSWORD_ERROR"
+              },
+              {
+                "const": 5,
+                "uav:enumName": "REGION_NOT_FOUND_ERROR"
+              },
+              {
+                "const": 6,
+                "uav:enumName": "OP_NOT_POSSIBLE_ERROR"
+              },
+              {
+                "const": 7,
+                "uav:enumName": "OUT_OF_RANGE_ERROR"
+              },
+              {
+                "const": 8,
+                "uav:enumName": "NO_IDENTIFIER"
+              },
+              {
+                "const": 9,
+                "uav:enumName": "MULTIPLE_IDENTIFIERS"
+              },
+              {
+                "const": 10,
+                "uav:enumName": "READ_ERROR"
+              },
+              {
+                "const": 11,
+                "uav:enumName": "DECODING_ERROR"
+              },
+              {
+                "const": 12,
+                "uav:enumName": "MATCH_ERROR"
+              },
+              {
+                "const": 13,
+                "uav:enumName": "CODE_NOT_SUPPORTED"
+              },
+              {
+                "const": 14,
+                "uav:enumName": "WRITE_ERROR"
+              },
+              {
+                "const": 15,
+                "uav:enumName": "NOT_SUPPORTED_BY_DEVICE"
+              },
+              {
+                "const": 16,
+                "uav:enumName": "NOT_SUPPORTED_BY_TAG"
+              },
+              {
+                "const": 17,
+                "uav:enumName": "DEVICE_NOT_READY"
+              },
+              {
+                "const": 18,
+                "uav:enumName": "INVALID_CONFIGURATION"
+              },
+              {
+                "const": 19,
+                "uav:enumName": "RF_COMMUNICATION_ERROR"
+              },
+              {
+                "const": 20,
+                "uav:enumName": "DEVICE_FAULT"
+              },
+              {
+                "const": 21,
+                "uav:enumName": "TAG_HAS_LOW_BATTERY"
+              }
+            ]
           }
-        }
-      }
+        },
+        "required": [
+          "Status"
+        ]
+      },
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.AutoID.ScanStart"
     },
     "ScanStop": {
-      "dov:namespace": "http://opcfoundation.org/UA/AutoID/"
-    }
-  },
-  "properties": {
-    "AutoIdModelVersion": {
-      "dov:namespace": "http://opcfoundation.org/UA/AutoID/",
-      "type": "string",
-      "readOnly": false
-    },
-    "DeviceInfo": {
-      "dov:namespace": "http://opcfoundation.org/UA/AutoID/",
-      "description": "Device status information.",
-      "type": "string",
-      "readOnly": false
-    },
-    "DeviceLocation": {
-      "dov:namespace": "http://opcfoundation.org/UA/AutoID/",
-      "tm:ref": "#/schemaDefinitions/LocationVariableType",
-      "readOnly": false
-    },
-    "DeviceLocationName": {
-      "dov:namespace": "http://opcfoundation.org/UA/AutoID/",
-      "description": "Symbolic name of the device location.",
-      "type": "string",
-      "readOnly": false
-    },
-    "DeviceName": {
-      "dov:namespace": "http://opcfoundation.org/UA/AutoID/",
-      "description": "Default could be also host name, IP address or MAC. This should be a field that can be configured for a device.",
-      "type": "string",
-      "readOnly": false
-    },
-    "DeviceStatus": {
-      "dov:namespace": "http://opcfoundation.org/UA/AutoID/",
-      "title": "DeviceStatusEnumeration",
-      "dov:typeRef": "org.opcfoundation.UA.AutoID.DeviceStatusEnumeration",
-      "type": "integer",
-      "minimum": -2147483648,
-      "maximum": 2147483647,
-      "readOnly": true
-    },
-    "LastScanData": {
-      "dov:namespace": "http://opcfoundation.org/UA/AutoID/",
-      "tm:ref": "#/schemaDefinitions/BaseDataVariableType",
-      "readOnly": false
-    },
-    "LastScanTimestamp": {
-      "dov:namespace": "http://opcfoundation.org/UA/AutoID/",
-      "description": "Point of time the last AutoID Identifier was scanned.",
-      "type": "string",
-      "format": "time",
-      "readOnly": false
-    },
-    "ScanActive": {
-      "dov:namespace": "http://opcfoundation.org/UA/AutoID/",
-      "description": "Triggers the scan process.",
-      "type": "boolean",
-      "readOnly": false
+      "@type": "uav:method",
+      "title": "ScanStop",
+      "uav:browseName": "ns1:ScanStop",
+      "uav:id": "nsu=http://opcfoundation.org/UA/AutoID/;i=7010",
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.AutoID.ScanStop"
     }
   },
   "events": {
-    "DeviceLocation": {
-      "dov:namespace": "http://opcfoundation.org/UA/AutoID/",
+    "AutoIdAccessEventType": {
+      "@type": "uav:eventType",
+      "@context": {
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "AutoIdAccessEventType",
+      "description": "Data of the access on one or more AutoID Identifier.",
+      "uav:browseName": "ns1:AutoIdAccessEventType",
+      "uav:id": "nsu=http://opcfoundation.org/UA/AutoID/;i=1015",
+      "tm:ref": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/3dfa95e0203c86121e679efc7a1cc3fba0b82dcf5d616eb2f94ddb4f9117d6ec/versions/1.01",
       "data": {
-        "tm:ref": "#/schemaDefinitions/LocationVariableType"
-      }
+        "type": "object",
+        "uav:fieldOrder": [
+          "EventId",
+          "EventType",
+          "SourceNode",
+          "SourceName",
+          "Time",
+          "ReceiveTime",
+          "Message",
+          "Severity",
+          "AccessResult",
+          "Client",
+          "Command"
+        ],
+        "properties": {
+          "EventId": {
+            "type": "string",
+            "contentEncoding": "base64"
+          },
+          "EventType": {
+            "type": "string"
+          },
+          "SourceNode": {
+            "type": "string"
+          },
+          "SourceName": {
+            "type": "string"
+          },
+          "Time": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "ReceiveTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "Message": {
+            "type": "string"
+          },
+          "Severity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "AccessResult": {
+            "@context": {
+              "title": {
+                "@id": "https://www.w3.org/2019/wot/td#title",
+                "@language": null
+              },
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "type": "array",
+            "items": {
+              "type": "object",
+              "uav:typeName": "org.opcfoundation.UA.AutoID.AccessResult",
+              "additionalProperties": false,
+              "properties": {
+                "CodeType": {
+                  "uav:typeName": "org.opcfoundation.UA.AutoID.CodeTypeDataType",
+                  "type": "string",
+                  "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3031",
+                  "uav:valueRank": -1,
+                  "description": "Defines the format of Identifier as string.",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  }
+                },
+                "Identifier": {
+                  "uav:typeName": "org.opcfoundation.UA.AutoID.ScanData",
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "ByteString": {
+                      "uav:typeName": "org.opcfoundation.UA.ByteString",
+                      "type": "string",
+                      "contentEncoding": "base64",
+                      "uav:mapToType": "i=15",
+                      "uav:valueRank": -1
+                    },
+                    "String": {
+                      "uav:typeName": "org.opcfoundation.UA.String",
+                      "type": "string",
+                      "uav:mapToType": "i=12",
+                      "uav:valueRank": -1
+                    },
+                    "Epc": {
+                      "uav:typeName": "org.opcfoundation.UA.AutoID.ScanDataEpc",
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "PC": {
+                          "uav:typeName": "org.opcfoundation.UA.UInt16",
+                          "type": "integer",
+                          "uav:mapToType": "i=5",
+                          "uav:valueRank": -1
+                        },
+                        "UId": {
+                          "uav:typeName": "org.opcfoundation.UA.ByteString",
+                          "type": "string",
+                          "contentEncoding": "base64",
+                          "uav:mapToType": "i=15",
+                          "uav:valueRank": -1
+                        },
+                        "XPC_W1": {
+                          "uav:typeName": "org.opcfoundation.UA.UInt16",
+                          "type": "integer",
+                          "uav:mapToType": "i=5",
+                          "uav:valueRank": -1
+                        },
+                        "XPC_W2": {
+                          "uav:typeName": "org.opcfoundation.UA.UInt16",
+                          "type": "integer",
+                          "uav:mapToType": "i=5",
+                          "uav:valueRank": -1
+                        }
+                      },
+                      "uav:fieldOrder": [
+                        "PC",
+                        "UId",
+                        "XPC_W1",
+                        "XPC_W2"
+                      ],
+                      "required": [
+                        "PC",
+                        "UId",
+                        "XPC_W1",
+                        "XPC_W2"
+                      ],
+                      "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3024",
+                      "uav:valueRank": -1
+                    },
+                    "Custom": {
+                      "uav:typeName": "org.opcfoundation.UA.BaseDataType",
+                      "uav:mapToType": "i=24",
+                      "uav:valueRank": -1
+                    }
+                  },
+                  "uav:fieldOrder": [
+                    "ByteString",
+                    "String",
+                    "Epc",
+                    "Custom"
+                  ],
+                  "uav:structureType": "Union",
+                  "maxProperties": 1,
+                  "oneOf": [
+                    {
+                      "required": [
+                        "ByteString"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "String"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "Epc"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "Custom"
+                      ]
+                    },
+                    {
+                      "const": {}
+                    }
+                  ],
+                  "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3020",
+                  "uav:valueRank": -1,
+                  "description": "The AutoID Identifier (e.g. a code or a transponder) which was accessed by a command.",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  }
+                },
+                "Timestamp": {
+                  "uav:typeName": "org.opcfoundation.UA.UtcTime",
+                  "type": "string",
+                  "format": "date-time",
+                  "uav:mapToType": "i=294",
+                  "uav:valueRank": -1,
+                  "description": "The point of time the AutoID Identifier was accessed by the command.",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  }
+                }
+              },
+              "uav:fieldOrder": [
+                "CodeType",
+                "Identifier",
+                "Timestamp"
+              ]
+            },
+            "title": "AccessResult",
+            "description": "Result values of the access.",
+            "uav:browseName": "ns1:AccessResult",
+            "uav:id": "nsu=http://opcfoundation.org/UA/AutoID/;i=6091",
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3017",
+            "uav:valueRank": 1,
+            "uav:arrayDimensions": [
+              0
+            ],
+            "uav:modellingRule": "Mandatory",
+            "uav:typeName": "org.opcfoundation.UA.AutoID.AccessResult"
+          },
+          "Client": {
+            "@context": {
+              "title": {
+                "@id": "https://www.w3.org/2019/wot/td#title",
+                "@language": null
+              },
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "type": "string",
+            "title": "Client",
+            "description": "Client which was the originator of the command.",
+            "uav:browseName": "ns1:Client",
+            "uav:id": "nsu=http://opcfoundation.org/UA/AutoID/;i=6092",
+            "uav:mapToType": "i=12",
+            "uav:valueRank": -1,
+            "uav:modellingRule": "Optional",
+            "uav:typeName": "org.opcfoundation.UA.String"
+          },
+          "Command": {
+            "@context": {
+              "title": {
+                "@id": "https://www.w3.org/2019/wot/td#title",
+                "@language": null
+              },
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "type": "string",
+            "title": "Command",
+            "description": "Access command",
+            "uav:browseName": "ns1:Command",
+            "uav:id": "nsu=http://opcfoundation.org/UA/AutoID/;i=6093",
+            "uav:mapToType": "i=12",
+            "uav:valueRank": -1,
+            "uav:modellingRule": "Optional",
+            "uav:typeName": "org.opcfoundation.UA.String"
+          }
+        },
+        "required": [
+          "EventId",
+          "EventType",
+          "SourceNode",
+          "SourceName",
+          "Time",
+          "ReceiveTime",
+          "Message",
+          "Severity",
+          "AccessResult"
+        ]
+      },
+      "uav:typeName": "org.opcfoundation.UA.AutoID.AutoIdAccessEventType"
     },
-    "DeviceStatus": {
-      "dov:namespace": "http://opcfoundation.org/UA/AutoID/",
+    "AutoIdLogEntryEventType": {
+      "@type": "uav:eventType",
+      "@context": {
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "AutoIdLogEntryEventType",
+      "description": "One entry written to the log of the device.",
+      "uav:browseName": "ns1:AutoIdLogEntryEventType",
+      "uav:id": "nsu=http://opcfoundation.org/UA/AutoID/;i=1017",
+      "tm:ref": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/c5fa92e4760f10617609f6e2317fe4b7bf131e3c5073edea0bf00cc284ec779c/versions/1.01",
       "data": {
-        "title": "DeviceStatusEnumeration",
-        "dov:typeRef": "org.opcfoundation.UA.AutoID.DeviceStatusEnumeration",
-        "type": "integer",
-        "minimum": -2147483648,
-        "maximum": 2147483647
-      }
+        "type": "object",
+        "uav:fieldOrder": [
+          "EventId",
+          "EventType",
+          "SourceNode",
+          "SourceName",
+          "Time",
+          "ReceiveTime",
+          "Message",
+          "Severity"
+        ],
+        "properties": {
+          "EventId": {
+            "type": "string",
+            "contentEncoding": "base64"
+          },
+          "EventType": {
+            "type": "string"
+          },
+          "SourceNode": {
+            "type": "string"
+          },
+          "SourceName": {
+            "type": "string"
+          },
+          "Time": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "ReceiveTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "Message": {
+            "type": "string"
+          },
+          "Severity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          }
+        },
+        "required": [
+          "EventId",
+          "EventType",
+          "SourceNode",
+          "SourceName",
+          "Time",
+          "ReceiveTime",
+          "Message",
+          "Severity"
+        ]
+      },
+      "uav:typeName": "org.opcfoundation.UA.AutoID.AutoIdLogEntryEventType"
     },
-    "LastScanData": {
-      "dov:namespace": "http://opcfoundation.org/UA/AutoID/",
+    "AutoIdPresenceEventType": {
+      "@type": "uav:eventType",
+      "@context": {
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "AutoIdPresenceEventType",
+      "description": "Current presence of AutoID Identifier.",
+      "uav:browseName": "ns1:AutoIdPresenceEventType",
+      "uav:id": "nsu=http://opcfoundation.org/UA/AutoID/;i=1018",
+      "tm:ref": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/14b6d87129fdbb513aca99dd5a08cf456c3f96602b120deb167df49615dac52d/versions/1.01",
       "data": {
-        "tm:ref": "#/schemaDefinitions/BaseDataVariableType"
-      }
+        "type": "object",
+        "uav:fieldOrder": [
+          "EventId",
+          "EventType",
+          "SourceNode",
+          "SourceName",
+          "Time",
+          "ReceiveTime",
+          "Message",
+          "Severity",
+          "Presence"
+        ],
+        "properties": {
+          "EventId": {
+            "type": "string",
+            "contentEncoding": "base64"
+          },
+          "EventType": {
+            "type": "string"
+          },
+          "SourceNode": {
+            "type": "string"
+          },
+          "SourceName": {
+            "type": "string"
+          },
+          "Time": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "ReceiveTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "Message": {
+            "type": "string"
+          },
+          "Severity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "Presence": {
+            "@context": {
+              "title": {
+                "@id": "https://www.w3.org/2019/wot/td#title",
+                "@language": null
+              },
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "type": "integer",
+            "title": "Presence",
+            "description": "Current presence of AutoID Identifier.",
+            "uav:browseName": "ns1:Presence",
+            "uav:id": "nsu=http://opcfoundation.org/UA/AutoID/;i=6095",
+            "uav:mapToType": "i=5",
+            "uav:valueRank": -1,
+            "uav:modellingRule": "Mandatory",
+            "uav:typeName": "org.opcfoundation.UA.UInt16"
+          }
+        },
+        "required": [
+          "EventId",
+          "EventType",
+          "SourceNode",
+          "SourceName",
+          "Time",
+          "ReceiveTime",
+          "Message",
+          "Severity",
+          "Presence"
+        ]
+      },
+      "uav:typeName": "org.opcfoundation.UA.AutoID.AutoIdPresenceEventType"
     },
-    "LastScanTimestamp": {
-      "dov:namespace": "http://opcfoundation.org/UA/AutoID/",
+    "AutoIdScanEventType": {
+      "@type": "uav:eventType",
+      "title": "AutoIdScanEventType",
+      "uav:browseName": "ns1:AutoIdScanEventType",
+      "uav:id": "nsu=http://opcfoundation.org/UA/AutoID/;i=1004",
+      "tm:ref": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/10f547a3a72207c0411e842a1f70897f611ca0250100c3acff768f873cdac169/versions/1.01",
       "data": {
-        "description": "Point of time the last AutoID Identifier was scanned.",
-        "type": "string",
-        "format": "time"
-      }
-    },
-    "ScanActive": {
-      "dov:namespace": "http://opcfoundation.org/UA/AutoID/",
-      "data": {
-        "description": "Triggers the scan process.",
-        "type": "boolean"
-      }
+        "type": "object",
+        "uav:fieldOrder": [
+          "EventId",
+          "EventType",
+          "SourceNode",
+          "SourceName",
+          "Time",
+          "ReceiveTime",
+          "Message",
+          "Severity",
+          "DeviceName",
+          "ScanResult"
+        ],
+        "properties": {
+          "EventId": {
+            "type": "string",
+            "contentEncoding": "base64"
+          },
+          "EventType": {
+            "type": "string"
+          },
+          "SourceNode": {
+            "type": "string"
+          },
+          "SourceName": {
+            "type": "string"
+          },
+          "Time": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "ReceiveTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "Message": {
+            "type": "string"
+          },
+          "Severity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "DeviceName": {
+            "@context": {
+              "title": {
+                "@id": "https://www.w3.org/2019/wot/td#title",
+                "@language": null
+              }
+            },
+            "type": "string",
+            "title": "DeviceName",
+            "uav:browseName": "ns1:DeviceName",
+            "uav:id": "nsu=http://opcfoundation.org/UA/AutoID/;i=6049",
+            "uav:mapToType": "i=12",
+            "uav:valueRank": -1,
+            "uav:modellingRule": "Mandatory",
+            "uav:typeName": "org.opcfoundation.UA.String"
+          },
+          "ScanResult": {
+            "@context": {
+              "title": {
+                "@id": "https://www.w3.org/2019/wot/td#title",
+                "@language": null
+              }
+            },
+            "type": "array",
+            "items": {
+              "type": "object",
+              "uav:typeName": "org.opcfoundation.UA.AutoID.ScanResult",
+              "additionalProperties": true,
+              "properties": {
+                "CodeType": {
+                  "uav:typeName": "org.opcfoundation.UA.AutoID.CodeTypeDataType",
+                  "type": "string",
+                  "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3031",
+                  "uav:valueRank": -1,
+                  "description": "Defines the format of the ScanData as string.",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  }
+                },
+                "ScanData": {
+                  "uav:typeName": "org.opcfoundation.UA.AutoID.ScanData",
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "ByteString": {
+                      "uav:typeName": "org.opcfoundation.UA.ByteString",
+                      "type": "string",
+                      "contentEncoding": "base64",
+                      "uav:mapToType": "i=15",
+                      "uav:valueRank": -1
+                    },
+                    "String": {
+                      "uav:typeName": "org.opcfoundation.UA.String",
+                      "type": "string",
+                      "uav:mapToType": "i=12",
+                      "uav:valueRank": -1
+                    },
+                    "Epc": {
+                      "uav:typeName": "org.opcfoundation.UA.AutoID.ScanDataEpc",
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "PC": {
+                          "uav:typeName": "org.opcfoundation.UA.UInt16",
+                          "type": "integer",
+                          "uav:mapToType": "i=5",
+                          "uav:valueRank": -1
+                        },
+                        "UId": {
+                          "uav:typeName": "org.opcfoundation.UA.ByteString",
+                          "type": "string",
+                          "contentEncoding": "base64",
+                          "uav:mapToType": "i=15",
+                          "uav:valueRank": -1
+                        },
+                        "XPC_W1": {
+                          "uav:typeName": "org.opcfoundation.UA.UInt16",
+                          "type": "integer",
+                          "uav:mapToType": "i=5",
+                          "uav:valueRank": -1
+                        },
+                        "XPC_W2": {
+                          "uav:typeName": "org.opcfoundation.UA.UInt16",
+                          "type": "integer",
+                          "uav:mapToType": "i=5",
+                          "uav:valueRank": -1
+                        }
+                      },
+                      "uav:fieldOrder": [
+                        "PC",
+                        "UId",
+                        "XPC_W1",
+                        "XPC_W2"
+                      ],
+                      "required": [
+                        "PC",
+                        "UId",
+                        "XPC_W1",
+                        "XPC_W2"
+                      ],
+                      "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3024",
+                      "uav:valueRank": -1
+                    },
+                    "Custom": {
+                      "uav:typeName": "org.opcfoundation.UA.BaseDataType",
+                      "uav:mapToType": "i=24",
+                      "uav:valueRank": -1
+                    }
+                  },
+                  "uav:fieldOrder": [
+                    "ByteString",
+                    "String",
+                    "Epc",
+                    "Custom"
+                  ],
+                  "uav:structureType": "Union",
+                  "maxProperties": 1,
+                  "oneOf": [
+                    {
+                      "required": [
+                        "ByteString"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "String"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "Epc"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "Custom"
+                      ]
+                    },
+                    {
+                      "const": {}
+                    }
+                  ],
+                  "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3020",
+                  "uav:valueRank": -1,
+                  "description": "Holds the information about the detected objects e.g. the detected transponders.",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  }
+                },
+                "Timestamp": {
+                  "uav:typeName": "org.opcfoundation.UA.UtcTime",
+                  "type": "string",
+                  "format": "date-time",
+                  "uav:mapToType": "i=294",
+                  "uav:valueRank": -1,
+                  "description": "Timestamp of the ScanResult creation.",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  }
+                },
+                "Location": {
+                  "uav:typeName": "org.opcfoundation.UA.AutoID.Location",
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "NMEA": {
+                      "uav:typeName": "org.opcfoundation.UA.AutoID.NmeaCoordinateString",
+                      "type": "string",
+                      "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3012",
+                      "uav:valueRank": -1
+                    },
+                    "Local": {
+                      "uav:typeName": "org.opcfoundation.UA.AutoID.LocalCoordinate",
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "X": {
+                          "uav:typeName": "org.opcfoundation.UA.Double",
+                          "type": "number",
+                          "uav:mapToType": "i=11",
+                          "uav:valueRank": -1
+                        },
+                        "Y": {
+                          "uav:typeName": "org.opcfoundation.UA.Double",
+                          "type": "number",
+                          "uav:mapToType": "i=11",
+                          "uav:valueRank": -1
+                        },
+                        "Z": {
+                          "uav:typeName": "org.opcfoundation.UA.Double",
+                          "type": "number",
+                          "uav:mapToType": "i=11",
+                          "uav:valueRank": -1
+                        },
+                        "Timestamp": {
+                          "uav:typeName": "org.opcfoundation.UA.UtcTime",
+                          "type": "string",
+                          "format": "date-time",
+                          "uav:mapToType": "i=294",
+                          "uav:valueRank": -1,
+                          "description": "Optional",
+                          "@context": {
+                            "description": {
+                              "@id": "https://www.w3.org/2019/wot/td#description",
+                              "@language": null
+                            }
+                          }
+                        },
+                        "DilutionOfPrecision": {
+                          "uav:typeName": "org.opcfoundation.UA.Double",
+                          "type": "number",
+                          "uav:mapToType": "i=11",
+                          "uav:valueRank": -1,
+                          "description": "Optional",
+                          "@context": {
+                            "description": {
+                              "@id": "https://www.w3.org/2019/wot/td#description",
+                              "@language": null
+                            }
+                          }
+                        },
+                        "UsefulPrecision": {
+                          "uav:typeName": "org.opcfoundation.UA.Int32",
+                          "type": "integer",
+                          "uav:mapToType": "i=6",
+                          "uav:valueRank": -1,
+                          "description": "Optional",
+                          "@context": {
+                            "description": {
+                              "@id": "https://www.w3.org/2019/wot/td#description",
+                              "@language": null
+                            }
+                          }
+                        }
+                      },
+                      "uav:fieldOrder": [
+                        "X",
+                        "Y",
+                        "Z",
+                        "Timestamp",
+                        "DilutionOfPrecision",
+                        "UsefulPrecision"
+                      ],
+                      "required": [
+                        "X",
+                        "Y",
+                        "Z",
+                        "Timestamp",
+                        "DilutionOfPrecision",
+                        "UsefulPrecision"
+                      ],
+                      "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3019",
+                      "uav:valueRank": -1
+                    },
+                    "WGS84": {
+                      "uav:typeName": "org.opcfoundation.UA.AutoID.WGS84Coordinate",
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "N/S Hemisphere": {
+                          "uav:typeName": "org.opcfoundation.UA.String",
+                          "type": "string",
+                          "uav:mapToType": "i=12",
+                          "uav:valueRank": -1
+                        },
+                        "Latitude": {
+                          "uav:typeName": "org.opcfoundation.UA.Double",
+                          "type": "number",
+                          "uav:mapToType": "i=11",
+                          "uav:valueRank": -1
+                        },
+                        "E/W Hemisphere": {
+                          "uav:typeName": "org.opcfoundation.UA.String",
+                          "type": "string",
+                          "uav:mapToType": "i=12",
+                          "uav:valueRank": -1
+                        },
+                        "Longitude": {
+                          "uav:typeName": "org.opcfoundation.UA.Double",
+                          "type": "number",
+                          "uav:mapToType": "i=11",
+                          "uav:valueRank": -1
+                        },
+                        "Altitude": {
+                          "uav:typeName": "org.opcfoundation.UA.Double",
+                          "type": "number",
+                          "uav:mapToType": "i=11",
+                          "uav:valueRank": -1
+                        },
+                        "Timestamp": {
+                          "uav:typeName": "org.opcfoundation.UA.UtcTime",
+                          "type": "string",
+                          "format": "date-time",
+                          "uav:mapToType": "i=294",
+                          "uav:valueRank": -1
+                        },
+                        "DilutionOfPrecision": {
+                          "uav:typeName": "org.opcfoundation.UA.Double",
+                          "type": "number",
+                          "uav:mapToType": "i=11",
+                          "uav:valueRank": -1
+                        },
+                        "UsefulPrecisionLatLon": {
+                          "uav:typeName": "org.opcfoundation.UA.Int32",
+                          "type": "integer",
+                          "uav:mapToType": "i=6",
+                          "uav:valueRank": -1
+                        },
+                        "UsefulPrecisionAlt": {
+                          "uav:typeName": "org.opcfoundation.UA.Int32",
+                          "type": "integer",
+                          "uav:mapToType": "i=6",
+                          "uav:valueRank": -1
+                        }
+                      },
+                      "uav:fieldOrder": [
+                        "N/S Hemisphere",
+                        "Latitude",
+                        "E/W Hemisphere",
+                        "Longitude",
+                        "Altitude",
+                        "Timestamp",
+                        "DilutionOfPrecision",
+                        "UsefulPrecisionLatLon",
+                        "UsefulPrecisionAlt"
+                      ],
+                      "required": [
+                        "N/S Hemisphere",
+                        "Latitude",
+                        "E/W Hemisphere",
+                        "Longitude",
+                        "Altitude",
+                        "Timestamp",
+                        "DilutionOfPrecision",
+                        "UsefulPrecisionLatLon",
+                        "UsefulPrecisionAlt"
+                      ],
+                      "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3027",
+                      "uav:valueRank": -1
+                    },
+                    "Name": {
+                      "uav:typeName": "org.opcfoundation.UA.AutoID.LocationName",
+                      "type": "string",
+                      "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3021",
+                      "uav:valueRank": -1
+                    }
+                  },
+                  "uav:fieldOrder": [
+                    "NMEA",
+                    "Local",
+                    "WGS84",
+                    "Name"
+                  ],
+                  "uav:structureType": "Union",
+                  "maxProperties": 1,
+                  "oneOf": [
+                    {
+                      "required": [
+                        "NMEA"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "Local"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "WGS84"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "Name"
+                      ]
+                    },
+                    {
+                      "const": {}
+                    }
+                  ],
+                  "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3008",
+                  "uav:valueRank": -1,
+                  "description": "Returns the location of the object detection.",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  }
+                }
+              },
+              "uav:fieldOrder": [
+                "CodeType",
+                "ScanData",
+                "Timestamp",
+                "Location"
+              ],
+              "required": [
+                "CodeType",
+                "ScanData",
+                "Timestamp"
+              ]
+            },
+            "title": "ScanResult",
+            "uav:browseName": "ns1:ScanResult",
+            "uav:id": "nsu=http://opcfoundation.org/UA/AutoID/;i=6024",
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3001",
+            "uav:valueRank": 1,
+            "uav:modellingRule": "Mandatory",
+            "uav:typeName": "org.opcfoundation.UA.AutoID.ScanResult"
+          }
+        },
+        "required": [
+          "EventId",
+          "EventType",
+          "SourceNode",
+          "SourceName",
+          "Time",
+          "ReceiveTime",
+          "Message",
+          "Severity",
+          "DeviceName",
+          "ScanResult"
+        ]
+      },
+      "uav:typeName": "org.opcfoundation.UA.AutoID.AutoIdScanEventType"
     }
-  }
+  },
+  "tm:optional": [
+    "/properties/DeviceInfo",
+    "/properties/DeviceLocation",
+    "/properties/DeviceLocationName",
+    "/properties/LastScanData",
+    "/properties/LastScanTimestamp",
+    "/properties/ScanActive",
+    "/actions/GetDeviceLocation",
+    "/actions/Scan",
+    "/actions/ScanStart",
+    "/actions/ScanStop"
+  ],
+  "links": [
+    {
+      "rel": "ua:HasSupertype",
+      "href": "nsu=http://opcfoundation.org/UA/DI/;i=1002",
+      "uav:refId": "i=45"
+    },
+    {
+      "rel": "tm:extends",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/97b8c01a479c99136683b922fd8f68a539851e56c5bb160d49f7f6184e677426/versions/1.05.0",
+      "type": "application/tm\u002Bjson"
+    },
+    {
+      "rel": "ua:HasComponent",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/ab27d399d37d1a8eb836c76e6ce1df77850e5fc95f7e3d6dc8e0cee25888cd7b/versions/1.05.0",
+      "uav:refId": "i=47",
+      "uav:declaration": {
+        "uav:id": "nsu=http://opcfoundation.org/UA/AutoID/;i=5026",
+        "uav:browseName": "ns1:Diagnostics",
+        "uav:modellingRule": "Optional"
+      },
+      "type": "application/tm\u002Bjson"
+    },
+    {
+      "rel": "ua:HasComponent",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/ab27d399d37d1a8eb836c76e6ce1df77850e5fc95f7e3d6dc8e0cee25888cd7b/versions/1.05.0",
+      "uav:refId": "i=47",
+      "uav:declaration": {
+        "uav:id": "nsu=http://opcfoundation.org/UA/AutoID/;i=5054",
+        "uav:browseName": "ns1:IOData",
+        "uav:modellingRule": "Optional"
+      },
+      "type": "application/tm\u002Bjson"
+    },
+    {
+      "rel": "ua:HasComponent",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/ab27d399d37d1a8eb836c76e6ce1df77850e5fc95f7e3d6dc8e0cee25888cd7b/versions/1.05.0",
+      "uav:refId": "i=47",
+      "uav:declaration": {
+        "uav:id": "nsu=http://opcfoundation.org/UA/AutoID/;i=5044",
+        "uav:browseName": "ns1:RuntimeParameters",
+        "uav:modellingRule": "Optional"
+      },
+      "type": "application/tm\u002Bjson"
+    },
+    {
+      "rel": "ua:HasSubtype",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/e73f5740eed55a69253a332a60b8e78722a9f5dd03bb6fb1fe11f518850070df/versions/1.01",
+      "uav:refId": "i=45",
+      "uav:refName": "OcrReaderDeviceType",
+      "type": "application/tm\u002Bjson"
+    },
+    {
+      "rel": "ua:HasSubtype",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/d97044e63160f06faf02b484492984e08dc005e110f14a8658d47249cba116e3/versions/1.01",
+      "uav:refId": "i=45",
+      "uav:refName": "OpticalReaderDeviceType",
+      "type": "application/tm\u002Bjson"
+    },
+    {
+      "rel": "ua:HasSubtype",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/441fccda230b1850bcd8eb34a447c28b717f8af6c2212e196581aa672d09282b/versions/1.01",
+      "uav:refId": "i=45",
+      "uav:refName": "RfidReaderDeviceType",
+      "type": "application/tm\u002Bjson"
+    },
+    {
+      "rel": "ua:HasSubtype",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/a8136b1287c1f45f24700270286b961f63419ed2c0e19844340c6c4934ef8216/versions/1.01",
+      "uav:refId": "i=45",
+      "uav:refName": "RtlsDeviceType",
+      "type": "application/tm\u002Bjson"
+    }
+  ],
+  "uav:nodes": {
+    "@type": "uav:NodeModel",
+    "profileVersion": "1.0",
+    "namespaceUris": [
+      "http://opcfoundation.org/UA/AutoID/",
+      "http://opcfoundation.org/UA/DI/"
+    ],
+    "models": [
+      {
+        "modelUri": "http://opcfoundation.org/UA/AutoID/",
+        "version": "1.01",
+        "publicationDate": "2020-06-18T13:52:03Z",
+        "requiredModels": [
+          {
+            "modelUri": "http://opcfoundation.org/UA/",
+            "version": "1.03",
+            "publicationDate": "2019-09-09T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/DI/",
+            "version": "1.01",
+            "publicationDate": "2019-05-01T00:00:00Z"
+          }
+        ]
+      }
+    ],
+    "aliases": [
+      {
+        "alias": "Boolean",
+        "value": "i=1"
+      },
+      {
+        "alias": "SByte",
+        "value": "i=2"
+      },
+      {
+        "alias": "Byte",
+        "value": "i=3"
+      },
+      {
+        "alias": "Int16",
+        "value": "i=4"
+      },
+      {
+        "alias": "UInt16",
+        "value": "i=5"
+      },
+      {
+        "alias": "Int32",
+        "value": "i=6"
+      },
+      {
+        "alias": "UInt32",
+        "value": "i=7"
+      },
+      {
+        "alias": "UInt64",
+        "value": "i=9"
+      },
+      {
+        "alias": "Float",
+        "value": "i=10"
+      },
+      {
+        "alias": "Double",
+        "value": "i=11"
+      },
+      {
+        "alias": "String",
+        "value": "i=12"
+      },
+      {
+        "alias": "DateTime",
+        "value": "i=13"
+      },
+      {
+        "alias": "ByteString",
+        "value": "i=15"
+      },
+      {
+        "alias": "NodeId",
+        "value": "i=17"
+      },
+      {
+        "alias": "LocalizedText",
+        "value": "i=21"
+      },
+      {
+        "alias": "Organizes",
+        "value": "i=35"
+      },
+      {
+        "alias": "HasModellingRule",
+        "value": "i=37"
+      },
+      {
+        "alias": "HasEncoding",
+        "value": "i=38"
+      },
+      {
+        "alias": "HasDescription",
+        "value": "i=39"
+      },
+      {
+        "alias": "HasTypeDefinition",
+        "value": "i=40"
+      },
+      {
+        "alias": "GeneratesEvent",
+        "value": "i=41"
+      },
+      {
+        "alias": "HasSubtype",
+        "value": "i=45"
+      },
+      {
+        "alias": "HasProperty",
+        "value": "i=46"
+      },
+      {
+        "alias": "HasComponent",
+        "value": "i=47"
+      },
+      {
+        "alias": "IdType",
+        "value": "i=256"
+      },
+      {
+        "alias": "Duration",
+        "value": "i=290"
+      },
+      {
+        "alias": "NumericRange",
+        "value": "i=291"
+      },
+      {
+        "alias": "UtcTime",
+        "value": "i=294"
+      },
+      {
+        "alias": "Argument",
+        "value": "i=296"
+      },
+      {
+        "alias": "EUInformation",
+        "value": "i=887"
+      },
+      {
+        "alias": "EnumValueType",
+        "value": "i=7594"
+      },
+      {
+        "alias": "ScanResult",
+        "value": "ns=1;i=3001"
+      },
+      {
+        "alias": "OcrScanResult",
+        "value": "ns=1;i=3002"
+      },
+      {
+        "alias": "DeviceStatusEnumeration",
+        "value": "ns=1;i=3003"
+      },
+      {
+        "alias": "Position",
+        "value": "ns=1;i=3004"
+      },
+      {
+        "alias": "RfidSighting",
+        "value": "ns=1;i=3006"
+      },
+      {
+        "alias": "RfidScanResult",
+        "value": "ns=1;i=3007"
+      },
+      {
+        "alias": "Location",
+        "value": "ns=1;i=3008"
+      },
+      {
+        "alias": "LocationTypeEnumeration",
+        "value": "ns=1;i=3009"
+      },
+      {
+        "alias": "AntennaNameIdPair",
+        "value": "ns=1;i=3011"
+      },
+      {
+        "alias": "NmeaCoordinateString",
+        "value": "ns=1;i=3012"
+      },
+      {
+        "alias": "AccessResult",
+        "value": "ns=1;i=3017"
+      },
+      {
+        "alias": "RfidAccessResult",
+        "value": "ns=1;i=3018"
+      },
+      {
+        "alias": "LocalCoordinate",
+        "value": "ns=1;i=3019"
+      },
+      {
+        "alias": "ScanData",
+        "value": "ns=1;i=3020"
+      },
+      {
+        "alias": "LocationName",
+        "value": "ns=1;i=3021"
+      },
+      {
+        "alias": "ScanDataEpc",
+        "value": "ns=1;i=3024"
+      },
+      {
+        "alias": "OpticalScanResult",
+        "value": "ns=1;i=3026"
+      },
+      {
+        "alias": "WGS84Coordinate",
+        "value": "ns=1;i=3027"
+      },
+      {
+        "alias": "RtlsLocationResult",
+        "value": "ns=1;i=3028"
+      },
+      {
+        "alias": "Rotation",
+        "value": "ns=1;i=3029"
+      },
+      {
+        "alias": "OpticalVerifierScanResult",
+        "value": "ns=1;i=3030"
+      },
+      {
+        "alias": "CodeTypeDataType",
+        "value": "ns=1;i=3031"
+      }
+    ],
+    "nodes": [
+      {
+        "nodeClass": "ObjectType",
+        "nodeId": "ns=1;i=1001",
+        "browseName": "1:AutoIdDeviceType",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "AutoIdDeviceType"
+          }
+        ],
+        "documentation": "https://reference.opcfoundation.org/v104/AutoID/v101/docs/6.1.2",
+        "references": [
+          {
+            "referenceType": "GeneratesEvent",
+            "target": "ns=1;i=1015"
+          },
+          {
+            "referenceType": "HasSubtype",
+            "isForward": false,
+            "target": "ns=2;i=1002"
+          },
+          {
+            "referenceType": "GeneratesEvent",
+            "target": "ns=1;i=1017"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6193"
+          },
+          {
+            "referenceType": "GeneratesEvent",
+            "target": "ns=1;i=1018"
+          },
+          {
+            "referenceType": "GeneratesEvent",
+            "target": "ns=1;i=1004"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6026"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6128"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6127"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6124"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6030"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=5026"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=7042"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=5054"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6055"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6096"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=5044"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=7008"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6099"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=7009"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=7010"
+          }
+        ],
+        "isAbstract": true,
+        "superType": "ns=2;i=1002"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6193",
+        "browseName": "1:AutoIdModelVersion",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "AutoIdModelVersion"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1001"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1001",
+        "valueXml": "\u003Cuax:String xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E1.01\u003C/uax:String\u003E",
+        "dataType": "String",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "userAccessLevel": 3,
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6026",
+        "browseName": "1:DeviceInfo",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "DeviceInfo"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Device status information."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1001"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1001",
+        "dataType": "String",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "userAccessLevel": 3,
+        "modellingRule": "Optional",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6128",
+        "browseName": "1:DeviceLocation",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "DeviceLocation"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Union of GPS, UTM, Local."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1001"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "ns=1;i=2002"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1001",
+        "dataType": "Location",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "userAccessLevel": 3,
+        "typeDefinition": "ns=1;i=2002",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6127",
+        "browseName": "1:DeviceLocationName",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "DeviceLocationName"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Symbolic name of the device location."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1001"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1001",
+        "dataType": "String",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "userAccessLevel": 3,
+        "modellingRule": "Optional",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6124",
+        "browseName": "1:DeviceName",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "DeviceName"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Default could be also host name, IP address or MAC. This should be a field that can be configured for a device."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1001"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1001",
+        "dataType": "String",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "userAccessLevel": 3,
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6030",
+        "browseName": "1:DeviceStatus",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "DeviceStatus"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1001"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1001",
+        "dataType": "DeviceStatusEnumeration",
+        "arrayDimensions": "",
+        "typeDefinition": "i=63",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Object",
+        "nodeId": "ns=1;i=5026",
+        "browseName": "1:Diagnostics",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Diagnostics"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Diagnostic data from AutoID Devices."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1001"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "ns=2;i=1005"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=5027"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=5032"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6100"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1001",
+        "typeDefinition": "ns=2;i=1005",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Object",
+        "nodeId": "ns=1;i=5027",
+        "browseName": "1:LastAccess",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "LastAccess"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Values of the last AutoID Identifier access."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6103"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6104"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "ns=2;i=1005"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6105"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5026"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6106"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5026",
+        "typeDefinition": "ns=2;i=1005",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6103",
+        "browseName": "1:Client",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Client"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Client which was the originator of the command."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5027"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5027",
+        "dataType": "String",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "userAccessLevel": 3,
+        "typeDefinition": "i=63",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6104",
+        "browseName": "1:Command",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Command"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Access command"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5027"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5027",
+        "dataType": "String",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "userAccessLevel": 3,
+        "typeDefinition": "i=63",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6105",
+        "browseName": "1:Identifier",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Identifier"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "The AutoID Identifier (e.g. a code or a transponder) which was accessed by a command."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5027"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5027",
+        "dataType": "i=24",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "userAccessLevel": 3,
+        "typeDefinition": "i=63",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6106",
+        "browseName": "1:Timestamp",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Timestamp"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "The point of time the AutoID Identifier was accessed by the command."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5027"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5027",
+        "dataType": "UtcTime",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "userAccessLevel": 3,
+        "typeDefinition": "i=63",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Object",
+        "nodeId": "ns=1;i=5032",
+        "browseName": "1:Logbook",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Logbook"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Values of the logbook."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "ns=2;i=1005"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6102"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5026"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6101"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5026",
+        "typeDefinition": "ns=2;i=1005",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6102",
+        "browseName": "1:LastLogEntry",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "LastLogEntry"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Column headings of the Loogbook."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5032"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5032",
+        "dataType": "String",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "userAccessLevel": 3,
+        "typeDefinition": "i=63",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6101",
+        "browseName": "1:LogColumns",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "LogColumns"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Last Entry of the Loogbook."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5032"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5032",
+        "dataType": "String",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "userAccessLevel": 3,
+        "typeDefinition": "i=63",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6100",
+        "browseName": "1:Presence",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Presence"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Current presence of AutoID Identifier (e.g. a code or a transponder)."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5026"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5026",
+        "dataType": "UInt16",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "userAccessLevel": 3,
+        "typeDefinition": "i=63",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=7042",
+        "browseName": "1:GetDeviceLocation",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "GetDeviceLocation"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1001"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6130"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6129"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1001",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6130",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7042"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7042",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003ELocationType\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ens=1;i=3009\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n      \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6129",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7042"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7042",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003ELocation\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ens=1;i=3008\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description\u003E\n                \u003Cuax:Text\u003EUnion of GPS, UTM or Local\u003C/uax:Text\u003E\n              \u003C/uax:Description\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n      \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Object",
+        "nodeId": "ns=1;i=5054",
+        "browseName": "1:IOData",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "IOData"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "ns=2;i=1005"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1001"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1001",
+        "typeDefinition": "ns=2;i=1005",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6055",
+        "browseName": "1:LastScanData",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "LastScanData"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "The last scanned AutoID Identifier."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1001"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1001",
+        "dataType": "i=24",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "userAccessLevel": 3,
+        "typeDefinition": "i=63",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6096",
+        "browseName": "1:LastScanTimestamp",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "LastScanTimestamp"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Point of time the last AutoID Identifier was scanned."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1001"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1001",
+        "dataType": "UtcTime",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "userAccessLevel": 3,
+        "typeDefinition": "i=63",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Object",
+        "nodeId": "ns=1;i=5044",
+        "browseName": "1:RuntimeParameters",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "RuntimeParameters"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6107"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "ns=2;i=1005"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1001"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=5033"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1001",
+        "typeDefinition": "ns=2;i=1005",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6107",
+        "browseName": "1:CodeTypes",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "CodeTypes"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Supported CodeTypes and selected CodeType for the ScanData."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5044"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6108"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=2376"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5044",
+        "dataType": "UInt32",
+        "valueRank": 1,
+        "arrayDimensions": "0",
+        "accessLevel": 3,
+        "userAccessLevel": 3,
+        "typeDefinition": "i=2376",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6108",
+        "browseName": "EnumStrings",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "EnumStrings"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=6107"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6107",
+        "dataType": "LocalizedText",
+        "valueRank": 1,
+        "arrayDimensions": "0",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Object",
+        "nodeId": "ns=1;i=5033",
+        "browseName": "1:ScanSettings",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ScanSettings"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Scan settings used together with ScanActive Variable."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6109"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6111"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6110"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6112"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "ns=2;i=1005"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5044"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5044",
+        "typeDefinition": "ns=2;i=1005",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6109",
+        "browseName": "1:CodeType",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "CodeType"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "The format of LastScanData Variable as string."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5033"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5033",
+        "dataType": "CodeTypeDataType",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "userAccessLevel": 3,
+        "typeDefinition": "i=63",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6111",
+        "browseName": "1:Cycles",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Cycles"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Duration of the scan operation in number of scan cycles."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5033"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5033",
+        "dataType": "Int32",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "userAccessLevel": 3,
+        "typeDefinition": "i=63",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6110",
+        "browseName": "1:DataAvailable",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "DataAvailable"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Finish scan operation as soon as scan data is available."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5033"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5033",
+        "dataType": "Boolean",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "userAccessLevel": 3,
+        "typeDefinition": "i=63",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6112",
+        "browseName": "1:Duration",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Duration"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Duration of the scan operation in milliseconds."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5033"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5033",
+        "dataType": "Duration",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "userAccessLevel": 3,
+        "typeDefinition": "i=63",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=7008",
+        "browseName": "1:Scan",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Scan"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6050"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6001"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1001"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1001",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6050",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7008"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7008",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003ESettings\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ens=1;i=3010\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n      \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6001",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7008"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7008",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003EResults\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ens=1;i=3001\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003EStatus\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ens=1;i=3013\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n      \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "2",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6099",
+        "browseName": "1:ScanActive",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ScanActive"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Triggers the scan process."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1001"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1001",
+        "dataType": "Boolean",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "userAccessLevel": 3,
+        "typeDefinition": "i=63",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=7009",
+        "browseName": "1:ScanStart",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ScanStart"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6051"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6208"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1001"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1001",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6051",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7009"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7009",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003ESettings\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ens=1;i=3010\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n      \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6208",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7009"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7009",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003EStatus\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ens=1;i=3013\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n      \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=7010",
+        "browseName": "1:ScanStop",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ScanStop"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1001"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1001",
+        "modellingRule": "Optional"
+      }
+    ]
+  },
+  "uav:fullName": "org.opcfoundation.UA.AutoID.AutoIdDeviceType",
+  "uav:typeName": "org.opcfoundation.UA.AutoID.AutoIdDeviceType"
 }
