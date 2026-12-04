@@ -1,205 +1,481 @@
 {
+  "id": "urn:org.opcfoundation.UA.AutoID.ScanResult",
+  "version": {
+    "model": "1.01"
+  },
   "@context": [
     "https://www.w3.org/2022/wot/td/v1.1",
     {
-      "dov": "http://azure.com/DigitalOperations/vocab#"
-    }
-  ],
-  "@type": "tm:ThingModel",
-  "id": "urn:org.opcfoundation.UA.AutoID.ScanResult",
-  "title": "AutoID_ScanResult",
-  "dov:typeRef": "org.opcfoundation.UA.AutoID.ScanResult",
-  "links": [],
-  "schemaDefinitions": {
-    "ScanResult": {
-      "type": "object",
-      "dov:typeRef": "org.opcfoundation.UA.AutoID.ScanResult",
-      "required": [
-        "CodeType",
-        "ScanData",
-        "Timestamp"
-      ],
-      "properties": {
-        "CodeType": {
-          "description": "Defines the format of the ScanData as string.",
-          "type": "string"
-        },
-        "ScanData": {
-          "title": "ScanData",
-          "description": "Holds the information about the detected objects e.g. the detected transponders.",
-          "type": "object",
-          "dov:typeRef": "org.opcfoundation.UA.AutoID.ScanData",
-          "properties": {
-            "ByteString": {
-              "type": "string",
-              "contentEncoding": "base64"
-            },
-            "String": {
-              "type": "string"
-            },
-            "Epc": {
-              "title": "ScanDataEpc",
-              "type": "object",
-              "dov:typeRef": "org.opcfoundation.UA.AutoID.ScanDataEpc",
-              "required": [
-                "PC",
-                "UId",
-                "XPC_W1",
-                "XPC_W2"
-              ],
-              "properties": {
-                "PC": {
-                  "type": "integer",
-                  "minimum": 0,
-                  "maximum": 65535
-                },
-                "UId": {
-                  "type": "string",
-                  "contentEncoding": "base64"
-                },
-                "XPC_W1": {
-                  "type": "integer",
-                  "minimum": 0,
-                  "maximum": 65535
-                },
-                "XPC_W2": {
-                  "type": "integer",
-                  "minimum": 0,
-                  "maximum": 65535
-                }
-              }
-            },
-            "Custom": {
-              "description": "Stand-in for an unspecified data type.",
-              "type": "string"
-            }
-          }
-        },
-        "Timestamp": {
-          "description": "Timestamp of the ScanResult creation.",
-          "type": "string",
-          "format": "time"
-        },
-        "Location": {
-          "title": "Location",
-          "description": "Returns the location of the object detection.",
-          "type": "object",
-          "dov:typeRef": "org.opcfoundation.UA.AutoID.Location",
-          "properties": {
-            "NMEA": {
-              "type": "string"
-            },
-            "Local": {
-              "title": "LocalCoordinate",
-              "type": "object",
-              "dov:typeRef": "org.opcfoundation.UA.AutoID.LocalCoordinate",
-              "required": [
-                "X",
-                "Y",
-                "Z",
-                "Timestamp",
-                "DilutionOfPrecision",
-                "UsefulPrecision"
-              ],
-              "properties": {
-                "X": {
-                  "type": "number",
-                  "minimum": -1.80e+308,
-                  "maximum": 1.80e+308
-                },
-                "Y": {
-                  "type": "number",
-                  "minimum": -1.80e+308,
-                  "maximum": 1.80e+308
-                },
-                "Z": {
-                  "type": "number",
-                  "minimum": -1.80e+308,
-                  "maximum": 1.80e+308
-                },
-                "Timestamp": {
-                  "description": "Optional",
-                  "type": "string",
-                  "format": "time"
-                },
-                "DilutionOfPrecision": {
-                  "description": "Optional",
-                  "type": "number",
-                  "minimum": -1.80e+308,
-                  "maximum": 1.80e+308
-                },
-                "UsefulPrecision": {
-                  "description": "Optional",
-                  "type": "integer",
-                  "minimum": -2147483648,
-                  "maximum": 2147483647
-                }
-              }
-            },
-            "WGS84": {
-              "title": "WGS84Coordinate",
-              "type": "object",
-              "dov:typeRef": "org.opcfoundation.UA.AutoID.WGS84Coordinate",
-              "required": [
-                "N/S Hemisphere",
-                "Latitude",
-                "E/W Hemisphere",
-                "Longitude",
-                "Altitude",
-                "Timestamp",
-                "DilutionOfPrecision",
-                "UsefulPrecisionLatLon",
-                "UsefulPrecisionAlt"
-              ],
-              "properties": {
-                "N/S Hemisphere": {
-                  "type": "string"
-                },
-                "Latitude": {
-                  "type": "number",
-                  "minimum": -1.80e+308,
-                  "maximum": 1.80e+308
-                },
-                "E/W Hemisphere": {
-                  "type": "string"
-                },
-                "Longitude": {
-                  "type": "number",
-                  "minimum": -1.80e+308,
-                  "maximum": 1.80e+308
-                },
-                "Altitude": {
-                  "type": "number",
-                  "minimum": -1.80e+308,
-                  "maximum": 1.80e+308
-                },
-                "Timestamp": {
-                  "type": "string",
-                  "format": "time"
-                },
-                "DilutionOfPrecision": {
-                  "type": "number",
-                  "minimum": -1.80e+308,
-                  "maximum": 1.80e+308
-                },
-                "UsefulPrecisionLatLon": {
-                  "type": "integer",
-                  "minimum": -2147483648,
-                  "maximum": 2147483647
-                },
-                "UsefulPrecisionAlt": {
-                  "type": "integer",
-                  "minimum": -2147483648,
-                  "maximum": 2147483647
-                }
-              }
-            },
-            "Name": {
-              "type": "string"
-            }
-          }
-        }
+      "uav": "http://opcfoundation.org/UA/WoT-Binding/",
+      "ua": "http://opcfoundation.org/UA/",
+      "qudt": "http://qudt.org/schema/qudt/",
+      "ns1": "http://opcfoundation.org/UA/AutoID/",
+      "ns2": "http://opcfoundation.org/UA/DI/"
+    },
+    "http://opcfoundation.org/UA/WoT-Binding/v1.1/opc-ua-wot-binding.context.jsonld",
+    {
+      "title": {
+        "@id": "https://www.w3.org/2019/wot/td#title",
+        "@language": null
       }
     }
-  }
+  ],
+  "@type": [
+    "tm:ThingModel",
+    "uav:dataType"
+  ],
+  "uav:bindingVersion": "1.1",
+  "title": "ScanResult",
+  "uav:browseName": "ns1:ScanResult",
+  "uav:id": "nsu=http://opcfoundation.org/UA/AutoID/;i=3001",
+  "uav:isAbstract": true,
+  "uav:dataTypeDefinitions": [
+    {
+      "@id": "nsu=http://opcfoundation.org/UA/AutoID/;i=3001",
+      "@type": "uav:StructureDefinition",
+      "uav:dataTypeName": "ns1:ScanResult",
+      "uav:dataTypeId": "nsu=http://opcfoundation.org/UA/AutoID/;i=3001",
+      "uav:isAbstract": true,
+      "uav:binaryEncodingId": "nsu=http://opcfoundation.org/UA/AutoID/;i=5002",
+      "uav:xmlEncodingId": "nsu=http://opcfoundation.org/UA/AutoID/;i=5003",
+      "uav:dataTypeSubtypeOf": {
+        "uav:dataTypeId": "i=22"
+      },
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "ScanResult",
+      "uav:structureType": "StructureWithOptionalFields",
+      "uav:fields": [
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "CodeType",
+          "uav:fieldDataTypeId": "nsu=http://opcfoundation.org/UA/AutoID/;i=3031",
+          "uav:valueRank": -1,
+          "uav:isOptional": false,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "Defines the format of the ScanData as string."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "ScanData",
+          "uav:fieldDataTypeId": "nsu=http://opcfoundation.org/UA/AutoID/;i=3020",
+          "uav:valueRank": -1,
+          "uav:isOptional": false,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "Holds the information about the detected objects e.g. the detected transponders."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "Timestamp",
+          "uav:fieldDataTypeId": "i=294",
+          "uav:valueRank": -1,
+          "uav:isOptional": false,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "Timestamp of the ScanResult creation."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "Location",
+          "uav:fieldDataTypeId": "nsu=http://opcfoundation.org/UA/AutoID/;i=3008",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "Returns the location of the object detection."
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "rel": "ua:HasSupertype",
+      "href": "i=22",
+      "uav:refId": "i=45"
+    },
+    {
+      "rel": "tm:extends",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/94665f1eaae2fc75126e05a4d2dee890ffb7c7357b1238d74b1b1a10cc4c52f5/versions/1.05.07",
+      "type": "application/tm\u002Bjson"
+    },
+    {
+      "rel": "ua:HasSubtype",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/73412852e425bc62ca9637ea44466717ca619220bb9ddaac048de0e6672055df/versions/1.01",
+      "uav:refId": "i=45",
+      "uav:refName": "OcrScanResult",
+      "type": "application/tm\u002Bjson"
+    },
+    {
+      "rel": "ua:HasSubtype",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/16b3d0f1bed72bb977b3f35ae67040fcd6a8408a5427a5312f5cc842175d4c0e/versions/1.01",
+      "uav:refId": "i=45",
+      "uav:refName": "OpticalScanResult",
+      "type": "application/tm\u002Bjson"
+    },
+    {
+      "rel": "ua:HasSubtype",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/d9d3d14fb247856b418882c5807fed910539ac9c12638062b95c748d9ebd1aa0/versions/1.01",
+      "uav:refId": "i=45",
+      "uav:refName": "RfidScanResult",
+      "type": "application/tm\u002Bjson"
+    },
+    {
+      "rel": "ua:HasSubtype",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/bb87506a3ba7a949d9c96b9f44bca70996931bd4b0a53da2de99dc1b46c9696d/versions/1.01",
+      "uav:refId": "i=45",
+      "uav:refName": "RtlsLocationResult",
+      "type": "application/tm\u002Bjson"
+    }
+  ],
+  "uav:nodes": {
+    "@type": "uav:NodeModel",
+    "profileVersion": "1.0",
+    "namespaceUris": [
+      "http://opcfoundation.org/UA/AutoID/",
+      "http://opcfoundation.org/UA/DI/"
+    ],
+    "models": [
+      {
+        "modelUri": "http://opcfoundation.org/UA/AutoID/",
+        "version": "1.01",
+        "publicationDate": "2020-06-18T13:52:03Z",
+        "requiredModels": [
+          {
+            "modelUri": "http://opcfoundation.org/UA/",
+            "version": "1.03",
+            "publicationDate": "2019-09-09T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/DI/",
+            "version": "1.01",
+            "publicationDate": "2019-05-01T00:00:00Z"
+          }
+        ]
+      }
+    ],
+    "aliases": [
+      {
+        "alias": "Boolean",
+        "value": "i=1"
+      },
+      {
+        "alias": "SByte",
+        "value": "i=2"
+      },
+      {
+        "alias": "Byte",
+        "value": "i=3"
+      },
+      {
+        "alias": "Int16",
+        "value": "i=4"
+      },
+      {
+        "alias": "UInt16",
+        "value": "i=5"
+      },
+      {
+        "alias": "Int32",
+        "value": "i=6"
+      },
+      {
+        "alias": "UInt32",
+        "value": "i=7"
+      },
+      {
+        "alias": "UInt64",
+        "value": "i=9"
+      },
+      {
+        "alias": "Float",
+        "value": "i=10"
+      },
+      {
+        "alias": "Double",
+        "value": "i=11"
+      },
+      {
+        "alias": "String",
+        "value": "i=12"
+      },
+      {
+        "alias": "DateTime",
+        "value": "i=13"
+      },
+      {
+        "alias": "ByteString",
+        "value": "i=15"
+      },
+      {
+        "alias": "NodeId",
+        "value": "i=17"
+      },
+      {
+        "alias": "LocalizedText",
+        "value": "i=21"
+      },
+      {
+        "alias": "Organizes",
+        "value": "i=35"
+      },
+      {
+        "alias": "HasModellingRule",
+        "value": "i=37"
+      },
+      {
+        "alias": "HasEncoding",
+        "value": "i=38"
+      },
+      {
+        "alias": "HasDescription",
+        "value": "i=39"
+      },
+      {
+        "alias": "HasTypeDefinition",
+        "value": "i=40"
+      },
+      {
+        "alias": "GeneratesEvent",
+        "value": "i=41"
+      },
+      {
+        "alias": "HasSubtype",
+        "value": "i=45"
+      },
+      {
+        "alias": "HasProperty",
+        "value": "i=46"
+      },
+      {
+        "alias": "HasComponent",
+        "value": "i=47"
+      },
+      {
+        "alias": "IdType",
+        "value": "i=256"
+      },
+      {
+        "alias": "Duration",
+        "value": "i=290"
+      },
+      {
+        "alias": "NumericRange",
+        "value": "i=291"
+      },
+      {
+        "alias": "UtcTime",
+        "value": "i=294"
+      },
+      {
+        "alias": "Argument",
+        "value": "i=296"
+      },
+      {
+        "alias": "EUInformation",
+        "value": "i=887"
+      },
+      {
+        "alias": "EnumValueType",
+        "value": "i=7594"
+      },
+      {
+        "alias": "ScanResult",
+        "value": "ns=1;i=3001"
+      },
+      {
+        "alias": "OcrScanResult",
+        "value": "ns=1;i=3002"
+      },
+      {
+        "alias": "DeviceStatusEnumeration",
+        "value": "ns=1;i=3003"
+      },
+      {
+        "alias": "Position",
+        "value": "ns=1;i=3004"
+      },
+      {
+        "alias": "RfidSighting",
+        "value": "ns=1;i=3006"
+      },
+      {
+        "alias": "RfidScanResult",
+        "value": "ns=1;i=3007"
+      },
+      {
+        "alias": "Location",
+        "value": "ns=1;i=3008"
+      },
+      {
+        "alias": "LocationTypeEnumeration",
+        "value": "ns=1;i=3009"
+      },
+      {
+        "alias": "AntennaNameIdPair",
+        "value": "ns=1;i=3011"
+      },
+      {
+        "alias": "NmeaCoordinateString",
+        "value": "ns=1;i=3012"
+      },
+      {
+        "alias": "AccessResult",
+        "value": "ns=1;i=3017"
+      },
+      {
+        "alias": "RfidAccessResult",
+        "value": "ns=1;i=3018"
+      },
+      {
+        "alias": "LocalCoordinate",
+        "value": "ns=1;i=3019"
+      },
+      {
+        "alias": "ScanData",
+        "value": "ns=1;i=3020"
+      },
+      {
+        "alias": "LocationName",
+        "value": "ns=1;i=3021"
+      },
+      {
+        "alias": "ScanDataEpc",
+        "value": "ns=1;i=3024"
+      },
+      {
+        "alias": "OpticalScanResult",
+        "value": "ns=1;i=3026"
+      },
+      {
+        "alias": "WGS84Coordinate",
+        "value": "ns=1;i=3027"
+      },
+      {
+        "alias": "RtlsLocationResult",
+        "value": "ns=1;i=3028"
+      },
+      {
+        "alias": "Rotation",
+        "value": "ns=1;i=3029"
+      },
+      {
+        "alias": "OpticalVerifierScanResult",
+        "value": "ns=1;i=3030"
+      },
+      {
+        "alias": "CodeTypeDataType",
+        "value": "ns=1;i=3031"
+      }
+    ],
+    "nodes": [
+      {
+        "nodeClass": "DataType",
+        "nodeId": "ns=1;i=3001",
+        "browseName": "1:ScanResult",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ScanResult"
+          }
+        ],
+        "documentation": "https://reference.opcfoundation.org/v104/AutoID/v101/docs/9.3.8",
+        "references": [
+          {
+            "referenceType": "HasEncoding",
+            "target": "ns=1;i=5002"
+          },
+          {
+            "referenceType": "HasEncoding",
+            "target": "ns=1;i=5003"
+          },
+          {
+            "referenceType": "HasSubtype",
+            "isForward": false,
+            "target": "i=22"
+          }
+        ],
+        "isAbstract": true,
+        "definition": {
+          "name": "1:ScanResult",
+          "baseType": "",
+          "fields": [
+            {
+              "name": "CodeType",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "Defines the format of the ScanData as string."
+                }
+              ],
+              "dataType": "CodeTypeDataType",
+              "arrayDimensions": ""
+            },
+            {
+              "name": "ScanData",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "Holds the information about the detected objects e.g. the detected transponders."
+                }
+              ],
+              "dataType": "ScanData",
+              "arrayDimensions": ""
+            },
+            {
+              "name": "Timestamp",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "Timestamp of the ScanResult creation."
+                }
+              ],
+              "dataType": "UtcTime",
+              "arrayDimensions": ""
+            },
+            {
+              "name": "Location",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "Returns the location of the object detection."
+                }
+              ],
+              "dataType": "Location",
+              "arrayDimensions": "",
+              "isOptional": true
+            }
+          ]
+        },
+        "superType": "i=22"
+      }
+    ]
+  },
+  "uav:fullName": "org.opcfoundation.UA.AutoID.ScanResult",
+  "uav:typeName": "org.opcfoundation.UA.AutoID.ScanResult"
 }

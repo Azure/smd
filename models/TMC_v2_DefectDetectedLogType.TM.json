@@ -1,78 +1,866 @@
 {
+  "id": "urn:org.opcfoundation.UA.TMC.v2.DefectDetectedLogType",
+  "version": {
+    "model": "2.00.1"
+  },
   "@context": [
     "https://www.w3.org/2022/wot/td/v1.1",
     {
-      "dov": "http://azure.com/DigitalOperations/vocab#"
-    }
-  ],
-  "@type": "tm:ThingModel",
-  "id": "urn:org.opcfoundation.UA.TMC.v2.DefectDetectedLogType",
-  "title": "TMC_v2_DefectDetectedLogType",
-  "dov:typeRef": "org.opcfoundation.UA.TMC.v2.DefectDetectedLogType",
-  "dov:isEvent": true,
-  "links": [
+      "uav": "http://opcfoundation.org/UA/WoT-Binding/",
+      "ua": "http://opcfoundation.org/UA/",
+      "qudt": "http://qudt.org/schema/qudt/",
+      "ns1": "http://opcfoundation.org/UA/TMC/v2/",
+      "ns2": "http://opcfoundation.org/UA/DI/",
+      "ns3": "http://opcfoundation.org/UA/PackML/"
+    },
+    "http://opcfoundation.org/UA/WoT-Binding/v1.1/opc-ua-wot-binding.context.jsonld",
     {
-      "rel": "tm:extends",
-      "href": "urn:org.opcfoundation.UA.TMC.v2.ProductionContextLogType",
-      "type": "application/tm+json"
+      "title": {
+        "@id": "https://www.w3.org/2019/wot/td#title",
+        "@language": null
+      },
+      "description": {
+        "@id": "https://www.w3.org/2019/wot/td#description",
+        "@language": null
+      }
     }
   ],
-  "tm:optional": [
-    "/properties/DefectEU",
-    "/properties/DefectPicture",
-    "/properties/DefectValue"
+  "@type": [
+    "tm:ThingModel",
+    "uav:eventType"
   ],
+  "uav:bindingVersion": "1.1",
+  "title": "DefectDetectedLogType",
+  "uav:browseName": "ns1:DefectDetectedLogType",
+  "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=1026",
+  "description": "The DefectDetectedLogType event is generated when a defect is detected. Multiple defect \ndetections can be grouped to generate a lower number of messages that is supported by the \nunderlying system.",
+  "data": {
+    "type": "object",
+    "uav:fieldOrder": [
+      "EventId",
+      "EventType",
+      "SourceNode",
+      "SourceName",
+      "Time",
+      "ReceiveTime",
+      "Message",
+      "Severity",
+      "DefectEU",
+      "DefectPicture",
+      "DefectValue"
+    ],
+    "properties": {
+      "EventId": {
+        "type": "string",
+        "contentEncoding": "base64"
+      },
+      "EventType": {
+        "type": "string"
+      },
+      "SourceNode": {
+        "type": "string"
+      },
+      "SourceName": {
+        "type": "string"
+      },
+      "Time": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "ReceiveTime": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "Message": {
+        "type": "string"
+      },
+      "Severity": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 1000
+      },
+      "DefectEU": {
+        "@context": {
+          "title": {
+            "@id": "https://www.w3.org/2019/wot/td#title",
+            "@language": null
+          },
+          "description": {
+            "@id": "https://www.w3.org/2019/wot/td#description",
+            "@language": null
+          }
+        },
+        "type": "array",
+        "title": "DefectEU",
+        "description": "The engineering units of the measurement of the defect.",
+        "uav:browseName": "ns1:DefectEU",
+        "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=6277",
+        "uav:mapToType": "i=887",
+        "uav:valueRank": 1,
+        "uav:arrayDimensions": [
+          0
+        ],
+        "uav:modellingRule": "Optional",
+        "uav:typeName": "org.opcfoundation.UA.EUInformation.N_3ee29279e3d6",
+        "items": {
+          "uav:typeName": "org.opcfoundation.UA.EUInformation.N_3ee29279e3d6",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "NamespaceUri": {
+              "uav:typeName": "org.opcfoundation.UA.String",
+              "type": "string",
+              "uav:mapToType": "i=12",
+              "uav:valueRank": -1
+            },
+            "UnitId": {
+              "uav:typeName": "org.opcfoundation.UA.Int32",
+              "type": "integer",
+              "uav:mapToType": "i=6",
+              "uav:valueRank": -1
+            },
+            "DisplayName": {
+              "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+              "type": "string",
+              "uav:mapToType": "i=21",
+              "uav:valueRank": -1
+            },
+            "Description": {
+              "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+              "type": "string",
+              "uav:mapToType": "i=21",
+              "uav:valueRank": -1
+            }
+          },
+          "uav:fieldOrder": [
+            "NamespaceUri",
+            "UnitId",
+            "DisplayName",
+            "Description"
+          ],
+          "required": [
+            "NamespaceUri",
+            "UnitId",
+            "DisplayName",
+            "Description"
+          ]
+        }
+      },
+      "DefectPicture": {
+        "@context": {
+          "title": {
+            "@id": "https://www.w3.org/2019/wot/td#title",
+            "@language": null
+          },
+          "description": {
+            "@id": "https://www.w3.org/2019/wot/td#description",
+            "@language": null
+          }
+        },
+        "type": "string",
+        "contentEncoding": "base64",
+        "title": "DefectPicture",
+        "description": "The picture relevant to the defect detected.",
+        "uav:browseName": "ns1:DefectPicture",
+        "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=6278",
+        "uav:mapToType": "i=30",
+        "uav:valueRank": -1,
+        "uav:modellingRule": "Optional",
+        "uav:typeName": "org.opcfoundation.UA.Image"
+      },
+      "DefectValue": {
+        "@context": {
+          "title": {
+            "@id": "https://www.w3.org/2019/wot/td#title",
+            "@language": null
+          },
+          "description": {
+            "@id": "https://www.w3.org/2019/wot/td#description",
+            "@language": null
+          }
+        },
+        "type": "array",
+        "items": {
+          "type": "number",
+          "uav:typeName": "org.opcfoundation.UA.Double"
+        },
+        "title": "DefectValue",
+        "description": "The measurement of the defects.",
+        "uav:browseName": "ns1:DefectValue",
+        "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=6276",
+        "uav:mapToType": "i=11",
+        "uav:valueRank": 1,
+        "uav:arrayDimensions": [
+          0
+        ],
+        "uav:modellingRule": "Optional",
+        "uav:typeName": "org.opcfoundation.UA.Double"
+      }
+    },
+    "required": [
+      "EventId",
+      "EventType",
+      "SourceNode",
+      "SourceName",
+      "Time",
+      "ReceiveTime",
+      "Message",
+      "Severity"
+    ]
+  },
   "properties": {
     "DefectEU": {
-      "dov:namespace": "http://opcfoundation.org/UA/TMC/v2/",
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "DefectEU",
       "description": "The engineering units of the measurement of the defect.",
+      "uav:browseName": "ns1:DefectEU",
+      "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=6277",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/fdcb8135a3a17fdd4023ef887246a0957ddd5d8a831cc472fa07a5ff00e9fda0/versions/2.00.1",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
       "type": "array",
+      "uav:mapToType": "i=887",
+      "uav:valueRank": 1,
+      "uav:arrayDimensions": [
+        0
+      ],
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.TMC.v2.DefectEU",
+      "uav:typeName": "org.opcfoundation.UA.EUInformation.N_3ee29279e3d6",
       "items": {
-        "title": "EUInformation",
+        "uav:typeName": "org.opcfoundation.UA.EUInformation.N_3ee29279e3d6",
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.EUInformation",
-        "required": [
+        "additionalProperties": false,
+        "properties": {
+          "NamespaceUri": {
+            "uav:typeName": "org.opcfoundation.UA.String",
+            "type": "string",
+            "uav:mapToType": "i=12",
+            "uav:valueRank": -1
+          },
+          "UnitId": {
+            "uav:typeName": "org.opcfoundation.UA.Int32",
+            "type": "integer",
+            "uav:mapToType": "i=6",
+            "uav:valueRank": -1
+          },
+          "DisplayName": {
+            "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+            "type": "string",
+            "uav:mapToType": "i=21",
+            "uav:valueRank": -1
+          },
+          "Description": {
+            "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+            "type": "string",
+            "uav:mapToType": "i=21",
+            "uav:valueRank": -1
+          }
+        },
+        "uav:fieldOrder": [
           "NamespaceUri",
           "UnitId",
           "DisplayName",
           "Description"
         ],
-        "properties": {
-          "NamespaceUri": {
-            "type": "string"
-          },
-          "UnitId": {
-            "type": "integer",
-            "minimum": -2147483648,
-            "maximum": 2147483647
-          },
-          "DisplayName": {
-            "type": "string"
-          },
-          "Description": {
-            "type": "string"
-          }
-        }
-      },
-      "readOnly": true
+        "required": [
+          "NamespaceUri",
+          "UnitId",
+          "DisplayName",
+          "Description"
+        ]
+      }
     },
     "DefectPicture": {
-      "dov:namespace": "http://opcfoundation.org/UA/TMC/v2/",
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "DefectPicture",
       "description": "The picture relevant to the defect detected.",
+      "uav:browseName": "ns1:DefectPicture",
+      "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=6278",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/fdcb8135a3a17fdd4023ef887246a0957ddd5d8a831cc472fa07a5ff00e9fda0/versions/2.00.1",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
       "type": "string",
       "contentEncoding": "base64",
-      "readOnly": true
+      "uav:mapToType": "i=30",
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.TMC.v2.DefectPicture",
+      "uav:typeName": "org.opcfoundation.UA.Image"
     },
     "DefectValue": {
-      "dov:namespace": "http://opcfoundation.org/UA/TMC/v2/",
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "DefectValue",
       "description": "The measurement of the defects.",
+      "uav:browseName": "ns1:DefectValue",
+      "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=6276",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/fdcb8135a3a17fdd4023ef887246a0957ddd5d8a831cc472fa07a5ff00e9fda0/versions/2.00.1",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
       "type": "array",
       "items": {
         "type": "number",
-        "minimum": -1.80e+308,
-        "maximum": 1.80e+308
+        "uav:typeName": "org.opcfoundation.UA.Double"
       },
-      "readOnly": true
+      "uav:mapToType": "i=11",
+      "uav:valueRank": 1,
+      "uav:arrayDimensions": [
+        0
+      ],
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.TMC.v2.DefectValue",
+      "uav:typeName": "org.opcfoundation.UA.Double"
     }
-  }
+  },
+  "tm:optional": [
+    "/properties/DefectEU",
+    "/properties/DefectPicture",
+    "/properties/DefectValue"
+  ],
+  "links": [
+    {
+      "rel": "ua:HasSupertype",
+      "href": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=1011",
+      "uav:refId": "i=45",
+      "uav:refName": "ProductionContextLogType"
+    },
+    {
+      "rel": "tm:extends",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/3490f534ad8acdc8780cf1653695b3260c64203861b8e5be4819d6f308378cf4/versions/2.00.1",
+      "type": "application/tm\u002Bjson"
+    }
+  ],
+  "uav:nodes": {
+    "@type": "uav:NodeModel",
+    "profileVersion": "1.0",
+    "namespaceUris": [
+      "http://opcfoundation.org/UA/TMC/v2/",
+      "http://opcfoundation.org/UA/DI/",
+      "http://opcfoundation.org/UA/PackML/"
+    ],
+    "models": [
+      {
+        "modelUri": "http://opcfoundation.org/UA/TMC/v2/",
+        "version": "2.00.1",
+        "publicationDate": "2022-07-25T00:00:00Z",
+        "requiredModels": [
+          {
+            "modelUri": "http://opcfoundation.org/UA/",
+            "version": "1.05.01",
+            "publicationDate": "2022-01-24T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/DI/",
+            "version": "1.03.0",
+            "publicationDate": "2021-03-09T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/PackML/",
+            "version": "1.01",
+            "publicationDate": "2020-10-08T11:08:00Z"
+          }
+        ]
+      }
+    ],
+    "aliases": [
+      {
+        "alias": "Boolean",
+        "value": "i=1"
+      },
+      {
+        "alias": "UInt16",
+        "value": "i=5"
+      },
+      {
+        "alias": "Int32",
+        "value": "i=6"
+      },
+      {
+        "alias": "UInt32",
+        "value": "i=7"
+      },
+      {
+        "alias": "UInt64",
+        "value": "i=9"
+      },
+      {
+        "alias": "Double",
+        "value": "i=11"
+      },
+      {
+        "alias": "String",
+        "value": "i=12"
+      },
+      {
+        "alias": "DateTime",
+        "value": "i=13"
+      },
+      {
+        "alias": "ByteString",
+        "value": "i=15"
+      },
+      {
+        "alias": "NodeId",
+        "value": "i=17"
+      },
+      {
+        "alias": "ExpandedNodeId",
+        "value": "i=18"
+      },
+      {
+        "alias": "StatusCode",
+        "value": "i=19"
+      },
+      {
+        "alias": "LocalizedText",
+        "value": "i=21"
+      },
+      {
+        "alias": "Number",
+        "value": "i=26"
+      },
+      {
+        "alias": "Image",
+        "value": "i=30"
+      },
+      {
+        "alias": "HasModellingRule",
+        "value": "i=37"
+      },
+      {
+        "alias": "HasEncoding",
+        "value": "i=38"
+      },
+      {
+        "alias": "HasDescription",
+        "value": "i=39"
+      },
+      {
+        "alias": "HasTypeDefinition",
+        "value": "i=40"
+      },
+      {
+        "alias": "GeneratesEvent",
+        "value": "i=41"
+      },
+      {
+        "alias": "HasSubtype",
+        "value": "i=45"
+      },
+      {
+        "alias": "HasProperty",
+        "value": "i=46"
+      },
+      {
+        "alias": "HasComponent",
+        "value": "i=47"
+      },
+      {
+        "alias": "FromState",
+        "value": "i=51"
+      },
+      {
+        "alias": "ToState",
+        "value": "i=52"
+      },
+      {
+        "alias": "HasCause",
+        "value": "i=53"
+      },
+      {
+        "alias": "HasEffect",
+        "value": "i=54"
+      },
+      {
+        "alias": "HasSubStateMachine",
+        "value": "i=117"
+      },
+      {
+        "alias": "IdType",
+        "value": "i=256"
+      },
+      {
+        "alias": "Duration",
+        "value": "i=290"
+      },
+      {
+        "alias": "NumericRange",
+        "value": "i=291"
+      },
+      {
+        "alias": "UtcTime",
+        "value": "i=294"
+      },
+      {
+        "alias": "Argument",
+        "value": "i=296"
+      },
+      {
+        "alias": "Range",
+        "value": "i=884"
+      },
+      {
+        "alias": "EUInformation",
+        "value": "i=887"
+      },
+      {
+        "alias": "AlwaysGeneratesEvent",
+        "value": "i=3065"
+      },
+      {
+        "alias": "EnumValueType",
+        "value": "i=7594"
+      },
+      {
+        "alias": "TimeZoneDataType",
+        "value": "i=8912"
+      },
+      {
+        "alias": "HasTrueSubState",
+        "value": "i=9004"
+      },
+      {
+        "alias": "HasGuard",
+        "value": "i=15112"
+      },
+      {
+        "alias": "MessageType",
+        "value": "ns=1;i=3002"
+      },
+      {
+        "alias": "DataDefinitionType",
+        "value": "ns=1;i=3003"
+      },
+      {
+        "alias": "DataSetEntryType",
+        "value": "ns=1;i=3004"
+      },
+      {
+        "alias": "ParameterDependencyEnumeration",
+        "value": "ns=1;i=3005"
+      },
+      {
+        "alias": "StateEnumeration",
+        "value": "ns=1;i=3008"
+      },
+      {
+        "alias": "MaterialDefinitionType",
+        "value": "ns=1;i=3010"
+      },
+      {
+        "alias": "DataValueType",
+        "value": "ns=1;i=3011"
+      },
+      {
+        "alias": "MaterialLotType",
+        "value": "ns=1;i=3012"
+      },
+      {
+        "alias": "MaterialPointType",
+        "value": "ns=1;i=3013"
+      },
+      {
+        "alias": "MaterialStorageBufferDataType",
+        "value": "ns=1;i=3014"
+      },
+      {
+        "alias": "StorageLogicEnumeration",
+        "value": "ns=1;i=3015"
+      },
+      {
+        "alias": "ProductionOrderHeaderType",
+        "value": "ns=1;i=3016"
+      },
+      {
+        "alias": "ProductionStatusEnumeration",
+        "value": "ns=1;i=3017"
+      },
+      {
+        "alias": "DataSetType",
+        "value": "ns=1;i=3018"
+      },
+      {
+        "alias": "MaterialIntegrityAgentEnumeration",
+        "value": "ns=1;i=3020"
+      },
+      {
+        "alias": "DataSetDefinitionType",
+        "value": "ns=1;i=3021"
+      },
+      {
+        "alias": "ControlModeEnumeration",
+        "value": "ns=1;i=3023"
+      },
+      {
+        "alias": "MaterialSublotType",
+        "value": "ns=1;i=3025"
+      },
+      {
+        "alias": "MotorDirectionEnumeration",
+        "value": "ns=1;i=3026"
+      },
+      {
+        "alias": "RootCauseMessageType",
+        "value": "ns=1;i=3029"
+      },
+      {
+        "alias": "RootCauseGroupType",
+        "value": "ns=1;i=3030"
+      },
+      {
+        "alias": "StorageMixingLogicEnumeration",
+        "value": "ns=1;i=3035"
+      },
+      {
+        "alias": "MaterialListItemType",
+        "value": "ns=1;i=3036"
+      },
+      {
+        "alias": "MaterialListType",
+        "value": "ns=1;i=3037"
+      },
+      {
+        "alias": "ProductionOrderType",
+        "value": "ns=1;i=3038"
+      },
+      {
+        "alias": "MaterialStockStatusEnumeration",
+        "value": "ns=1;i=3039"
+      },
+      {
+        "alias": "MaterialValidationStatusEnumeration",
+        "value": "ns=1;i=3040"
+      }
+    ],
+    "nodes": [
+      {
+        "nodeClass": "ObjectType",
+        "nodeId": "ns=1;i=1026",
+        "browseName": "1:DefectDetectedLogType",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "DefectDetectedLogType"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "The DefectDetectedLogType event is generated when a defect is detected. Multiple defect \ndetections can be grouped to generate a lower number of messages that is supported by the \nunderlying system."
+          }
+        ],
+        "documentation": "https://reference.opcfoundation.org/TMC/v200/docs/9.19",
+        "references": [
+          {
+            "referenceType": "HasSubtype",
+            "isForward": false,
+            "target": "ns=1;i=1011"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6277"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6278"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6276"
+          },
+          {
+            "referenceType": "GeneratesEvent",
+            "isForward": false,
+            "target": "ns=1;i=1041"
+          },
+          {
+            "referenceType": "GeneratesEvent",
+            "isForward": false,
+            "target": "ns=1;i=5208"
+          }
+        ],
+        "superType": "ns=1;i=1011"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6277",
+        "browseName": "1:DefectEU",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "DefectEU"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "The engineering units of the measurement of the defect."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1026"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1026",
+        "dataType": "EUInformation",
+        "valueRank": 1,
+        "arrayDimensions": "0",
+        "modellingRule": "Optional",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6278",
+        "browseName": "1:DefectPicture",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "DefectPicture"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "The picture relevant to the defect detected."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1026"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1026",
+        "dataType": "Image",
+        "arrayDimensions": "",
+        "modellingRule": "Optional",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6276",
+        "browseName": "1:DefectValue",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "DefectValue"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "The measurement of the defects."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1026"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1026",
+        "dataType": "Double",
+        "valueRank": 1,
+        "arrayDimensions": "0",
+        "modellingRule": "Optional",
+        "typeDefinition": "i=68"
+      }
+    ]
+  },
+  "uav:fullName": "org.opcfoundation.UA.TMC.v2.DefectDetectedLogType",
+  "uav:typeName": "org.opcfoundation.UA.TMC.v2.DefectDetectedLogType"
 }

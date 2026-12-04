@@ -1,61 +1,1440 @@
 {
+  "id": "urn:org.opcfoundation.UA.Woodworking.WwConditionType",
+  "version": {
+    "model": "1.02.0"
+  },
   "@context": [
     "https://www.w3.org/2022/wot/td/v1.1",
     {
-      "dov": "http://azure.com/DigitalOperations/vocab#"
-    }
-  ],
-  "@type": "tm:ThingModel",
-  "id": "urn:org.opcfoundation.UA.Woodworking.WwConditionType",
-  "title": "Woodworking_WwConditionType",
-  "dov:typeRef": "org.opcfoundation.UA.Woodworking.WwConditionType",
-  "dov:isEvent": true,
-  "links": [
+      "uav": "http://opcfoundation.org/UA/WoT-Binding/",
+      "ua": "http://opcfoundation.org/UA/",
+      "qudt": "http://qudt.org/schema/qudt/",
+      "ns1": "http://opcfoundation.org/UA/Woodworking/",
+      "ns2": "http://opcfoundation.org/UA/DI/",
+      "ns3": "http://opcfoundation.org/UA/Machinery/",
+      "ns4": "http://opcfoundation.org/UA/Machinery/Jobs/",
+      "ns5": "http://opcfoundation.org/UA/ISA95-JOBCONTROL_V2/",
+      "@language": "en"
+    },
+    "http://opcfoundation.org/UA/WoT-Binding/v1.1/opc-ua-wot-binding.context.jsonld",
     {
-      "rel": "tm:extends",
-      "href": "urn:org.opcfoundation.UA.ConditionType",
-      "type": "application/tm+json"
+      "title": {
+        "@id": "https://www.w3.org/2019/wot/td#title",
+        "@language": null
+      }
     }
   ],
-  "schemaDefinitions": {
-    "WwEventCategoryEnumeration": {
-      "type": "object",
-      "dov:typeRef": "org.opcfoundation.UA.Woodworking.WwEventCategoryEnumeration",
-      "const": {
-        "OTHER": 0,
-        "DIAGNOSTIC": 1,
-        "INFORMATION": 2,
-        "WARNING": 3,
-        "ALARM": 4,
-        "ERROR": 5
+  "@type": [
+    "tm:ThingModel",
+    "uav:eventType"
+  ],
+  "uav:bindingVersion": "1.1",
+  "title": "WwConditionType",
+  "uav:browseName": "ns1:WwConditionType",
+  "uav:id": "nsu=http://opcfoundation.org/UA/Woodworking/;i=1004",
+  "description": "The WwConditionType represents a state of a woodworking system or one of its components.",
+  "data": {
+    "type": "object",
+    "uav:fieldOrder": [
+      "EventId",
+      "EventType",
+      "SourceNode",
+      "SourceName",
+      "Time",
+      "ReceiveTime",
+      "Message",
+      "Severity",
+      "ConditionId",
+      "ConditionName",
+      "BranchId",
+      "Retain",
+      "ConditionClassId",
+      "ConditionClassName",
+      "Quality",
+      "LastSeverity",
+      "Comment",
+      "ClientUserId",
+      "EnabledState",
+      "Arguments",
+      "EventCategory",
+      "Group",
+      "LocalizedMessages",
+      "MessageId",
+      "MessageName",
+      "PathParts"
+    ],
+    "properties": {
+      "EventId": {
+        "type": "string",
+        "contentEncoding": "base64"
       },
-      "description": "This enumeration represents the category of an event.",
-      "properties": {
-        "OTHER": {
-          "description": "No other event category applies or it is unknown.",
-          "type": "integer"
-        },
-        "DIAGNOSTIC": {
-          "description": "The event is a diagnostic event.",
-          "type": "integer"
-        },
-        "INFORMATION": {
-          "description": "The event is an information event.",
-          "type": "integer"
-        },
-        "WARNING": {
-          "description": "The event is a warning event.",
-          "type": "integer"
-        },
-        "ALARM": {
-          "description": "The event is an alarm event.",
-          "type": "integer"
-        },
-        "ERROR": {
-          "description": "The event is an error event.",
-          "type": "integer"
+      "EventType": {
+        "type": "string"
+      },
+      "SourceNode": {
+        "type": "string"
+      },
+      "SourceName": {
+        "type": "string"
+      },
+      "Time": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "ReceiveTime": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "Message": {
+        "type": "string"
+      },
+      "Severity": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 1000
+      },
+      "ConditionId": {
+        "type": "string"
+      },
+      "ConditionName": {
+        "type": "string"
+      },
+      "BranchId": {
+        "type": "string"
+      },
+      "Retain": {
+        "type": "boolean"
+      },
+      "ConditionClassId": {
+        "type": "string"
+      },
+      "ConditionClassName": {
+        "type": "string"
+      },
+      "Quality": {
+        "type": "string"
+      },
+      "LastSeverity": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 1000
+      },
+      "Comment": {
+        "type": "string"
+      },
+      "ClientUserId": {
+        "type": "string"
+      },
+      "EnabledState": {
+        "type": "object",
+        "uav:fieldOrder": [
+          "Id",
+          "Name"
+        ],
+        "properties": {
+          "Id": {
+            "type": "boolean"
+          },
+          "Name": {
+            "type": "string"
+          }
         }
+      },
+      "Arguments": {
+        "@context": {
+          "title": {
+            "@id": "https://www.w3.org/2019/wot/td#title",
+            "@language": null
+          }
+        },
+        "type": "array",
+        "title": "Arguments",
+        "description": "The Arguments Variable is an argument value array of one dimension that can be used to parameterize the message. The number of the indexing in the array corresponds to the placeholder number in the message text. This ensures that the formatting functions of the implementations enable the localized message texts to be created.",
+        "uav:browseName": "ns1:Arguments",
+        "uav:id": "nsu=http://opcfoundation.org/UA/Woodworking/;i=6009",
+        "uav:mapToType": "nsu=http://opcfoundation.org/UA/Woodworking/;i=3003",
+        "uav:valueRank": 1,
+        "uav:arrayDimensions": [
+          0
+        ],
+        "uav:modellingRule": "Optional",
+        "uav:typeName": "org.opcfoundation.UA.Woodworking.WwMessageArgumentDataType",
+        "items": {
+          "uav:typeName": "org.opcfoundation.UA.Woodworking.WwMessageArgumentDataType",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "Name": {
+              "uav:typeName": "org.opcfoundation.UA.String",
+              "type": "string",
+              "uav:mapToType": "i=12",
+              "uav:valueRank": -1
+            },
+            "DataType": {
+              "uav:typeName": "org.opcfoundation.UA.NodeId",
+              "type": "string",
+              "uav:mapToType": "i=17",
+              "uav:valueRank": -1
+            },
+            "ValueRank": {
+              "uav:typeName": "org.opcfoundation.UA.Int32",
+              "type": "integer",
+              "uav:mapToType": "i=6",
+              "uav:valueRank": -1
+            },
+            "ArrayDimensions": {
+              "uav:typeName": "org.opcfoundation.UA.UInt32",
+              "type": "array",
+              "items": {
+                "uav:typeName": "org.opcfoundation.UA.UInt32",
+                "type": "integer"
+              },
+              "uav:mapToType": "i=7",
+              "uav:valueRank": 1
+            },
+            "Description": {
+              "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+              "type": "string",
+              "uav:mapToType": "i=21",
+              "uav:valueRank": -1
+            },
+            "Value": {
+              "uav:typeName": "org.opcfoundation.UA.Woodworking.WwMessageArgumentValueDataType",
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "Array": {
+                  "uav:typeName": "org.opcfoundation.UA.Woodworking.WwMessageArgumentValueDataType",
+                  "type": "array",
+                  "items": {
+                    "uav:typeName": "org.opcfoundation.UA.Woodworking.WwMessageArgumentValueDataType"
+                  },
+                  "uav:mapToType": "nsu=http://opcfoundation.org/UA/Woodworking/;i=3002",
+                  "uav:valueRank": 1,
+                  "uav:arrayDimensions": [
+                    1
+                  ],
+                  "description": "The content of the value as an array of the own type",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  },
+                  "maxItems": 1
+                },
+                "Boolean": {
+                  "uav:typeName": "org.opcfoundation.UA.Boolean",
+                  "type": "boolean",
+                  "uav:mapToType": "i=1",
+                  "uav:valueRank": -1,
+                  "description": "The content of the value as a boolean",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  }
+                },
+                "Int16": {
+                  "uav:typeName": "org.opcfoundation.UA.Int16",
+                  "type": "integer",
+                  "uav:mapToType": "i=4",
+                  "uav:valueRank": -1,
+                  "description": "The content of the value as a 16 bit integer",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  }
+                },
+                "Int32": {
+                  "uav:typeName": "org.opcfoundation.UA.Int32",
+                  "type": "integer",
+                  "uav:mapToType": "i=6",
+                  "uav:valueRank": -1,
+                  "description": "The content of the value as a 32 bit integer",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  }
+                },
+                "Int64": {
+                  "uav:typeName": "org.opcfoundation.UA.Int64",
+                  "type": "integer",
+                  "uav:mapToType": "i=8",
+                  "uav:valueRank": -1,
+                  "description": "The content of the value as a 64 bit integer",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  }
+                },
+                "SByte": {
+                  "uav:typeName": "org.opcfoundation.UA.SByte",
+                  "type": "integer",
+                  "uav:mapToType": "i=2",
+                  "uav:valueRank": -1,
+                  "description": "The content of the value as a 8 bit integer",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  }
+                },
+                "UInt16": {
+                  "uav:typeName": "org.opcfoundation.UA.UInt16",
+                  "type": "integer",
+                  "uav:mapToType": "i=5",
+                  "uav:valueRank": -1,
+                  "description": "The content of the value as a 16 bit unsigned integer",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  }
+                },
+                "UInt32": {
+                  "uav:typeName": "org.opcfoundation.UA.UInt32",
+                  "type": "integer",
+                  "uav:mapToType": "i=7",
+                  "uav:valueRank": -1,
+                  "description": "The content of the value as a 32 bit unsigned integer",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  }
+                },
+                "UInt64": {
+                  "uav:typeName": "org.opcfoundation.UA.UInt64",
+                  "type": "integer",
+                  "uav:mapToType": "i=9",
+                  "uav:valueRank": -1,
+                  "description": "The content of the value as a 64 bit unsigned integer",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  }
+                },
+                "Byte": {
+                  "uav:typeName": "org.opcfoundation.UA.Byte",
+                  "type": "integer",
+                  "uav:mapToType": "i=3",
+                  "uav:valueRank": -1,
+                  "description": "The content of the value as a 8 bit unsigned integer",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  }
+                },
+                "DateTime": {
+                  "uav:typeName": "org.opcfoundation.UA.DateTime",
+                  "type": "string",
+                  "format": "date-time",
+                  "uav:mapToType": "i=13",
+                  "uav:valueRank": -1,
+                  "description": "The content of the value as a datetime",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  }
+                },
+                "Guid": {
+                  "uav:typeName": "org.opcfoundation.UA.Guid",
+                  "type": "string",
+                  "format": "uuid",
+                  "uav:mapToType": "i=14",
+                  "uav:valueRank": -1,
+                  "description": "The content of the value as a GUID",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  }
+                },
+                "LocalizedText": {
+                  "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+                  "type": "string",
+                  "uav:mapToType": "i=21",
+                  "uav:valueRank": -1,
+                  "description": "The content of the value as a localized text",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  }
+                },
+                "Double": {
+                  "uav:typeName": "org.opcfoundation.UA.Double",
+                  "type": "number",
+                  "uav:mapToType": "i=11",
+                  "uav:valueRank": -1,
+                  "description": "The content of the value as a double",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  }
+                },
+                "Float": {
+                  "uav:typeName": "org.opcfoundation.UA.Float",
+                  "type": "number",
+                  "uav:mapToType": "i=10",
+                  "uav:valueRank": -1,
+                  "description": "The content of the value as a float",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  }
+                },
+                "String": {
+                  "uav:typeName": "org.opcfoundation.UA.String",
+                  "type": "string",
+                  "uav:mapToType": "i=12",
+                  "uav:valueRank": -1,
+                  "description": "The content of the value as a string",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  }
+                },
+                "Other": {
+                  "uav:typeName": "org.opcfoundation.UA.String",
+                  "type": "string",
+                  "uav:mapToType": "i=12",
+                  "uav:valueRank": -1,
+                  "description": "The content of the value has no standard format and is instantiated as a string",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  }
+                }
+              },
+              "uav:fieldOrder": [
+                "Array",
+                "Boolean",
+                "Int16",
+                "Int32",
+                "Int64",
+                "SByte",
+                "UInt16",
+                "UInt32",
+                "UInt64",
+                "Byte",
+                "DateTime",
+                "Guid",
+                "LocalizedText",
+                "Double",
+                "Float",
+                "String",
+                "Other"
+              ],
+              "uav:structureType": "Union",
+              "maxProperties": 1,
+              "oneOf": [
+                {
+                  "required": [
+                    "Array"
+                  ]
+                },
+                {
+                  "required": [
+                    "Boolean"
+                  ]
+                },
+                {
+                  "required": [
+                    "Int16"
+                  ]
+                },
+                {
+                  "required": [
+                    "Int32"
+                  ]
+                },
+                {
+                  "required": [
+                    "Int64"
+                  ]
+                },
+                {
+                  "required": [
+                    "SByte"
+                  ]
+                },
+                {
+                  "required": [
+                    "UInt16"
+                  ]
+                },
+                {
+                  "required": [
+                    "UInt32"
+                  ]
+                },
+                {
+                  "required": [
+                    "UInt64"
+                  ]
+                },
+                {
+                  "required": [
+                    "Byte"
+                  ]
+                },
+                {
+                  "required": [
+                    "DateTime"
+                  ]
+                },
+                {
+                  "required": [
+                    "Guid"
+                  ]
+                },
+                {
+                  "required": [
+                    "LocalizedText"
+                  ]
+                },
+                {
+                  "required": [
+                    "Double"
+                  ]
+                },
+                {
+                  "required": [
+                    "Float"
+                  ]
+                },
+                {
+                  "required": [
+                    "String"
+                  ]
+                },
+                {
+                  "required": [
+                    "Other"
+                  ]
+                },
+                {
+                  "const": {}
+                }
+              ],
+              "uav:mapToType": "nsu=http://opcfoundation.org/UA/Woodworking/;i=3002",
+              "uav:valueRank": -1,
+              "description": "The variable contains the value of the argument",
+              "@context": {
+                "description": {
+                  "@id": "https://www.w3.org/2019/wot/td#description",
+                  "@language": null
+                }
+              }
+            }
+          },
+          "uav:fieldOrder": [
+            "Name",
+            "DataType",
+            "ValueRank",
+            "ArrayDimensions",
+            "Description",
+            "Value"
+          ],
+          "required": [
+            "Name",
+            "DataType",
+            "ValueRank",
+            "ArrayDimensions",
+            "Description",
+            "Value"
+          ]
+        }
+      },
+      "EventCategory": {
+        "@context": {
+          "title": {
+            "@id": "https://www.w3.org/2019/wot/td#title",
+            "@language": null
+          }
+        },
+        "type": "integer",
+        "title": "EventCategory",
+        "description": "The EventCategory Variable provides the category of the event.",
+        "uav:browseName": "ns1:EventCategory",
+        "uav:id": "nsu=http://opcfoundation.org/UA/Woodworking/;i=6010",
+        "uav:mapToType": "nsu=http://opcfoundation.org/UA/Woodworking/;i=3004",
+        "uav:valueRank": -1,
+        "uav:modellingRule": "Mandatory",
+        "uav:typeName": "org.opcfoundation.UA.Woodworking.WwEventCategoryEnumeration",
+        "oneOf": [
+          {
+            "const": 0,
+            "uav:enumName": "OTHER"
+          },
+          {
+            "const": 1,
+            "uav:enumName": "DIAGNOSTIC"
+          },
+          {
+            "const": 2,
+            "uav:enumName": "INFORMATION"
+          },
+          {
+            "const": 3,
+            "uav:enumName": "WARNING"
+          },
+          {
+            "const": 4,
+            "uav:enumName": "ALARM"
+          },
+          {
+            "const": 5,
+            "uav:enumName": "ERROR"
+          }
+        ]
+      },
+      "Group": {
+        "@context": {
+          "title": {
+            "@id": "https://www.w3.org/2019/wot/td#title",
+            "@language": null
+          }
+        },
+        "type": "string",
+        "title": "Group",
+        "description": "The Group Variable specifies the class or group of the Message like \u201Csafety\u201D, \u201Cemergency\u201D, \u201Cconsumable\u201D.  See chapter \u201CCategorizing and grouping the messages, events, alarms and conditions\u201D.",
+        "uav:browseName": "ns1:Group",
+        "uav:id": "nsu=http://opcfoundation.org/UA/Woodworking/;i=6011",
+        "uav:mapToType": "i=12",
+        "uav:valueRank": -1,
+        "uav:modellingRule": "Optional",
+        "uav:typeName": "org.opcfoundation.UA.String"
+      },
+      "LocalizedMessages": {
+        "@context": {
+          "title": {
+            "@id": "https://www.w3.org/2019/wot/td#title",
+            "@language": null
+          }
+        },
+        "type": "array",
+        "items": {
+          "type": "string",
+          "uav:typeName": "org.opcfoundation.UA.LocalizedText"
+        },
+        "title": "LocalizedMessages",
+        "description": "The LocalizedMessages Variable contains an array of localized messages corresponding to the installed server languages.",
+        "uav:browseName": "ns1:LocalizedMessages",
+        "uav:id": "nsu=http://opcfoundation.org/UA/Woodworking/;i=6012",
+        "uav:mapToType": "i=21",
+        "uav:valueRank": 1,
+        "uav:arrayDimensions": [
+          0
+        ],
+        "uav:modellingRule": "Optional",
+        "uav:typeName": "org.opcfoundation.UA.LocalizedText"
+      },
+      "MessageId": {
+        "@context": {
+          "title": {
+            "@id": "https://www.w3.org/2019/wot/td#title",
+            "@language": null
+          }
+        },
+        "type": "string",
+        "title": "MessageId",
+        "description": "The MessageId Variable is a unique Identifier like a number or name of the message in the cause path (PathParts) determined Module. Example: \u201CA4711\u201D or \u201C1\u201D",
+        "uav:browseName": "ns1:MessageId",
+        "uav:id": "nsu=http://opcfoundation.org/UA/Woodworking/;i=6013",
+        "uav:mapToType": "i=12",
+        "uav:valueRank": -1,
+        "uav:modellingRule": "Mandatory",
+        "uav:typeName": "org.opcfoundation.UA.String"
+      },
+      "MessageName": {
+        "@context": {
+          "title": {
+            "@id": "https://www.w3.org/2019/wot/td#title",
+            "@language": null
+          }
+        },
+        "type": "string",
+        "title": "MessageName",
+        "description": "The MessageName Variable is a short name like a number or title to reference a translation of the general message text. Example: \u201CID_MSG_EmergencyAlarm\u201D.",
+        "uav:browseName": "ns1:MessageName",
+        "uav:id": "nsu=http://opcfoundation.org/UA/Woodworking/;i=6135",
+        "uav:mapToType": "i=12",
+        "uav:valueRank": -1,
+        "uav:modellingRule": "Optional",
+        "uav:typeName": "org.opcfoundation.UA.String"
+      },
+      "PathParts": {
+        "@context": {
+          "title": {
+            "@id": "https://www.w3.org/2019/wot/td#title",
+            "@language": null
+          }
+        },
+        "type": "array",
+        "items": {
+          "type": "string",
+          "uav:typeName": "org.opcfoundation.UA.String"
+        },
+        "title": "PathParts",
+        "description": "The PathParts Variable is an array of Path information strings based on a server independent hierarchical structure of modules or an application specific expansion of that. It is an additional location information beside the SourceName. Example:  \u201CMachine\u201D, \u201CFixedSide\u201D, \u201CSizing\u201D, \u201CMilling1\u201D",
+        "uav:browseName": "ns1:PathParts",
+        "uav:id": "nsu=http://opcfoundation.org/UA/Woodworking/;i=6136",
+        "uav:mapToType": "i=12",
+        "uav:valueRank": 1,
+        "uav:arrayDimensions": [
+          0
+        ],
+        "uav:modellingRule": "Mandatory",
+        "uav:typeName": "org.opcfoundation.UA.String"
       }
+    },
+    "required": [
+      "EventId",
+      "EventType",
+      "SourceNode",
+      "SourceName",
+      "Time",
+      "ReceiveTime",
+      "Message",
+      "Severity",
+      "ConditionId",
+      "ConditionName",
+      "BranchId",
+      "Retain",
+      "ConditionClassId",
+      "ConditionClassName",
+      "Quality",
+      "LastSeverity",
+      "Comment",
+      "ClientUserId",
+      "EnabledState",
+      "EventCategory",
+      "MessageId",
+      "PathParts"
+    ]
+  },
+  "properties": {
+    "Arguments": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "Arguments",
+      "description": "The Arguments Variable is an argument value array of one dimension that can be used to parameterize the message. The number of the indexing in the array corresponds to the placeholder number in the message text. This ensures that the formatting functions of the implementations enable the localized message texts to be created.",
+      "uav:browseName": "ns1:Arguments",
+      "uav:id": "nsu=http://opcfoundation.org/UA/Woodworking/;i=6009",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/ff4a95de7a7918d2fd435e424096fab4fe6d7f11e60ff236653bd5d2f7108b48/versions/1.02.0",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "array",
+      "uav:mapToType": "nsu=http://opcfoundation.org/UA/Woodworking/;i=3003",
+      "uav:valueRank": 1,
+      "uav:arrayDimensions": [
+        0
+      ],
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.Woodworking.Arguments",
+      "uav:typeName": "org.opcfoundation.UA.Woodworking.WwMessageArgumentDataType",
+      "items": {
+        "uav:typeName": "org.opcfoundation.UA.Woodworking.WwMessageArgumentDataType",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "Name": {
+            "uav:typeName": "org.opcfoundation.UA.String",
+            "type": "string",
+            "uav:mapToType": "i=12",
+            "uav:valueRank": -1
+          },
+          "DataType": {
+            "uav:typeName": "org.opcfoundation.UA.NodeId",
+            "type": "string",
+            "uav:mapToType": "i=17",
+            "uav:valueRank": -1
+          },
+          "ValueRank": {
+            "uav:typeName": "org.opcfoundation.UA.Int32",
+            "type": "integer",
+            "uav:mapToType": "i=6",
+            "uav:valueRank": -1
+          },
+          "ArrayDimensions": {
+            "uav:typeName": "org.opcfoundation.UA.UInt32",
+            "type": "array",
+            "items": {
+              "uav:typeName": "org.opcfoundation.UA.UInt32",
+              "type": "integer"
+            },
+            "uav:mapToType": "i=7",
+            "uav:valueRank": 1
+          },
+          "Description": {
+            "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+            "type": "string",
+            "uav:mapToType": "i=21",
+            "uav:valueRank": -1
+          },
+          "Value": {
+            "uav:typeName": "org.opcfoundation.UA.Woodworking.WwMessageArgumentValueDataType",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "Array": {
+                "uav:typeName": "org.opcfoundation.UA.Woodworking.WwMessageArgumentValueDataType",
+                "type": "array",
+                "items": {
+                  "uav:typeName": "org.opcfoundation.UA.Woodworking.WwMessageArgumentValueDataType"
+                },
+                "uav:mapToType": "nsu=http://opcfoundation.org/UA/Woodworking/;i=3002",
+                "uav:valueRank": 1,
+                "uav:arrayDimensions": [
+                  1
+                ],
+                "description": "The content of the value as an array of the own type",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                },
+                "maxItems": 1
+              },
+              "Boolean": {
+                "uav:typeName": "org.opcfoundation.UA.Boolean",
+                "type": "boolean",
+                "uav:mapToType": "i=1",
+                "uav:valueRank": -1,
+                "description": "The content of the value as a boolean",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                }
+              },
+              "Int16": {
+                "uav:typeName": "org.opcfoundation.UA.Int16",
+                "type": "integer",
+                "uav:mapToType": "i=4",
+                "uav:valueRank": -1,
+                "description": "The content of the value as a 16 bit integer",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                }
+              },
+              "Int32": {
+                "uav:typeName": "org.opcfoundation.UA.Int32",
+                "type": "integer",
+                "uav:mapToType": "i=6",
+                "uav:valueRank": -1,
+                "description": "The content of the value as a 32 bit integer",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                }
+              },
+              "Int64": {
+                "uav:typeName": "org.opcfoundation.UA.Int64",
+                "type": "integer",
+                "uav:mapToType": "i=8",
+                "uav:valueRank": -1,
+                "description": "The content of the value as a 64 bit integer",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                }
+              },
+              "SByte": {
+                "uav:typeName": "org.opcfoundation.UA.SByte",
+                "type": "integer",
+                "uav:mapToType": "i=2",
+                "uav:valueRank": -1,
+                "description": "The content of the value as a 8 bit integer",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                }
+              },
+              "UInt16": {
+                "uav:typeName": "org.opcfoundation.UA.UInt16",
+                "type": "integer",
+                "uav:mapToType": "i=5",
+                "uav:valueRank": -1,
+                "description": "The content of the value as a 16 bit unsigned integer",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                }
+              },
+              "UInt32": {
+                "uav:typeName": "org.opcfoundation.UA.UInt32",
+                "type": "integer",
+                "uav:mapToType": "i=7",
+                "uav:valueRank": -1,
+                "description": "The content of the value as a 32 bit unsigned integer",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                }
+              },
+              "UInt64": {
+                "uav:typeName": "org.opcfoundation.UA.UInt64",
+                "type": "integer",
+                "uav:mapToType": "i=9",
+                "uav:valueRank": -1,
+                "description": "The content of the value as a 64 bit unsigned integer",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                }
+              },
+              "Byte": {
+                "uav:typeName": "org.opcfoundation.UA.Byte",
+                "type": "integer",
+                "uav:mapToType": "i=3",
+                "uav:valueRank": -1,
+                "description": "The content of the value as a 8 bit unsigned integer",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                }
+              },
+              "DateTime": {
+                "uav:typeName": "org.opcfoundation.UA.DateTime",
+                "type": "string",
+                "format": "date-time",
+                "uav:mapToType": "i=13",
+                "uav:valueRank": -1,
+                "description": "The content of the value as a datetime",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                }
+              },
+              "Guid": {
+                "uav:typeName": "org.opcfoundation.UA.Guid",
+                "type": "string",
+                "format": "uuid",
+                "uav:mapToType": "i=14",
+                "uav:valueRank": -1,
+                "description": "The content of the value as a GUID",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                }
+              },
+              "LocalizedText": {
+                "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+                "type": "string",
+                "uav:mapToType": "i=21",
+                "uav:valueRank": -1,
+                "description": "The content of the value as a localized text",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                }
+              },
+              "Double": {
+                "uav:typeName": "org.opcfoundation.UA.Double",
+                "type": "number",
+                "uav:mapToType": "i=11",
+                "uav:valueRank": -1,
+                "description": "The content of the value as a double",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                }
+              },
+              "Float": {
+                "uav:typeName": "org.opcfoundation.UA.Float",
+                "type": "number",
+                "uav:mapToType": "i=10",
+                "uav:valueRank": -1,
+                "description": "The content of the value as a float",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                }
+              },
+              "String": {
+                "uav:typeName": "org.opcfoundation.UA.String",
+                "type": "string",
+                "uav:mapToType": "i=12",
+                "uav:valueRank": -1,
+                "description": "The content of the value as a string",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                }
+              },
+              "Other": {
+                "uav:typeName": "org.opcfoundation.UA.String",
+                "type": "string",
+                "uav:mapToType": "i=12",
+                "uav:valueRank": -1,
+                "description": "The content of the value has no standard format and is instantiated as a string",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                }
+              }
+            },
+            "uav:fieldOrder": [
+              "Array",
+              "Boolean",
+              "Int16",
+              "Int32",
+              "Int64",
+              "SByte",
+              "UInt16",
+              "UInt32",
+              "UInt64",
+              "Byte",
+              "DateTime",
+              "Guid",
+              "LocalizedText",
+              "Double",
+              "Float",
+              "String",
+              "Other"
+            ],
+            "uav:structureType": "Union",
+            "maxProperties": 1,
+            "oneOf": [
+              {
+                "required": [
+                  "Array"
+                ]
+              },
+              {
+                "required": [
+                  "Boolean"
+                ]
+              },
+              {
+                "required": [
+                  "Int16"
+                ]
+              },
+              {
+                "required": [
+                  "Int32"
+                ]
+              },
+              {
+                "required": [
+                  "Int64"
+                ]
+              },
+              {
+                "required": [
+                  "SByte"
+                ]
+              },
+              {
+                "required": [
+                  "UInt16"
+                ]
+              },
+              {
+                "required": [
+                  "UInt32"
+                ]
+              },
+              {
+                "required": [
+                  "UInt64"
+                ]
+              },
+              {
+                "required": [
+                  "Byte"
+                ]
+              },
+              {
+                "required": [
+                  "DateTime"
+                ]
+              },
+              {
+                "required": [
+                  "Guid"
+                ]
+              },
+              {
+                "required": [
+                  "LocalizedText"
+                ]
+              },
+              {
+                "required": [
+                  "Double"
+                ]
+              },
+              {
+                "required": [
+                  "Float"
+                ]
+              },
+              {
+                "required": [
+                  "String"
+                ]
+              },
+              {
+                "required": [
+                  "Other"
+                ]
+              },
+              {
+                "const": {}
+              }
+            ],
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/Woodworking/;i=3002",
+            "uav:valueRank": -1,
+            "description": "The variable contains the value of the argument",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            }
+          }
+        },
+        "uav:fieldOrder": [
+          "Name",
+          "DataType",
+          "ValueRank",
+          "ArrayDimensions",
+          "Description",
+          "Value"
+        ],
+        "required": [
+          "Name",
+          "DataType",
+          "ValueRank",
+          "ArrayDimensions",
+          "Description",
+          "Value"
+        ]
+      }
+    },
+    "EventCategory": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "EventCategory",
+      "description": "The EventCategory Variable provides the category of the event.",
+      "uav:browseName": "ns1:EventCategory",
+      "uav:id": "nsu=http://opcfoundation.org/UA/Woodworking/;i=6010",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/ff4a95de7a7918d2fd435e424096fab4fe6d7f11e60ff236653bd5d2f7108b48/versions/1.02.0",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "integer",
+      "uav:mapToType": "nsu=http://opcfoundation.org/UA/Woodworking/;i=3004",
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.Woodworking.EventCategory",
+      "uav:typeName": "org.opcfoundation.UA.Woodworking.WwEventCategoryEnumeration",
+      "oneOf": [
+        {
+          "const": 0,
+          "uav:enumName": "OTHER"
+        },
+        {
+          "const": 1,
+          "uav:enumName": "DIAGNOSTIC"
+        },
+        {
+          "const": 2,
+          "uav:enumName": "INFORMATION"
+        },
+        {
+          "const": 3,
+          "uav:enumName": "WARNING"
+        },
+        {
+          "const": 4,
+          "uav:enumName": "ALARM"
+        },
+        {
+          "const": 5,
+          "uav:enumName": "ERROR"
+        }
+      ],
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "Group": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "Group",
+      "description": "The Group Variable specifies the class or group of the Message like \u201Csafety\u201D, \u201Cemergency\u201D, \u201Cconsumable\u201D.  See chapter \u201CCategorizing and grouping the messages, events, alarms and conditions\u201D.",
+      "uav:browseName": "ns1:Group",
+      "uav:id": "nsu=http://opcfoundation.org/UA/Woodworking/;i=6011",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/ff4a95de7a7918d2fd435e424096fab4fe6d7f11e60ff236653bd5d2f7108b48/versions/1.02.0",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "string",
+      "uav:mapToType": "i=12",
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.Woodworking.Group.N_825ed97474c9",
+      "uav:typeName": "org.opcfoundation.UA.String"
+    },
+    "LocalizedMessages": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "LocalizedMessages",
+      "description": "The LocalizedMessages Variable contains an array of localized messages corresponding to the installed server languages.",
+      "uav:browseName": "ns1:LocalizedMessages",
+      "uav:id": "nsu=http://opcfoundation.org/UA/Woodworking/;i=6012",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/ff4a95de7a7918d2fd435e424096fab4fe6d7f11e60ff236653bd5d2f7108b48/versions/1.02.0",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "uav:typeName": "org.opcfoundation.UA.LocalizedText"
+      },
+      "uav:mapToType": "i=21",
+      "uav:valueRank": 1,
+      "uav:arrayDimensions": [
+        0
+      ],
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.Woodworking.LocalizedMessages.N_fd16a7293df8",
+      "uav:typeName": "org.opcfoundation.UA.LocalizedText"
+    },
+    "MessageId": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "MessageId",
+      "description": "The MessageId Variable is a unique Identifier like a number or name of the message in the cause path (PathParts) determined Module. Example: \u201CA4711\u201D or \u201C1\u201D",
+      "uav:browseName": "ns1:MessageId",
+      "uav:id": "nsu=http://opcfoundation.org/UA/Woodworking/;i=6013",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/ff4a95de7a7918d2fd435e424096fab4fe6d7f11e60ff236653bd5d2f7108b48/versions/1.02.0",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "string",
+      "uav:mapToType": "i=12",
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.Woodworking.MessageId.N_94db900deafa",
+      "uav:typeName": "org.opcfoundation.UA.String"
+    },
+    "MessageName": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "MessageName",
+      "description": "The MessageName Variable is a short name like a number or title to reference a translation of the general message text. Example: \u201CID_MSG_EmergencyAlarm\u201D.",
+      "uav:browseName": "ns1:MessageName",
+      "uav:id": "nsu=http://opcfoundation.org/UA/Woodworking/;i=6135",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/ff4a95de7a7918d2fd435e424096fab4fe6d7f11e60ff236653bd5d2f7108b48/versions/1.02.0",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "string",
+      "uav:mapToType": "i=12",
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.Woodworking.MessageName.N_02f3c6f794e1",
+      "uav:typeName": "org.opcfoundation.UA.String"
+    },
+    "PathParts": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "PathParts",
+      "description": "The PathParts Variable is an array of Path information strings based on a server independent hierarchical structure of modules or an application specific expansion of that. It is an additional location information beside the SourceName. Example:  \u201CMachine\u201D, \u201CFixedSide\u201D, \u201CSizing\u201D, \u201CMilling1\u201D",
+      "uav:browseName": "ns1:PathParts",
+      "uav:id": "nsu=http://opcfoundation.org/UA/Woodworking/;i=6136",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/ff4a95de7a7918d2fd435e424096fab4fe6d7f11e60ff236653bd5d2f7108b48/versions/1.02.0",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "uav:typeName": "org.opcfoundation.UA.String"
+      },
+      "uav:mapToType": "i=12",
+      "uav:valueRank": 1,
+      "uav:arrayDimensions": [
+        0
+      ],
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.Woodworking.PathParts.N_d933f846eb0d",
+      "uav:typeName": "org.opcfoundation.UA.String"
     }
   },
   "tm:optional": [
@@ -64,198 +1443,563 @@
     "/properties/LocalizedMessages",
     "/properties/MessageName"
   ],
-  "properties": {
-    "Arguments": {
-      "dov:namespace": "http://opcfoundation.org/UA/Woodworking/",
-      "description": "The Arguments Variable is an argument value array of one dimension that can be used to parameterize the message. The number of the indexing in the array corresponds to the placeholder number in the message text. This ensures that the formatting functions of the implementations enable the localized message texts to be created.",
-      "type": "array",
-      "items": {
-        "title": "WwMessageArgumentDataType",
-        "description": "The WwArgumentDataType definition extends the argument structure with an argument value.",
-        "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.Woodworking.WwMessageArgumentDataType",
-        "required": [
-          "Name",
-          "DataType",
-          "ValueRank",
-          "ArrayDimensions",
-          "Description",
-          "Value"
-        ],
-        "properties": {
-          "Name": {
-            "type": "string"
-          },
-          "DataType": {
-            "type": "string"
-          },
-          "ValueRank": {
-            "type": "integer",
-            "minimum": -2147483648,
-            "maximum": 2147483647
-          },
-          "ArrayDimensions": {
-            "type": "array",
-            "items": {
-              "type": "integer",
-              "minimum": 0,
-              "maximum": 4294967295
-            }
-          },
-          "Description": {
-            "type": "string"
-          },
-          "Value": {
-            "title": "WwMessageArgumentValueDataType",
-            "description": "The WwArgumentValueDataType definition defines the possible types of an argument value.",
-            "type": "object",
-            "dov:typeRef": "org.opcfoundation.UA.Woodworking.WwMessageArgumentValueDataType",
-            "properties": {
-              "Array": {
-                "description": "The content of the value as an array of the own type",
-                "type": "array",
-                "items": {
-                  "description": "Stand-in for the infinite remainder of this data structure, which is recursively defined.",
-                  "type": "string"
-                }
-              },
-              "Boolean": {
-                "description": "The content of the value as a boolean",
-                "type": "boolean"
-              },
-              "Int16": {
-                "description": "The content of the value as a 16 bit integer",
-                "type": "integer",
-                "minimum": -32768,
-                "maximum": 32767
-              },
-              "Int32": {
-                "description": "The content of the value as a 32 bit integer",
-                "type": "integer",
-                "minimum": -2147483648,
-                "maximum": 2147483647
-              },
-              "Int64": {
-                "description": "The content of the value as a 64 bit integer",
-                "type": "integer",
-                "minimum": -9223372036854775808,
-                "maximum": 9223372036854775807
-              },
-              "SByte": {
-                "description": "The content of the value as a 8 bit integer",
-                "type": "integer",
-                "minimum": -128,
-                "maximum": 127
-              },
-              "UInt16": {
-                "description": "The content of the value as a 16 bit unsigned integer",
-                "type": "integer",
-                "minimum": 0,
-                "maximum": 65535
-              },
-              "UInt32": {
-                "description": "The content of the value as a 32 bit unsigned integer",
-                "type": "integer",
-                "minimum": 0,
-                "maximum": 4294967295
-              },
-              "UInt64": {
-                "description": "The content of the value as a 64 bit unsigned integer",
-                "type": "integer",
-                "minimum": 0,
-                "maximum": 18446744073709551615
-              },
-              "Byte": {
-                "description": "The content of the value as a 8 bit unsigned integer",
-                "type": "integer",
-                "minimum": 0,
-                "maximum": 255
-              },
-              "DateTime": {
-                "description": "The content of the value as a datetime",
-                "type": "string",
-                "format": "date-time"
-              },
-              "Guid": {
-                "description": "The content of the value as a GUID",
-                "type": "string",
-                "format": "uuid"
-              },
-              "LocalizedText": {
-                "description": "The content of the value as a localized text",
-                "type": "string"
-              },
-              "Double": {
-                "description": "The content of the value as a double",
-                "type": "number",
-                "minimum": -1.80e+308,
-                "maximum": 1.80e+308
-              },
-              "Float": {
-                "description": "The content of the value as a float",
-                "type": "number",
-                "minimum": -3.40e+38,
-                "maximum": 3.40e+38
-              },
-              "String": {
-                "description": "The content of the value as a string",
-                "type": "string"
-              },
-              "Other": {
-                "description": "The content of the value has no standard format and is instantiated as a string",
-                "type": "string"
-              }
-            }
-          }
-        }
-      },
-      "readOnly": true
+  "links": [
+    {
+      "rel": "ua:HasInterface",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/684f0f8ce132cf138e0c743a247e08b2c7bf39dea869c8c136d21865e72cdd04/versions/1.02.0",
+      "uav:refId": "i=17603",
+      "uav:refName": "IWwEventMessageType",
+      "type": "application/tm\u002Bjson"
     },
-    "EventCategory": {
-      "dov:namespace": "http://opcfoundation.org/UA/Woodworking/",
-      "title": "WwEventCategoryEnumeration",
-      "description": "The EventCategory Variable provides the category of the event.",
-      "dov:typeRef": "org.opcfoundation.UA.Woodworking.WwEventCategoryEnumeration",
-      "type": "integer",
-      "minimum": -2147483648,
-      "maximum": 2147483647,
-      "readOnly": true
+    {
+      "rel": "ua:HasSupertype",
+      "href": "i=2782",
+      "uav:refId": "i=45"
     },
-    "Group": {
-      "dov:namespace": "http://opcfoundation.org/UA/Woodworking/",
-      "description": "The Group Variable specifies the class or group of the Message like “safety”, “emergency”, “consumable”.  See chapter “Categorizing and grouping the messages, events, alarms and conditions”.",
-      "type": "string",
-      "readOnly": true
-    },
-    "LocalizedMessages": {
-      "dov:namespace": "http://opcfoundation.org/UA/Woodworking/",
-      "description": "The LocalizedMessages Variable contains an array of localized messages corresponding to the installed server languages.",
-      "type": "array",
-      "items": {
-        "type": "string"
-      },
-      "readOnly": true
-    },
-    "MessageId": {
-      "dov:namespace": "http://opcfoundation.org/UA/Woodworking/",
-      "description": "The MessageId Variable is a unique Identifier like a number or name of the message in the cause path (PathParts) determined Module. Example: “A4711” or “1”",
-      "type": "string",
-      "readOnly": true
-    },
-    "MessageName": {
-      "dov:namespace": "http://opcfoundation.org/UA/Woodworking/",
-      "description": "The MessageName Variable is a short name like a number or title to reference a translation of the general message text. Example: “ID_MSG_EmergencyAlarm”.",
-      "type": "string",
-      "readOnly": true
-    },
-    "PathParts": {
-      "dov:namespace": "http://opcfoundation.org/UA/Woodworking/",
-      "description": "The PathParts Variable is an array of Path information strings based on a server independent hierarchical structure of modules or an application specific expansion of that. It is an additional location information beside the SourceName. Example:  “Machine”, “FixedSide”, “Sizing”, “Milling1”",
-      "type": "array",
-      "items": {
-        "type": "string"
-      },
-      "readOnly": true
+    {
+      "rel": "tm:extends",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/613fe64b98381e2a35455b4ee0f05d129ec1af5402162674a19dd6f6b54408dd/versions/1.05.07",
+      "type": "application/tm\u002Bjson"
     }
-  }
+  ],
+  "uav:nodes": {
+    "@type": "uav:NodeModel",
+    "profileVersion": "1.0",
+    "namespaceUris": [
+      "http://opcfoundation.org/UA/Woodworking/",
+      "http://opcfoundation.org/UA/DI/",
+      "http://opcfoundation.org/UA/Machinery/",
+      "http://opcfoundation.org/UA/Machinery/Jobs/",
+      "http://opcfoundation.org/UA/ISA95-JOBCONTROL_V2/"
+    ],
+    "models": [
+      {
+        "modelUri": "http://opcfoundation.org/UA/Woodworking/",
+        "version": "1.02.0",
+        "publicationDate": "2025-06-01T01:02:00Z",
+        "modelVersion": "1.2.0",
+        "requiredModels": [
+          {
+            "modelUri": "http://opcfoundation.org/UA/",
+            "version": "1.05.02",
+            "publicationDate": "2022-11-01T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/DI/",
+            "version": "1.04.0",
+            "publicationDate": "2022-11-03T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/Machinery/",
+            "version": "1.02.0",
+            "publicationDate": "2022-05-01T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/ISA95-JOBCONTROL_V2/",
+            "version": "2.0.0",
+            "publicationDate": "2024-01-31T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/Machinery/Jobs/",
+            "version": "1.0.1",
+            "publicationDate": "2024-05-01T00:00:00Z"
+          }
+        ]
+      }
+    ],
+    "aliases": [
+      {
+        "alias": "Boolean",
+        "value": "i=1"
+      },
+      {
+        "alias": "SByte",
+        "value": "i=2"
+      },
+      {
+        "alias": "Byte",
+        "value": "i=3"
+      },
+      {
+        "alias": "Int16",
+        "value": "i=4"
+      },
+      {
+        "alias": "UInt16",
+        "value": "i=5"
+      },
+      {
+        "alias": "Int32",
+        "value": "i=6"
+      },
+      {
+        "alias": "UInt32",
+        "value": "i=7"
+      },
+      {
+        "alias": "Int64",
+        "value": "i=8"
+      },
+      {
+        "alias": "UInt64",
+        "value": "i=9"
+      },
+      {
+        "alias": "Float",
+        "value": "i=10"
+      },
+      {
+        "alias": "Double",
+        "value": "i=11"
+      },
+      {
+        "alias": "String",
+        "value": "i=12"
+      },
+      {
+        "alias": "DateTime",
+        "value": "i=13"
+      },
+      {
+        "alias": "Guid",
+        "value": "i=14"
+      },
+      {
+        "alias": "ByteString",
+        "value": "i=15"
+      },
+      {
+        "alias": "NodeId",
+        "value": "i=17"
+      },
+      {
+        "alias": "LocalizedText",
+        "value": "i=21"
+      },
+      {
+        "alias": "HasModellingRule",
+        "value": "i=37"
+      },
+      {
+        "alias": "HasEncoding",
+        "value": "i=38"
+      },
+      {
+        "alias": "HasDescription",
+        "value": "i=39"
+      },
+      {
+        "alias": "HasTypeDefinition",
+        "value": "i=40"
+      },
+      {
+        "alias": "GeneratesEvent",
+        "value": "i=41"
+      },
+      {
+        "alias": "HasSubtype",
+        "value": "i=45"
+      },
+      {
+        "alias": "HasProperty",
+        "value": "i=46"
+      },
+      {
+        "alias": "HasComponent",
+        "value": "i=47"
+      },
+      {
+        "alias": "IdType",
+        "value": "i=256"
+      },
+      {
+        "alias": "NumericRange",
+        "value": "i=291"
+      },
+      {
+        "alias": "Argument",
+        "value": "i=296"
+      },
+      {
+        "alias": "Range",
+        "value": "i=884"
+      },
+      {
+        "alias": "EUInformation",
+        "value": "i=887"
+      },
+      {
+        "alias": "EnumValueType",
+        "value": "i=7594"
+      },
+      {
+        "alias": "HasInterface",
+        "value": "i=17603"
+      },
+      {
+        "alias": "HasAddIn",
+        "value": "i=17604"
+      },
+      {
+        "alias": "ISA95WorkMasterDataType",
+        "value": "ns=5;i=3007"
+      },
+      {
+        "alias": "ISA95JobOrderAndStateDataType",
+        "value": "ns=5;i=3015"
+      },
+      {
+        "alias": "WwUnitModeEnumeration",
+        "value": "ns=1;i=20"
+      },
+      {
+        "alias": "WwUnitStateEnumeration",
+        "value": "ns=1;i=21"
+      },
+      {
+        "alias": "WwMessageArgumentValueDataType",
+        "value": "ns=1;i=3002"
+      },
+      {
+        "alias": "WwMessageArgumentDataType",
+        "value": "ns=1;i=3003"
+      },
+      {
+        "alias": "WwEventCategoryEnumeration",
+        "value": "ns=1;i=3004"
+      }
+    ],
+    "nodes": [
+      {
+        "nodeClass": "ObjectType",
+        "nodeId": "ns=1;i=1004",
+        "browseName": "1:WwConditionType",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "WwConditionType"
+          }
+        ],
+        "description": [
+          {
+            "locale": "en",
+            "value": "The WwConditionType represents a state of a woodworking system or one of its components."
+          }
+        ],
+        "category": [
+          "Woodworking Event Messages"
+        ],
+        "documentation": "https://reference.opcfoundation.org/Woodworking/v100/docs/7.16",
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6009"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6010"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6011"
+          },
+          {
+            "referenceType": "HasInterface",
+            "target": "ns=1;i=1002"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6012"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6013"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6135"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6136"
+          },
+          {
+            "referenceType": "GeneratesEvent",
+            "isForward": false,
+            "target": "ns=1;i=15"
+          },
+          {
+            "referenceType": "HasSubtype",
+            "isForward": false,
+            "target": "i=2782"
+          }
+        ],
+        "superType": "i=2782"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6009",
+        "browseName": "1:Arguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Arguments"
+          }
+        ],
+        "description": [
+          {
+            "locale": "en",
+            "value": "The Arguments Variable is an argument value array of one dimension that can be used to parameterize the message. The number of the indexing in the array corresponds to the placeholder number in the message text. This ensures that the formatting functions of the implementations enable the localized message texts to be created."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1004"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1004",
+        "dataType": "WwMessageArgumentDataType",
+        "valueRank": 1,
+        "arrayDimensions": "0",
+        "typeDefinition": "i=68",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6010",
+        "browseName": "1:EventCategory",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "EventCategory"
+          }
+        ],
+        "description": [
+          {
+            "locale": "en",
+            "value": "The EventCategory Variable provides the category of the event."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1004"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1004",
+        "dataType": "WwEventCategoryEnumeration",
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6011",
+        "browseName": "1:Group",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Group"
+          }
+        ],
+        "description": [
+          {
+            "locale": "en",
+            "value": "The Group Variable specifies the class or group of the Message like \u201Csafety\u201D, \u201Cemergency\u201D, \u201Cconsumable\u201D.  See chapter \u201CCategorizing and grouping the messages, events, alarms and conditions\u201D."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1004"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1004",
+        "dataType": "String",
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6012",
+        "browseName": "1:LocalizedMessages",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "LocalizedMessages"
+          }
+        ],
+        "description": [
+          {
+            "locale": "en",
+            "value": "The LocalizedMessages Variable contains an array of localized messages corresponding to the installed server languages."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1004"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1004",
+        "dataType": "LocalizedText",
+        "valueRank": 1,
+        "arrayDimensions": "0",
+        "typeDefinition": "i=68",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6013",
+        "browseName": "1:MessageId",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "MessageId"
+          }
+        ],
+        "description": [
+          {
+            "locale": "en",
+            "value": "The MessageId Variable is a unique Identifier like a number or name of the message in the cause path (PathParts) determined Module. Example: \u201CA4711\u201D or \u201C1\u201D"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1004"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1004",
+        "dataType": "String",
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6135",
+        "browseName": "1:MessageName",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "MessageName"
+          }
+        ],
+        "description": [
+          {
+            "locale": "en",
+            "value": "The MessageName Variable is a short name like a number or title to reference a translation of the general message text. Example: \u201CID_MSG_EmergencyAlarm\u201D."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1004"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1004",
+        "dataType": "String",
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6136",
+        "browseName": "1:PathParts",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "PathParts"
+          }
+        ],
+        "description": [
+          {
+            "locale": "en",
+            "value": "The PathParts Variable is an array of Path information strings based on a server independent hierarchical structure of modules or an application specific expansion of that. It is an additional location information beside the SourceName. Example:  \u201CMachine\u201D, \u201CFixedSide\u201D, \u201CSizing\u201D, \u201CMilling1\u201D"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1004"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1004",
+        "dataType": "String",
+        "valueRank": 1,
+        "arrayDimensions": "0",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      }
+    ]
+  },
+  "uav:fullName": "org.opcfoundation.UA.Woodworking.WwConditionType",
+  "uav:typeName": "org.opcfoundation.UA.Woodworking.WwConditionType"
 }

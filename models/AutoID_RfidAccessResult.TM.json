@@ -1,165 +1,600 @@
 {
+  "id": "urn:org.opcfoundation.UA.AutoID.RfidAccessResult",
+  "version": {
+    "model": "1.01"
+  },
   "@context": [
     "https://www.w3.org/2022/wot/td/v1.1",
     {
-      "dov": "http://azure.com/DigitalOperations/vocab#"
-    }
-  ],
-  "@type": "tm:ThingModel",
-  "id": "urn:org.opcfoundation.UA.AutoID.RfidAccessResult",
-  "title": "AutoID_RfidAccessResult",
-  "dov:typeRef": "org.opcfoundation.UA.AutoID.RfidAccessResult",
-  "links": [],
-  "schemaDefinitions": {
-    "RfidAccessResult": {
-      "description": "Additional result values of an Rfid Transponder access.",
-      "type": "object",
-      "dov:typeRef": "org.opcfoundation.UA.AutoID.RfidAccessResult",
-      "properties": {
-        "CodeType": {
-          "description": "Defines the format of Identifier as string.",
-          "type": "string"
-        },
-        "Identifier": {
-          "title": "ScanData",
-          "description": "The AutoID Identifier (e.g. a code or a transponder) which was accessed by a command.",
-          "type": "object",
-          "dov:typeRef": "org.opcfoundation.UA.AutoID.ScanData",
-          "properties": {
-            "ByteString": {
-              "type": "string",
-              "contentEncoding": "base64"
-            },
-            "String": {
-              "type": "string"
-            },
-            "Epc": {
-              "title": "ScanDataEpc",
-              "type": "object",
-              "dov:typeRef": "org.opcfoundation.UA.AutoID.ScanDataEpc",
-              "required": [
-                "PC",
-                "UId",
-                "XPC_W1",
-                "XPC_W2"
-              ],
-              "properties": {
-                "PC": {
-                  "type": "integer",
-                  "minimum": 0,
-                  "maximum": 65535
-                },
-                "UId": {
-                  "type": "string",
-                  "contentEncoding": "base64"
-                },
-                "XPC_W1": {
-                  "type": "integer",
-                  "minimum": 0,
-                  "maximum": 65535
-                },
-                "XPC_W2": {
-                  "type": "integer",
-                  "minimum": 0,
-                  "maximum": 65535
-                }
-              }
-            },
-            "Custom": {
-              "description": "Stand-in for an unspecified data type.",
-              "type": "string"
-            }
-          }
-        },
-        "Timestamp": {
-          "description": "The point of time the AutoID Identifier was accessed by the command.",
-          "type": "string",
-          "format": "time"
-        },
-        "CodeTypeRWData": {
-          "description": "Defines the format of RWData as string.",
-          "type": "string"
-        },
-        "RWData": {
-          "title": "ScanData",
-          "description": "The user data which was written to / was read from the Rfid Transponder by the command.",
-          "type": "object",
-          "dov:typeRef": "org.opcfoundation.UA.AutoID.ScanData",
-          "properties": {
-            "ByteString": {
-              "type": "string",
-              "contentEncoding": "base64"
-            },
-            "String": {
-              "type": "string"
-            },
-            "Epc": {
-              "title": "ScanDataEpc",
-              "type": "object",
-              "dov:typeRef": "org.opcfoundation.UA.AutoID.ScanDataEpc",
-              "required": [
-                "PC",
-                "UId",
-                "XPC_W1",
-                "XPC_W2"
-              ],
-              "properties": {
-                "PC": {
-                  "type": "integer",
-                  "minimum": 0,
-                  "maximum": 65535
-                },
-                "UId": {
-                  "type": "string",
-                  "contentEncoding": "base64"
-                },
-                "XPC_W1": {
-                  "type": "integer",
-                  "minimum": 0,
-                  "maximum": 65535
-                },
-                "XPC_W2": {
-                  "type": "integer",
-                  "minimum": 0,
-                  "maximum": 65535
-                }
-              }
-            },
-            "Custom": {
-              "description": "Stand-in for an unspecified data type.",
-              "type": "string"
-            }
-          }
-        },
-        "Antenna": {
-          "description": "The antenna by which the transponder was accessed by the command.",
-          "type": "integer",
-          "minimum": -2147483648,
-          "maximum": 2147483647
-        },
-        "CurrentPowerLevel": {
-          "description": "The power level with which the transponder was accessed by the command.",
-          "type": "integer",
-          "minimum": -2147483648,
-          "maximum": 2147483647
-        },
-        "PC": {
-          "description": "The Protocol Control Word of the transponder accessed by the command.",
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 65535
-        },
-        "Polarization": {
-          "description": "The polarization with which the last transponder was accessed by the command.",
-          "type": "string"
-        },
-        "Strength": {
-          "description": "The Rssi value with which the transponder was accessed by the command.",
-          "type": "integer",
-          "minimum": -2147483648,
-          "maximum": 2147483647
-        }
+      "uav": "http://opcfoundation.org/UA/WoT-Binding/",
+      "ua": "http://opcfoundation.org/UA/",
+      "qudt": "http://qudt.org/schema/qudt/",
+      "ns1": "http://opcfoundation.org/UA/AutoID/",
+      "ns2": "http://opcfoundation.org/UA/DI/"
+    },
+    "http://opcfoundation.org/UA/WoT-Binding/v1.1/opc-ua-wot-binding.context.jsonld",
+    {
+      "title": {
+        "@id": "https://www.w3.org/2019/wot/td#title",
+        "@language": null
+      },
+      "description": {
+        "@id": "https://www.w3.org/2019/wot/td#description",
+        "@language": null
       }
     }
-  }
+  ],
+  "@type": [
+    "tm:ThingModel",
+    "uav:dataType"
+  ],
+  "uav:bindingVersion": "1.1",
+  "title": "RfidAccessResult",
+  "uav:browseName": "ns1:RfidAccessResult",
+  "uav:id": "nsu=http://opcfoundation.org/UA/AutoID/;i=3018",
+  "description": "Additional result values of an Rfid Transponder access.",
+  "uav:dataTypeDefinitions": [
+    {
+      "@id": "nsu=http://opcfoundation.org/UA/AutoID/;i=3018",
+      "@type": "uav:StructureDefinition",
+      "uav:dataTypeName": "ns1:RfidAccessResult",
+      "uav:dataTypeId": "nsu=http://opcfoundation.org/UA/AutoID/;i=3018",
+      "uav:binaryEncodingId": "nsu=http://opcfoundation.org/UA/AutoID/;i=5024",
+      "uav:xmlEncodingId": "nsu=http://opcfoundation.org/UA/AutoID/;i=5025",
+      "uav:defaultEncodings": [
+        "Binary",
+        "XML"
+      ],
+      "uav:dataTypeSubtypeOf": {
+        "uav:dataTypeId": "nsu=http://opcfoundation.org/UA/AutoID/;i=3017"
+      },
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "RfidAccessResult",
+      "description": "Additional result values of an Rfid Transponder access.",
+      "uav:structureType": "StructureWithOptionalFields",
+      "uav:fields": [
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "CodeType",
+          "uav:fieldDataTypeId": "nsu=http://opcfoundation.org/UA/AutoID/;i=3031",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "Defines the format of Identifier as string."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "Identifier",
+          "uav:fieldDataTypeId": "nsu=http://opcfoundation.org/UA/AutoID/;i=3020",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "The AutoID Identifier (e.g. a code or a transponder) which was accessed by a command."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "Timestamp",
+          "uav:fieldDataTypeId": "i=294",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "The point of time the AutoID Identifier was accessed by the command."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "CodeTypeRWData",
+          "uav:fieldDataTypeId": "nsu=http://opcfoundation.org/UA/AutoID/;i=3031",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "Defines the format of RWData as string."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "RWData",
+          "uav:fieldDataTypeId": "nsu=http://opcfoundation.org/UA/AutoID/;i=3020",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "The user data which was written to / was read from the Rfid Transponder by the command."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "Antenna",
+          "uav:fieldDataTypeId": "i=6",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "The antenna by which the transponder was accessed by the command."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "CurrentPowerLevel",
+          "uav:fieldDataTypeId": "i=6",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "The power level with which the transponder was accessed by the command."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "PC",
+          "uav:fieldDataTypeId": "i=5",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "The Protocol Control Word of the transponder accessed by the command."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "Polarization",
+          "uav:fieldDataTypeId": "i=12",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "The polarization with which the last transponder was accessed by the command."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "Strength",
+          "uav:fieldDataTypeId": "i=6",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "The Rssi value with which the transponder was accessed by the command."
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "rel": "ua:HasSupertype",
+      "href": "nsu=http://opcfoundation.org/UA/AutoID/;i=3017",
+      "uav:refId": "i=45",
+      "uav:refName": "AccessResult"
+    },
+    {
+      "rel": "tm:extends",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/3f42c9a4e5f57ed4c6812e4f872086201318c76afe0d05700822c7c1f8f3781b/versions/1.01",
+      "type": "application/tm\u002Bjson"
+    }
+  ],
+  "uav:nodes": {
+    "@type": "uav:NodeModel",
+    "profileVersion": "1.0",
+    "namespaceUris": [
+      "http://opcfoundation.org/UA/AutoID/",
+      "http://opcfoundation.org/UA/DI/"
+    ],
+    "models": [
+      {
+        "modelUri": "http://opcfoundation.org/UA/AutoID/",
+        "version": "1.01",
+        "publicationDate": "2020-06-18T13:52:03Z",
+        "requiredModels": [
+          {
+            "modelUri": "http://opcfoundation.org/UA/",
+            "version": "1.03",
+            "publicationDate": "2019-09-09T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/DI/",
+            "version": "1.01",
+            "publicationDate": "2019-05-01T00:00:00Z"
+          }
+        ]
+      }
+    ],
+    "aliases": [
+      {
+        "alias": "Boolean",
+        "value": "i=1"
+      },
+      {
+        "alias": "SByte",
+        "value": "i=2"
+      },
+      {
+        "alias": "Byte",
+        "value": "i=3"
+      },
+      {
+        "alias": "Int16",
+        "value": "i=4"
+      },
+      {
+        "alias": "UInt16",
+        "value": "i=5"
+      },
+      {
+        "alias": "Int32",
+        "value": "i=6"
+      },
+      {
+        "alias": "UInt32",
+        "value": "i=7"
+      },
+      {
+        "alias": "UInt64",
+        "value": "i=9"
+      },
+      {
+        "alias": "Float",
+        "value": "i=10"
+      },
+      {
+        "alias": "Double",
+        "value": "i=11"
+      },
+      {
+        "alias": "String",
+        "value": "i=12"
+      },
+      {
+        "alias": "DateTime",
+        "value": "i=13"
+      },
+      {
+        "alias": "ByteString",
+        "value": "i=15"
+      },
+      {
+        "alias": "NodeId",
+        "value": "i=17"
+      },
+      {
+        "alias": "LocalizedText",
+        "value": "i=21"
+      },
+      {
+        "alias": "Organizes",
+        "value": "i=35"
+      },
+      {
+        "alias": "HasModellingRule",
+        "value": "i=37"
+      },
+      {
+        "alias": "HasEncoding",
+        "value": "i=38"
+      },
+      {
+        "alias": "HasDescription",
+        "value": "i=39"
+      },
+      {
+        "alias": "HasTypeDefinition",
+        "value": "i=40"
+      },
+      {
+        "alias": "GeneratesEvent",
+        "value": "i=41"
+      },
+      {
+        "alias": "HasSubtype",
+        "value": "i=45"
+      },
+      {
+        "alias": "HasProperty",
+        "value": "i=46"
+      },
+      {
+        "alias": "HasComponent",
+        "value": "i=47"
+      },
+      {
+        "alias": "IdType",
+        "value": "i=256"
+      },
+      {
+        "alias": "Duration",
+        "value": "i=290"
+      },
+      {
+        "alias": "NumericRange",
+        "value": "i=291"
+      },
+      {
+        "alias": "UtcTime",
+        "value": "i=294"
+      },
+      {
+        "alias": "Argument",
+        "value": "i=296"
+      },
+      {
+        "alias": "EUInformation",
+        "value": "i=887"
+      },
+      {
+        "alias": "EnumValueType",
+        "value": "i=7594"
+      },
+      {
+        "alias": "ScanResult",
+        "value": "ns=1;i=3001"
+      },
+      {
+        "alias": "OcrScanResult",
+        "value": "ns=1;i=3002"
+      },
+      {
+        "alias": "DeviceStatusEnumeration",
+        "value": "ns=1;i=3003"
+      },
+      {
+        "alias": "Position",
+        "value": "ns=1;i=3004"
+      },
+      {
+        "alias": "RfidSighting",
+        "value": "ns=1;i=3006"
+      },
+      {
+        "alias": "RfidScanResult",
+        "value": "ns=1;i=3007"
+      },
+      {
+        "alias": "Location",
+        "value": "ns=1;i=3008"
+      },
+      {
+        "alias": "LocationTypeEnumeration",
+        "value": "ns=1;i=3009"
+      },
+      {
+        "alias": "AntennaNameIdPair",
+        "value": "ns=1;i=3011"
+      },
+      {
+        "alias": "NmeaCoordinateString",
+        "value": "ns=1;i=3012"
+      },
+      {
+        "alias": "AccessResult",
+        "value": "ns=1;i=3017"
+      },
+      {
+        "alias": "RfidAccessResult",
+        "value": "ns=1;i=3018"
+      },
+      {
+        "alias": "LocalCoordinate",
+        "value": "ns=1;i=3019"
+      },
+      {
+        "alias": "ScanData",
+        "value": "ns=1;i=3020"
+      },
+      {
+        "alias": "LocationName",
+        "value": "ns=1;i=3021"
+      },
+      {
+        "alias": "ScanDataEpc",
+        "value": "ns=1;i=3024"
+      },
+      {
+        "alias": "OpticalScanResult",
+        "value": "ns=1;i=3026"
+      },
+      {
+        "alias": "WGS84Coordinate",
+        "value": "ns=1;i=3027"
+      },
+      {
+        "alias": "RtlsLocationResult",
+        "value": "ns=1;i=3028"
+      },
+      {
+        "alias": "Rotation",
+        "value": "ns=1;i=3029"
+      },
+      {
+        "alias": "OpticalVerifierScanResult",
+        "value": "ns=1;i=3030"
+      },
+      {
+        "alias": "CodeTypeDataType",
+        "value": "ns=1;i=3031"
+      }
+    ],
+    "nodes": [
+      {
+        "nodeClass": "DataType",
+        "nodeId": "ns=1;i=3018",
+        "browseName": "1:RfidAccessResult",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "RfidAccessResult"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Additional result values of an Rfid Transponder access."
+          }
+        ],
+        "documentation": "https://reference.opcfoundation.org/v104/AutoID/v101/docs/9.3.18",
+        "references": [
+          {
+            "referenceType": "HasEncoding",
+            "target": "ns=1;i=5024"
+          },
+          {
+            "referenceType": "HasEncoding",
+            "target": "ns=1;i=5025"
+          },
+          {
+            "referenceType": "HasSubtype",
+            "isForward": false,
+            "target": "ns=1;i=3017"
+          }
+        ],
+        "definition": {
+          "name": "1:RfidAccessResult",
+          "baseType": "",
+          "fields": [
+            {
+              "name": "CodeTypeRWData",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "Defines the format of RWData as string."
+                }
+              ],
+              "dataType": "CodeTypeDataType",
+              "arrayDimensions": "",
+              "isOptional": true
+            },
+            {
+              "name": "RWData",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "The user data which was written to / was read from the Rfid Transponder by the command."
+                }
+              ],
+              "dataType": "ScanData",
+              "arrayDimensions": "",
+              "isOptional": true
+            },
+            {
+              "name": "Antenna",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "The antenna by which the transponder was accessed by the command."
+                }
+              ],
+              "dataType": "Int32",
+              "arrayDimensions": "",
+              "isOptional": true
+            },
+            {
+              "name": "CurrentPowerLevel",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "The power level with which the transponder was accessed by the command."
+                }
+              ],
+              "dataType": "Int32",
+              "arrayDimensions": "",
+              "isOptional": true
+            },
+            {
+              "name": "PC",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "The Protocol Control Word of the transponder accessed by the command."
+                }
+              ],
+              "dataType": "UInt16",
+              "arrayDimensions": "",
+              "isOptional": true
+            },
+            {
+              "name": "Polarization",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "The polarization with which the last transponder was accessed by the command."
+                }
+              ],
+              "dataType": "String",
+              "arrayDimensions": "",
+              "isOptional": true
+            },
+            {
+              "name": "Strength",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "The Rssi value with which the transponder was accessed by the command."
+                }
+              ],
+              "dataType": "Int32",
+              "arrayDimensions": "",
+              "isOptional": true
+            }
+          ]
+        },
+        "superType": "ns=1;i=3017"
+      }
+    ]
+  },
+  "uav:fullName": "org.opcfoundation.UA.AutoID.RfidAccessResult",
+  "uav:typeName": "org.opcfoundation.UA.AutoID.RfidAccessResult"
 }

@@ -1,142 +1,513 @@
 {
+  "id": "urn:org.opcfoundation.UA.MachineVision.ConfigurationManagementType",
+  "version": {
+    "model": "1.0.0"
+  },
   "@context": [
     "https://www.w3.org/2022/wot/td/v1.1",
     {
-      "dov": "http://azure.com/DigitalOperations/vocab#"
+      "uav": "http://opcfoundation.org/UA/WoT-Binding/",
+      "ua": "http://opcfoundation.org/UA/",
+      "qudt": "http://qudt.org/schema/qudt/",
+      "ns1": "http://opcfoundation.org/UA/MachineVision"
+    },
+    "http://opcfoundation.org/UA/WoT-Binding/v1.1/opc-ua-wot-binding.context.jsonld",
+    {
+      "title": {
+        "@id": "https://www.w3.org/2019/wot/td#title",
+        "@language": null
+      }
     }
   ],
-  "@type": "tm:ThingModel",
-  "id": "urn:org.opcfoundation.UA.MachineVision.ConfigurationManagementType",
-  "title": "MachineVision_ConfigurationManagementType",
-  "dov:typeRef": "org.opcfoundation.UA.MachineVision.ConfigurationManagementType",
-  "links": [
-    {
-      "rel": "tm:extends",
-      "href": "urn:org.opcfoundation.UA.BaseObjectType",
-      "type": "application/tm+json"
-    },
-    {
-      "rel": "dov:reference",
-      "dov:refName": "Configurations",
-      "href": "urn:org.opcfoundation.UA.MachineVision.ConfigurationFolderType",
-      "type": "application/tm+json"
-    },
-    {
-      "rel": "dov:capability",
-      "dov:refName": "ConfigurationTransfer",
-      "href": "urn:org.opcfoundation.UA.MachineVision.ConfigurationTransferType",
-      "type": "application/tm+json"
+  "@type": [
+    "tm:ThingModel",
+    "uav:objectType"
+  ],
+  "uav:bindingVersion": "1.1",
+  "title": "ConfigurationManagementType",
+  "uav:browseName": "ns1:ConfigurationManagementType",
+  "uav:id": "nsu=http://opcfoundation.org/UA/MachineVision;i=1006",
+  "properties": {
+    "ActiveConfiguration": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "ActiveConfiguration",
+      "uav:browseName": "ns1:ActiveConfiguration",
+      "uav:id": "nsu=http://opcfoundation.org/UA/MachineVision;i=6132",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/a03c9b153d966a3a1a426f92f74baaac3f42c7950bcba9a61743ae0952fdda73/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "object",
+      "properties": {
+        "HasTransferableDataOnFile": {
+          "type": "boolean",
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "Indicates that actual content of the configuration may be transferred through temporary file transfer method.",
+          "uav:mapToType": "i=1",
+          "uav:valueRank": -1,
+          "uav:typeName": "org.opcfoundation.UA.Boolean"
+        },
+        "ExternalId": {
+          "type": "object",
+          "properties": {
+            "Id": {
+              "type": "string",
+              "@context": {
+                "description": {
+                  "@id": "https://www.w3.org/2019/wot/td#description",
+                  "@language": null
+                }
+              },
+              "description": "Id is a system-wide unique name for identifying the recipe.",
+              "uav:mapToType": "nsu=http://opcfoundation.org/UA/MachineVision;i=3017",
+              "uav:valueRank": -1,
+              "uav:typeName": "org.opcfoundation.UA.MachineVision.TrimmedString"
+            },
+            "Version": {
+              "type": "string",
+              "@context": {
+                "description": {
+                  "@id": "https://www.w3.org/2019/wot/td#description",
+                  "@language": null
+                }
+              },
+              "description": "Represents an optional version number of the identified recipe. It is recommended to be of the format Major.minor.patch.build or a subset thereof, but the actual format is implementation defined.",
+              "uav:mapToType": "nsu=http://opcfoundation.org/UA/MachineVision;i=3017",
+              "uav:valueRank": -1,
+              "uav:typeName": "org.opcfoundation.UA.MachineVision.TrimmedString"
+            },
+            "Hash": {
+              "type": "string",
+              "contentEncoding": "base64",
+              "@context": {
+                "description": {
+                  "@id": "https://www.w3.org/2019/wot/td#description",
+                  "@language": null
+                }
+              },
+              "description": "Represents an optional hash of the binary content of the actual recipe (as it would be transmitted by the transfer methods).\nThe hash is supposed to be provided by the environment if existing. The environment shall use the same hash function on all recipes so that a difference in the hash indicates a difference in the recipe. It is recommended to use the SHA-256 algorithm for computing the hash, however, the actual algorithm is implementation-defined.",
+              "uav:mapToType": "i=15",
+              "uav:valueRank": -1,
+              "uav:typeName": "org.opcfoundation.UA.ByteString"
+            },
+            "HashAlgorithm": {
+              "type": "string",
+              "@context": {
+                "description": {
+                  "@id": "https://www.w3.org/2019/wot/td#description",
+                  "@language": null
+                }
+              },
+              "description": "Name of the hash function used. Required if internally and externally computed hashes are to be compared.",
+              "uav:mapToType": "i=12",
+              "uav:valueRank": -1,
+              "uav:typeName": "org.opcfoundation.UA.String"
+            },
+            "Description": {
+              "type": "string",
+              "@context": {
+                "description": {
+                  "@id": "https://www.w3.org/2019/wot/td#description",
+                  "@language": null
+                }
+              },
+              "description": "Optional short human readable description of the configuration.",
+              "uav:mapToType": "i=21",
+              "uav:valueRank": -1,
+              "uav:typeName": "org.opcfoundation.UA.LocalizedText"
+            }
+          },
+          "required": [
+            "Id"
+          ],
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "Identification of the configuration used by the environment. This argument must not be empty.",
+          "uav:mapToType": "nsu=http://opcfoundation.org/UA/MachineVision;i=3008",
+          "uav:valueRank": -1,
+          "uav:typeName": "org.opcfoundation.UA.MachineVision.ConfigurationIdDataType",
+          "additionalProperties": false,
+          "uav:fieldOrder": [
+            "Id",
+            "Version",
+            "Hash",
+            "HashAlgorithm",
+            "Description"
+          ]
+        },
+        "InternalId": {
+          "type": "object",
+          "properties": {
+            "Id": {
+              "type": "string",
+              "@context": {
+                "description": {
+                  "@id": "https://www.w3.org/2019/wot/td#description",
+                  "@language": null
+                }
+              },
+              "description": "Id is a system-wide unique name for identifying the recipe.",
+              "uav:mapToType": "nsu=http://opcfoundation.org/UA/MachineVision;i=3017",
+              "uav:valueRank": -1,
+              "uav:typeName": "org.opcfoundation.UA.MachineVision.TrimmedString"
+            },
+            "Version": {
+              "type": "string",
+              "@context": {
+                "description": {
+                  "@id": "https://www.w3.org/2019/wot/td#description",
+                  "@language": null
+                }
+              },
+              "description": "Represents an optional version number of the identified recipe. It is recommended to be of the format Major.minor.patch.build or a subset thereof, but the actual format is implementation defined.",
+              "uav:mapToType": "nsu=http://opcfoundation.org/UA/MachineVision;i=3017",
+              "uav:valueRank": -1,
+              "uav:typeName": "org.opcfoundation.UA.MachineVision.TrimmedString"
+            },
+            "Hash": {
+              "type": "string",
+              "contentEncoding": "base64",
+              "@context": {
+                "description": {
+                  "@id": "https://www.w3.org/2019/wot/td#description",
+                  "@language": null
+                }
+              },
+              "description": "Represents an optional hash of the binary content of the actual recipe (as it would be transmitted by the transfer methods).\nThe hash is supposed to be provided by the environment if existing. The environment shall use the same hash function on all recipes so that a difference in the hash indicates a difference in the recipe. It is recommended to use the SHA-256 algorithm for computing the hash, however, the actual algorithm is implementation-defined.",
+              "uav:mapToType": "i=15",
+              "uav:valueRank": -1,
+              "uav:typeName": "org.opcfoundation.UA.ByteString"
+            },
+            "HashAlgorithm": {
+              "type": "string",
+              "@context": {
+                "description": {
+                  "@id": "https://www.w3.org/2019/wot/td#description",
+                  "@language": null
+                }
+              },
+              "description": "Name of the hash function used. Required if internally and externally computed hashes are to be compared.",
+              "uav:mapToType": "i=12",
+              "uav:valueRank": -1,
+              "uav:typeName": "org.opcfoundation.UA.String"
+            },
+            "Description": {
+              "type": "string",
+              "@context": {
+                "description": {
+                  "@id": "https://www.w3.org/2019/wot/td#description",
+                  "@language": null
+                }
+              },
+              "description": "Optional short human readable description of the configuration.",
+              "uav:mapToType": "i=21",
+              "uav:valueRank": -1,
+              "uav:typeName": "org.opcfoundation.UA.LocalizedText"
+            }
+          },
+          "required": [
+            "Id"
+          ],
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "System-wide unique ID for identifying a configuration. This ID is assigned by the vision system.",
+          "uav:mapToType": "nsu=http://opcfoundation.org/UA/MachineVision;i=3008",
+          "uav:valueRank": -1,
+          "uav:typeName": "org.opcfoundation.UA.MachineVision.ConfigurationIdDataType",
+          "additionalProperties": false,
+          "uav:fieldOrder": [
+            "Id",
+            "Version",
+            "Hash",
+            "HashAlgorithm",
+            "Description"
+          ]
+        },
+        "LastModified": {
+          "type": "string",
+          "format": "date-time",
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "The time and date when this configuration was last modified.",
+          "uav:mapToType": "i=294",
+          "uav:valueRank": -1,
+          "uav:typeName": "org.opcfoundation.UA.UtcTime"
+        }
+      },
+      "required": [
+        "InternalId",
+        "LastModified"
+      ],
+      "uav:mapToType": "nsu=http://opcfoundation.org/UA/MachineVision;i=3007",
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.MachineVision.ActiveConfiguration.N_d9afa4dbed64",
+      "uav:typeName": "org.opcfoundation.UA.MachineVision.ConfigurationDataType",
+      "additionalProperties": false,
+      "uav:fieldOrder": [
+        "HasTransferableDataOnFile",
+        "ExternalId",
+        "InternalId",
+        "LastModified"
+      ]
     }
-  ],
-  "tm:optional": [
-    "/actions/AddConfiguration",
-    "/actions/ReleaseConfigurationHandle",
-    "/actions/RemoveConfiguration"
-  ],
+  },
   "actions": {
     "ActivateConfiguration": {
-      "dov:namespace": "http://opcfoundation.org/UA/MachineVision",
+      "@type": "uav:method",
+      "title": "ActivateConfiguration",
+      "uav:browseName": "ns1:ActivateConfiguration",
+      "uav:id": "nsu=http://opcfoundation.org/UA/MachineVision;i=7048",
       "input": {
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.MachineVision.InputArguments",
-        "required": [
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "InternalId"
         ],
         "properties": {
           "InternalId": {
-            "title": "BinaryIdBaseDataType",
             "type": "object",
-            "dov:typeRef": "org.opcfoundation.UA.MachineVision.BinaryIdBaseDataType",
+            "properties": {
+              "Id": {
+                "type": "string",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                },
+                "description": "Id is a system-wide unique name for identifying the recipe.",
+                "uav:mapToType": "nsu=http://opcfoundation.org/UA/MachineVision;i=3017",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.MachineVision.TrimmedString"
+              },
+              "Version": {
+                "type": "string",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                },
+                "description": "Represents an optional version number of the identified recipe. It is recommended to be of the format Major.minor.patch.build or a subset thereof, but the actual format is implementation defined.",
+                "uav:mapToType": "nsu=http://opcfoundation.org/UA/MachineVision;i=3017",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.MachineVision.TrimmedString"
+              },
+              "Hash": {
+                "type": "string",
+                "contentEncoding": "base64",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                },
+                "description": "Represents an optional hash of the binary content of the actual recipe (as it would be transmitted by the transfer methods).\nThe hash is supposed to be provided by the environment if existing. The environment shall use the same hash function on all recipes so that a difference in the hash indicates a difference in the recipe. It is recommended to use the SHA-256 algorithm for computing the hash, however, the actual algorithm is implementation-defined.",
+                "uav:mapToType": "i=15",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.ByteString"
+              },
+              "HashAlgorithm": {
+                "type": "string",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                },
+                "description": "Name of the hash function used. Required if internally and externally computed hashes are to be compared.",
+                "uav:mapToType": "i=12",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.String"
+              },
+              "Description": {
+                "type": "string",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                },
+                "description": "Optional short human readable description of the configuration.",
+                "uav:mapToType": "i=21",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.LocalizedText"
+              }
+            },
             "required": [
               "Id"
             ],
-            "properties": {
-              "Id": {
-                "description": "Id is a system-wide unique name for identifying the recipe.",
-                "type": "string"
-              },
-              "Version": {
-                "description": "Represents an optional version number of the identified recipe. It is recommended to be of the format Major.minor.patch.build or a subset thereof, but the actual format is implementation defined.",
-                "type": "string"
-              },
-              "Hash": {
-                "description": "Represents an optional hash of the binary content of the actual recipe (as it would be transmitted by the transfer methods). The hash is supposed to be provided by the environment if existing. The environment shall use the same hash function on all recipes so that a difference in the hash indicates a difference in the recipe. It is recommended to use the SHA-256 algorithm for computing the hash, however, the actual algorithm is implementation-defined.",
-                "type": "string",
-                "contentEncoding": "base64"
-              },
-              "HashAlgorithm": {
-                "description": "Name of the hash function used. Required if internally and externally computed hashes are to be compared.",
-                "type": "string"
-              },
-              "Description": {
-                "description": "Optional short human readable description of the configuration.",
-                "type": "string"
-              }
-            }
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/MachineVision;i=3008",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.MachineVision.ConfigurationIdDataType",
+            "additionalProperties": false,
+            "uav:fieldOrder": [
+              "Id",
+              "Version",
+              "Hash",
+              "HashAlgorithm",
+              "Description"
+            ]
           }
-        }
+        },
+        "required": [
+          "InternalId"
+        ]
       },
       "output": {
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.MachineVision.OutputArguments",
-        "required": [
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "Error"
         ],
         "properties": {
           "Error": {
             "type": "integer",
-            "minimum": -2147483648,
-            "maximum": 2147483647
+            "uav:mapToType": "i=6",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.Int32"
           }
-        }
-      }
+        },
+        "required": [
+          "Error"
+        ]
+      },
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.MachineVision.ActivateConfiguration.N_944fc0c0eb02"
     },
     "AddConfiguration": {
-      "dov:namespace": "http://opcfoundation.org/UA/MachineVision",
+      "@type": "uav:method",
+      "title": "AddConfiguration",
+      "uav:browseName": "ns1:AddConfiguration",
+      "uav:id": "nsu=http://opcfoundation.org/UA/MachineVision;i=7025",
       "input": {
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.MachineVision.InputArguments",
-        "required": [
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "ExternalId"
         ],
         "properties": {
           "ExternalId": {
-            "title": "BinaryIdBaseDataType",
             "type": "object",
-            "dov:typeRef": "org.opcfoundation.UA.MachineVision.BinaryIdBaseDataType",
+            "properties": {
+              "Id": {
+                "type": "string",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                },
+                "description": "Id is a system-wide unique name for identifying the recipe.",
+                "uav:mapToType": "nsu=http://opcfoundation.org/UA/MachineVision;i=3017",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.MachineVision.TrimmedString"
+              },
+              "Version": {
+                "type": "string",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                },
+                "description": "Represents an optional version number of the identified recipe. It is recommended to be of the format Major.minor.patch.build or a subset thereof, but the actual format is implementation defined.",
+                "uav:mapToType": "nsu=http://opcfoundation.org/UA/MachineVision;i=3017",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.MachineVision.TrimmedString"
+              },
+              "Hash": {
+                "type": "string",
+                "contentEncoding": "base64",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                },
+                "description": "Represents an optional hash of the binary content of the actual recipe (as it would be transmitted by the transfer methods).\nThe hash is supposed to be provided by the environment if existing. The environment shall use the same hash function on all recipes so that a difference in the hash indicates a difference in the recipe. It is recommended to use the SHA-256 algorithm for computing the hash, however, the actual algorithm is implementation-defined.",
+                "uav:mapToType": "i=15",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.ByteString"
+              },
+              "HashAlgorithm": {
+                "type": "string",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                },
+                "description": "Name of the hash function used. Required if internally and externally computed hashes are to be compared.",
+                "uav:mapToType": "i=12",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.String"
+              },
+              "Description": {
+                "type": "string",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                },
+                "description": "Optional short human readable description of the configuration.",
+                "uav:mapToType": "i=21",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.LocalizedText"
+              }
+            },
             "required": [
               "Id"
             ],
-            "properties": {
-              "Id": {
-                "description": "Id is a system-wide unique name for identifying the recipe.",
-                "type": "string"
-              },
-              "Version": {
-                "description": "Represents an optional version number of the identified recipe. It is recommended to be of the format Major.minor.patch.build or a subset thereof, but the actual format is implementation defined.",
-                "type": "string"
-              },
-              "Hash": {
-                "description": "Represents an optional hash of the binary content of the actual recipe (as it would be transmitted by the transfer methods). The hash is supposed to be provided by the environment if existing. The environment shall use the same hash function on all recipes so that a difference in the hash indicates a difference in the recipe. It is recommended to use the SHA-256 algorithm for computing the hash, however, the actual algorithm is implementation-defined.",
-                "type": "string",
-                "contentEncoding": "base64"
-              },
-              "HashAlgorithm": {
-                "description": "Name of the hash function used. Required if internally and externally computed hashes are to be compared.",
-                "type": "string"
-              },
-              "Description": {
-                "description": "Optional short human readable description of the configuration.",
-                "type": "string"
-              }
-            }
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/MachineVision;i=3008",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.MachineVision.ConfigurationIdDataType",
+            "additionalProperties": false,
+            "uav:fieldOrder": [
+              "Id",
+              "Version",
+              "Hash",
+              "HashAlgorithm",
+              "Description"
+            ]
           }
-        }
+        },
+        "required": [
+          "ExternalId"
+        ]
       },
       "output": {
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.MachineVision.OutputArguments",
-        "required": [
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "InternalId",
           "Configuration",
           "TransferRequired",
@@ -144,102 +515,233 @@
         ],
         "properties": {
           "InternalId": {
-            "title": "BinaryIdBaseDataType",
             "type": "object",
-            "dov:typeRef": "org.opcfoundation.UA.MachineVision.BinaryIdBaseDataType",
+            "properties": {
+              "Id": {
+                "type": "string",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                },
+                "description": "Id is a system-wide unique name for identifying the recipe.",
+                "uav:mapToType": "nsu=http://opcfoundation.org/UA/MachineVision;i=3017",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.MachineVision.TrimmedString"
+              },
+              "Version": {
+                "type": "string",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                },
+                "description": "Represents an optional version number of the identified recipe. It is recommended to be of the format Major.minor.patch.build or a subset thereof, but the actual format is implementation defined.",
+                "uav:mapToType": "nsu=http://opcfoundation.org/UA/MachineVision;i=3017",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.MachineVision.TrimmedString"
+              },
+              "Hash": {
+                "type": "string",
+                "contentEncoding": "base64",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                },
+                "description": "Represents an optional hash of the binary content of the actual recipe (as it would be transmitted by the transfer methods).\nThe hash is supposed to be provided by the environment if existing. The environment shall use the same hash function on all recipes so that a difference in the hash indicates a difference in the recipe. It is recommended to use the SHA-256 algorithm for computing the hash, however, the actual algorithm is implementation-defined.",
+                "uav:mapToType": "i=15",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.ByteString"
+              },
+              "HashAlgorithm": {
+                "type": "string",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                },
+                "description": "Name of the hash function used. Required if internally and externally computed hashes are to be compared.",
+                "uav:mapToType": "i=12",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.String"
+              },
+              "Description": {
+                "type": "string",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                },
+                "description": "Optional short human readable description of the configuration.",
+                "uav:mapToType": "i=21",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.LocalizedText"
+              }
+            },
             "required": [
               "Id"
             ],
-            "properties": {
-              "Id": {
-                "description": "Id is a system-wide unique name for identifying the recipe.",
-                "type": "string"
-              },
-              "Version": {
-                "description": "Represents an optional version number of the identified recipe. It is recommended to be of the format Major.minor.patch.build or a subset thereof, but the actual format is implementation defined.",
-                "type": "string"
-              },
-              "Hash": {
-                "description": "Represents an optional hash of the binary content of the actual recipe (as it would be transmitted by the transfer methods). The hash is supposed to be provided by the environment if existing. The environment shall use the same hash function on all recipes so that a difference in the hash indicates a difference in the recipe. It is recommended to use the SHA-256 algorithm for computing the hash, however, the actual algorithm is implementation-defined.",
-                "type": "string",
-                "contentEncoding": "base64"
-              },
-              "HashAlgorithm": {
-                "description": "Name of the hash function used. Required if internally and externally computed hashes are to be compared.",
-                "type": "string"
-              },
-              "Description": {
-                "description": "Optional short human readable description of the configuration.",
-                "type": "string"
-              }
-            }
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/MachineVision;i=3008",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.MachineVision.ConfigurationIdDataType",
+            "additionalProperties": false,
+            "uav:fieldOrder": [
+              "Id",
+              "Version",
+              "Hash",
+              "HashAlgorithm",
+              "Description"
+            ]
           },
           "Configuration": {
-            "type": "string"
+            "type": "string",
+            "uav:mapToType": "i=17",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.NodeId"
           },
           "TransferRequired": {
-            "type": "boolean"
+            "type": "boolean",
+            "uav:mapToType": "i=1",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.Boolean"
           },
           "Error": {
             "type": "integer",
-            "minimum": -2147483648,
-            "maximum": 2147483647
+            "uav:mapToType": "i=6",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.Int32"
           }
-        }
-      }
+        },
+        "required": [
+          "InternalId",
+          "Configuration",
+          "TransferRequired",
+          "Error"
+        ]
+      },
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.MachineVision.AddConfiguration"
     },
     "GetConfigurationById": {
-      "dov:namespace": "http://opcfoundation.org/UA/MachineVision",
+      "@type": "uav:method",
+      "title": "GetConfigurationById",
+      "uav:browseName": "ns1:GetConfigurationById",
+      "uav:id": "nsu=http://opcfoundation.org/UA/MachineVision;i=7041",
       "input": {
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.MachineVision.InputArguments",
-        "required": [
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "InternalId",
           "Timeout"
         ],
         "properties": {
           "InternalId": {
-            "title": "BinaryIdBaseDataType",
             "type": "object",
-            "dov:typeRef": "org.opcfoundation.UA.MachineVision.BinaryIdBaseDataType",
+            "properties": {
+              "Id": {
+                "type": "string",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                },
+                "description": "Id is a system-wide unique name for identifying the recipe.",
+                "uav:mapToType": "nsu=http://opcfoundation.org/UA/MachineVision;i=3017",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.MachineVision.TrimmedString"
+              },
+              "Version": {
+                "type": "string",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                },
+                "description": "Represents an optional version number of the identified recipe. It is recommended to be of the format Major.minor.patch.build or a subset thereof, but the actual format is implementation defined.",
+                "uav:mapToType": "nsu=http://opcfoundation.org/UA/MachineVision;i=3017",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.MachineVision.TrimmedString"
+              },
+              "Hash": {
+                "type": "string",
+                "contentEncoding": "base64",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                },
+                "description": "Represents an optional hash of the binary content of the actual recipe (as it would be transmitted by the transfer methods).\nThe hash is supposed to be provided by the environment if existing. The environment shall use the same hash function on all recipes so that a difference in the hash indicates a difference in the recipe. It is recommended to use the SHA-256 algorithm for computing the hash, however, the actual algorithm is implementation-defined.",
+                "uav:mapToType": "i=15",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.ByteString"
+              },
+              "HashAlgorithm": {
+                "type": "string",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                },
+                "description": "Name of the hash function used. Required if internally and externally computed hashes are to be compared.",
+                "uav:mapToType": "i=12",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.String"
+              },
+              "Description": {
+                "type": "string",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                },
+                "description": "Optional short human readable description of the configuration.",
+                "uav:mapToType": "i=21",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.LocalizedText"
+              }
+            },
             "required": [
               "Id"
             ],
-            "properties": {
-              "Id": {
-                "description": "Id is a system-wide unique name for identifying the recipe.",
-                "type": "string"
-              },
-              "Version": {
-                "description": "Represents an optional version number of the identified recipe. It is recommended to be of the format Major.minor.patch.build or a subset thereof, but the actual format is implementation defined.",
-                "type": "string"
-              },
-              "Hash": {
-                "description": "Represents an optional hash of the binary content of the actual recipe (as it would be transmitted by the transfer methods). The hash is supposed to be provided by the environment if existing. The environment shall use the same hash function on all recipes so that a difference in the hash indicates a difference in the recipe. It is recommended to use the SHA-256 algorithm for computing the hash, however, the actual algorithm is implementation-defined.",
-                "type": "string",
-                "contentEncoding": "base64"
-              },
-              "HashAlgorithm": {
-                "description": "Name of the hash function used. Required if internally and externally computed hashes are to be compared.",
-                "type": "string"
-              },
-              "Description": {
-                "description": "Optional short human readable description of the configuration.",
-                "type": "string"
-              }
-            }
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/MachineVision;i=3008",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.MachineVision.ConfigurationIdDataType",
+            "additionalProperties": false,
+            "uav:fieldOrder": [
+              "Id",
+              "Version",
+              "Hash",
+              "HashAlgorithm",
+              "Description"
+            ]
           },
           "Timeout": {
             "type": "integer",
-            "minimum": -2147483648,
-            "maximum": 2147483647
+            "uav:mapToType": "i=6",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.Int32"
           }
-        }
+        },
+        "required": [
+          "InternalId",
+          "Timeout"
+        ]
       },
       "output": {
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.MachineVision.OutputArguments",
-        "required": [
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "ConfigurationHandle",
           "Configuration",
           "Error"
@@ -247,107 +749,265 @@
         "properties": {
           "ConfigurationHandle": {
             "type": "integer",
-            "minimum": 0,
-            "maximum": 4294967295
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/MachineVision;i=3018",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.MachineVision.Handle"
           },
           "Configuration": {
-            "title": "ConfigurationDataType",
             "type": "object",
-            "dov:typeRef": "org.opcfoundation.UA.MachineVision.ConfigurationDataType",
+            "properties": {
+              "HasTransferableDataOnFile": {
+                "type": "boolean",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                },
+                "description": "Indicates that actual content of the configuration may be transferred through temporary file transfer method.",
+                "uav:mapToType": "i=1",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.Boolean"
+              },
+              "ExternalId": {
+                "type": "object",
+                "properties": {
+                  "Id": {
+                    "type": "string",
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
+                    },
+                    "description": "Id is a system-wide unique name for identifying the recipe.",
+                    "uav:mapToType": "nsu=http://opcfoundation.org/UA/MachineVision;i=3017",
+                    "uav:valueRank": -1,
+                    "uav:typeName": "org.opcfoundation.UA.MachineVision.TrimmedString"
+                  },
+                  "Version": {
+                    "type": "string",
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
+                    },
+                    "description": "Represents an optional version number of the identified recipe. It is recommended to be of the format Major.minor.patch.build or a subset thereof, but the actual format is implementation defined.",
+                    "uav:mapToType": "nsu=http://opcfoundation.org/UA/MachineVision;i=3017",
+                    "uav:valueRank": -1,
+                    "uav:typeName": "org.opcfoundation.UA.MachineVision.TrimmedString"
+                  },
+                  "Hash": {
+                    "type": "string",
+                    "contentEncoding": "base64",
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
+                    },
+                    "description": "Represents an optional hash of the binary content of the actual recipe (as it would be transmitted by the transfer methods).\nThe hash is supposed to be provided by the environment if existing. The environment shall use the same hash function on all recipes so that a difference in the hash indicates a difference in the recipe. It is recommended to use the SHA-256 algorithm for computing the hash, however, the actual algorithm is implementation-defined.",
+                    "uav:mapToType": "i=15",
+                    "uav:valueRank": -1,
+                    "uav:typeName": "org.opcfoundation.UA.ByteString"
+                  },
+                  "HashAlgorithm": {
+                    "type": "string",
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
+                    },
+                    "description": "Name of the hash function used. Required if internally and externally computed hashes are to be compared.",
+                    "uav:mapToType": "i=12",
+                    "uav:valueRank": -1,
+                    "uav:typeName": "org.opcfoundation.UA.String"
+                  },
+                  "Description": {
+                    "type": "string",
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
+                    },
+                    "description": "Optional short human readable description of the configuration.",
+                    "uav:mapToType": "i=21",
+                    "uav:valueRank": -1,
+                    "uav:typeName": "org.opcfoundation.UA.LocalizedText"
+                  }
+                },
+                "required": [
+                  "Id"
+                ],
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                },
+                "description": "Identification of the configuration used by the environment. This argument must not be empty.",
+                "uav:mapToType": "nsu=http://opcfoundation.org/UA/MachineVision;i=3008",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.MachineVision.ConfigurationIdDataType",
+                "additionalProperties": false,
+                "uav:fieldOrder": [
+                  "Id",
+                  "Version",
+                  "Hash",
+                  "HashAlgorithm",
+                  "Description"
+                ]
+              },
+              "InternalId": {
+                "type": "object",
+                "properties": {
+                  "Id": {
+                    "type": "string",
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
+                    },
+                    "description": "Id is a system-wide unique name for identifying the recipe.",
+                    "uav:mapToType": "nsu=http://opcfoundation.org/UA/MachineVision;i=3017",
+                    "uav:valueRank": -1,
+                    "uav:typeName": "org.opcfoundation.UA.MachineVision.TrimmedString"
+                  },
+                  "Version": {
+                    "type": "string",
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
+                    },
+                    "description": "Represents an optional version number of the identified recipe. It is recommended to be of the format Major.minor.patch.build or a subset thereof, but the actual format is implementation defined.",
+                    "uav:mapToType": "nsu=http://opcfoundation.org/UA/MachineVision;i=3017",
+                    "uav:valueRank": -1,
+                    "uav:typeName": "org.opcfoundation.UA.MachineVision.TrimmedString"
+                  },
+                  "Hash": {
+                    "type": "string",
+                    "contentEncoding": "base64",
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
+                    },
+                    "description": "Represents an optional hash of the binary content of the actual recipe (as it would be transmitted by the transfer methods).\nThe hash is supposed to be provided by the environment if existing. The environment shall use the same hash function on all recipes so that a difference in the hash indicates a difference in the recipe. It is recommended to use the SHA-256 algorithm for computing the hash, however, the actual algorithm is implementation-defined.",
+                    "uav:mapToType": "i=15",
+                    "uav:valueRank": -1,
+                    "uav:typeName": "org.opcfoundation.UA.ByteString"
+                  },
+                  "HashAlgorithm": {
+                    "type": "string",
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
+                    },
+                    "description": "Name of the hash function used. Required if internally and externally computed hashes are to be compared.",
+                    "uav:mapToType": "i=12",
+                    "uav:valueRank": -1,
+                    "uav:typeName": "org.opcfoundation.UA.String"
+                  },
+                  "Description": {
+                    "type": "string",
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
+                    },
+                    "description": "Optional short human readable description of the configuration.",
+                    "uav:mapToType": "i=21",
+                    "uav:valueRank": -1,
+                    "uav:typeName": "org.opcfoundation.UA.LocalizedText"
+                  }
+                },
+                "required": [
+                  "Id"
+                ],
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                },
+                "description": "System-wide unique ID for identifying a configuration. This ID is assigned by the vision system.",
+                "uav:mapToType": "nsu=http://opcfoundation.org/UA/MachineVision;i=3008",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.MachineVision.ConfigurationIdDataType",
+                "additionalProperties": false,
+                "uav:fieldOrder": [
+                  "Id",
+                  "Version",
+                  "Hash",
+                  "HashAlgorithm",
+                  "Description"
+                ]
+              },
+              "LastModified": {
+                "type": "string",
+                "format": "date-time",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                },
+                "description": "The time and date when this configuration was last modified.",
+                "uav:mapToType": "i=294",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.UtcTime"
+              }
+            },
             "required": [
               "InternalId",
               "LastModified"
             ],
-            "properties": {
-              "HasTransferableDataOnFile": {
-                "description": "Indicates that actual content of the configuration may be transferred through temporary file transfer method.",
-                "type": "boolean"
-              },
-              "ExternalId": {
-                "title": "BinaryIdBaseDataType",
-                "description": "Identification of the configuration used by the environment. This argument must not be empty.",
-                "type": "object",
-                "dov:typeRef": "org.opcfoundation.UA.MachineVision.BinaryIdBaseDataType",
-                "required": [
-                  "Id"
-                ],
-                "properties": {
-                  "Id": {
-                    "description": "Id is a system-wide unique name for identifying the recipe.",
-                    "type": "string"
-                  },
-                  "Version": {
-                    "description": "Represents an optional version number of the identified recipe. It is recommended to be of the format Major.minor.patch.build or a subset thereof, but the actual format is implementation defined.",
-                    "type": "string"
-                  },
-                  "Hash": {
-                    "description": "Represents an optional hash of the binary content of the actual recipe (as it would be transmitted by the transfer methods). The hash is supposed to be provided by the environment if existing. The environment shall use the same hash function on all recipes so that a difference in the hash indicates a difference in the recipe. It is recommended to use the SHA-256 algorithm for computing the hash, however, the actual algorithm is implementation-defined.",
-                    "type": "string",
-                    "contentEncoding": "base64"
-                  },
-                  "HashAlgorithm": {
-                    "description": "Name of the hash function used. Required if internally and externally computed hashes are to be compared.",
-                    "type": "string"
-                  },
-                  "Description": {
-                    "description": "Optional short human readable description of the configuration.",
-                    "type": "string"
-                  }
-                }
-              },
-              "InternalId": {
-                "title": "BinaryIdBaseDataType",
-                "description": "System-wide unique ID for identifying a configuration. This ID is assigned by the vision system.",
-                "type": "object",
-                "dov:typeRef": "org.opcfoundation.UA.MachineVision.BinaryIdBaseDataType",
-                "required": [
-                  "Id"
-                ],
-                "properties": {
-                  "Id": {
-                    "description": "Id is a system-wide unique name for identifying the recipe.",
-                    "type": "string"
-                  },
-                  "Version": {
-                    "description": "Represents an optional version number of the identified recipe. It is recommended to be of the format Major.minor.patch.build or a subset thereof, but the actual format is implementation defined.",
-                    "type": "string"
-                  },
-                  "Hash": {
-                    "description": "Represents an optional hash of the binary content of the actual recipe (as it would be transmitted by the transfer methods). The hash is supposed to be provided by the environment if existing. The environment shall use the same hash function on all recipes so that a difference in the hash indicates a difference in the recipe. It is recommended to use the SHA-256 algorithm for computing the hash, however, the actual algorithm is implementation-defined.",
-                    "type": "string",
-                    "contentEncoding": "base64"
-                  },
-                  "HashAlgorithm": {
-                    "description": "Name of the hash function used. Required if internally and externally computed hashes are to be compared.",
-                    "type": "string"
-                  },
-                  "Description": {
-                    "description": "Optional short human readable description of the configuration.",
-                    "type": "string"
-                  }
-                }
-              },
-              "LastModified": {
-                "description": "The time and date when this configuration was last modified.",
-                "type": "string",
-                "format": "time"
-              }
-            }
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/MachineVision;i=3007",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.MachineVision.ConfigurationDataType",
+            "additionalProperties": false,
+            "uav:fieldOrder": [
+              "HasTransferableDataOnFile",
+              "ExternalId",
+              "InternalId",
+              "LastModified"
+            ]
           },
           "Error": {
             "type": "integer",
-            "minimum": -2147483648,
-            "maximum": 2147483647
+            "uav:mapToType": "i=6",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.Int32"
           }
-        }
-      }
+        },
+        "required": [
+          "ConfigurationHandle",
+          "Configuration",
+          "Error"
+        ]
+      },
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.MachineVision.GetConfigurationById.N_da9f077923a2"
     },
     "GetConfigurationList": {
-      "dov:namespace": "http://opcfoundation.org/UA/MachineVision",
+      "@type": "uav:method",
+      "title": "GetConfigurationList",
+      "uav:browseName": "ns1:GetConfigurationList",
+      "uav:id": "nsu=http://opcfoundation.org/UA/MachineVision;i=7045",
       "input": {
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.MachineVision.InputArguments",
-        "required": [
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "MaxResults",
           "StartIndex",
           "Timeout"
@@ -355,25 +1015,33 @@
         "properties": {
           "MaxResults": {
             "type": "integer",
-            "minimum": 0,
-            "maximum": 4294967295
+            "uav:mapToType": "i=7",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.UInt32"
           },
           "StartIndex": {
             "type": "integer",
-            "minimum": 0,
-            "maximum": 4294967295
+            "uav:mapToType": "i=7",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.UInt32"
           },
           "Timeout": {
             "type": "integer",
-            "minimum": -2147483648,
-            "maximum": 2147483647
+            "uav:mapToType": "i=6",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.Int32"
           }
-        }
+        },
+        "required": [
+          "MaxResults",
+          "StartIndex",
+          "Timeout"
+        ]
       },
       "output": {
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.MachineVision.OutputArguments",
-        "required": [
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "IsComplete",
           "ResultCount",
           "ConfigurationHandle",
@@ -382,377 +1050,1783 @@
         ],
         "properties": {
           "IsComplete": {
-            "type": "boolean"
+            "type": "boolean",
+            "uav:mapToType": "i=1",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.Boolean"
           },
           "ResultCount": {
             "type": "integer",
-            "minimum": 0,
-            "maximum": 4294967295
+            "uav:mapToType": "i=7",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.UInt32"
           },
           "ConfigurationHandle": {
             "type": "integer",
-            "minimum": 0,
-            "maximum": 4294967295
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/MachineVision;i=3018",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.MachineVision.Handle"
           },
           "ConfigurationList": {
             "type": "array",
             "items": {
-              "title": "ConfigurationDataType",
               "type": "object",
-              "dov:typeRef": "org.opcfoundation.UA.MachineVision.ConfigurationDataType",
+              "@context": {
+                "title": {
+                  "@id": "https://www.w3.org/2019/wot/td#title",
+                  "@language": null
+                }
+              },
+              "title": "ConfigurationDataType",
+              "properties": {
+                "HasTransferableDataOnFile": {
+                  "type": "boolean",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  },
+                  "description": "Indicates that actual content of the configuration may be transferred through temporary file transfer method.",
+                  "uav:mapToType": "i=1",
+                  "uav:valueRank": -1,
+                  "uav:typeName": "org.opcfoundation.UA.Boolean"
+                },
+                "ExternalId": {
+                  "type": "object",
+                  "properties": {
+                    "Id": {
+                      "type": "string",
+                      "@context": {
+                        "description": {
+                          "@id": "https://www.w3.org/2019/wot/td#description",
+                          "@language": null
+                        }
+                      },
+                      "description": "Id is a system-wide unique name for identifying the recipe.",
+                      "uav:mapToType": "nsu=http://opcfoundation.org/UA/MachineVision;i=3017",
+                      "uav:valueRank": -1,
+                      "uav:typeName": "org.opcfoundation.UA.MachineVision.TrimmedString"
+                    },
+                    "Version": {
+                      "type": "string",
+                      "@context": {
+                        "description": {
+                          "@id": "https://www.w3.org/2019/wot/td#description",
+                          "@language": null
+                        }
+                      },
+                      "description": "Represents an optional version number of the identified recipe. It is recommended to be of the format Major.minor.patch.build or a subset thereof, but the actual format is implementation defined.",
+                      "uav:mapToType": "nsu=http://opcfoundation.org/UA/MachineVision;i=3017",
+                      "uav:valueRank": -1,
+                      "uav:typeName": "org.opcfoundation.UA.MachineVision.TrimmedString"
+                    },
+                    "Hash": {
+                      "type": "string",
+                      "contentEncoding": "base64",
+                      "@context": {
+                        "description": {
+                          "@id": "https://www.w3.org/2019/wot/td#description",
+                          "@language": null
+                        }
+                      },
+                      "description": "Represents an optional hash of the binary content of the actual recipe (as it would be transmitted by the transfer methods).\nThe hash is supposed to be provided by the environment if existing. The environment shall use the same hash function on all recipes so that a difference in the hash indicates a difference in the recipe. It is recommended to use the SHA-256 algorithm for computing the hash, however, the actual algorithm is implementation-defined.",
+                      "uav:mapToType": "i=15",
+                      "uav:valueRank": -1,
+                      "uav:typeName": "org.opcfoundation.UA.ByteString"
+                    },
+                    "HashAlgorithm": {
+                      "type": "string",
+                      "@context": {
+                        "description": {
+                          "@id": "https://www.w3.org/2019/wot/td#description",
+                          "@language": null
+                        }
+                      },
+                      "description": "Name of the hash function used. Required if internally and externally computed hashes are to be compared.",
+                      "uav:mapToType": "i=12",
+                      "uav:valueRank": -1,
+                      "uav:typeName": "org.opcfoundation.UA.String"
+                    },
+                    "Description": {
+                      "type": "string",
+                      "@context": {
+                        "description": {
+                          "@id": "https://www.w3.org/2019/wot/td#description",
+                          "@language": null
+                        }
+                      },
+                      "description": "Optional short human readable description of the configuration.",
+                      "uav:mapToType": "i=21",
+                      "uav:valueRank": -1,
+                      "uav:typeName": "org.opcfoundation.UA.LocalizedText"
+                    }
+                  },
+                  "required": [
+                    "Id"
+                  ],
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  },
+                  "description": "Identification of the configuration used by the environment. This argument must not be empty.",
+                  "uav:mapToType": "nsu=http://opcfoundation.org/UA/MachineVision;i=3008",
+                  "uav:valueRank": -1,
+                  "uav:typeName": "org.opcfoundation.UA.MachineVision.ConfigurationIdDataType",
+                  "additionalProperties": false,
+                  "uav:fieldOrder": [
+                    "Id",
+                    "Version",
+                    "Hash",
+                    "HashAlgorithm",
+                    "Description"
+                  ]
+                },
+                "InternalId": {
+                  "type": "object",
+                  "properties": {
+                    "Id": {
+                      "type": "string",
+                      "@context": {
+                        "description": {
+                          "@id": "https://www.w3.org/2019/wot/td#description",
+                          "@language": null
+                        }
+                      },
+                      "description": "Id is a system-wide unique name for identifying the recipe.",
+                      "uav:mapToType": "nsu=http://opcfoundation.org/UA/MachineVision;i=3017",
+                      "uav:valueRank": -1,
+                      "uav:typeName": "org.opcfoundation.UA.MachineVision.TrimmedString"
+                    },
+                    "Version": {
+                      "type": "string",
+                      "@context": {
+                        "description": {
+                          "@id": "https://www.w3.org/2019/wot/td#description",
+                          "@language": null
+                        }
+                      },
+                      "description": "Represents an optional version number of the identified recipe. It is recommended to be of the format Major.minor.patch.build or a subset thereof, but the actual format is implementation defined.",
+                      "uav:mapToType": "nsu=http://opcfoundation.org/UA/MachineVision;i=3017",
+                      "uav:valueRank": -1,
+                      "uav:typeName": "org.opcfoundation.UA.MachineVision.TrimmedString"
+                    },
+                    "Hash": {
+                      "type": "string",
+                      "contentEncoding": "base64",
+                      "@context": {
+                        "description": {
+                          "@id": "https://www.w3.org/2019/wot/td#description",
+                          "@language": null
+                        }
+                      },
+                      "description": "Represents an optional hash of the binary content of the actual recipe (as it would be transmitted by the transfer methods).\nThe hash is supposed to be provided by the environment if existing. The environment shall use the same hash function on all recipes so that a difference in the hash indicates a difference in the recipe. It is recommended to use the SHA-256 algorithm for computing the hash, however, the actual algorithm is implementation-defined.",
+                      "uav:mapToType": "i=15",
+                      "uav:valueRank": -1,
+                      "uav:typeName": "org.opcfoundation.UA.ByteString"
+                    },
+                    "HashAlgorithm": {
+                      "type": "string",
+                      "@context": {
+                        "description": {
+                          "@id": "https://www.w3.org/2019/wot/td#description",
+                          "@language": null
+                        }
+                      },
+                      "description": "Name of the hash function used. Required if internally and externally computed hashes are to be compared.",
+                      "uav:mapToType": "i=12",
+                      "uav:valueRank": -1,
+                      "uav:typeName": "org.opcfoundation.UA.String"
+                    },
+                    "Description": {
+                      "type": "string",
+                      "@context": {
+                        "description": {
+                          "@id": "https://www.w3.org/2019/wot/td#description",
+                          "@language": null
+                        }
+                      },
+                      "description": "Optional short human readable description of the configuration.",
+                      "uav:mapToType": "i=21",
+                      "uav:valueRank": -1,
+                      "uav:typeName": "org.opcfoundation.UA.LocalizedText"
+                    }
+                  },
+                  "required": [
+                    "Id"
+                  ],
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  },
+                  "description": "System-wide unique ID for identifying a configuration. This ID is assigned by the vision system.",
+                  "uav:mapToType": "nsu=http://opcfoundation.org/UA/MachineVision;i=3008",
+                  "uav:valueRank": -1,
+                  "uav:typeName": "org.opcfoundation.UA.MachineVision.ConfigurationIdDataType",
+                  "additionalProperties": false,
+                  "uav:fieldOrder": [
+                    "Id",
+                    "Version",
+                    "Hash",
+                    "HashAlgorithm",
+                    "Description"
+                  ]
+                },
+                "LastModified": {
+                  "type": "string",
+                  "format": "date-time",
+                  "@context": {
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  },
+                  "description": "The time and date when this configuration was last modified.",
+                  "uav:mapToType": "i=294",
+                  "uav:valueRank": -1,
+                  "uav:typeName": "org.opcfoundation.UA.UtcTime"
+                }
+              },
               "required": [
                 "InternalId",
                 "LastModified"
               ],
-              "properties": {
-                "HasTransferableDataOnFile": {
-                  "description": "Indicates that actual content of the configuration may be transferred through temporary file transfer method.",
-                  "type": "boolean"
-                },
-                "ExternalId": {
-                  "title": "BinaryIdBaseDataType",
-                  "description": "Identification of the configuration used by the environment. This argument must not be empty.",
-                  "type": "object",
-                  "dov:typeRef": "org.opcfoundation.UA.MachineVision.BinaryIdBaseDataType",
-                  "required": [
-                    "Id"
-                  ],
-                  "properties": {
-                    "Id": {
-                      "description": "Id is a system-wide unique name for identifying the recipe.",
-                      "type": "string"
-                    },
-                    "Version": {
-                      "description": "Represents an optional version number of the identified recipe. It is recommended to be of the format Major.minor.patch.build or a subset thereof, but the actual format is implementation defined.",
-                      "type": "string"
-                    },
-                    "Hash": {
-                      "description": "Represents an optional hash of the binary content of the actual recipe (as it would be transmitted by the transfer methods). The hash is supposed to be provided by the environment if existing. The environment shall use the same hash function on all recipes so that a difference in the hash indicates a difference in the recipe. It is recommended to use the SHA-256 algorithm for computing the hash, however, the actual algorithm is implementation-defined.",
-                      "type": "string",
-                      "contentEncoding": "base64"
-                    },
-                    "HashAlgorithm": {
-                      "description": "Name of the hash function used. Required if internally and externally computed hashes are to be compared.",
-                      "type": "string"
-                    },
-                    "Description": {
-                      "description": "Optional short human readable description of the configuration.",
-                      "type": "string"
-                    }
-                  }
-                },
-                "InternalId": {
-                  "title": "BinaryIdBaseDataType",
-                  "description": "System-wide unique ID for identifying a configuration. This ID is assigned by the vision system.",
-                  "type": "object",
-                  "dov:typeRef": "org.opcfoundation.UA.MachineVision.BinaryIdBaseDataType",
-                  "required": [
-                    "Id"
-                  ],
-                  "properties": {
-                    "Id": {
-                      "description": "Id is a system-wide unique name for identifying the recipe.",
-                      "type": "string"
-                    },
-                    "Version": {
-                      "description": "Represents an optional version number of the identified recipe. It is recommended to be of the format Major.minor.patch.build or a subset thereof, but the actual format is implementation defined.",
-                      "type": "string"
-                    },
-                    "Hash": {
-                      "description": "Represents an optional hash of the binary content of the actual recipe (as it would be transmitted by the transfer methods). The hash is supposed to be provided by the environment if existing. The environment shall use the same hash function on all recipes so that a difference in the hash indicates a difference in the recipe. It is recommended to use the SHA-256 algorithm for computing the hash, however, the actual algorithm is implementation-defined.",
-                      "type": "string",
-                      "contentEncoding": "base64"
-                    },
-                    "HashAlgorithm": {
-                      "description": "Name of the hash function used. Required if internally and externally computed hashes are to be compared.",
-                      "type": "string"
-                    },
-                    "Description": {
-                      "description": "Optional short human readable description of the configuration.",
-                      "type": "string"
-                    }
-                  }
-                },
-                "LastModified": {
-                  "description": "The time and date when this configuration was last modified.",
-                  "type": "string",
-                  "format": "time"
-                }
-              }
-            }
+              "uav:typeName": "org.opcfoundation.UA.MachineVision.ConfigurationDataType",
+              "additionalProperties": false,
+              "uav:fieldOrder": [
+                "HasTransferableDataOnFile",
+                "ExternalId",
+                "InternalId",
+                "LastModified"
+              ]
+            },
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/MachineVision;i=3007",
+            "uav:valueRank": 1,
+            "uav:typeName": "org.opcfoundation.UA.MachineVision.ConfigurationDataType"
           },
           "Error": {
             "type": "integer",
-            "minimum": -2147483648,
-            "maximum": 2147483647
+            "uav:mapToType": "i=6",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.Int32"
           }
-        }
-      }
+        },
+        "required": [
+          "IsComplete",
+          "ResultCount",
+          "ConfigurationHandle",
+          "ConfigurationList",
+          "Error"
+        ]
+      },
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.MachineVision.GetConfigurationList.N_8dd9fbcb1808"
     },
     "ReleaseConfigurationHandle": {
-      "dov:namespace": "http://opcfoundation.org/UA/MachineVision",
+      "@type": "uav:method",
+      "title": "ReleaseConfigurationHandle",
+      "uav:browseName": "ns1:ReleaseConfigurationHandle",
+      "uav:id": "nsu=http://opcfoundation.org/UA/MachineVision;i=7046",
       "input": {
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.MachineVision.InputArguments",
-        "required": [
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "ConfigurationHandle"
         ],
         "properties": {
           "ConfigurationHandle": {
             "type": "integer",
-            "minimum": 0,
-            "maximum": 4294967295
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/MachineVision;i=3018",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.MachineVision.Handle"
           }
-        }
+        },
+        "required": [
+          "ConfigurationHandle"
+        ]
       },
       "output": {
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.MachineVision.OutputArguments",
-        "required": [
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "Error"
         ],
         "properties": {
           "Error": {
             "type": "integer",
-            "minimum": -2147483648,
-            "maximum": 2147483647
+            "uav:mapToType": "i=6",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.Int32"
           }
-        }
-      }
+        },
+        "required": [
+          "Error"
+        ]
+      },
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.MachineVision.ReleaseConfigurationHandle"
     },
     "RemoveConfiguration": {
-      "dov:namespace": "http://opcfoundation.org/UA/MachineVision",
+      "@type": "uav:method",
+      "title": "RemoveConfiguration",
+      "uav:browseName": "ns1:RemoveConfiguration",
+      "uav:id": "nsu=http://opcfoundation.org/UA/MachineVision;i=7047",
       "input": {
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.MachineVision.InputArguments",
-        "required": [
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "InternalId"
         ],
         "properties": {
           "InternalId": {
-            "title": "BinaryIdBaseDataType",
             "type": "object",
-            "dov:typeRef": "org.opcfoundation.UA.MachineVision.BinaryIdBaseDataType",
+            "properties": {
+              "Id": {
+                "type": "string",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                },
+                "description": "Id is a system-wide unique name for identifying the recipe.",
+                "uav:mapToType": "nsu=http://opcfoundation.org/UA/MachineVision;i=3017",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.MachineVision.TrimmedString"
+              },
+              "Version": {
+                "type": "string",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                },
+                "description": "Represents an optional version number of the identified recipe. It is recommended to be of the format Major.minor.patch.build or a subset thereof, but the actual format is implementation defined.",
+                "uav:mapToType": "nsu=http://opcfoundation.org/UA/MachineVision;i=3017",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.MachineVision.TrimmedString"
+              },
+              "Hash": {
+                "type": "string",
+                "contentEncoding": "base64",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                },
+                "description": "Represents an optional hash of the binary content of the actual recipe (as it would be transmitted by the transfer methods).\nThe hash is supposed to be provided by the environment if existing. The environment shall use the same hash function on all recipes so that a difference in the hash indicates a difference in the recipe. It is recommended to use the SHA-256 algorithm for computing the hash, however, the actual algorithm is implementation-defined.",
+                "uav:mapToType": "i=15",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.ByteString"
+              },
+              "HashAlgorithm": {
+                "type": "string",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                },
+                "description": "Name of the hash function used. Required if internally and externally computed hashes are to be compared.",
+                "uav:mapToType": "i=12",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.String"
+              },
+              "Description": {
+                "type": "string",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                },
+                "description": "Optional short human readable description of the configuration.",
+                "uav:mapToType": "i=21",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.LocalizedText"
+              }
+            },
             "required": [
               "Id"
             ],
-            "properties": {
-              "Id": {
-                "description": "Id is a system-wide unique name for identifying the recipe.",
-                "type": "string"
-              },
-              "Version": {
-                "description": "Represents an optional version number of the identified recipe. It is recommended to be of the format Major.minor.patch.build or a subset thereof, but the actual format is implementation defined.",
-                "type": "string"
-              },
-              "Hash": {
-                "description": "Represents an optional hash of the binary content of the actual recipe (as it would be transmitted by the transfer methods). The hash is supposed to be provided by the environment if existing. The environment shall use the same hash function on all recipes so that a difference in the hash indicates a difference in the recipe. It is recommended to use the SHA-256 algorithm for computing the hash, however, the actual algorithm is implementation-defined.",
-                "type": "string",
-                "contentEncoding": "base64"
-              },
-              "HashAlgorithm": {
-                "description": "Name of the hash function used. Required if internally and externally computed hashes are to be compared.",
-                "type": "string"
-              },
-              "Description": {
-                "description": "Optional short human readable description of the configuration.",
-                "type": "string"
-              }
-            }
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/MachineVision;i=3008",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.MachineVision.ConfigurationIdDataType",
+            "additionalProperties": false,
+            "uav:fieldOrder": [
+              "Id",
+              "Version",
+              "Hash",
+              "HashAlgorithm",
+              "Description"
+            ]
           }
-        }
+        },
+        "required": [
+          "InternalId"
+        ]
       },
       "output": {
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.MachineVision.OutputArguments",
-        "required": [
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "Error"
         ],
         "properties": {
           "Error": {
             "type": "integer",
-            "minimum": -2147483648,
-            "maximum": 2147483647
-          }
-        }
-      }
-    }
-  },
-  "properties": {
-    "ActiveConfiguration": {
-      "dov:namespace": "http://opcfoundation.org/UA/MachineVision",
-      "title": "ConfigurationDataType",
-      "type": "object",
-      "dov:typeRef": "org.opcfoundation.UA.MachineVision.ConfigurationDataType",
-      "required": [
-        "InternalId",
-        "LastModified"
-      ],
-      "properties": {
-        "HasTransferableDataOnFile": {
-          "description": "Indicates that actual content of the configuration may be transferred through temporary file transfer method.",
-          "type": "boolean"
-        },
-        "ExternalId": {
-          "title": "BinaryIdBaseDataType",
-          "description": "Identification of the configuration used by the environment. This argument must not be empty.",
-          "type": "object",
-          "dov:typeRef": "org.opcfoundation.UA.MachineVision.BinaryIdBaseDataType",
-          "required": [
-            "Id"
-          ],
-          "properties": {
-            "Id": {
-              "description": "Id is a system-wide unique name for identifying the recipe.",
-              "type": "string"
-            },
-            "Version": {
-              "description": "Represents an optional version number of the identified recipe. It is recommended to be of the format Major.minor.patch.build or a subset thereof, but the actual format is implementation defined.",
-              "type": "string"
-            },
-            "Hash": {
-              "description": "Represents an optional hash of the binary content of the actual recipe (as it would be transmitted by the transfer methods). The hash is supposed to be provided by the environment if existing. The environment shall use the same hash function on all recipes so that a difference in the hash indicates a difference in the recipe. It is recommended to use the SHA-256 algorithm for computing the hash, however, the actual algorithm is implementation-defined.",
-              "type": "string",
-              "contentEncoding": "base64"
-            },
-            "HashAlgorithm": {
-              "description": "Name of the hash function used. Required if internally and externally computed hashes are to be compared.",
-              "type": "string"
-            },
-            "Description": {
-              "description": "Optional short human readable description of the configuration.",
-              "type": "string"
-            }
+            "uav:mapToType": "i=6",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.Int32"
           }
         },
-        "InternalId": {
-          "title": "BinaryIdBaseDataType",
-          "description": "System-wide unique ID for identifying a configuration. This ID is assigned by the vision system.",
-          "type": "object",
-          "dov:typeRef": "org.opcfoundation.UA.MachineVision.BinaryIdBaseDataType",
-          "required": [
-            "Id"
-          ],
-          "properties": {
-            "Id": {
-              "description": "Id is a system-wide unique name for identifying the recipe.",
-              "type": "string"
-            },
-            "Version": {
-              "description": "Represents an optional version number of the identified recipe. It is recommended to be of the format Major.minor.patch.build or a subset thereof, but the actual format is implementation defined.",
-              "type": "string"
-            },
-            "Hash": {
-              "description": "Represents an optional hash of the binary content of the actual recipe (as it would be transmitted by the transfer methods). The hash is supposed to be provided by the environment if existing. The environment shall use the same hash function on all recipes so that a difference in the hash indicates a difference in the recipe. It is recommended to use the SHA-256 algorithm for computing the hash, however, the actual algorithm is implementation-defined.",
-              "type": "string",
-              "contentEncoding": "base64"
-            },
-            "HashAlgorithm": {
-              "description": "Name of the hash function used. Required if internally and externally computed hashes are to be compared.",
-              "type": "string"
-            },
-            "Description": {
-              "description": "Optional short human readable description of the configuration.",
-              "type": "string"
-            }
-          }
-        },
-        "LastModified": {
-          "description": "The time and date when this configuration was last modified.",
-          "type": "string",
-          "format": "time"
-        }
-      },
-      "readOnly": false
-    }
-  },
-  "events": {
-    "ActiveConfiguration": {
-      "dov:namespace": "http://opcfoundation.org/UA/MachineVision",
-      "data": {
-        "title": "ConfigurationDataType",
-        "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.MachineVision.ConfigurationDataType",
         "required": [
-          "InternalId",
-          "LastModified"
-        ],
-        "properties": {
-          "HasTransferableDataOnFile": {
-            "description": "Indicates that actual content of the configuration may be transferred through temporary file transfer method.",
-            "type": "boolean"
-          },
-          "ExternalId": {
-            "title": "BinaryIdBaseDataType",
-            "description": "Identification of the configuration used by the environment. This argument must not be empty.",
-            "type": "object",
-            "dov:typeRef": "org.opcfoundation.UA.MachineVision.BinaryIdBaseDataType",
-            "required": [
-              "Id"
-            ],
-            "properties": {
-              "Id": {
-                "description": "Id is a system-wide unique name for identifying the recipe.",
-                "type": "string"
-              },
-              "Version": {
-                "description": "Represents an optional version number of the identified recipe. It is recommended to be of the format Major.minor.patch.build or a subset thereof, but the actual format is implementation defined.",
-                "type": "string"
-              },
-              "Hash": {
-                "description": "Represents an optional hash of the binary content of the actual recipe (as it would be transmitted by the transfer methods). The hash is supposed to be provided by the environment if existing. The environment shall use the same hash function on all recipes so that a difference in the hash indicates a difference in the recipe. It is recommended to use the SHA-256 algorithm for computing the hash, however, the actual algorithm is implementation-defined.",
-                "type": "string",
-                "contentEncoding": "base64"
-              },
-              "HashAlgorithm": {
-                "description": "Name of the hash function used. Required if internally and externally computed hashes are to be compared.",
-                "type": "string"
-              },
-              "Description": {
-                "description": "Optional short human readable description of the configuration.",
-                "type": "string"
-              }
-            }
-          },
-          "InternalId": {
-            "title": "BinaryIdBaseDataType",
-            "description": "System-wide unique ID for identifying a configuration. This ID is assigned by the vision system.",
-            "type": "object",
-            "dov:typeRef": "org.opcfoundation.UA.MachineVision.BinaryIdBaseDataType",
-            "required": [
-              "Id"
-            ],
-            "properties": {
-              "Id": {
-                "description": "Id is a system-wide unique name for identifying the recipe.",
-                "type": "string"
-              },
-              "Version": {
-                "description": "Represents an optional version number of the identified recipe. It is recommended to be of the format Major.minor.patch.build or a subset thereof, but the actual format is implementation defined.",
-                "type": "string"
-              },
-              "Hash": {
-                "description": "Represents an optional hash of the binary content of the actual recipe (as it would be transmitted by the transfer methods). The hash is supposed to be provided by the environment if existing. The environment shall use the same hash function on all recipes so that a difference in the hash indicates a difference in the recipe. It is recommended to use the SHA-256 algorithm for computing the hash, however, the actual algorithm is implementation-defined.",
-                "type": "string",
-                "contentEncoding": "base64"
-              },
-              "HashAlgorithm": {
-                "description": "Name of the hash function used. Required if internally and externally computed hashes are to be compared.",
-                "type": "string"
-              },
-              "Description": {
-                "description": "Optional short human readable description of the configuration.",
-                "type": "string"
-              }
-            }
-          },
-          "LastModified": {
-            "description": "The time and date when this configuration was last modified.",
-            "type": "string",
-            "format": "time"
-          }
-        }
-      }
+          "Error"
+        ]
+      },
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.MachineVision.RemoveConfiguration"
     }
-  }
+  },
+  "tm:optional": [
+    "/actions/AddConfiguration",
+    "/actions/ReleaseConfigurationHandle",
+    "/actions/RemoveConfiguration"
+  ],
+  "links": [
+    {
+      "rel": "ua:HasSupertype",
+      "href": "i=58",
+      "uav:refId": "i=45"
+    },
+    {
+      "rel": "tm:extends",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/2a48adb38f2881d840a076523f897adfa9c11c122fca25baaadd0bbdfe4e9dbc/versions/1.05.07",
+      "type": "application/tm\u002Bjson"
+    },
+    {
+      "rel": "ua:HasComponent",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/1aeb33139e87b03633705b5330fdd91e5889227c017ad0ad103d44fb5d286507/versions/1.0.0",
+      "uav:refId": "i=47",
+      "uav:declaration": {
+        "uav:id": "nsu=http://opcfoundation.org/UA/MachineVision;i=5010",
+        "uav:browseName": "ns1:Configurations",
+        "uav:modellingRule": "Optional"
+      },
+      "type": "application/tm\u002Bjson"
+    },
+    {
+      "rel": "ua:HasComponent",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/3b022beb4fc9bfc22a0c18cc2f17061016aef845bc175231c11d7e444c6e4d54/versions/1.0.0",
+      "uav:refId": "i=47",
+      "uav:declaration": {
+        "uav:id": "nsu=http://opcfoundation.org/UA/MachineVision;i=5266",
+        "uav:browseName": "ns1:ConfigurationTransfer",
+        "uav:modellingRule": "Optional"
+      },
+      "type": "application/tm\u002Bjson"
+    }
+  ],
+  "uav:nodes": {
+    "@type": "uav:NodeModel",
+    "profileVersion": "1.0",
+    "namespaceUris": [
+      "http://opcfoundation.org/UA/MachineVision"
+    ],
+    "models": [
+      {
+        "modelUri": "http://opcfoundation.org/UA/MachineVision",
+        "version": "1.0.0",
+        "publicationDate": "2019-07-11T10:18:27Z",
+        "requiredModels": [
+          {
+            "modelUri": "http://opcfoundation.org/UA/",
+            "version": "1.04",
+            "publicationDate": "2018-05-15T00:00:00Z"
+          }
+        ]
+      }
+    ],
+    "aliases": [
+      {
+        "alias": "Boolean",
+        "value": "i=1"
+      },
+      {
+        "alias": "UInt16",
+        "value": "i=5"
+      },
+      {
+        "alias": "Int32",
+        "value": "i=6"
+      },
+      {
+        "alias": "UInt32",
+        "value": "i=7"
+      },
+      {
+        "alias": "UInt64",
+        "value": "i=9"
+      },
+      {
+        "alias": "String",
+        "value": "i=12"
+      },
+      {
+        "alias": "DateTime",
+        "value": "i=13"
+      },
+      {
+        "alias": "ByteString",
+        "value": "i=15"
+      },
+      {
+        "alias": "NodeId",
+        "value": "i=17"
+      },
+      {
+        "alias": "LocalizedText",
+        "value": "i=21"
+      },
+      {
+        "alias": "HasModellingRule",
+        "value": "i=37"
+      },
+      {
+        "alias": "HasEncoding",
+        "value": "i=38"
+      },
+      {
+        "alias": "HasDescription",
+        "value": "i=39"
+      },
+      {
+        "alias": "HasTypeDefinition",
+        "value": "i=40"
+      },
+      {
+        "alias": "HasSubtype",
+        "value": "i=45"
+      },
+      {
+        "alias": "HasProperty",
+        "value": "i=46"
+      },
+      {
+        "alias": "HasComponent",
+        "value": "i=47"
+      },
+      {
+        "alias": "FromState",
+        "value": "i=51"
+      },
+      {
+        "alias": "ToState",
+        "value": "i=52"
+      },
+      {
+        "alias": "HasCause",
+        "value": "i=53"
+      },
+      {
+        "alias": "HasEffect",
+        "value": "i=54"
+      },
+      {
+        "alias": "HasSubStateMachine",
+        "value": "i=117"
+      },
+      {
+        "alias": "IdType",
+        "value": "i=256"
+      },
+      {
+        "alias": "Duration",
+        "value": "i=290"
+      },
+      {
+        "alias": "NumericRange",
+        "value": "i=291"
+      },
+      {
+        "alias": "UtcTime",
+        "value": "i=294"
+      },
+      {
+        "alias": "Argument",
+        "value": "i=296"
+      },
+      {
+        "alias": "EnumValueType",
+        "value": "i=7594"
+      },
+      {
+        "alias": "RecipeIdExternalDataType",
+        "value": "ns=1;i=3002"
+      },
+      {
+        "alias": "ProductIdDataType",
+        "value": "ns=1;i=3003"
+      },
+      {
+        "alias": "PartIdDataType",
+        "value": "ns=1;i=3004"
+      },
+      {
+        "alias": "ProcessingTimesDataType",
+        "value": "ns=1;i=3005"
+      },
+      {
+        "alias": "ResultDataType",
+        "value": "ns=1;i=3006"
+      },
+      {
+        "alias": "ConfigurationDataType",
+        "value": "ns=1;i=3007"
+      },
+      {
+        "alias": "ConfigurationIdDataType",
+        "value": "ns=1;i=3008"
+      },
+      {
+        "alias": "ResultStateDataType",
+        "value": "ns=1;i=3009"
+      },
+      {
+        "alias": "RecipeIdInternalDataType",
+        "value": "ns=1;i=3013"
+      },
+      {
+        "alias": "MeasIdDataType",
+        "value": "ns=1;i=3015"
+      },
+      {
+        "alias": "JobIdDataType",
+        "value": "ns=1;i=3016"
+      },
+      {
+        "alias": "TrimmedString",
+        "value": "ns=1;i=3017"
+      },
+      {
+        "alias": "ProductDataType",
+        "value": "ns=1;i=3020"
+      },
+      {
+        "alias": "ResultIdDataType",
+        "value": "ns=1;i=3021"
+      },
+      {
+        "alias": "SystemStateDataType",
+        "value": "ns=1;i=3023"
+      },
+      {
+        "alias": "SystemStateDescriptionDataType",
+        "value": "ns=1;i=3024"
+      },
+      {
+        "alias": "FromTransition",
+        "value": "ns=1;i=4002"
+      },
+      {
+        "alias": "ToTransition",
+        "value": "ns=1;i=4003"
+      }
+    ],
+    "nodes": [
+      {
+        "nodeClass": "ObjectType",
+        "nodeId": "ns=1;i=1006",
+        "browseName": "1:ConfigurationManagementType",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ConfigurationManagementType"
+          }
+        ],
+        "documentation": "https://reference.opcfoundation.org/v104/MachineVision/v100/docs/7.2.1",
+        "references": [
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=7048"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6132"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=7025"
+          },
+          {
+            "referenceType": "HasSubtype",
+            "isForward": false,
+            "target": "i=58"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=5010"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=5266"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=7041"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=7045"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=7046"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=7047"
+          }
+        ],
+        "superType": "i=58"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=7048",
+        "browseName": "1:ActivateConfiguration",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ActivateConfiguration"
+          }
+        ],
+        "documentation": "https://reference.opcfoundation.org/v104/MachineVision/v100/docs/7.2.2/#7.2.2.6",
+        "references": [
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1006"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6116"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6117"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1006",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6116",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7048"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7048",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003EInternalId\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ens=1;i=3008\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n      \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6117",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7048"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7048",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003EError\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ei=6\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n      \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6132",
+        "browseName": "1:ActiveConfiguration",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ActiveConfiguration"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1006"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1006",
+        "valueXml": "\u003Cuax:ExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003Cuax:TypeId\u003E\n          \u003Cuax:Identifier\u003Ens=1;i=5089\u003C/uax:Identifier\u003E\n        \u003C/uax:TypeId\u003E\n        \u003Cuax:Body\u003E\n          \u003CConfigurationDataType xmlns=\u0022http://opcfoundation.org/UA/MachineVision/Types.xsd\u0022\u003E\n            \u003CEncodingMask\u003E0\u003C/EncodingMask\u003E\n            \u003CInternalId\u003E\n              \u003CId\u003E\n              \u003C/Id\u003E\n            \u003C/InternalId\u003E\n            \u003CLastModified\u003E1900-01-01T00:00:00Z\u003C/LastModified\u003E\n          \u003C/ConfigurationDataType\u003E\n        \u003C/uax:Body\u003E\n      \u003C/uax:ExtensionObject\u003E",
+        "dataType": "ConfigurationDataType",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "typeDefinition": "i=63",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=7025",
+        "browseName": "1:AddConfiguration",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "AddConfiguration"
+          }
+        ],
+        "documentation": "https://reference.opcfoundation.org/v104/MachineVision/v100/docs/7.2.2/#7.2.2.1.1",
+        "references": [
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1006"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6096"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6097"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1006",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6096",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7025"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7025",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003EExternalId\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ens=1;i=3008\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n      \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6097",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7025"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7025",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003EInternalId\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ens=1;i=3008\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003EConfiguration\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ei=17\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003ETransferRequired\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ei=1\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003EError\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ei=6\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n      \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "4",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Object",
+        "nodeId": "ns=1;i=5010",
+        "browseName": "1:Configurations",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Configurations"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "ns=1;i=1011"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1006"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1006",
+        "typeDefinition": "ns=1;i=1011",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Object",
+        "nodeId": "ns=1;i=5266",
+        "browseName": "1:ConfigurationTransfer",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ConfigurationTransfer"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6599"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=7113"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1006"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "ns=1;i=1012"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=7012"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=7029"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1006",
+        "typeDefinition": "ns=1;i=1012",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6599",
+        "browseName": "ClientProcessingTimeout",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ClientProcessingTimeout"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=5266"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5266",
+        "dataType": "Duration",
+        "arrayDimensions": "",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=7113",
+        "browseName": "CloseAndCommit",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "CloseAndCommit"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5266"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6600"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6601"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5266",
+        "methodDeclarationId": "i=15751",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6600",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7113"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7113",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003EFileHandle\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ei=7\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n      \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6601",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7113"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7113",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003ECompletionStateMachine\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ei=17\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n      \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=7012",
+        "browseName": "GenerateFileForRead",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "GenerateFileForRead"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5266"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6337"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6338"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5266",
+        "methodDeclarationId": "ns=1;i=7129",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6337",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7012"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7012",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003EGenerateOptions\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ens=1;i=3011\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n      \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6338",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7012"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7012",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003EFileNodeId\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ei=17\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003EFileHandle\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ei=7\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003ECompletionStateMachine\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ei=17\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n      \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "3",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=7029",
+        "browseName": "GenerateFileForWrite",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "GenerateFileForWrite"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5266"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6339"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6340"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5266",
+        "methodDeclarationId": "ns=1;i=7130",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6339",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7029"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7029",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003EGenerateOptions\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ens=1;i=3011\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n      \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6340",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7029"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7029",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003EFileNodeId\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ei=17\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003EFileHandle\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ei=7\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n      \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "2",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=7041",
+        "browseName": "1:GetConfigurationById",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "GetConfigurationById"
+          }
+        ],
+        "documentation": "https://reference.opcfoundation.org/v104/MachineVision/v100/docs/7.2.2/#7.2.2.2",
+        "references": [
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1006"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6100"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6101"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1006",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6100",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7041"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7041",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003EInternalId\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ens=1;i=3008\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003ETimeout\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ei=6\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n      \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "2",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6101",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7041"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7041",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003EConfigurationHandle\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ens=1;i=3018\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003EConfiguration\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ens=1;i=3007\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003EError\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ei=6\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n      \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "3",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=7045",
+        "browseName": "1:GetConfigurationList",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "GetConfigurationList"
+          }
+        ],
+        "documentation": "https://reference.opcfoundation.org/v104/MachineVision/v100/docs/7.2.2/#7.2.2.3",
+        "references": [
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1006"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6104"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6105"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1006",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6104",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7045"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7045",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003EMaxResults\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ei=7\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003EStartIndex\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ei=7\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003ETimeout\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ei=6\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n      \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "3",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6105",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7045"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7045",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003EIsComplete\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ei=1\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003EResultCount\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ei=7\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003EConfigurationHandle\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ens=1;i=3018\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003EConfigurationList\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ens=1;i=3007\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003EError\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ei=6\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n      \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "5",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=7046",
+        "browseName": "1:ReleaseConfigurationHandle",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ReleaseConfigurationHandle"
+          }
+        ],
+        "documentation": "https://reference.opcfoundation.org/v104/MachineVision/v100/docs/7.2.2/#7.2.2.4",
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6108"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6109"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1006"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1006",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6108",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7046"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7046",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003EConfigurationHandle\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ens=1;i=3018\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n      \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6109",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7046"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7046",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003EError\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ei=6\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n      \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=7047",
+        "browseName": "1:RemoveConfiguration",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "RemoveConfiguration"
+          }
+        ],
+        "documentation": "https://reference.opcfoundation.org/v104/MachineVision/v100/docs/7.2.2/#7.2.2.5",
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6112"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6113"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1006"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1006",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6112",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7047"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7047",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003EInternalId\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ens=1;i=3008\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n      \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6113",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7047"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7047",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003EError\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ei=6\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n      \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      }
+    ]
+  },
+  "uav:fullName": "org.opcfoundation.UA.MachineVision.ConfigurationManagementType",
+  "uav:typeName": "org.opcfoundation.UA.MachineVision.ConfigurationManagementType"
 }

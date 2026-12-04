@@ -1,356 +1,476 @@
 {
+  "id": "urn:org.opcfoundation.UA.WireHarness.VEC.GeneralTechnicalPartSpecification",
+  "version": {
+    "model": "1.0.0"
+  },
   "@context": [
     "https://www.w3.org/2022/wot/td/v1.1",
     {
-      "dov": "http://azure.com/DigitalOperations/vocab#"
-    }
-  ],
-  "@type": "tm:ThingModel",
-  "id": "urn:org.opcfoundation.UA.WireHarness.VEC.GeneralTechnicalPartSpecification",
-  "title": "WireHarness_VEC_GeneralTechnicalPartSpecification",
-  "dov:typeRef": "org.opcfoundation.UA.WireHarness.VEC.GeneralTechnicalPartSpecification",
-  "links": [],
-  "schemaDefinitions": {
-    "GeneralTechnicalPartSpecification": {
-      "type": "object",
-      "dov:typeRef": "org.opcfoundation.UA.WireHarness.VEC.GeneralTechnicalPartSpecification",
-      "required": [
-        "id",
-        "Identification",
-        "SpecialPartType",
-        "DescribedPart",
-        "ColorInformation",
-        "BoundingBox"
-      ],
-      "properties": {
-        "id": {
-          "type": "string"
-        },
-        "Identification": {
-          "description": "<p>Specifies a unique identification of the specification. The identification is guaranteed to be unique within the document containing the specification. For all VEC-documents a Specification-instance can be trusted to be identical if the DocumentVersion-instance is the same (see DocumentVersion) and the identification of the Specification is the same.</p>",
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        },
-        "SpecialPartType": {
-          "description": "<p>The specialPartType allows the specification of subclassifications for a PartOrUsageRelatedSpecification (e.g. different types of connector housings).</p>",
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        },
-        "DescribedPart": {
-          "description": "References the PartVersion(s) to which the information defined in this specification applies. Example: If the PartOrUsageRelatedSpecification is a GeneralTechnicalPartSpecifcation and it defines that the color is 'green' then all PartVersion referenced by this association are 'green'.",
-          "type": "array",
-          "items": {
-            "title": "PartVersion",
-            "type": "object",
-            "dov:typeRef": "org.opcfoundation.UA.WireHarness.VEC.PartVersion",
-            "required": [
-              "id",
-              "CompanyName",
-              "PartNumber"
-            ],
-            "properties": {
-              "id": {
-                "type": "string"
-              },
-              "CompanyName": {
-                "description": "<p>Defines the publishing company of the ItemVersion. The companyName is part of the main identifier of an ItemVersion together with the corresponding number (partNumber or documentNumber) and version (partVersion or documentVersion).</p>",
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              },
-              "PartNumber": {
-                "description": "<p>The partNumber is the major identifier of a PartVersion. The format is user defined and respectively company specific. For all VEC-documents a PartVersion-instance can be trusted to be identical if the combination of partNumber, partVersion and companyName is identical.</p>",
-                "type": "string"
-              }
-            }
-          }
-        },
-        "ColorInformation": {
-          "description": "<p>Specifies the color of the part.</p>",
-          "type": "array",
-          "items": {
-            "title": "ARGB32ColorType",
-            "type": "object",
-            "dov:typeRef": "org.opcfoundation.UA.WireHarness.VEC.ARGB32ColorType",
-            "required": [
-              "Value",
-              "Name"
-            ],
-            "properties": {
-              "Value": {
-                "type": "integer",
-                "minimum": 0,
-                "maximum": 4294967295
-              },
-              "Name": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              }
-            }
-          }
-        },
-        "BoundingBox": {
-          "description": "<p>Defines the bounding box of the part.</p>",
-          "type": "array",
-          "items": {
-            "title": "BoundingBox",
-            "type": "object",
-            "dov:typeRef": "org.opcfoundation.UA.WireHarness.VEC.BoundingBox",
-            "required": [
-              "id",
-              "X",
-              "Y",
-              "Z"
-            ],
-            "properties": {
-              "id": {
-                "type": "string"
-              },
-              "X": {
-                "title": "NumericalValue",
-                "description": "<p>Defines the extent of the bounding box in the direction of x<i/>(length).</p>",
-                "type": "object",
-                "dov:typeRef": "org.opcfoundation.UA.WireHarness.VEC.NumericalValue",
-                "required": [
-                  "UnitComponent",
-                  "ValueComponent",
-                  "Tolerance"
-                ],
-                "properties": {
-                  "UnitComponent": {
-                    "title": "EUInformation",
-                    "description": "References the unit of the value.",
-                    "type": "object",
-                    "dov:typeRef": "org.opcfoundation.UA.EUInformation",
-                    "required": [
-                      "NamespaceUri",
-                      "UnitId",
-                      "DisplayName",
-                      "Description"
-                    ],
-                    "properties": {
-                      "NamespaceUri": {
-                        "type": "string"
-                      },
-                      "UnitId": {
-                        "type": "integer",
-                        "minimum": -2147483648,
-                        "maximum": 2147483647
-                      },
-                      "DisplayName": {
-                        "type": "string"
-                      },
-                      "Description": {
-                        "type": "string"
-                      }
-                    }
-                  },
-                  "ValueComponent": {
-                    "description": "<p>Specifies the value of the numerical value.</p>",
-                    "type": "number",
-                    "minimum": -1.80e+308,
-                    "maximum": 1.80e+308
-                  },
-                  "Tolerance": {
-                    "description": "<p>Specifies the tolerance for the dimension.</p>",
-                    "type": "array",
-                    "items": {
-                      "title": "Tolerance",
-                      "type": "object",
-                      "dov:typeRef": "org.opcfoundation.UA.WireHarness.VEC.Tolerance",
-                      "required": [
-                        "id",
-                        "LowerBoundary",
-                        "UpperBoundary"
-                      ],
-                      "properties": {
-                        "id": {
-                          "type": "string"
-                        },
-                        "LowerBoundary": {
-                          "description": "<p>Specifies the lower boundary for the tolerance.</p>",
-                          "type": "number",
-                          "minimum": -1.80e+308,
-                          "maximum": 1.80e+308
-                        },
-                        "UpperBoundary": {
-                          "description": "<p>Specifies the upper boundary for the tolerance.</p>",
-                          "type": "number",
-                          "minimum": -1.80e+308,
-                          "maximum": 1.80e+308
-                        }
-                      }
-                    }
-                  }
-                }
-              },
-              "Y": {
-                "title": "NumericalValue",
-                "description": "<p>Defines the extent of the bounding box in the direction of y<i/>(width).</p>",
-                "type": "object",
-                "dov:typeRef": "org.opcfoundation.UA.WireHarness.VEC.NumericalValue",
-                "required": [
-                  "UnitComponent",
-                  "ValueComponent",
-                  "Tolerance"
-                ],
-                "properties": {
-                  "UnitComponent": {
-                    "title": "EUInformation",
-                    "description": "References the unit of the value.",
-                    "type": "object",
-                    "dov:typeRef": "org.opcfoundation.UA.EUInformation",
-                    "required": [
-                      "NamespaceUri",
-                      "UnitId",
-                      "DisplayName",
-                      "Description"
-                    ],
-                    "properties": {
-                      "NamespaceUri": {
-                        "type": "string"
-                      },
-                      "UnitId": {
-                        "type": "integer",
-                        "minimum": -2147483648,
-                        "maximum": 2147483647
-                      },
-                      "DisplayName": {
-                        "type": "string"
-                      },
-                      "Description": {
-                        "type": "string"
-                      }
-                    }
-                  },
-                  "ValueComponent": {
-                    "description": "<p>Specifies the value of the numerical value.</p>",
-                    "type": "number",
-                    "minimum": -1.80e+308,
-                    "maximum": 1.80e+308
-                  },
-                  "Tolerance": {
-                    "description": "<p>Specifies the tolerance for the dimension.</p>",
-                    "type": "array",
-                    "items": {
-                      "title": "Tolerance",
-                      "type": "object",
-                      "dov:typeRef": "org.opcfoundation.UA.WireHarness.VEC.Tolerance",
-                      "required": [
-                        "id",
-                        "LowerBoundary",
-                        "UpperBoundary"
-                      ],
-                      "properties": {
-                        "id": {
-                          "type": "string"
-                        },
-                        "LowerBoundary": {
-                          "description": "<p>Specifies the lower boundary for the tolerance.</p>",
-                          "type": "number",
-                          "minimum": -1.80e+308,
-                          "maximum": 1.80e+308
-                        },
-                        "UpperBoundary": {
-                          "description": "<p>Specifies the upper boundary for the tolerance.</p>",
-                          "type": "number",
-                          "minimum": -1.80e+308,
-                          "maximum": 1.80e+308
-                        }
-                      }
-                    }
-                  }
-                }
-              },
-              "Z": {
-                "title": "NumericalValue",
-                "description": "<p>Defines the extent of the bounding box in the direction of<i>z</i>(height).</p>",
-                "type": "object",
-                "dov:typeRef": "org.opcfoundation.UA.WireHarness.VEC.NumericalValue",
-                "required": [
-                  "UnitComponent",
-                  "ValueComponent",
-                  "Tolerance"
-                ],
-                "properties": {
-                  "UnitComponent": {
-                    "title": "EUInformation",
-                    "description": "References the unit of the value.",
-                    "type": "object",
-                    "dov:typeRef": "org.opcfoundation.UA.EUInformation",
-                    "required": [
-                      "NamespaceUri",
-                      "UnitId",
-                      "DisplayName",
-                      "Description"
-                    ],
-                    "properties": {
-                      "NamespaceUri": {
-                        "type": "string"
-                      },
-                      "UnitId": {
-                        "type": "integer",
-                        "minimum": -2147483648,
-                        "maximum": 2147483647
-                      },
-                      "DisplayName": {
-                        "type": "string"
-                      },
-                      "Description": {
-                        "type": "string"
-                      }
-                    }
-                  },
-                  "ValueComponent": {
-                    "description": "<p>Specifies the value of the numerical value.</p>",
-                    "type": "number",
-                    "minimum": -1.80e+308,
-                    "maximum": 1.80e+308
-                  },
-                  "Tolerance": {
-                    "description": "<p>Specifies the tolerance for the dimension.</p>",
-                    "type": "array",
-                    "items": {
-                      "title": "Tolerance",
-                      "type": "object",
-                      "dov:typeRef": "org.opcfoundation.UA.WireHarness.VEC.Tolerance",
-                      "required": [
-                        "id",
-                        "LowerBoundary",
-                        "UpperBoundary"
-                      ],
-                      "properties": {
-                        "id": {
-                          "type": "string"
-                        },
-                        "LowerBoundary": {
-                          "description": "<p>Specifies the lower boundary for the tolerance.</p>",
-                          "type": "number",
-                          "minimum": -1.80e+308,
-                          "maximum": 1.80e+308
-                        },
-                        "UpperBoundary": {
-                          "description": "<p>Specifies the upper boundary for the tolerance.</p>",
-                          "type": "number",
-                          "minimum": -1.80e+308,
-                          "maximum": 1.80e+308
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
+      "uav": "http://opcfoundation.org/UA/WoT-Binding/",
+      "ua": "http://opcfoundation.org/UA/",
+      "qudt": "http://qudt.org/schema/qudt/",
+      "ns1": "http://opcfoundation.org/UA/WireHarness/VEC/"
+    },
+    "http://opcfoundation.org/UA/WoT-Binding/v1.1/opc-ua-wot-binding.context.jsonld",
+    {
+      "title": {
+        "@id": "https://www.w3.org/2019/wot/td#title",
+        "@language": null
       }
     }
-  }
+  ],
+  "@type": [
+    "tm:ThingModel",
+    "uav:dataType"
+  ],
+  "uav:bindingVersion": "1.1",
+  "title": "GeneralTechnicalPartSpecification",
+  "uav:browseName": "ns1:GeneralTechnicalPartSpecification",
+  "uav:id": "nsu=http://opcfoundation.org/UA/WireHarness/VEC/;i=3306",
+  "uav:dataTypeDefinitions": [
+    {
+      "@id": "nsu=http://opcfoundation.org/UA/WireHarness/VEC/;i=3306",
+      "@type": "uav:StructureDefinition",
+      "uav:dataTypeName": "ns1:GeneralTechnicalPartSpecification",
+      "uav:dataTypeId": "nsu=http://opcfoundation.org/UA/WireHarness/VEC/;i=3306",
+      "uav:binaryEncodingId": "nsu=http://opcfoundation.org/UA/WireHarness/VEC/;i=5062",
+      "uav:jsonEncodingId": "nsu=http://opcfoundation.org/UA/WireHarness/VEC/;i=5064",
+      "uav:xmlEncodingId": "nsu=http://opcfoundation.org/UA/WireHarness/VEC/;i=5063",
+      "uav:dataTypeSubtypeOf": {
+        "uav:dataTypeId": "nsu=http://opcfoundation.org/UA/WireHarness/VEC/;i=3158"
+      },
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "GeneralTechnicalPartSpecification",
+      "uav:structureType": "StructureWithSubtypedValues",
+      "uav:fields": [
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "id",
+          "uav:fieldDataTypeId": "i=31918",
+          "uav:valueRank": -1,
+          "uav:isOptional": false,
+          "uav:allowSubtypes": false
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "Identification",
+          "uav:fieldDataTypeId": "i=12",
+          "uav:valueRank": 1,
+          "uav:arrayDimensions": [
+            1
+          ],
+          "uav:isOptional": false,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "\u003Cp\u003ESpecifies a unique identification of the specification. The identification is guaranteed to be unique within the document containing the specification. For all VEC-documents a Specification-instance can be trusted to be identical if the DocumentVersion-instance is the same (see DocumentVersion) and the identification of the Specification is the same.\u003C/p\u003E"
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "SpecialPartType",
+          "uav:fieldDataTypeId": "i=12",
+          "uav:valueRank": 1,
+          "uav:arrayDimensions": [
+            1
+          ],
+          "uav:isOptional": false,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "\u003Cp\u003EThe specialPartType allows the specification of subclassifications for a PartOrUsageRelatedSpecification (e.g. different types of connector housings).\u003C/p\u003E"
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "DescribedPart",
+          "uav:fieldDataTypeId": "nsu=http://opcfoundation.org/UA/WireHarness/VEC/;i=3159",
+          "uav:valueRank": 1,
+          "uav:arrayDimensions": [
+            0
+          ],
+          "uav:isOptional": false,
+          "uav:allowSubtypes": true,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "References the PartVersion(s) to which the information defined in this specification applies. Example: If the PartOrUsageRelatedSpecification is a GeneralTechnicalPartSpecifcation and it defines that the color is \u0022green\u0022 then all PartVersion referenced by this association are \u0022green\u0022."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "ColorInformation",
+          "uav:fieldDataTypeId": "nsu=http://opcfoundation.org/UA/WireHarness/VEC/;i=1001",
+          "uav:valueRank": 1,
+          "uav:arrayDimensions": [
+            1
+          ],
+          "uav:isOptional": false,
+          "uav:allowSubtypes": true,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "\u003Cp\u003ESpecifies the color of the part.\u003C/p\u003E"
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "BoundingBox",
+          "uav:fieldDataTypeId": "nsu=http://opcfoundation.org/UA/WireHarness/VEC/;i=4126",
+          "uav:valueRank": 1,
+          "uav:arrayDimensions": [
+            1
+          ],
+          "uav:isOptional": false,
+          "uav:allowSubtypes": true,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "\u003Cp\u003EDefines the bounding box of the part.\u003C/p\u003E"
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "rel": "ua:HasSupertype",
+      "href": "nsu=http://opcfoundation.org/UA/WireHarness/VEC/;i=3158",
+      "uav:refId": "i=45",
+      "uav:refName": "PartOrUsageRelatedSpecification"
+    },
+    {
+      "rel": "tm:extends",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/5e241f3555514e410e45f7c133113ec442f142be906cb6702e9725a6ad4ea325/versions/1.0.0",
+      "type": "application/tm\u002Bjson"
+    }
+  ],
+  "uav:nodes": {
+    "@type": "uav:NodeModel",
+    "profileVersion": "1.0",
+    "namespaceUris": [
+      "http://opcfoundation.org/UA/WireHarness/VEC/"
+    ],
+    "models": [
+      {
+        "modelUri": "http://opcfoundation.org/UA/WireHarness/VEC/",
+        "version": "1.0.0",
+        "publicationDate": "2025-04-01T00:00:00Z",
+        "requiredModels": [
+          {
+            "modelUri": "http://opcfoundation.org/UA/",
+            "version": "1.05.03",
+            "publicationDate": "2023-12-15T00:00:00Z"
+          }
+        ]
+      }
+    ],
+    "aliases": [
+      {
+        "alias": "Boolean",
+        "value": "i=1"
+      },
+      {
+        "alias": "UInt32",
+        "value": "i=7"
+      },
+      {
+        "alias": "Double",
+        "value": "i=11"
+      },
+      {
+        "alias": "String",
+        "value": "i=12"
+      },
+      {
+        "alias": "DateTime",
+        "value": "i=13"
+      },
+      {
+        "alias": "ByteString",
+        "value": "i=15"
+      },
+      {
+        "alias": "LocalizedText",
+        "value": "i=21"
+      },
+      {
+        "alias": "HasEncoding",
+        "value": "i=38"
+      },
+      {
+        "alias": "HasDescription",
+        "value": "i=39"
+      },
+      {
+        "alias": "HasTypeDefinition",
+        "value": "i=40"
+      },
+      {
+        "alias": "HasSubtype",
+        "value": "i=45"
+      },
+      {
+        "alias": "HasProperty",
+        "value": "i=46"
+      },
+      {
+        "alias": "HasComponent",
+        "value": "i=47"
+      },
+      {
+        "alias": "AccessRestrictionType",
+        "value": "i=95"
+      },
+      {
+        "alias": "RolePermissionType",
+        "value": "i=96"
+      },
+      {
+        "alias": "IdType",
+        "value": "i=256"
+      },
+      {
+        "alias": "NumericRange",
+        "value": "i=291"
+      },
+      {
+        "alias": "EUInformation",
+        "value": "i=887"
+      },
+      {
+        "alias": "EnumValueType",
+        "value": "i=7594"
+      },
+      {
+        "alias": "TrimmedString",
+        "value": "i=31918"
+      },
+      {
+        "alias": "ARGB32ColorType",
+        "value": "ns=1;i=1001"
+      },
+      {
+        "alias": "CrimpBarrelType",
+        "value": "ns=1;i=1003"
+      },
+      {
+        "alias": "ContactPoint",
+        "value": "ns=1;i=3005"
+      },
+      {
+        "alias": "WireMounting",
+        "value": "ns=1;i=3007"
+      },
+      {
+        "alias": "WireMountingDetail",
+        "value": "ns=1;i=3008"
+      },
+      {
+        "alias": "PartVersion",
+        "value": "ns=1;i=3159"
+      },
+      {
+        "alias": "Specification",
+        "value": "ns=1;i=3207"
+      },
+      {
+        "alias": "ConductorSpecification",
+        "value": "ns=1;i=3300"
+      },
+      {
+        "alias": "InsulationSpecification",
+        "value": "ns=1;i=3308"
+      },
+      {
+        "alias": "WireElement",
+        "value": "ns=1;i=3376"
+      },
+      {
+        "alias": "WireElementSpecification",
+        "value": "ns=1;i=3377"
+      },
+      {
+        "alias": "WireReception",
+        "value": "ns=1;i=3379"
+      },
+      {
+        "alias": "WireReceptionSpecification",
+        "value": "ns=1;i=3380"
+      },
+      {
+        "alias": "ConductorType",
+        "value": "ns=1;i=3500"
+      },
+      {
+        "alias": "InsulationCrimpDetail",
+        "value": "ns=1;i=3653"
+      },
+      {
+        "alias": "CoreCrimpDetail",
+        "value": "ns=1;i=3654"
+      },
+      {
+        "alias": "Role",
+        "value": "ns=1;i=3705"
+      },
+      {
+        "alias": "WireElementReference",
+        "value": "ns=1;i=3730"
+      },
+      {
+        "alias": "WireEnd",
+        "value": "ns=1;i=3731"
+      },
+      {
+        "alias": "WireReceptionReference",
+        "value": "ns=1;i=3736"
+      },
+      {
+        "alias": "PartOccurrence",
+        "value": "ns=1;i=3942"
+      },
+      {
+        "alias": "NumericalValue",
+        "value": "ns=1;i=4027"
+      },
+      {
+        "alias": "Size",
+        "value": "ns=1;i=4088"
+      },
+      {
+        "alias": "Tolerance",
+        "value": "ns=1;i=4091"
+      },
+      {
+        "alias": "ValueRange",
+        "value": "ns=1;i=4097"
+      },
+      {
+        "alias": "BoundingBox",
+        "value": "ns=1;i=4126"
+      },
+      {
+        "alias": "CavitySealSpecificationIdDataType",
+        "value": "ns=1;i=6296"
+      },
+      {
+        "alias": "TerminalSpecificationIdDataType",
+        "value": "ns=1;i=6374"
+      },
+      {
+        "alias": "WireElementIdDataType",
+        "value": "ns=1;i=6376"
+      },
+      {
+        "alias": "WireReceptionIdDataType",
+        "value": "ns=1;i=6379"
+      },
+      {
+        "alias": "WireSpecificationIdDataType",
+        "value": "ns=1;i=6381"
+      },
+      {
+        "alias": "CavitySealRoleIdDataType",
+        "value": "ns=1;i=6710"
+      },
+      {
+        "alias": "TerminalRoleIdDataType",
+        "value": "ns=1;i=6729"
+      },
+      {
+        "alias": "WireEndIdDataType",
+        "value": "ns=1;i=6731"
+      },
+      {
+        "alias": "WireReceptionReferenceIdDataType",
+        "value": "ns=1;i=6736"
+      }
+    ],
+    "nodes": [
+      {
+        "nodeClass": "DataType",
+        "nodeId": "ns=1;i=3306",
+        "browseName": "1:GeneralTechnicalPartSpecification",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "GeneralTechnicalPartSpecification"
+          }
+        ],
+        "documentation": "\u003Cp\u003ESpecification for the definition of common properties for technical parts.\u003C/p\u003E",
+        "references": [
+          {
+            "referenceType": "HasEncoding",
+            "target": "ns=1;i=5062"
+          },
+          {
+            "referenceType": "HasEncoding",
+            "target": "ns=1;i=5064"
+          },
+          {
+            "referenceType": "HasEncoding",
+            "target": "ns=1;i=5063"
+          },
+          {
+            "referenceType": "HasSubtype",
+            "isForward": false,
+            "target": "ns=1;i=3158"
+          }
+        ],
+        "definition": {
+          "name": "1:GeneralTechnicalPartSpecification",
+          "baseType": "",
+          "fields": [
+            {
+              "name": "ColorInformation",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "\u003Cp\u003ESpecifies the color of the part.\u003C/p\u003E"
+                }
+              ],
+              "dataType": "ARGB32ColorType",
+              "valueRank": 1,
+              "arrayDimensions": "1",
+              "allowSubTypes": true
+            },
+            {
+              "name": "BoundingBox",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "\u003Cp\u003EDefines the bounding box of the part.\u003C/p\u003E"
+                }
+              ],
+              "dataType": "BoundingBox",
+              "valueRank": 1,
+              "arrayDimensions": "1",
+              "allowSubTypes": true
+            }
+          ]
+        },
+        "superType": "ns=1;i=3158"
+      }
+    ]
+  },
+  "uav:fullName": "org.opcfoundation.UA.WireHarness.VEC.GeneralTechnicalPartSpecification",
+  "uav:typeName": "org.opcfoundation.UA.WireHarness.VEC.GeneralTechnicalPartSpecification"
 }

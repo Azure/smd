@@ -1,90 +1,403 @@
 {
+  "id": "urn:org.opcfoundation.UA.IA.StacklightType",
+  "version": {
+    "model": "1.01.4"
+  },
   "@context": [
     "https://www.w3.org/2022/wot/td/v1.1",
     {
-      "dov": "http://azure.com/DigitalOperations/vocab#"
-    }
-  ],
-  "@type": "tm:ThingModel",
-  "id": "urn:org.opcfoundation.UA.IA.StacklightType",
-  "title": "IA_StacklightType",
-  "dov:typeRef": "org.opcfoundation.UA.IA.StacklightType",
-  "dov:isComposite": true,
-  "links": [
-    {
-      "rel": "tm:extends",
-      "href": "urn:org.opcfoundation.UA.IA.BasicStacklightType",
-      "type": "application/tm+json"
+      "uav": "http://opcfoundation.org/UA/WoT-Binding/",
+      "ua": "http://opcfoundation.org/UA/",
+      "qudt": "http://qudt.org/schema/qudt/",
+      "ns1": "http://opcfoundation.org/UA/IA/",
+      "ns2": "http://opcfoundation.org/UA/DI/",
+      "@language": "en"
     },
+    "http://opcfoundation.org/UA/WoT-Binding/v1.1/opc-ua-wot-binding.context.jsonld",
     {
-      "rel": "dov:component",
-      "dov:refName": "DeviceHealthAlarms",
-      "href": "urn:org.opcfoundation.UA.FolderType",
-      "type": "application/tm+json"
+      "title": {
+        "@id": "https://www.w3.org/2019/wot/td#title",
+        "@language": null
+      }
     }
   ],
-  "schemaDefinitions": {
-    "DeviceHealthEnumeration": {
-      "type": "object",
-      "dov:typeRef": "org.opcfoundation.UA.DI.DeviceHealthEnumeration",
-      "const": {
-        "NORMAL": 0,
-        "FAILURE": 1,
-        "CHECK_FUNCTION": 2,
-        "OFF_SPEC": 3,
-        "MAINTENANCE_REQUIRED": 4
-      },
-      "properties": {
-        "NORMAL": {
-          "description": "This device functions normally.",
-          "type": "integer"
-        },
-        "FAILURE": {
-          "description": "Malfunction of the device or any of its peripherals.",
-          "type": "integer"
-        },
-        "CHECK_FUNCTION": {
-          "description": "Functional checks are currently performed.",
-          "type": "integer"
-        },
-        "OFF_SPEC": {
-          "description": "The device is currently working outside of its specified range or that internal diagnoses indicate deviations from measured or set values.",
-          "type": "integer"
-        },
-        "MAINTENANCE_REQUIRED": {
-          "description": "This element is working, but a maintenance operation is required.",
-          "type": "integer"
+  "@type": [
+    "tm:ThingModel",
+    "uav:objectType"
+  ],
+  "uav:bindingVersion": "1.1",
+  "title": "StacklightType",
+  "uav:browseName": "ns1:StacklightType",
+  "uav:id": "nsu=http://opcfoundation.org/UA/IA/;i=1010",
+  "description": "Entry point to a stacklight with the possibility to show the stacklight\u2019s health status.",
+  "properties": {
+    "DeviceHealth": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
         }
-      }
+      },
+      "title": "DeviceHealth",
+      "description": "Contains the health status information of the stacklight.",
+      "uav:browseName": "ns2:DeviceHealth",
+      "uav:id": "nsu=http://opcfoundation.org/UA/IA/;i=6038",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/a03c9b153d966a3a1a426f92f74baaac3f42c7950bcba9a61743ae0952fdda73/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "uav:mapToType": "nsu=http://opcfoundation.org/UA/DI/;i=6244",
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.IA.DeviceHealth",
+      "uav:typeName": "org.opcfoundation.UA.DI.DeviceHealthEnumeration",
+      "type": "integer",
+      "oneOf": [
+        {
+          "const": 0,
+          "uav:enumName": "NORMAL"
+        },
+        {
+          "const": 1,
+          "uav:enumName": "FAILURE"
+        },
+        {
+          "const": 2,
+          "uav:enumName": "CHECK_FUNCTION"
+        },
+        {
+          "const": 3,
+          "uav:enumName": "OFF_SPEC"
+        },
+        {
+          "const": 4,
+          "uav:enumName": "MAINTENANCE_REQUIRED"
+        }
+      ],
+      "minimum": -2147483648,
+      "maximum": 2147483647
     }
   },
   "tm:optional": [
-    "/properties/DeviceHealth",
-    "/events/DeviceHealth"
+    "/properties/DeviceHealth"
   ],
-  "properties": {
-    "DeviceHealth": {
-      "dov:namespace": "http://opcfoundation.org/UA/DI/",
-      "title": "DeviceHealthEnumeration",
-      "description": "Contains the health status information of the stacklight.",
-      "dov:typeRef": "org.opcfoundation.UA.DI.DeviceHealthEnumeration",
-      "type": "integer",
-      "minimum": -2147483648,
-      "maximum": 2147483647,
-      "readOnly": false
+  "links": [
+    {
+      "rel": "ua:HasSupertype",
+      "href": "nsu=http://opcfoundation.org/UA/IA/;i=1002",
+      "uav:refId": "i=45",
+      "uav:refName": "BasicStacklightType"
+    },
+    {
+      "rel": "tm:extends",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/84f446b725e654d4d71188965fdac760f7f732d3e04fb884dbc38410bc1c9565/versions/1.01.4",
+      "type": "application/tm\u002Bjson"
+    },
+    {
+      "rel": "ua:HasComponent",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/4992dc71d8e1738fe5857b5e7026fc0ade9018a80af08deca806848b575ae472/versions/1.05.07",
+      "uav:refId": "i=47",
+      "uav:declaration": {
+        "uav:id": "nsu=http://opcfoundation.org/UA/IA/;i=5007",
+        "uav:browseName": "ns2:DeviceHealthAlarms",
+        "uav:modellingRule": "Optional"
+      },
+      "type": "application/tm\u002Bjson"
+    },
+    {
+      "rel": "ua:HasInterface",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/36939adf492a2cda69634ad307a274acf845e231830be2b6ffa95828db09ca12/versions/1.05.0",
+      "uav:refId": "i=17603",
+      "type": "application/tm\u002Bjson"
     }
-  },
-  "events": {
-    "DeviceHealth": {
-      "dov:namespace": "http://opcfoundation.org/UA/DI/",
-      "data": {
-        "title": "DeviceHealthEnumeration",
-        "description": "Contains the health status information of the stacklight.",
-        "dov:typeRef": "org.opcfoundation.UA.DI.DeviceHealthEnumeration",
-        "type": "integer",
-        "minimum": -2147483648,
-        "maximum": 2147483647
+  ],
+  "uav:nodes": {
+    "@type": "uav:NodeModel",
+    "profileVersion": "1.0",
+    "namespaceUris": [
+      "http://opcfoundation.org/UA/IA/",
+      "http://opcfoundation.org/UA/DI/"
+    ],
+    "models": [
+      {
+        "modelUri": "http://opcfoundation.org/UA/IA/",
+        "version": "1.01.4",
+        "publicationDate": "2025-05-23T00:00:00Z",
+        "modelVersion": "1.1.4",
+        "requiredModels": [
+          {
+            "modelUri": "http://opcfoundation.org/UA/",
+            "version": "1.05.01",
+            "publicationDate": "2022-02-24T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/DI/",
+            "version": "1.03.1",
+            "publicationDate": "2021-09-07T00:00:00Z"
+          }
+        ]
       }
-    }
-  }
+    ],
+    "aliases": [
+      {
+        "alias": "Boolean",
+        "value": "i=1"
+      },
+      {
+        "alias": "Byte",
+        "value": "i=3"
+      },
+      {
+        "alias": "Int32",
+        "value": "i=6"
+      },
+      {
+        "alias": "UInt32",
+        "value": "i=7"
+      },
+      {
+        "alias": "Float",
+        "value": "i=10"
+      },
+      {
+        "alias": "Double",
+        "value": "i=11"
+      },
+      {
+        "alias": "String",
+        "value": "i=12"
+      },
+      {
+        "alias": "DateTime",
+        "value": "i=13"
+      },
+      {
+        "alias": "ByteString",
+        "value": "i=15"
+      },
+      {
+        "alias": "LocalizedText",
+        "value": "i=21"
+      },
+      {
+        "alias": "Number",
+        "value": "i=26"
+      },
+      {
+        "alias": "UInteger",
+        "value": "i=28"
+      },
+      {
+        "alias": "HasModellingRule",
+        "value": "i=37"
+      },
+      {
+        "alias": "HasEncoding",
+        "value": "i=38"
+      },
+      {
+        "alias": "HasDescription",
+        "value": "i=39"
+      },
+      {
+        "alias": "HasTypeDefinition",
+        "value": "i=40"
+      },
+      {
+        "alias": "HasSubtype",
+        "value": "i=45"
+      },
+      {
+        "alias": "HasProperty",
+        "value": "i=46"
+      },
+      {
+        "alias": "HasComponent",
+        "value": "i=47"
+      },
+      {
+        "alias": "HasOrderedComponent",
+        "value": "i=49"
+      },
+      {
+        "alias": "IdType",
+        "value": "i=256"
+      },
+      {
+        "alias": "Duration",
+        "value": "i=290"
+      },
+      {
+        "alias": "NumericRange",
+        "value": "i=291"
+      },
+      {
+        "alias": "UtcTime",
+        "value": "i=294"
+      },
+      {
+        "alias": "Range",
+        "value": "i=884"
+      },
+      {
+        "alias": "EUInformation",
+        "value": "i=887"
+      },
+      {
+        "alias": "EnumValueType",
+        "value": "i=7594"
+      },
+      {
+        "alias": "AudioDataType",
+        "value": "i=16307"
+      },
+      {
+        "alias": "HasInterface",
+        "value": "i=17603"
+      },
+      {
+        "alias": "DeviceHealthEnumeration",
+        "value": "ns=2;i=6244"
+      },
+      {
+        "alias": "StacklightOperationMode",
+        "value": "ns=1;i=3002"
+      },
+      {
+        "alias": "LevelDisplayMode",
+        "value": "ns=1;i=3003"
+      },
+      {
+        "alias": "SignalColor",
+        "value": "ns=1;i=3004"
+      },
+      {
+        "alias": "SignalModeLight",
+        "value": "ns=1;i=3005"
+      },
+      {
+        "alias": "RGBWDataType",
+        "value": "ns=1;i=3007"
+      }
+    ],
+    "nodes": [
+      {
+        "nodeClass": "ObjectType",
+        "nodeId": "ns=1;i=1010",
+        "browseName": "1:StacklightType",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "StacklightType"
+          }
+        ],
+        "description": [
+          {
+            "locale": "en",
+            "value": "Entry point to a stacklight with the possibility to show the stacklight\u2019s health status."
+          }
+        ],
+        "documentation": "https://reference.opcfoundation.org/IA/v101/docs/5.2.2",
+        "references": [
+          {
+            "referenceType": "HasSubtype",
+            "isForward": false,
+            "target": "ns=1;i=1002"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6038"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=5007"
+          },
+          {
+            "referenceType": "HasInterface",
+            "target": "ns=2;i=15051"
+          }
+        ],
+        "superType": "ns=1;i=1002"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6038",
+        "browseName": "2:DeviceHealth",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "DeviceHealth"
+          }
+        ],
+        "description": [
+          {
+            "locale": "en",
+            "value": "Contains the health status information of the stacklight."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1010"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1010",
+        "dataType": "DeviceHealthEnumeration",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "modellingRule": "Optional",
+        "typeDefinition": "i=63"
+      },
+      {
+        "nodeClass": "Object",
+        "nodeId": "ns=1;i=5007",
+        "browseName": "2:DeviceHealthAlarms",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "DeviceHealthAlarms"
+          }
+        ],
+        "description": [
+          {
+            "locale": "en",
+            "value": "Contains alarms of the stacklights providing more detailed information on the health of the stacklight."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=61"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1010"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1010",
+        "modellingRule": "Optional",
+        "typeDefinition": "i=61"
+      }
+    ]
+  },
+  "uav:fullName": "org.opcfoundation.UA.IA.StacklightType",
+  "uav:typeName": "org.opcfoundation.UA.IA.StacklightType"
 }

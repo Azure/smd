@@ -1,45 +1,503 @@
 {
+  "id": "urn:org.opcfoundation.UA.AMB.IMaintenanceEventType",
+  "version": {
+    "model": "1.01.1"
+  },
   "@context": [
     "https://www.w3.org/2022/wot/td/v1.1",
     {
-      "dov": "http://azure.com/DigitalOperations/vocab#"
-    }
-  ],
-  "@type": "tm:ThingModel",
-  "id": "urn:org.opcfoundation.UA.AMB.IMaintenanceEventType",
-  "title": "AMB_IMaintenanceEventType",
-  "dov:typeRef": "org.opcfoundation.UA.AMB.IMaintenanceEventType",
-  "links": [
-    {
-      "rel": "tm:extends",
-      "href": "urn:org.opcfoundation.UA.BaseInterfaceType",
-      "type": "application/tm+json"
+      "uav": "http://opcfoundation.org/UA/WoT-Binding/",
+      "ua": "http://opcfoundation.org/UA/",
+      "qudt": "http://qudt.org/schema/qudt/",
+      "ns1": "http://opcfoundation.org/UA/AMB/"
     },
+    "http://opcfoundation.org/UA/WoT-Binding/v1.1/opc-ua-wot-binding.context.jsonld",
     {
-      "rel": "dov:capability",
-      "dov:refName": "MaintenanceState",
-      "href": "urn:org.opcfoundation.UA.AMB.MaintenanceEventStateMachineType",
-      "type": "application/tm+json"
+      "title": {
+        "@id": "https://www.w3.org/2019/wot/td#title",
+        "@language": null
+      },
+      "description": {
+        "@id": "https://www.w3.org/2019/wot/td#description",
+        "@language": null
+      }
     }
   ],
-  "schemaDefinitions": {
-    "MaintenanceMethodEnum": {
-      "type": "object",
-      "dov:typeRef": "org.opcfoundation.UA.AMB.MaintenanceMethodEnum",
-      "const": {
-        "Local": 0,
-        "Remote": 1
-      },
-      "properties": {
-        "Local": {
-          "description": "Maintenance close to the asset",
-          "type": "integer"
+  "@type": [
+    "tm:ThingModel",
+    "uav:objectType"
+  ],
+  "uav:bindingVersion": "1.1",
+  "title": "IMaintenanceEventType",
+  "uav:browseName": "ns1:IMaintenanceEventType",
+  "uav:id": "nsu=http://opcfoundation.org/UA/AMB/;i=1012",
+  "uav:isAbstract": true,
+  "description": "Information on maintenance activities, should by applied to conditions (ConditionType or subtypes)",
+  "properties": {
+    "ConfigurationChanged": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
         },
-        "Remote": {
-          "description": "Maintenance from another location",
-          "type": "integer"
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
         }
-      }
+      },
+      "title": "ConfigurationChanged",
+      "description": "Information if the configuration of the asset is planned to be changed or has changed during the maintenance activity. FALSE indicates no change, and TRUE indicates a change. The content may change during the different MaintenanceStates. By accessing the history of Events a Client can distinguish between the planned and actual configuration changes during the maintenance activity.",
+      "uav:browseName": "ns1:ConfigurationChanged",
+      "uav:id": "nsu=http://opcfoundation.org/UA/AMB/;i=6042",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/abb116933437218f2895b2e6b7e390d33e547453b28fc0a4301b07c7c13c635c/versions/1.01.1",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "boolean",
+      "uav:mapToType": "i=1",
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.AMB.ConfigurationChanged",
+      "uav:typeName": "org.opcfoundation.UA.Boolean"
+    },
+    "EstimatedDowntime": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "EstimatedDowntime",
+      "description": "The estimated time the execution of the maintenance activity will take. In case of replanning, it is allowed to change the EstimatedDowntime. If during the execution of the maintenance activity the EstimatedDowntime can be adjusted (e.g., the asset needs to be repaired because an inspection found some issues) this should be done. Clients can access the history of Events to receive the information on the original estimates when the maintenance activity started.",
+      "uav:browseName": "ns1:EstimatedDowntime",
+      "uav:id": "nsu=http://opcfoundation.org/UA/AMB/;i=6036",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/abb116933437218f2895b2e6b7e390d33e547453b28fc0a4301b07c7c13c635c/versions/1.01.1",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "number",
+      "uav:mapToType": "i=290",
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.AMB.EstimatedDowntime",
+      "uav:typeName": "org.opcfoundation.UA.Duration"
+    },
+    "MaintenanceMethod": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "MaintenanceMethod",
+      "description": "Information about the planned or used maintenance method. The content may change during the different MaintenanceStates. By accessing the history of Events a Client can distinguish between the planned and actual used maintenance method during the maintenance activity.",
+      "uav:browseName": "ns1:MaintenanceMethod",
+      "uav:id": "nsu=http://opcfoundation.org/UA/AMB/;i=6041",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/abb116933437218f2895b2e6b7e390d33e547453b28fc0a4301b07c7c13c635c/versions/1.01.1",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "integer",
+      "uav:mapToType": "nsu=http://opcfoundation.org/UA/AMB/;i=3004",
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.AMB.MaintenanceMethod",
+      "uav:typeName": "org.opcfoundation.UA.AMB.MaintenanceMethodEnum",
+      "oneOf": [
+        {
+          "const": 0,
+          "uav:enumName": "Local"
+        },
+        {
+          "const": 1,
+          "uav:enumName": "Remote"
+        }
+      ],
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "MaintenanceSupplier": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "MaintenanceSupplier",
+      "description": "Information on the supplier that is planned to execute, currently executing or has executed the maintenance activity. The content may change during the different MaintenanceStates. By accessing the history of Events a Client can distinguish between the planned and actual supplier that executed the maintenance activity. The value contains always a human-readable name of the supplier and optionally references a Node representing the supplier in the AddressSpace.",
+      "uav:browseName": "ns1:MaintenanceSupplier",
+      "uav:id": "nsu=http://opcfoundation.org/UA/AMB/;i=6037",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/abb116933437218f2895b2e6b7e390d33e547453b28fc0a4301b07c7c13c635c/versions/1.01.1",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "object",
+      "properties": {
+        "Name": {
+          "type": "string",
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "The human-readable name. Shall be the DisplayName of the NodeId field, in case the NodeId is provided",
+          "uav:mapToType": "i=21",
+          "uav:valueRank": -1,
+          "uav:typeName": "org.opcfoundation.UA.LocalizedText"
+        },
+        "NodeId": {
+          "type": "string",
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "Optionally provided NodeId, in case the referenced thing is represented as Node in the AddressSpace.",
+          "uav:mapToType": "i=17",
+          "uav:valueRank": -1,
+          "uav:typeName": "org.opcfoundation.UA.NodeId"
+        }
+      },
+      "required": [
+        "Name",
+        "NodeId"
+      ],
+      "uav:mapToType": "nsu=http://opcfoundation.org/UA/AMB/;i=3003",
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.AMB.MaintenanceSupplier",
+      "uav:typeName": "org.opcfoundation.UA.AMB.NameNodeIdDataType",
+      "additionalProperties": false,
+      "uav:fieldOrder": [
+        "Name",
+        "NodeId"
+      ]
+    },
+    "PartsOfAssetReplaced": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "PartsOfAssetReplaced",
+      "description": "Information on the parts of the assets that are planned to be serviced during the maintenance activity, currently serviced or have been serviced, depending on the different MaintenanceStates. The content may change during the different MaintenanceStates. By accessing the history of Events a Client can distinguish between the planned and actual parts of the assets serviced during the maintenance activity. The value contains always an array of a human-readable name of the qualification of the parts of the asset to be serviced and optionally references a Node representing the part of the asset in the AddressSpace.",
+      "uav:browseName": "ns1:PartsOfAssetReplaced",
+      "uav:id": "nsu=http://opcfoundation.org/UA/AMB/;i=6039",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/abb116933437218f2895b2e6b7e390d33e547453b28fc0a4301b07c7c13c635c/versions/1.01.1",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "Name": {
+            "type": "string",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "description": "The human-readable name. Shall be the DisplayName of the NodeId field, in case the NodeId is provided",
+            "uav:mapToType": "i=21",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.LocalizedText"
+          },
+          "NodeId": {
+            "type": "string",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "description": "Optionally provided NodeId, in case the referenced thing is represented as Node in the AddressSpace.",
+            "uav:mapToType": "i=17",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.NodeId"
+          }
+        },
+        "required": [
+          "Name",
+          "NodeId"
+        ],
+        "uav:typeName": "org.opcfoundation.UA.AMB.NameNodeIdDataType",
+        "additionalProperties": false,
+        "uav:fieldOrder": [
+          "Name",
+          "NodeId"
+        ]
+      },
+      "uav:mapToType": "nsu=http://opcfoundation.org/UA/AMB/;i=3003",
+      "uav:valueRank": 1,
+      "uav:arrayDimensions": [
+        0
+      ],
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.AMB.PartsOfAssetReplaced",
+      "uav:typeName": "org.opcfoundation.UA.AMB.NameNodeIdDataType"
+    },
+    "PartsOfAssetServiced": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "PartsOfAssetServiced",
+      "description": "Information on the parts of the assets that are planned to be serviced during the maintenance activity, currently serviced or have been serviced, depending on the different MaintenanceStates. The content may change during the different MaintenanceStates. By accessing the history of Events a Client can distinguish between the planned and actual parts of the assets serviced during the maintenance activity. The value contains always an array of a human-readable name of the qualification of the parts of the asset to be serviced and optionally references a Node representing the part of the asset in the AddressSpace.",
+      "uav:browseName": "ns1:PartsOfAssetServiced",
+      "uav:id": "nsu=http://opcfoundation.org/UA/AMB/;i=6040",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/abb116933437218f2895b2e6b7e390d33e547453b28fc0a4301b07c7c13c635c/versions/1.01.1",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "Name": {
+            "type": "string",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "description": "The human-readable name. Shall be the DisplayName of the NodeId field, in case the NodeId is provided",
+            "uav:mapToType": "i=21",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.LocalizedText"
+          },
+          "NodeId": {
+            "type": "string",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "description": "Optionally provided NodeId, in case the referenced thing is represented as Node in the AddressSpace.",
+            "uav:mapToType": "i=17",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.NodeId"
+          }
+        },
+        "required": [
+          "Name",
+          "NodeId"
+        ],
+        "uav:typeName": "org.opcfoundation.UA.AMB.NameNodeIdDataType",
+        "additionalProperties": false,
+        "uav:fieldOrder": [
+          "Name",
+          "NodeId"
+        ]
+      },
+      "uav:mapToType": "nsu=http://opcfoundation.org/UA/AMB/;i=3003",
+      "uav:valueRank": 1,
+      "uav:arrayDimensions": [
+        0
+      ],
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.AMB.PartsOfAssetServiced",
+      "uav:typeName": "org.opcfoundation.UA.AMB.NameNodeIdDataType"
+    },
+    "PlannedDate": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "PlannedDate",
+      "description": "Date for which the maintenance activity has been scheduled. In case of replanning, it is allowed to change the PlannedDate. However, it is not the intention that the PlannedDate is modified because the maintenance activity starts to get executed. If the PlannedDate depends for example on the operation hours of the asset, it might get adapted depending on the passed operation hours.",
+      "uav:browseName": "ns1:PlannedDate",
+      "uav:id": "nsu=http://opcfoundation.org/UA/AMB/;i=6035",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/abb116933437218f2895b2e6b7e390d33e547453b28fc0a4301b07c7c13c635c/versions/1.01.1",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "string",
+      "format": "date-time",
+      "uav:mapToType": "i=294",
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.AMB.PlannedDate",
+      "uav:typeName": "org.opcfoundation.UA.UtcTime"
+    },
+    "QualificationOfPersonnel": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "QualificationOfPersonnel",
+      "description": "Information on the qualification of the personnel that is planned to execute, currently executing or has executed the maintenance activity. The content may change during the different MaintenanceStates. By accessing the history of Events a Client can distinguish between the planned and actual qualification of the personnel that executed the maintenance activity. The value contains always a human-readable name of the qualification of the personnel and optionally references a Node representing the qualification of the personnel in the AddressSpace.",
+      "uav:browseName": "ns1:QualificationOfPersonnel",
+      "uav:id": "nsu=http://opcfoundation.org/UA/AMB/;i=6038",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/abb116933437218f2895b2e6b7e390d33e547453b28fc0a4301b07c7c13c635c/versions/1.01.1",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "object",
+      "properties": {
+        "Name": {
+          "type": "string",
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "The human-readable name. Shall be the DisplayName of the NodeId field, in case the NodeId is provided",
+          "uav:mapToType": "i=21",
+          "uav:valueRank": -1,
+          "uav:typeName": "org.opcfoundation.UA.LocalizedText"
+        },
+        "NodeId": {
+          "type": "string",
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "Optionally provided NodeId, in case the referenced thing is represented as Node in the AddressSpace.",
+          "uav:mapToType": "i=17",
+          "uav:valueRank": -1,
+          "uav:typeName": "org.opcfoundation.UA.NodeId"
+        }
+      },
+      "required": [
+        "Name",
+        "NodeId"
+      ],
+      "uav:mapToType": "nsu=http://opcfoundation.org/UA/AMB/;i=3003",
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.AMB.QualificationOfPersonnel",
+      "uav:typeName": "org.opcfoundation.UA.AMB.NameNodeIdDataType",
+      "additionalProperties": false,
+      "uav:fieldOrder": [
+        "Name",
+        "NodeId"
+      ]
     }
   },
   "tm:optional": [
@@ -52,132 +510,644 @@
     "/properties/PlannedDate",
     "/properties/QualificationOfPersonnel"
   ],
-  "properties": {
-    "ConfigurationChanged": {
-      "dov:namespace": "http://opcfoundation.org/UA/AMB/",
-      "description": "Information if the configuration of the asset is planned to be changed or has changed during the maintenance activity. FALSE indicates no change, and TRUE indicates a change. The content may change during the different MaintenanceStates. By accessing the history of Events a Client can distinguish between the planned and actual configuration changes during the maintenance activity.",
-      "type": "boolean",
-      "readOnly": false
-    },
-    "EstimatedDowntime": {
-      "dov:namespace": "http://opcfoundation.org/UA/AMB/",
-      "description": "The estimated time the execution of the maintenance activity will take. In case of replanning, it is allowed to change the EstimatedDowntime. If during the execution of the maintenance activity the EstimatedDowntime can be adjusted (e.g., the asset needs to be repaired because an inspection found some issues) this should be done. Clients can access the history of Events to receive the information on the original estimates when the maintenance activity started.",
-      "type": "string",
-      "pattern": "^P(?!$)(?:(?:(?:(?:\\d+Y)|(?:\\d+\\.\\d+Y$))?(?:(?:\\d+M)|(?:\\d+\\.\\d+M$))?)|(?:(?:(?:\\d+W)|(?:\\d+\\.\\d+W$))?))(?:(?:\\d+D)|(?:\\d+\\.\\d+D$))?(?:T(?!$)(?:(?:\\d+H)|(?:\\d+\\.\\d+H$))?(?:(?:\\d+M)|(?:\\d+\\.\\d+M$))?(?:\\d+(?:\\.\\d+)?S)?)?$",
-      "readOnly": false
-    },
-    "MaintenanceMethod": {
-      "dov:namespace": "http://opcfoundation.org/UA/AMB/",
-      "title": "MaintenanceMethodEnum",
-      "description": "Information about the planned or used maintenance method. The content may change during the different MaintenanceStates. By accessing the history of Events a Client can distinguish between the planned and actual used maintenance method during the maintenance activity.",
-      "dov:typeRef": "org.opcfoundation.UA.AMB.MaintenanceMethodEnum",
-      "type": "integer",
-      "minimum": -2147483648,
-      "maximum": 2147483647,
-      "readOnly": false
-    },
-    "MaintenanceSupplier": {
-      "dov:namespace": "http://opcfoundation.org/UA/AMB/",
-      "title": "NameNodeIdDataType",
-      "description": "A human-readable name of something plus optionally the NodeId in case the something is represented in the AddressSpace",
-      "type": "object",
-      "dov:typeRef": "org.opcfoundation.UA.AMB.NameNodeIdDataType",
-      "required": [
-        "Name",
-        "NodeId"
-      ],
-      "properties": {
-        "Name": {
-          "description": "The human-readable name. Shall be the DisplayName of the NodeId field, in case the NodeId is provided",
-          "type": "string"
-        },
-        "NodeId": {
-          "description": "Optionally provided NodeId, in case the referenced thing is represented as Node in the AddressSpace.",
-          "type": "string"
-        }
+  "links": [
+    {
+      "rel": "ua:HasComponent",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/3566eac04d5ee6f4a7b3f918d8b7812cc3768b5318496fb7b1f16e13477017a9/versions/1.01.1",
+      "uav:refId": "i=47",
+      "uav:declaration": {
+        "uav:id": "nsu=http://opcfoundation.org/UA/AMB/;i=5014",
+        "uav:browseName": "ns1:MaintenanceState",
+        "uav:modellingRule": "Mandatory"
       },
-      "readOnly": false
+      "type": "application/tm\u002Bjson"
     },
-    "PartsOfAssetReplaced": {
-      "dov:namespace": "http://opcfoundation.org/UA/AMB/",
-      "description": "Information on the parts of the assets that are planned to be serviced during the maintenance activity, currently serviced or have been serviced, depending on the different MaintenanceStates. The content may change during the different MaintenanceStates. By accessing the history of Events a Client can distinguish between the planned and actual parts of the assets serviced during the maintenance activity. The value contains always an array of a human-readable name of the qualification of the parts of the asset to be serviced and optionally references a Node representing the part of the asset in the AddressSpace.",
-      "type": "array",
-      "items": {
-        "title": "NameNodeIdDataType",
-        "description": "A human-readable name of something plus optionally the NodeId in case the something is represented in the AddressSpace",
-        "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.AMB.NameNodeIdDataType",
-        "required": [
-          "Name",
-          "NodeId"
-        ],
-        "properties": {
-          "Name": {
-            "description": "The human-readable name. Shall be the DisplayName of the NodeId field, in case the NodeId is provided",
-            "type": "string"
-          },
-          "NodeId": {
-            "description": "Optionally provided NodeId, in case the referenced thing is represented as Node in the AddressSpace.",
-            "type": "string"
-          }
-        }
-      },
-      "readOnly": false
+    {
+      "rel": "ua:HasSupertype",
+      "href": "i=17602",
+      "uav:refId": "i=45"
     },
-    "PartsOfAssetServiced": {
-      "dov:namespace": "http://opcfoundation.org/UA/AMB/",
-      "description": "Information on the parts of the assets that are planned to be serviced during the maintenance activity, currently serviced or have been serviced, depending on the different MaintenanceStates. The content may change during the different MaintenanceStates. By accessing the history of Events a Client can distinguish between the planned and actual parts of the assets serviced during the maintenance activity. The value contains always an array of a human-readable name of the qualification of the parts of the asset to be serviced and optionally references a Node representing the part of the asset in the AddressSpace.",
-      "type": "array",
-      "items": {
-        "title": "NameNodeIdDataType",
-        "description": "A human-readable name of something plus optionally the NodeId in case the something is represented in the AddressSpace",
-        "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.AMB.NameNodeIdDataType",
-        "required": [
-          "Name",
-          "NodeId"
-        ],
-        "properties": {
-          "Name": {
-            "description": "The human-readable name. Shall be the DisplayName of the NodeId field, in case the NodeId is provided",
-            "type": "string"
-          },
-          "NodeId": {
-            "description": "Optionally provided NodeId, in case the referenced thing is represented as Node in the AddressSpace.",
-            "type": "string"
-          }
-        }
-      },
-      "readOnly": false
-    },
-    "PlannedDate": {
-      "dov:namespace": "http://opcfoundation.org/UA/AMB/",
-      "description": "Date for which the maintenance activity has been scheduled. In case of replanning, it is allowed to change the PlannedDate. However, it is not the intention that the PlannedDate is modified because the maintenance activity starts to get executed. If the PlannedDate depends for example on the operation hours of the asset, it might get adapted depending on the passed operation hours.",
-      "type": "string",
-      "format": "time",
-      "readOnly": false
-    },
-    "QualificationOfPersonnel": {
-      "dov:namespace": "http://opcfoundation.org/UA/AMB/",
-      "title": "NameNodeIdDataType",
-      "description": "A human-readable name of something plus optionally the NodeId in case the something is represented in the AddressSpace",
-      "type": "object",
-      "dov:typeRef": "org.opcfoundation.UA.AMB.NameNodeIdDataType",
-      "required": [
-        "Name",
-        "NodeId"
-      ],
-      "properties": {
-        "Name": {
-          "description": "The human-readable name. Shall be the DisplayName of the NodeId field, in case the NodeId is provided",
-          "type": "string"
-        },
-        "NodeId": {
-          "description": "Optionally provided NodeId, in case the referenced thing is represented as Node in the AddressSpace.",
-          "type": "string"
-        }
-      },
-      "readOnly": false
+    {
+      "rel": "tm:extends",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/246ae599f7d07985e7671368ffe1a9841c6836c0baaa5680a2dc2a3d12863220/versions/1.05.07",
+      "type": "application/tm\u002Bjson"
     }
-  }
+  ],
+  "uav:nodes": {
+    "@type": "uav:NodeModel",
+    "profileVersion": "1.0",
+    "namespaceUris": [
+      "http://opcfoundation.org/UA/AMB/"
+    ],
+    "models": [
+      {
+        "modelUri": "http://opcfoundation.org/UA/AMB/",
+        "version": "1.01.1",
+        "publicationDate": "2024-02-27T00:00:00Z",
+        "modelVersion": "1.1.1",
+        "requiredModels": [
+          {
+            "modelUri": "http://opcfoundation.org/UA/",
+            "version": "1.05.02",
+            "publicationDate": "2022-11-01T00:00:00Z"
+          }
+        ]
+      }
+    ],
+    "aliases": [
+      {
+        "alias": "Boolean",
+        "value": "i=1"
+      },
+      {
+        "alias": "UInt32",
+        "value": "i=7"
+      },
+      {
+        "alias": "String",
+        "value": "i=12"
+      },
+      {
+        "alias": "DateTime",
+        "value": "i=13"
+      },
+      {
+        "alias": "ByteString",
+        "value": "i=15"
+      },
+      {
+        "alias": "NodeId",
+        "value": "i=17"
+      },
+      {
+        "alias": "QualifiedName",
+        "value": "i=20"
+      },
+      {
+        "alias": "LocalizedText",
+        "value": "i=21"
+      },
+      {
+        "alias": "Organizes",
+        "value": "i=35"
+      },
+      {
+        "alias": "HasModellingRule",
+        "value": "i=37"
+      },
+      {
+        "alias": "HasEncoding",
+        "value": "i=38"
+      },
+      {
+        "alias": "HasDescription",
+        "value": "i=39"
+      },
+      {
+        "alias": "HasTypeDefinition",
+        "value": "i=40"
+      },
+      {
+        "alias": "HasSubtype",
+        "value": "i=45"
+      },
+      {
+        "alias": "HasProperty",
+        "value": "i=46"
+      },
+      {
+        "alias": "HasComponent",
+        "value": "i=47"
+      },
+      {
+        "alias": "FromState",
+        "value": "i=51"
+      },
+      {
+        "alias": "ToState",
+        "value": "i=52"
+      },
+      {
+        "alias": "IdType",
+        "value": "i=256"
+      },
+      {
+        "alias": "Duration",
+        "value": "i=290"
+      },
+      {
+        "alias": "NumericRange",
+        "value": "i=291"
+      },
+      {
+        "alias": "UtcTime",
+        "value": "i=294"
+      },
+      {
+        "alias": "Argument",
+        "value": "i=296"
+      },
+      {
+        "alias": "EnumValueType",
+        "value": "i=7594"
+      },
+      {
+        "alias": "UriString",
+        "value": "i=23751"
+      },
+      {
+        "alias": "RootCauseDataType",
+        "value": "ns=1;i=3002"
+      },
+      {
+        "alias": "NameNodeIdDataType",
+        "value": "ns=1;i=3003"
+      },
+      {
+        "alias": "MaintenanceMethodEnum",
+        "value": "ns=1;i=3004"
+      }
+    ],
+    "nodes": [
+      {
+        "nodeClass": "ObjectType",
+        "nodeId": "ns=1;i=1012",
+        "browseName": "1:IMaintenanceEventType",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "IMaintenanceEventType"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Information on maintenance activities, should by applied to conditions (ConditionType or subtypes)"
+          }
+        ],
+        "category": [
+          "AMB Current and Future Maintenance Activities"
+        ],
+        "documentation": "https://reference.opcfoundation.org/AMB/v101/docs/12.2",
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6042"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6036"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6041"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=5014"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6037"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6039"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6040"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6035"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6038"
+          },
+          {
+            "referenceType": "HasSubtype",
+            "isForward": false,
+            "target": "i=17602"
+          }
+        ],
+        "isAbstract": true,
+        "superType": "i=17602"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6042",
+        "browseName": "1:ConfigurationChanged",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ConfigurationChanged"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Information if the configuration of the asset is planned to be changed or has changed during the maintenance activity. FALSE indicates no change, and TRUE indicates a change. The content may change during the different MaintenanceStates. By accessing the history of Events a Client can distinguish between the planned and actual configuration changes during the maintenance activity."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1012"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1012",
+        "dataType": "Boolean",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "modellingRule": "Optional",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6036",
+        "browseName": "1:EstimatedDowntime",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "EstimatedDowntime"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "The estimated time the execution of the maintenance activity will take. In case of replanning, it is allowed to change the EstimatedDowntime. If during the execution of the maintenance activity the EstimatedDowntime can be adjusted (e.g., the asset needs to be repaired because an inspection found some issues) this should be done. Clients can access the history of Events to receive the information on the original estimates when the maintenance activity started."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1012"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1012",
+        "dataType": "Duration",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "modellingRule": "Optional",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6041",
+        "browseName": "1:MaintenanceMethod",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "MaintenanceMethod"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Information about the planned or used maintenance method. The content may change during the different MaintenanceStates. By accessing the history of Events a Client can distinguish between the planned and actual used maintenance method during the maintenance activity."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1012"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1012",
+        "dataType": "MaintenanceMethodEnum",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "modellingRule": "Optional",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Object",
+        "nodeId": "ns=1;i=5014",
+        "browseName": "1:MaintenanceState",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "MaintenanceState"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Information if the maintenance activity is still planned, currently in execution, or has already been executed."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "ns=1;i=1013"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6033"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1012"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1012",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "ns=1;i=1013"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6033",
+        "browseName": "CurrentState",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "CurrentState"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=2760"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6034"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5014"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5014",
+        "dataType": "LocalizedText",
+        "arrayDimensions": "",
+        "typeDefinition": "i=2760",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6034",
+        "browseName": "Id",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Id"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=6033"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6033",
+        "dataType": "NodeId",
+        "arrayDimensions": "",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6037",
+        "browseName": "1:MaintenanceSupplier",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "MaintenanceSupplier"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Information on the supplier that is planned to execute, currently executing or has executed the maintenance activity. The content may change during the different MaintenanceStates. By accessing the history of Events a Client can distinguish between the planned and actual supplier that executed the maintenance activity. The value contains always a human-readable name of the supplier and optionally references a Node representing the supplier in the AddressSpace."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1012"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1012",
+        "dataType": "NameNodeIdDataType",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "modellingRule": "Optional",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6039",
+        "browseName": "1:PartsOfAssetReplaced",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "PartsOfAssetReplaced"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Information on the parts of the assets that are planned to be serviced during the maintenance activity, currently serviced or have been serviced, depending on the different MaintenanceStates. The content may change during the different MaintenanceStates. By accessing the history of Events a Client can distinguish between the planned and actual parts of the assets serviced during the maintenance activity. The value contains always an array of a human-readable name of the qualification of the parts of the asset to be serviced and optionally references a Node representing the part of the asset in the AddressSpace."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1012"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1012",
+        "dataType": "NameNodeIdDataType",
+        "valueRank": 1,
+        "arrayDimensions": "0",
+        "accessLevel": 3,
+        "modellingRule": "Optional",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6040",
+        "browseName": "1:PartsOfAssetServiced",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "PartsOfAssetServiced"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Information on the parts of the assets that are planned to be serviced during the maintenance activity, currently serviced or have been serviced, depending on the different MaintenanceStates. The content may change during the different MaintenanceStates. By accessing the history of Events a Client can distinguish between the planned and actual parts of the assets serviced during the maintenance activity. The value contains always an array of a human-readable name of the qualification of the parts of the asset to be serviced and optionally references a Node representing the part of the asset in the AddressSpace."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1012"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1012",
+        "dataType": "NameNodeIdDataType",
+        "valueRank": 1,
+        "arrayDimensions": "0",
+        "accessLevel": 3,
+        "modellingRule": "Optional",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6035",
+        "browseName": "1:PlannedDate",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "PlannedDate"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Date for which the maintenance activity has been scheduled. In case of replanning, it is allowed to change the PlannedDate. However, it is not the intention that the PlannedDate is modified because the maintenance activity starts to get executed. If the PlannedDate depends for example on the operation hours of the asset, it might get adapted depending on the passed operation hours."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1012"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1012",
+        "dataType": "UtcTime",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "modellingRule": "Optional",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6038",
+        "browseName": "1:QualificationOfPersonnel",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "QualificationOfPersonnel"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Information on the qualification of the personnel that is planned to execute, currently executing or has executed the maintenance activity. The content may change during the different MaintenanceStates. By accessing the history of Events a Client can distinguish between the planned and actual qualification of the personnel that executed the maintenance activity. The value contains always a human-readable name of the qualification of the personnel and optionally references a Node representing the qualification of the personnel in the AddressSpace."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1012"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1012",
+        "dataType": "NameNodeIdDataType",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "modellingRule": "Optional",
+        "typeDefinition": "i=68"
+      }
+    ]
+  },
+  "uav:fullName": "org.opcfoundation.UA.AMB.IMaintenanceEventType",
+  "uav:typeName": "org.opcfoundation.UA.AMB.IMaintenanceEventType"
 }

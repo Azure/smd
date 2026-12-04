@@ -1,264 +1,2294 @@
 {
+  "id": "urn:org.opcfoundation.UA.TTD.TTDResultManagementType",
+  "version": {
+    "model": "1.0.0"
+  },
   "@context": [
     "https://www.w3.org/2022/wot/td/v1.1",
     {
-      "dov": "http://azure.com/DigitalOperations/vocab#"
-    }
-  ],
-  "@type": "tm:ThingModel",
-  "id": "urn:org.opcfoundation.UA.TTD.TTDResultManagementType",
-  "title": "TTD_TTDResultManagementType",
-  "dov:typeRef": "org.opcfoundation.UA.TTD.TTDResultManagementType",
-  "links": [
-    {
-      "rel": "tm:extends",
-      "href": "urn:org.opcfoundation.UA.Machinery.Result.ResultManagementType",
-      "type": "application/tm+json"
+      "uav": "http://opcfoundation.org/UA/WoT-Binding/",
+      "ua": "http://opcfoundation.org/UA/",
+      "qudt": "http://qudt.org/schema/qudt/",
+      "ns1": "http://opcfoundation.org/UA/TTD/",
+      "ns2": "http://opcfoundation.org/UA/Machinery/Result/",
+      "ns3": "http://opcfoundation.org/UA/IA/",
+      "ns4": "http://opcfoundation.org/UA/MachineTool/",
+      "ns5": "http://opcfoundation.org/UA/DI/",
+      "ns6": "http://opcfoundation.org/UA/Machinery/",
+      "ns7": "http://opcfoundation.org/UA/Machinery/Jobs/",
+      "ns8": "http://opcfoundation.org/UA/ISA95-JOBCONTROL_V2/"
     },
+    "http://opcfoundation.org/UA/WoT-Binding/v1.1/opc-ua-wot-binding.context.jsonld",
     {
-      "rel": "dov:component",
-      "dov:refName": "Results",
-      "href": "urn:org.opcfoundation.UA.FolderType",
-      "type": "application/tm+json"
-    },
-    {
-      "rel": "dov:capability",
-      "dov:refName": "ResultTransfer",
-      "href": "urn:org.opcfoundation.UA.Machinery.Result.ResultTransferType",
-      "type": "application/tm+json"
-    }
-  ],
-  "schemaDefinitions": {
-    "ResultEvaluationEnum": {
-      "type": "object",
-      "dov:typeRef": "org.opcfoundation.UA.Machinery.Result.ResultEvaluationEnum",
-      "const": {
-        "Undefined": 0,
-        "OK": 1,
-        "NotOK": 2,
-        "NotDecidable": 3
-      },
-      "description": "Indicates whether a result was in tolerance",
-      "properties": {
-        "Undefined": {
-          "description": "The evaluation of the result is unknown, for example because it failed",
-          "type": "integer"
-        },
-        "OK": {
-          "description": "The result is in tolerance",
-          "type": "integer"
-        },
-        "NotOK": {
-          "description": "The result is out of tolerance",
-          "type": "integer"
-        },
-        "NotDecidable": {
-          "description": "The decision is not possible due to measurement uncertainty.",
-          "type": "integer"
-        }
+      "title": {
+        "@id": "https://www.w3.org/2019/wot/td#title",
+        "@language": null
       }
     }
-  },
+  ],
+  "@type": [
+    "tm:ThingModel",
+    "uav:objectType"
+  ],
+  "uav:bindingVersion": "1.1",
+  "title": "TTDResultManagementType",
+  "uav:browseName": "ns1:TTDResultManagementType",
+  "uav:id": "nsu=http://opcfoundation.org/UA/TTD/;i=1007",
   "actions": {
     "GetResultById": {
-      "dov:namespace": "http://opcfoundation.org/UA/Machinery/Result/",
+      "@type": "uav:method",
+      "title": "GetResultById",
+      "uav:browseName": "ns2:GetResultById",
+      "uav:id": "nsu=http://opcfoundation.org/UA/TTD/;i=7009",
       "input": {
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.TTD.InputArguments",
-        "required": [
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "ResultId",
           "Timeout"
         ],
         "properties": {
           "ResultId": {
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
             "description": "System-wide unique identifier for the result.",
+            "uav:mapToType": "i=31918",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.TrimmedString",
             "type": "string"
           },
           "Timeout": {
-            "description": "With this argument the client can give a hint to the server how long it will need access to the result data. A value > 0 indicates an estimated maximum time for processing the data in milliseconds.  A value = 0 indicates that the client will not need anything besides the data returned by the method call. A value < 0 indicates that the client cannot give an estimate. The client cannot rely on the data being available during the indicated time period. The argument is merely a hint allowing the server to optimize its resource management.",
             "type": "integer",
-            "minimum": -2147483648,
-            "maximum": 2147483647
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "description": "With this argument the client can give a hint to the server how long it will need access to the result data.\nA value \u003E 0 indicates an estimated maximum time for processing the data in milliseconds. \nA value = 0 indicates that the client will not need anything besides the data returned by the method call.\nA value \u003C 0 indicates that the client cannot give an estimate.\nThe client cannot rely on the data being available during the indicated time period. The argument is merely a hint allowing the server to optimize its resource management.",
+            "uav:mapToType": "i=6",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.Int32"
           }
-        }
+        },
+        "required": [
+          "ResultId",
+          "Timeout"
+        ]
       },
       "output": {
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.TTD.OutputArguments",
-        "required": [
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "ResultHandle",
           "Result",
           "Error"
         ],
         "properties": {
           "ResultHandle": {
-            "description": "The server shall return to each client requesting result data a system-wide unique handle identifying the result set / client combination. This handle should be used by the client to indicate to the server that the result data is no longer needed, allowing the server to optimize its resource handling. If the instance of ResultManagementType does not support the ReleaseResultHandle Method, the resultHandle should always be set to 0. If the error is set to a value other than 0, the resultHandle may be set to 0.",
-            "type": "integer",
-            "minimum": 0,
-            "maximum": 4294967295
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "description": "The server shall return to each client requesting result data a system-wide unique handle identifying the result set / client combination. This handle should be used by the client to indicate to the server that the result data is no longer needed, allowing the server to optimize its resource handling.\nIf the instance of ResultManagementType does not support the ReleaseResultHandle Method, the resultHandle should always be set to 0.\nIf the error is set to a value other than 0, the resultHandle may be set to 0.",
+            "uav:mapToType": "i=31917",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.Handle",
+            "type": "integer"
           },
           "Result": {
-            "title": "ResultDataType",
-            "description": "Contains fields that were created during the execution of a recipe.",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "description": "The result including metadata. May be set to Null, if error is set to a value other than 0.",
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/Machinery/Result/;i=3008",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.Machinery.Result.ResultDataType",
             "type": "object",
-            "dov:typeRef": "org.opcfoundation.UA.Machinery.Result.ResultDataType",
-            "required": [
-              "ResultMetaData",
-              "ResultContent"
-            ],
+            "additionalProperties": false,
             "properties": {
               "ResultMetaData": {
-                "title": "ResultMetaDataType",
-                "description": "Meta data of a result, describing the result.",
+                "uav:typeName": "org.opcfoundation.UA.Machinery.Result.ResultMetaDataType",
                 "type": "object",
-                "dov:typeRef": "org.opcfoundation.UA.Machinery.Result.ResultMetaDataType",
-                "required": [
-                  "ResultId"
-                ],
+                "additionalProperties": false,
                 "properties": {
                   "ResultId": {
-                    "description": "System-wide unique identifier, which is assigned by the system. This ID can be used for fetching exactly this result using the method GetResultById and it is identical to the ResultId of the ResultReadyEventType. If the system does not manage resultIds, it should always be set to “NA”. ",
-                    "type": "string"
+                    "uav:typeName": "org.opcfoundation.UA.TrimmedString",
+                    "type": "string",
+                    "uav:mapToType": "i=31918",
+                    "uav:valueRank": -1,
+                    "description": "System-wide unique identifier, which is assigned by the system. This ID can be used for fetching exactly this result using the method GetResultById and it is identical to the ResultId of the ResultReadyEventType.\nIf the system does not manage resultIds, it should always be set to \u201CNA\u201D.\n",
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
+                    }
                   },
                   "HasTransferableDataOnFile": {
-                    "description": "Indicates that additional data for this result can be retrieved by temporary file transfer. If not provided, it is assumed that no file is available. ",
-                    "type": "boolean"
+                    "uav:typeName": "org.opcfoundation.UA.Boolean",
+                    "type": "boolean",
+                    "uav:mapToType": "i=1",
+                    "uav:valueRank": -1,
+                    "description": "Indicates that additional data for this result can be retrieved by temporary file transfer.\nIf not provided, it is assumed that no file is available.\n",
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
+                    }
                   },
                   "IsPartial": {
-                    "description": "Indicates whether the result is the partial result of a total result. When not all samples are finished yet the result is 'partial'. If not provided, it is assumed to be a total result. ",
-                    "type": "boolean"
+                    "uav:typeName": "org.opcfoundation.UA.Boolean",
+                    "type": "boolean",
+                    "uav:mapToType": "i=1",
+                    "uav:valueRank": -1,
+                    "description": "Indicates whether the result is the partial result of a total result. When not all samples are finished yet the result is \u0027partial\u0027.\nIf not provided, it is assumed to be a total result.\n",
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
+                    }
                   },
                   "IsSimulated": {
-                    "description": "Indicates whether the result was created in simulation mode. Simulation mode implies that the result is only generated for testing purposes and not based on real production data. If not provided, it is assumed to not be simulated. ",
-                    "type": "boolean"
+                    "uav:typeName": "org.opcfoundation.UA.Boolean",
+                    "type": "boolean",
+                    "uav:mapToType": "i=1",
+                    "uav:valueRank": -1,
+                    "description": "Indicates whether the result was created in simulation mode.\nSimulation mode implies that the result is only generated for testing purposes and not based on real production data.\nIf not provided, it is assumed to not be simulated.\n",
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
+                    }
                   },
                   "ResultState": {
-                    "description": "ResultState provides information about the current state of the process or measurement creating a result. Applications may use negative values for application-specific states. All other values shall only be used as defined in the following: 0 – Undefined initial value 1 – Completed: Processing was carried out completely 2 – Processing: Processing has not been finished yet 3 – Aborted: Processing was stopped at some point before completion 4 – Failed: Processing failed in some way ",
+                    "uav:typeName": "org.opcfoundation.UA.Int32",
                     "type": "integer",
-                    "minimum": -2147483648,
-                    "maximum": 2147483647
+                    "uav:mapToType": "i=6",
+                    "uav:valueRank": -1,
+                    "description": "ResultState provides information about the current state of the process or measurement creating a result.\nApplications may use negative values for application-specific states. All other values shall only be used as defined in the following:\n0 \u2013 Undefined initial value\n1 \u2013 Completed: Processing was carried out completely\n2 \u2013 Processing: Processing has not been finished yet\n3 \u2013 Aborted: Processing was stopped at some point before completion\n4 \u2013 Failed: Processing failed in some way\n",
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
+                    }
                   },
                   "StepId": {
-                    "description": "Identifies the step which produced the result. Although the system-wide unique JobId would be sufficient to identify the job which the result belongs to, this makes for easier filtering without keeping track of JobIds. This specification does not define how the stepId is transmitted to the system. Typically, it is provided by the client when starting an execution.",
-                    "type": "string"
+                    "uav:typeName": "org.opcfoundation.UA.TrimmedString",
+                    "type": "string",
+                    "uav:mapToType": "i=31918",
+                    "uav:valueRank": -1,
+                    "description": "Identifies the step which produced the result.\nAlthough the system-wide unique JobId would be sufficient to identify the job which the result belongs to, this makes for easier filtering without keeping track of JobIds.\nThis specification does not define how the stepId is transmitted to the system. Typically, it is provided by the client when starting an execution.",
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
+                    }
                   },
                   "PartId": {
-                    "description": "Identifies the part used to produce the result. Although the system-wide unique JobId would be sufficient to identify the job which the result belongs to, this makes for easier filtering without keeping track of JobIds. This specification does not define how the partId is transmitted to the system. Typically, it is provided by the client when starting the job.",
-                    "type": "string"
+                    "uav:typeName": "org.opcfoundation.UA.TrimmedString",
+                    "type": "string",
+                    "uav:mapToType": "i=31918",
+                    "uav:valueRank": -1,
+                    "description": "Identifies the part used to produce the result.\nAlthough the system-wide unique JobId would be sufficient to identify the job which the result belongs to, this makes for easier filtering without keeping track of JobIds.\nThis specification does not define how the partId is transmitted to the system. Typically, it is provided by the client when starting the job.",
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
+                    }
                   },
                   "ExternalRecipeId": {
-                    "description": "External ID of the recipe in use which produced the result. The External ID is managed by the environment. This specification does not define how the externalRecipeId is transmitted to the system. Typically, it is provided by the client.",
-                    "type": "string"
+                    "uav:typeName": "org.opcfoundation.UA.TrimmedString",
+                    "type": "string",
+                    "uav:mapToType": "i=31918",
+                    "uav:valueRank": -1,
+                    "description": "External ID of the recipe in use which produced the result. The External ID is managed by the environment.\nThis specification does not define how the externalRecipeId is transmitted to the system. Typically, it is provided by the client.",
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
+                    }
                   },
                   "InternalRecipeId": {
+                    "uav:typeName": "org.opcfoundation.UA.TrimmedString",
+                    "type": "string",
+                    "uav:mapToType": "i=31918",
+                    "uav:valueRank": -1,
                     "description": "Internal ID of the recipe in use which produced the result. This ID is system-wide unique and it is assigned by the system.",
-                    "type": "string"
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
+                    }
                   },
                   "ProductId": {
-                    "description": "Identifies the product used to produce the result. This specification does not define how the externalRecipeId is transmitted to the system. Typically, it is provided by the client.",
-                    "type": "string"
+                    "uav:typeName": "org.opcfoundation.UA.TrimmedString",
+                    "type": "string",
+                    "uav:mapToType": "i=31918",
+                    "uav:valueRank": -1,
+                    "description": "Identifies the product used to produce the result.\nThis specification does not define how the externalRecipeId is transmitted to the system. Typically, it is provided by the client.",
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
+                    }
                   },
                   "ExternalConfigurationId": {
-                    "description": "External ID of the Configuration in use while the result was produced. It is managed by the Environment. This specification does not define how the externalConfigurationId is transmitted to the system. Typically, it is provided by the client.",
-                    "type": "string"
+                    "uav:typeName": "org.opcfoundation.UA.TrimmedString",
+                    "type": "string",
+                    "uav:mapToType": "i=31918",
+                    "uav:valueRank": -1,
+                    "description": "External ID of the Configuration in use while the result was produced.\nIt is managed by the Environment.\nThis specification does not define how the externalConfigurationId is transmitted to the system. Typically, it is provided by the client.",
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
+                    }
                   },
                   "InternalConfigurationId": {
+                    "uav:typeName": "org.opcfoundation.UA.TrimmedString",
+                    "type": "string",
+                    "uav:mapToType": "i=31918",
+                    "uav:valueRank": -1,
                     "description": "Internal ID of the Configuration in use while the result was produced. This ID is system-wide unique and it is assigned by the system.",
-                    "type": "string"
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
+                    }
                   },
                   "JobId": {
-                    "description": "Identifies the job which produced the result. This ID is system-wide unique and it is assigned by the system. ",
-                    "type": "string"
+                    "uav:typeName": "org.opcfoundation.UA.TrimmedString",
+                    "type": "string",
+                    "uav:mapToType": "i=31918",
+                    "uav:valueRank": -1,
+                    "description": "Identifies the job which produced the result.\nThis ID is system-wide unique and it is assigned by the system.\n",
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
+                    }
                   },
                   "CreationTime": {
-                    "description": "CreationTime indicates the time when the result was created. Creation time on the measurement system (not the receive time of the server). It is recommended to always provide the creationTime. ",
+                    "uav:typeName": "org.opcfoundation.UA.UtcTime",
                     "type": "string",
-                    "format": "time"
+                    "format": "date-time",
+                    "uav:mapToType": "i=294",
+                    "uav:valueRank": -1,
+                    "description": "CreationTime indicates the time when the result was created. Creation time on the measurement system (not the receive time of the server).\nIt is recommended to always provide the creationTime.\n",
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
+                    }
                   },
                   "ProcessingTimes": {
-                    "title": "ProcessingTimesDataType",
-                    "description": "Contains measured times that were generated during the execution of a recipe.",
+                    "uav:typeName": "org.opcfoundation.UA.Machinery.Result.ProcessingTimesDataType",
                     "type": "object",
-                    "dov:typeRef": "org.opcfoundation.UA.Machinery.Result.ProcessingTimesDataType",
+                    "additionalProperties": false,
+                    "properties": {
+                      "StartTime": {
+                        "uav:typeName": "org.opcfoundation.UA.UtcTime",
+                        "type": "string",
+                        "format": "date-time",
+                        "uav:mapToType": "i=294",
+                        "uav:valueRank": -1,
+                        "description": "Contains the time when the system started execution of the recipe.",
+                        "@context": {
+                          "description": {
+                            "@id": "https://www.w3.org/2019/wot/td#description",
+                            "@language": null
+                          }
+                        }
+                      },
+                      "EndTime": {
+                        "uav:typeName": "org.opcfoundation.UA.UtcTime",
+                        "type": "string",
+                        "format": "date-time",
+                        "uav:mapToType": "i=294",
+                        "uav:valueRank": -1,
+                        "description": "Contains the time when the system finished (or stopped/aborted) execution of the recipe.",
+                        "@context": {
+                          "description": {
+                            "@id": "https://www.w3.org/2019/wot/td#description",
+                            "@language": null
+                          }
+                        }
+                      },
+                      "AcquisitionDuration": {
+                        "uav:typeName": "org.opcfoundation.UA.Duration",
+                        "type": "number",
+                        "uav:mapToType": "i=290",
+                        "uav:valueRank": -1,
+                        "description": "Time spent by the system acquiring data.",
+                        "@context": {
+                          "description": {
+                            "@id": "https://www.w3.org/2019/wot/td#description",
+                            "@language": null
+                          }
+                        }
+                      },
+                      "ProcessingDuration": {
+                        "uav:typeName": "org.opcfoundation.UA.Duration",
+                        "type": "number",
+                        "uav:mapToType": "i=290",
+                        "uav:valueRank": -1,
+                        "description": "Time spent by the system processing data.",
+                        "@context": {
+                          "description": {
+                            "@id": "https://www.w3.org/2019/wot/td#description",
+                            "@language": null
+                          }
+                        }
+                      }
+                    },
+                    "uav:fieldOrder": [
+                      "StartTime",
+                      "EndTime",
+                      "AcquisitionDuration",
+                      "ProcessingDuration"
+                    ],
                     "required": [
                       "StartTime",
                       "EndTime"
                     ],
-                    "properties": {
-                      "StartTime": {
-                        "description": "Contains the time when the system started execution of the recipe.",
-                        "type": "string",
-                        "format": "time"
-                      },
-                      "EndTime": {
-                        "description": "Contains the time when the system finished (or stopped/aborted) execution of the recipe.",
-                        "type": "string",
-                        "format": "time"
-                      },
-                      "AcquisitionDuration": {
-                        "description": "Time spent by the system acquiring data.",
-                        "type": "string",
-                        "pattern": "^P(?!$)(?:(?:(?:(?:\\d+Y)|(?:\\d+\\.\\d+Y$))?(?:(?:\\d+M)|(?:\\d+\\.\\d+M$))?)|(?:(?:(?:\\d+W)|(?:\\d+\\.\\d+W$))?))(?:(?:\\d+D)|(?:\\d+\\.\\d+D$))?(?:T(?!$)(?:(?:\\d+H)|(?:\\d+\\.\\d+H$))?(?:(?:\\d+M)|(?:\\d+\\.\\d+M$))?(?:\\d+(?:\\.\\d+)?S)?)?$"
-                      },
-                      "ProcessingDuration": {
-                        "description": "Time spent by the system processing data.",
-                        "type": "string",
-                        "pattern": "^P(?!$)(?:(?:(?:(?:\\d+Y)|(?:\\d+\\.\\d+Y$))?(?:(?:\\d+M)|(?:\\d+\\.\\d+M$))?)|(?:(?:(?:\\d+W)|(?:\\d+\\.\\d+W$))?))(?:(?:\\d+D)|(?:\\d+\\.\\d+D$))?(?:T(?!$)(?:(?:\\d+H)|(?:\\d+\\.\\d+H$))?(?:(?:\\d+M)|(?:\\d+\\.\\d+M$))?(?:\\d+(?:\\.\\d+)?S)?)?$"
+                    "uav:mapToType": "nsu=http://opcfoundation.org/UA/Machinery/Result/;i=3006",
+                    "uav:valueRank": -1,
+                    "description": "Collection of different processing times that were needed to create the result.",
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
                       }
                     }
                   },
                   "ResultUri": {
-                    "description": "Path to the actual measured result, managed external to the server.",
+                    "uav:typeName": "org.opcfoundation.UA.UriString",
                     "type": "array",
                     "items": {
+                      "uav:typeName": "org.opcfoundation.UA.UriString",
                       "type": "string"
+                    },
+                    "uav:mapToType": "i=23751",
+                    "uav:valueRank": 1,
+                    "uav:arrayDimensions": [
+                      0
+                    ],
+                    "description": "Path to the actual measured result, managed external to the server.",
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
                     }
                   },
                   "ResultEvaluation": {
-                    "title": "ResultEvaluationEnum",
-                    "description": "The ResultEvaluation indicates whether the result was in tolerance.",
-                    "dov:typeRef": "org.opcfoundation.UA.Machinery.Result.ResultEvaluationEnum",
+                    "uav:typeName": "org.opcfoundation.UA.Machinery.Result.ResultEvaluationEnum",
                     "type": "integer",
-                    "minimum": -2147483648,
-                    "maximum": 2147483647
+                    "oneOf": [
+                      {
+                        "const": 0,
+                        "uav:enumName": "Undefined"
+                      },
+                      {
+                        "const": 1,
+                        "uav:enumName": "OK"
+                      },
+                      {
+                        "const": 2,
+                        "uav:enumName": "NotOK"
+                      },
+                      {
+                        "const": 3,
+                        "uav:enumName": "NotDecidable"
+                      }
+                    ],
+                    "uav:mapToType": "nsu=http://opcfoundation.org/UA/Machinery/Result/;i=3002",
+                    "uav:valueRank": -1,
+                    "description": "The ResultEvaluation indicates whether the result was in tolerance.",
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
+                    }
                   },
                   "ResultEvaluationCode": {
-                    "description": "Vendor-specific code describing more details on resultEvaluation.",
+                    "uav:typeName": "org.opcfoundation.UA.Int64",
                     "type": "integer",
-                    "minimum": -9223372036854775808,
-                    "maximum": 9223372036854775807
+                    "uav:mapToType": "i=8",
+                    "uav:valueRank": -1,
+                    "description": "Vendor-specific code describing more details on resultEvaluation.",
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
+                    }
                   },
                   "ResultEvaluationDetails": {
+                    "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+                    "type": "string",
+                    "uav:mapToType": "i=21",
+                    "uav:valueRank": -1,
                     "description": "The optional EvaluationDetails provides high level status information in a user-friendly text. This can be left empty for successful operations.",
-                    "type": "string"
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
+                    }
                   },
                   "FileFormat": {
-                    "description": "The format in which the measurement results are available (e.g. QDAS, CSV, …) using the ResultTransfer Object. If multiple file formats are provided, the GenerateFileForRead of ResultTransfer should contain corresponding transferOptions, to select the file format. This specification does not define those transferOptions.",
+                    "uav:typeName": "org.opcfoundation.UA.String",
                     "type": "array",
                     "items": {
+                      "uav:typeName": "org.opcfoundation.UA.String",
                       "type": "string"
+                    },
+                    "uav:mapToType": "i=12",
+                    "uav:valueRank": 1,
+                    "uav:arrayDimensions": [
+                      0
+                    ],
+                    "description": "The format in which the measurement results are available (e.g. QDAS, CSV, \u2026) using the ResultTransfer Object. If multiple file formats are provided, the GenerateFileForRead of ResultTransfer should contain corresponding transferOptions, to select the file format. This specification does not define those transferOptions.",
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
                     }
+                  }
+                },
+                "uav:fieldOrder": [
+                  "ResultId",
+                  "HasTransferableDataOnFile",
+                  "IsPartial",
+                  "IsSimulated",
+                  "ResultState",
+                  "StepId",
+                  "PartId",
+                  "ExternalRecipeId",
+                  "InternalRecipeId",
+                  "ProductId",
+                  "ExternalConfigurationId",
+                  "InternalConfigurationId",
+                  "JobId",
+                  "CreationTime",
+                  "ProcessingTimes",
+                  "ResultUri",
+                  "ResultEvaluation",
+                  "ResultEvaluationCode",
+                  "ResultEvaluationDetails",
+                  "FileFormat"
+                ],
+                "required": [
+                  "ResultId"
+                ],
+                "uav:mapToType": "nsu=http://opcfoundation.org/UA/Machinery/Result/;i=3007",
+                "uav:valueRank": -1,
+                "description": "Contains meta data describing the resultContent.",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
                   }
                 }
               },
               "ResultContent": {
-                "description": "Abstract data type to be subtyped from to hold result data created by the selected recipe.",
+                "uav:typeName": "org.opcfoundation.UA.BaseDataType",
                 "type": "array",
                 "items": {
-                  "description": "Stand-in for an unspecified data type.",
-                  "type": "string"
+                  "uav:typeName": "org.opcfoundation.UA.BaseDataType"
+                },
+                "uav:mapToType": "i=24",
+                "uav:valueRank": 1,
+                "uav:arrayDimensions": [
+                  0
+                ],
+                "description": "Abstract data type to be subtyped from to hold result data created by the selected recipe.",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
                 }
               }
-            }
+            },
+            "uav:fieldOrder": [
+              "ResultMetaData",
+              "ResultContent"
+            ],
+            "required": [
+              "ResultMetaData",
+              "ResultContent"
+            ]
           },
           "Error": {
-            "description": "0 – OK Values > 0 are reserved for errors defined by this and future standards. Values < 0 shall be used for application-specific errors.",
             "type": "integer",
-            "minimum": -2147483648,
-            "maximum": 2147483647
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "description": "0 \u2013 OK\nValues \u003E 0 are reserved for errors defined by this and future standards.\nValues \u003C 0 shall be used for application-specific errors.",
+            "uav:mapToType": "i=6",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.Int32"
           }
-        }
-      }
+        },
+        "required": [
+          "ResultHandle",
+          "Result",
+          "Error"
+        ]
+      },
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.TTD.GetResultById"
     }
-  }
+  },
+  "events": {
+    "TTDResultReadyEventType": {
+      "@type": "uav:eventType",
+      "@context": {
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "TTDResultReadyEventType",
+      "description": "Provides information of a complete or partial result.",
+      "uav:browseName": "ns1:TTDResultReadyEventType",
+      "uav:id": "nsu=http://opcfoundation.org/UA/TTD/;i=1006",
+      "tm:ref": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/cf186c0c5f1d2b1e84b79f98bd8fa29752f53b48cd1e53ac4d212352c0d21bba/versions/1.0.0",
+      "data": {
+        "type": "object",
+        "uav:fieldOrder": [
+          "EventId",
+          "EventType",
+          "SourceNode",
+          "SourceName",
+          "Time",
+          "ReceiveTime",
+          "Message",
+          "Severity",
+          "Result"
+        ],
+        "properties": {
+          "EventId": {
+            "type": "string",
+            "contentEncoding": "base64"
+          },
+          "EventType": {
+            "type": "string"
+          },
+          "SourceNode": {
+            "type": "string"
+          },
+          "SourceName": {
+            "type": "string"
+          },
+          "Time": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "ReceiveTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "Message": {
+            "type": "string"
+          },
+          "Severity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "Result": {
+            "@context": {
+              "title": {
+                "@id": "https://www.w3.org/2019/wot/td#title",
+                "@language": null
+              }
+            },
+            "title": "Result",
+            "uav:browseName": "ns2:Result",
+            "uav:id": "nsu=http://opcfoundation.org/UA/TTD/;i=6038",
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/Machinery/Result/;i=3008",
+            "uav:valueRank": -1,
+            "uav:modellingRule": "Mandatory",
+            "uav:typeName": "org.opcfoundation.UA.Machinery.Result.ResultDataType",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "ResultMetaData": {
+                "uav:typeName": "org.opcfoundation.UA.Machinery.Result.ResultMetaDataType",
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "ResultId": {
+                    "uav:typeName": "org.opcfoundation.UA.TrimmedString",
+                    "type": "string",
+                    "uav:mapToType": "i=31918",
+                    "uav:valueRank": -1,
+                    "description": "System-wide unique identifier, which is assigned by the system. This ID can be used for fetching exactly this result using the method GetResultById and it is identical to the ResultId of the ResultReadyEventType.\nIf the system does not manage resultIds, it should always be set to \u201CNA\u201D.\n",
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
+                    }
+                  },
+                  "HasTransferableDataOnFile": {
+                    "uav:typeName": "org.opcfoundation.UA.Boolean",
+                    "type": "boolean",
+                    "uav:mapToType": "i=1",
+                    "uav:valueRank": -1,
+                    "description": "Indicates that additional data for this result can be retrieved by temporary file transfer.\nIf not provided, it is assumed that no file is available.\n",
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
+                    }
+                  },
+                  "IsPartial": {
+                    "uav:typeName": "org.opcfoundation.UA.Boolean",
+                    "type": "boolean",
+                    "uav:mapToType": "i=1",
+                    "uav:valueRank": -1,
+                    "description": "Indicates whether the result is the partial result of a total result. When not all samples are finished yet the result is \u0027partial\u0027.\nIf not provided, it is assumed to be a total result.\n",
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
+                    }
+                  },
+                  "IsSimulated": {
+                    "uav:typeName": "org.opcfoundation.UA.Boolean",
+                    "type": "boolean",
+                    "uav:mapToType": "i=1",
+                    "uav:valueRank": -1,
+                    "description": "Indicates whether the result was created in simulation mode.\nSimulation mode implies that the result is only generated for testing purposes and not based on real production data.\nIf not provided, it is assumed to not be simulated.\n",
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
+                    }
+                  },
+                  "ResultState": {
+                    "uav:typeName": "org.opcfoundation.UA.Int32",
+                    "type": "integer",
+                    "uav:mapToType": "i=6",
+                    "uav:valueRank": -1,
+                    "description": "ResultState provides information about the current state of the process or measurement creating a result.\nApplications may use negative values for application-specific states. All other values shall only be used as defined in the following:\n0 \u2013 Undefined initial value\n1 \u2013 Completed: Processing was carried out completely\n2 \u2013 Processing: Processing has not been finished yet\n3 \u2013 Aborted: Processing was stopped at some point before completion\n4 \u2013 Failed: Processing failed in some way\n",
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
+                    }
+                  },
+                  "StepId": {
+                    "uav:typeName": "org.opcfoundation.UA.TrimmedString",
+                    "type": "string",
+                    "uav:mapToType": "i=31918",
+                    "uav:valueRank": -1,
+                    "description": "Identifies the step which produced the result.\nAlthough the system-wide unique JobId would be sufficient to identify the job which the result belongs to, this makes for easier filtering without keeping track of JobIds.\nThis specification does not define how the stepId is transmitted to the system. Typically, it is provided by the client when starting an execution.",
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
+                    }
+                  },
+                  "PartId": {
+                    "uav:typeName": "org.opcfoundation.UA.TrimmedString",
+                    "type": "string",
+                    "uav:mapToType": "i=31918",
+                    "uav:valueRank": -1,
+                    "description": "Identifies the part used to produce the result.\nAlthough the system-wide unique JobId would be sufficient to identify the job which the result belongs to, this makes for easier filtering without keeping track of JobIds.\nThis specification does not define how the partId is transmitted to the system. Typically, it is provided by the client when starting the job.",
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
+                    }
+                  },
+                  "ExternalRecipeId": {
+                    "uav:typeName": "org.opcfoundation.UA.TrimmedString",
+                    "type": "string",
+                    "uav:mapToType": "i=31918",
+                    "uav:valueRank": -1,
+                    "description": "External ID of the recipe in use which produced the result. The External ID is managed by the environment.\nThis specification does not define how the externalRecipeId is transmitted to the system. Typically, it is provided by the client.",
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
+                    }
+                  },
+                  "InternalRecipeId": {
+                    "uav:typeName": "org.opcfoundation.UA.TrimmedString",
+                    "type": "string",
+                    "uav:mapToType": "i=31918",
+                    "uav:valueRank": -1,
+                    "description": "Internal ID of the recipe in use which produced the result. This ID is system-wide unique and it is assigned by the system.",
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
+                    }
+                  },
+                  "ProductId": {
+                    "uav:typeName": "org.opcfoundation.UA.TrimmedString",
+                    "type": "string",
+                    "uav:mapToType": "i=31918",
+                    "uav:valueRank": -1,
+                    "description": "Identifies the product used to produce the result.\nThis specification does not define how the externalRecipeId is transmitted to the system. Typically, it is provided by the client.",
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
+                    }
+                  },
+                  "ExternalConfigurationId": {
+                    "uav:typeName": "org.opcfoundation.UA.TrimmedString",
+                    "type": "string",
+                    "uav:mapToType": "i=31918",
+                    "uav:valueRank": -1,
+                    "description": "External ID of the Configuration in use while the result was produced.\nIt is managed by the Environment.\nThis specification does not define how the externalConfigurationId is transmitted to the system. Typically, it is provided by the client.",
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
+                    }
+                  },
+                  "InternalConfigurationId": {
+                    "uav:typeName": "org.opcfoundation.UA.TrimmedString",
+                    "type": "string",
+                    "uav:mapToType": "i=31918",
+                    "uav:valueRank": -1,
+                    "description": "Internal ID of the Configuration in use while the result was produced. This ID is system-wide unique and it is assigned by the system.",
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
+                    }
+                  },
+                  "JobId": {
+                    "uav:typeName": "org.opcfoundation.UA.TrimmedString",
+                    "type": "string",
+                    "uav:mapToType": "i=31918",
+                    "uav:valueRank": -1,
+                    "description": "Identifies the job which produced the result.\nThis ID is system-wide unique and it is assigned by the system.\n",
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
+                    }
+                  },
+                  "CreationTime": {
+                    "uav:typeName": "org.opcfoundation.UA.UtcTime",
+                    "type": "string",
+                    "format": "date-time",
+                    "uav:mapToType": "i=294",
+                    "uav:valueRank": -1,
+                    "description": "CreationTime indicates the time when the result was created. Creation time on the measurement system (not the receive time of the server).\nIt is recommended to always provide the creationTime.\n",
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
+                    }
+                  },
+                  "ProcessingTimes": {
+                    "uav:typeName": "org.opcfoundation.UA.Machinery.Result.ProcessingTimesDataType",
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "StartTime": {
+                        "uav:typeName": "org.opcfoundation.UA.UtcTime",
+                        "type": "string",
+                        "format": "date-time",
+                        "uav:mapToType": "i=294",
+                        "uav:valueRank": -1,
+                        "description": "Contains the time when the system started execution of the recipe.",
+                        "@context": {
+                          "description": {
+                            "@id": "https://www.w3.org/2019/wot/td#description",
+                            "@language": null
+                          }
+                        }
+                      },
+                      "EndTime": {
+                        "uav:typeName": "org.opcfoundation.UA.UtcTime",
+                        "type": "string",
+                        "format": "date-time",
+                        "uav:mapToType": "i=294",
+                        "uav:valueRank": -1,
+                        "description": "Contains the time when the system finished (or stopped/aborted) execution of the recipe.",
+                        "@context": {
+                          "description": {
+                            "@id": "https://www.w3.org/2019/wot/td#description",
+                            "@language": null
+                          }
+                        }
+                      },
+                      "AcquisitionDuration": {
+                        "uav:typeName": "org.opcfoundation.UA.Duration",
+                        "type": "number",
+                        "uav:mapToType": "i=290",
+                        "uav:valueRank": -1,
+                        "description": "Time spent by the system acquiring data.",
+                        "@context": {
+                          "description": {
+                            "@id": "https://www.w3.org/2019/wot/td#description",
+                            "@language": null
+                          }
+                        }
+                      },
+                      "ProcessingDuration": {
+                        "uav:typeName": "org.opcfoundation.UA.Duration",
+                        "type": "number",
+                        "uav:mapToType": "i=290",
+                        "uav:valueRank": -1,
+                        "description": "Time spent by the system processing data.",
+                        "@context": {
+                          "description": {
+                            "@id": "https://www.w3.org/2019/wot/td#description",
+                            "@language": null
+                          }
+                        }
+                      }
+                    },
+                    "uav:fieldOrder": [
+                      "StartTime",
+                      "EndTime",
+                      "AcquisitionDuration",
+                      "ProcessingDuration"
+                    ],
+                    "required": [
+                      "StartTime",
+                      "EndTime"
+                    ],
+                    "uav:mapToType": "nsu=http://opcfoundation.org/UA/Machinery/Result/;i=3006",
+                    "uav:valueRank": -1,
+                    "description": "Collection of different processing times that were needed to create the result.",
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
+                    }
+                  },
+                  "ResultUri": {
+                    "uav:typeName": "org.opcfoundation.UA.UriString",
+                    "type": "array",
+                    "items": {
+                      "uav:typeName": "org.opcfoundation.UA.UriString",
+                      "type": "string"
+                    },
+                    "uav:mapToType": "i=23751",
+                    "uav:valueRank": 1,
+                    "uav:arrayDimensions": [
+                      0
+                    ],
+                    "description": "Path to the actual measured result, managed external to the server.",
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
+                    }
+                  },
+                  "ResultEvaluation": {
+                    "uav:typeName": "org.opcfoundation.UA.Machinery.Result.ResultEvaluationEnum",
+                    "type": "integer",
+                    "oneOf": [
+                      {
+                        "const": 0,
+                        "uav:enumName": "Undefined"
+                      },
+                      {
+                        "const": 1,
+                        "uav:enumName": "OK"
+                      },
+                      {
+                        "const": 2,
+                        "uav:enumName": "NotOK"
+                      },
+                      {
+                        "const": 3,
+                        "uav:enumName": "NotDecidable"
+                      }
+                    ],
+                    "uav:mapToType": "nsu=http://opcfoundation.org/UA/Machinery/Result/;i=3002",
+                    "uav:valueRank": -1,
+                    "description": "The ResultEvaluation indicates whether the result was in tolerance.",
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
+                    }
+                  },
+                  "ResultEvaluationCode": {
+                    "uav:typeName": "org.opcfoundation.UA.Int64",
+                    "type": "integer",
+                    "uav:mapToType": "i=8",
+                    "uav:valueRank": -1,
+                    "description": "Vendor-specific code describing more details on resultEvaluation.",
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
+                    }
+                  },
+                  "ResultEvaluationDetails": {
+                    "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+                    "type": "string",
+                    "uav:mapToType": "i=21",
+                    "uav:valueRank": -1,
+                    "description": "The optional EvaluationDetails provides high level status information in a user-friendly text. This can be left empty for successful operations.",
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
+                    }
+                  },
+                  "FileFormat": {
+                    "uav:typeName": "org.opcfoundation.UA.String",
+                    "type": "array",
+                    "items": {
+                      "uav:typeName": "org.opcfoundation.UA.String",
+                      "type": "string"
+                    },
+                    "uav:mapToType": "i=12",
+                    "uav:valueRank": 1,
+                    "uav:arrayDimensions": [
+                      0
+                    ],
+                    "description": "The format in which the measurement results are available (e.g. QDAS, CSV, \u2026) using the ResultTransfer Object. If multiple file formats are provided, the GenerateFileForRead of ResultTransfer should contain corresponding transferOptions, to select the file format. This specification does not define those transferOptions.",
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
+                    }
+                  }
+                },
+                "uav:fieldOrder": [
+                  "ResultId",
+                  "HasTransferableDataOnFile",
+                  "IsPartial",
+                  "IsSimulated",
+                  "ResultState",
+                  "StepId",
+                  "PartId",
+                  "ExternalRecipeId",
+                  "InternalRecipeId",
+                  "ProductId",
+                  "ExternalConfigurationId",
+                  "InternalConfigurationId",
+                  "JobId",
+                  "CreationTime",
+                  "ProcessingTimes",
+                  "ResultUri",
+                  "ResultEvaluation",
+                  "ResultEvaluationCode",
+                  "ResultEvaluationDetails",
+                  "FileFormat"
+                ],
+                "required": [
+                  "ResultId"
+                ],
+                "uav:mapToType": "nsu=http://opcfoundation.org/UA/Machinery/Result/;i=3007",
+                "uav:valueRank": -1,
+                "description": "Contains meta data describing the resultContent.",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                }
+              },
+              "ResultContent": {
+                "uav:typeName": "org.opcfoundation.UA.BaseDataType",
+                "type": "array",
+                "items": {
+                  "uav:typeName": "org.opcfoundation.UA.BaseDataType"
+                },
+                "uav:mapToType": "i=24",
+                "uav:valueRank": 1,
+                "uav:arrayDimensions": [
+                  0
+                ],
+                "description": "Abstract data type to be subtyped from to hold result data created by the selected recipe.",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                }
+              }
+            },
+            "uav:fieldOrder": [
+              "ResultMetaData",
+              "ResultContent"
+            ],
+            "required": [
+              "ResultMetaData",
+              "ResultContent"
+            ]
+          }
+        },
+        "required": [
+          "EventId",
+          "EventType",
+          "SourceNode",
+          "SourceName",
+          "Time",
+          "ReceiveTime",
+          "Message",
+          "Severity",
+          "Result"
+        ]
+      },
+      "uav:typeName": "org.opcfoundation.UA.TTD.TTDResultReadyEventType"
+    }
+  },
+  "links": [
+    {
+      "rel": "ua:HasComponent",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/4992dc71d8e1738fe5857b5e7026fc0ade9018a80af08deca806848b575ae472/versions/1.05.07",
+      "uav:refId": "i=47",
+      "uav:declaration": {
+        "uav:id": "nsu=http://opcfoundation.org/UA/TTD/;i=5042",
+        "uav:browseName": "ns2:Results",
+        "uav:modellingRule": "Mandatory"
+      },
+      "type": "application/tm\u002Bjson"
+    },
+    {
+      "rel": "ua:HasComponent",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/23a2a19e7dc4d4a18900c496bbf06a00d38827b9bcb1430e21f77d13922d21eb/versions/1.01.0",
+      "uav:refId": "i=47",
+      "uav:declaration": {
+        "uav:id": "nsu=http://opcfoundation.org/UA/TTD/;i=5043",
+        "uav:browseName": "ns2:ResultTransfer",
+        "uav:modellingRule": "Mandatory"
+      },
+      "type": "application/tm\u002Bjson"
+    },
+    {
+      "rel": "ua:HasSupertype",
+      "href": "nsu=http://opcfoundation.org/UA/Machinery/Result/;i=1004",
+      "uav:refId": "i=45"
+    },
+    {
+      "rel": "tm:extends",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/885c2a52d76e8dd73056436d927b3e28a6bf6169fcfca543f2ce65efff11727d/versions/1.01.0",
+      "type": "application/tm\u002Bjson"
+    }
+  ],
+  "uav:nodes": {
+    "@type": "uav:NodeModel",
+    "profileVersion": "1.0",
+    "namespaceUris": [
+      "http://opcfoundation.org/UA/TTD/",
+      "http://opcfoundation.org/UA/Machinery/Result/",
+      "http://opcfoundation.org/UA/IA/",
+      "http://opcfoundation.org/UA/MachineTool/",
+      "http://opcfoundation.org/UA/DI/",
+      "http://opcfoundation.org/UA/Machinery/",
+      "http://opcfoundation.org/UA/Machinery/Jobs/",
+      "http://opcfoundation.org/UA/ISA95-JOBCONTROL_V2/"
+    ],
+    "models": [
+      {
+        "modelUri": "http://opcfoundation.org/UA/TTD/",
+        "version": "1.0.0",
+        "publicationDate": "2025-03-01T00:00:00Z",
+        "modelVersion": "1.0.0",
+        "requiredModels": [
+          {
+            "modelUri": "http://opcfoundation.org/UA/",
+            "version": "1.05.03",
+            "publicationDate": "2023-12-15T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/DI/",
+            "version": "1.04.0",
+            "publicationDate": "2022-11-03T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/Machinery/",
+            "version": "1.03.0",
+            "publicationDate": "2023-08-01T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/Machinery/Result/",
+            "version": "1.00.0",
+            "publicationDate": "2023-01-01T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/IA/",
+            "version": "1.01.2",
+            "publicationDate": "2024-02-28T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/MachineTool/",
+            "version": "1.01.1",
+            "publicationDate": "2022-07-04T12:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/ISA95-JOBCONTROL_V2/",
+            "version": "2.0.0",
+            "publicationDate": "2024-01-31T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/Machinery/Jobs/",
+            "version": "1.0.1",
+            "publicationDate": "2024-05-01T00:00:00Z"
+          }
+        ]
+      }
+    ],
+    "aliases": [
+      {
+        "alias": "Boolean",
+        "value": "i=1"
+      },
+      {
+        "alias": "UInt16",
+        "value": "i=5"
+      },
+      {
+        "alias": "UInt32",
+        "value": "i=7"
+      },
+      {
+        "alias": "Double",
+        "value": "i=11"
+      },
+      {
+        "alias": "String",
+        "value": "i=12"
+      },
+      {
+        "alias": "DateTime",
+        "value": "i=13"
+      },
+      {
+        "alias": "ByteString",
+        "value": "i=15"
+      },
+      {
+        "alias": "NodeId",
+        "value": "i=17"
+      },
+      {
+        "alias": "LocalizedText",
+        "value": "i=21"
+      },
+      {
+        "alias": "HasModellingRule",
+        "value": "i=37"
+      },
+      {
+        "alias": "HasEncoding",
+        "value": "i=38"
+      },
+      {
+        "alias": "HasDescription",
+        "value": "i=39"
+      },
+      {
+        "alias": "HasTypeDefinition",
+        "value": "i=40"
+      },
+      {
+        "alias": "GeneratesEvent",
+        "value": "i=41"
+      },
+      {
+        "alias": "HasSubtype",
+        "value": "i=45"
+      },
+      {
+        "alias": "HasProperty",
+        "value": "i=46"
+      },
+      {
+        "alias": "HasComponent",
+        "value": "i=47"
+      },
+      {
+        "alias": "IdType",
+        "value": "i=256"
+      },
+      {
+        "alias": "Duration",
+        "value": "i=290"
+      },
+      {
+        "alias": "NumericRange",
+        "value": "i=291"
+      },
+      {
+        "alias": "UtcTime",
+        "value": "i=294"
+      },
+      {
+        "alias": "Argument",
+        "value": "i=296"
+      },
+      {
+        "alias": "EUInformation",
+        "value": "i=887"
+      },
+      {
+        "alias": "KeyValuePair",
+        "value": "i=14533"
+      },
+      {
+        "alias": "HasInterface",
+        "value": "i=17603"
+      },
+      {
+        "alias": "HasAddIn",
+        "value": "i=17604"
+      },
+      {
+        "alias": "HasStructuredComponent",
+        "value": "i=24136"
+      },
+      {
+        "alias": "ResultMetaDataType",
+        "value": "ns=2;i=3007"
+      },
+      {
+        "alias": "ResultDataType",
+        "value": "ns=2;i=3008"
+      },
+      {
+        "alias": "HasStatisticComponent",
+        "value": "ns=3;i=4002"
+      },
+      {
+        "alias": "ISA95WorkMasterDataType",
+        "value": "ns=8;i=3007"
+      },
+      {
+        "alias": "ISA95JobOrderDataType",
+        "value": "ns=8;i=3008"
+      },
+      {
+        "alias": "ISA95JobOrderAndStateDataType",
+        "value": "ns=8;i=3015"
+      },
+      {
+        "alias": "RecipeIdDataType",
+        "value": "ns=1;i=3003"
+      },
+      {
+        "alias": "ExchangeablePartDataType",
+        "value": "ns=1;i=3006"
+      },
+      {
+        "alias": "OptionalModuleDataType",
+        "value": "ns=1;i=3009"
+      },
+      {
+        "alias": "JobOrderDataType",
+        "value": "ns=1;i=3025"
+      },
+      {
+        "alias": "TestNumDataType",
+        "value": "ns=1;i=3028"
+      },
+      {
+        "alias": "SampleInfoDataType",
+        "value": "ns=1;i=3031"
+      },
+      {
+        "alias": "TestProcedureIdDataType",
+        "value": "ns=1;i=3034"
+      }
+    ],
+    "nodes": [
+      {
+        "nodeClass": "ObjectType",
+        "nodeId": "ns=1;i=1007",
+        "browseName": "1:TTDResultManagementType",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "TTDResultManagementType"
+          }
+        ],
+        "category": [
+          "TTD_TTDResultManagementType"
+        ],
+        "documentation": "https://reference.opcfoundation.org/TTD/v100/docs/7.5",
+        "references": [
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=7009"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=5042"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=5043"
+          },
+          {
+            "referenceType": "HasSubtype",
+            "isForward": false,
+            "target": "ns=2;i=1004"
+          },
+          {
+            "referenceType": "GeneratesEvent",
+            "target": "ns=1;i=1006"
+          }
+        ],
+        "superType": "ns=2;i=1004"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=7009",
+        "browseName": "2:GetResultById",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "GetResultById"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1007"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6111"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6112"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1007",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6111",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7009"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7009",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EResultId\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=31918\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description\u003E\n                                \u003Cuax:Text\u003ESystem-wide unique identifier for the result.\u003C/uax:Text\u003E\n                            \u003C/uax:Description\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003ETimeout\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=6\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description\u003E\n                                \u003Cuax:Text\u003EWith this argument the client can give a hint to the server how long it will need access to the result data.\nA value \u0026gt; 0 indicates an estimated maximum time for processing the data in milliseconds. \nA value = 0 indicates that the client will not need anything besides the data returned by the method call.\nA value \u0026lt; 0 indicates that the client cannot give an estimate.\nThe client cannot rely on the data being available during the indicated time period. The argument is merely a hint allowing the server to optimize its resource management.\u003C/uax:Text\u003E\n                            \u003C/uax:Description\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n            \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "2",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6112",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7009"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7009",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EResultHandle\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=31917\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description\u003E\n                                \u003Cuax:Text\u003EThe server shall return to each client requesting result data a system-wide unique handle identifying the result set / client combination. This handle should be used by the client to indicate to the server that the result data is no longer needed, allowing the server to optimize its resource handling.\nIf the instance of ResultManagementType does not support the ReleaseResultHandle Method, the resultHandle should always be set to 0.\nIf the error is set to a value other than 0, the resultHandle may be set to 0.\u003C/uax:Text\u003E\n                            \u003C/uax:Description\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EResult\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ens=2;i=3008\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description\u003E\n                                \u003Cuax:Text\u003EThe result including metadata. May be set to Null, if error is set to a value other than 0.\u003C/uax:Text\u003E\n                            \u003C/uax:Description\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EError\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=6\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description\u003E\n                                \u003Cuax:Text\u003E0 \u2013 OK\nValues \u0026gt; 0 are reserved for errors defined by this and future standards.\nValues \u0026lt; 0 shall be used for application-specific errors.\u003C/uax:Text\u003E\n                            \u003C/uax:Description\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n            \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "3",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Object",
+        "nodeId": "ns=1;i=5042",
+        "browseName": "2:Results",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Results"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=61"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6120"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1007"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1007",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=61"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6120",
+        "browseName": "2:\u003CResultVariable\u003E",
+        "symbolicName": "ResultVariable",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "\u003CResultVariable\u003E"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=11508"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "ns=1;i=2003"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5042"
+          },
+          {
+            "referenceType": "HasStructuredComponent",
+            "target": "ns=1;i=6121"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5042",
+        "valueXml": "\u003Cuax:ExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:TypeId\u003E\n                    \u003Cuax:Identifier\u003Ens=2;i=5009\u003C/uax:Identifier\u003E\n                \u003C/uax:TypeId\u003E\n                \u003Cuax:Body\u003E\n                    \u003CResultDataType xmlns=\u0022http://opcfoundation.org/UA/Machinery/Result/Types.xsd\u0022\u003E\n                        \u003CResultMetaData /\u003E\n                        \u003CResultContent /\u003E\n                    \u003C/ResultDataType\u003E\n                \u003C/uax:Body\u003E\n            \u003C/uax:ExtensionObject\u003E",
+        "dataType": "ResultDataType",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "modellingRule": "OptionalPlaceholder",
+        "typeDefinition": "ns=1;i=2003"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6121",
+        "browseName": "2:ResultMetaData",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ResultMetaData"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasStructuredComponent",
+            "target": "ns=1;i=6122"
+          },
+          {
+            "referenceType": "HasStructuredComponent",
+            "target": "ns=1;i=6123"
+          },
+          {
+            "referenceType": "HasStructuredComponent",
+            "target": "ns=1;i=6124"
+          },
+          {
+            "referenceType": "HasStructuredComponent",
+            "target": "ns=1;i=6125"
+          },
+          {
+            "referenceType": "HasStructuredComponent",
+            "target": "ns=1;i=6126"
+          },
+          {
+            "referenceType": "HasStructuredComponent",
+            "target": "ns=1;i=6127"
+          },
+          {
+            "referenceType": "HasStructuredComponent",
+            "isForward": false,
+            "target": "ns=1;i=6120"
+          },
+          {
+            "referenceType": "HasStructuredComponent",
+            "target": "ns=1;i=6128"
+          },
+          {
+            "referenceType": "HasStructuredComponent",
+            "target": "ns=1;i=6129"
+          },
+          {
+            "referenceType": "HasStructuredComponent",
+            "target": "ns=1;i=6130"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6120",
+        "valueXml": "\u003Cuax:ExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:TypeId\u003E\n                    \u003Cuax:Identifier\u003Ens=2;i=5006\u003C/uax:Identifier\u003E\n                \u003C/uax:TypeId\u003E\n                \u003Cuax:Body\u003E\n                    \u003CResultMetaDataType xmlns=\u0022http://opcfoundation.org/UA/Machinery/Result/Types.xsd\u0022\u003E\n                        \u003CEncodingMask\u003E0\u003C/EncodingMask\u003E\n                        \u003CResultId\u003E\u003C/ResultId\u003E\n                    \u003C/ResultMetaDataType\u003E\n                \u003C/uax:Body\u003E\n            \u003C/uax:ExtensionObject\u003E",
+        "dataType": "ResultMetaDataType",
+        "arrayDimensions": "",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=63"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6122",
+        "browseName": "1:CanBeDeleted",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "CanBeDeleted"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasStructuredComponent",
+            "isForward": false,
+            "target": "ns=1;i=6121"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6121",
+        "dataType": "Boolean",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=63"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6123",
+        "browseName": "2:CreationTime",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "CreationTime"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasStructuredComponent",
+            "isForward": false,
+            "target": "ns=1;i=6121"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6121",
+        "dataType": "UtcTime",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=63"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6124",
+        "browseName": "2:HasTransferableDataOnFile",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "HasTransferableDataOnFile"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasStructuredComponent",
+            "isForward": false,
+            "target": "ns=1;i=6121"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6121",
+        "dataType": "Boolean",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=63"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6125",
+        "browseName": "2:IsPartial",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "IsPartial"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasStructuredComponent",
+            "isForward": false,
+            "target": "ns=1;i=6121"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6121",
+        "dataType": "Boolean",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=63"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6126",
+        "browseName": "1:JobOrder",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "JobOrder"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasStructuredComponent",
+            "isForward": false,
+            "target": "ns=1;i=6121"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6121",
+        "dataType": "JobOrderDataType",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=63"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6127",
+        "browseName": "1:ProductInstanceUri",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ProductInstanceUri"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasStructuredComponent",
+            "isForward": false,
+            "target": "ns=1;i=6121"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6121",
+        "dataType": "String",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=63"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6128",
+        "browseName": "1:SampleId",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "SampleId"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasStructuredComponent",
+            "isForward": false,
+            "target": "ns=1;i=6121"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6121",
+        "dataType": "String",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=63"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6129",
+        "browseName": "1:TesterJobId",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "TesterJobId"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasStructuredComponent",
+            "isForward": false,
+            "target": "ns=1;i=6121"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6121",
+        "dataType": "String",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=63"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6130",
+        "browseName": "1:TesterSampleResultId",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "TesterSampleResultId"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasStructuredComponent",
+            "isForward": false,
+            "target": "ns=1;i=6121"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6121",
+        "dataType": "String",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=63"
+      },
+      {
+        "nodeClass": "Object",
+        "nodeId": "ns=1;i=5043",
+        "browseName": "2:ResultTransfer",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ResultTransfer"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "ns=2;i=1003"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6115"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=7011"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=7010"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=7012"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1007"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1007",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "ns=2;i=1003"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6115",
+        "browseName": "ClientProcessingTimeout",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ClientProcessingTimeout"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=5043"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5043",
+        "dataType": "Duration",
+        "arrayDimensions": "",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=7011",
+        "browseName": "CloseAndCommit",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "CloseAndCommit"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5043"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6116"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6117"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5043",
+        "methodDeclarationId": "i=15751",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6116",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7011"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7011",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EFileHandle\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=7\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n            \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6117",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7011"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7011",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003ECompletionStateMachine\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=17\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n            \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=7010",
+        "browseName": "GenerateFileForRead",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "GenerateFileForRead"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5043"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6113"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6114"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5043",
+        "methodDeclarationId": "ns=2;i=7001",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6113",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7010"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7010",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EGenerateOptions\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ens=2;i=3005\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description\u003E\n                                \u003Cuax:Text\u003EOptions how to generate the file, including the resultId of the result the file belongs to. \u003C/uax:Text\u003E\n                            \u003C/uax:Description\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n            \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6114",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7010"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7010",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EFileNodeId\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=17\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description\u003E\n                                \u003Cuax:Text\u003ENodeId of the temporary file.\u003C/uax:Text\u003E\n                            \u003C/uax:Description\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EFileHandle\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=7\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description\u003E\n                                \u003Cuax:Text\u003EThe FileHandle of the opened TransferFile.\nThe FileHandle can be used to access the TransferFile methods Read and Close.\n\u003C/uax:Text\u003E\n                            \u003C/uax:Description\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003ECompletionStateMachine\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=17\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description\u003E\n                                \u003Cuax:Text\u003EIf the creation of the file is completed asynchronously, the parameter returns the NodeId of the corresponding FileTransferStateMachineType Object.\nIf the creation of the file is already completed, the parameter is null.\nIf a FileTransferStateMachineType object NodeId is returned, the Read Method of the file fails until the TransferState changed to ReadTransfer.\n\u003C/uax:Text\u003E\n                            \u003C/uax:Description\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n            \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "3",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=7012",
+        "browseName": "GenerateFileForWrite",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "GenerateFileForWrite"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=5043"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6118"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6119"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5043",
+        "methodDeclarationId": "i=15749",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6118",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7012"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7012",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EGenerateOptions\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=24\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n            \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6119",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7012"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7012",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EFileNodeId\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=17\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EFileHandle\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=7\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n            \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "2",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      }
+    ]
+  },
+  "uav:fullName": "org.opcfoundation.UA.TTD.TTDResultManagementType",
+  "uav:typeName": "org.opcfoundation.UA.TTD.TTDResultManagementType"
 }

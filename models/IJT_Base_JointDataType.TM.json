@@ -1,115 +1,715 @@
 {
+  "id": "urn:org.opcfoundation.UA.IJT.Base.JointDataType",
+  "version": {
+    "model": "1.01.0"
+  },
   "@context": [
     "https://www.w3.org/2022/wot/td/v1.1",
     {
-      "dov": "http://azure.com/DigitalOperations/vocab#"
-    }
-  ],
-  "@type": "tm:ThingModel",
-  "id": "urn:org.opcfoundation.UA.IJT.Base.JointDataType",
-  "title": "IJT_Base_JointDataType",
-  "dov:typeRef": "org.opcfoundation.UA.IJT.Base.JointDataType",
-  "links": [],
-  "schemaDefinitions": {
-    "JointDataType": {
-      "description": "This structure provides the joint information. Joint is the physical outcome of the joining operation which determines the properties of the point where multiple parts are assembled.",
-      "type": "object",
-      "dov:typeRef": "org.opcfoundation.UA.IJT.Base.JointDataType",
-      "required": [
-        "JointId"
-      ],
-      "properties": {
-        "JointId": {
-          "description": "It is the identifier of the joint.",
-          "type": "string"
-        },
-        "JointOriginId": {
-          "description": "It is an identifier to track the changes made to the original instance in the system.  Example: It can point to the identifier of the object when it was created for the first time. It should be an existing ID in the system if it is available else it can be NULL if it is not tracked in a joining system.",
-          "type": "string"
-        },
-        "JointDesignId": {
-          "description": "It is the identifier of the associated joint design.",
-          "type": "string"
-        },
-        "CreationTime": {
-          "description": "It is the time when the joint was created.",
-          "type": "string",
-          "format": "time"
-        },
-        "LastUpdatedTime": {
-          "description": "It is the time when the joint was updated last time. If it is not available, it can be same as CreationTime.",
-          "type": "string",
-          "format": "time"
-        },
-        "Name": {
-          "description": "It is the name of the joint.",
-          "type": "string"
-        },
-        "Description": {
-          "description": "It is the description of the joint.",
-          "type": "string"
-        },
-        "Classification": {
-          "description": "It is the classification of the joint.",
-          "type": "integer",
-          "minimum": -32768,
-          "maximum": 32767
-        },
-        "ClassificationDetails": {
-          "description": "It is the details of the classification. It can also be used to provide any other type of classification.  Examples: Safety Critical, etc.",
-          "type": "string"
-        },
-        "JointStatus": {
-          "description": "It is the status of the joint. Examples: Ok, InUse, NotInUse, NotYetDone, etc.",
-          "type": "string"
-        },
-        "AssociatedEntities": {
-          "description": "It is the list of entities associated to the joint. Examples: JoiningProcessId, JobId, QualityProcessId, SimulationProcessId, etc.",
-          "type": "array",
-          "items": {
-            "title": "EntityDataType",
-            "description": "This structure provides the identification data for a given entity in the system.",
-            "type": "object",
-            "dov:typeRef": "org.opcfoundation.UA.IJT.Base.EntityDataType",
-            "required": [
-              "EntityId",
-              "EntityType"
-            ],
-            "properties": {
-              "Name": {
-                "description": "It is the name of the entity identifier. Examples: VIN, Program Id, etc. Note: Application can send custom names which could be a combination of different terms in the system.",
-                "type": "string"
-              },
-              "Description": {
-                "description": "It is the description of the entity. Any additional information for the entity can be sent using this property.  Examples: Name of the program in the given system.",
-                "type": "string"
-              },
-              "EntityId": {
-                "description": "It is the identifier of the given entity.  Examples: JoiningProcessId, JointId, etc.",
-                "type": "string"
-              },
-              "EntityOriginId": {
-                "description": "It is the origin identifier of the given entity. It is provided only when it is applicable and available for a given entity. Examples: JoiningProcessOriginId, JointOriginId, etc.",
-                "type": "string"
-              },
-              "IsExternal": {
-                "description": "It indicates if the EntityId is provided by the external system or not.  Example: VIN is provided by an external system.",
-                "type": "boolean"
-              },
-              "EntityType": {
-                "description": "It provides the type of the Entity. It has the following pre-defined values which shall be used for each instance of this type. Important Note: EntityType >=0 is defined as part of this specification. For application specific extensions, EntityType < 0 can be used.",
-                "type": "integer",
-                "minimum": -32768,
-                "maximum": 32767
-              }
-            }
-          }
-        },
-        "JoiningTechnology": {
-          "description": "It is a human readable text to identify the joining technology.",
-          "type": "string"
-        }
+      "uav": "http://opcfoundation.org/UA/WoT-Binding/",
+      "ua": "http://opcfoundation.org/UA/",
+      "qudt": "http://qudt.org/schema/qudt/",
+      "ns1": "http://opcfoundation.org/UA/IJT/Base/",
+      "ns2": "http://opcfoundation.org/UA/Machinery/Result/",
+      "ns3": "http://opcfoundation.org/UA/AMB/",
+      "ns4": "http://opcfoundation.org/UA/DI/",
+      "ns5": "http://opcfoundation.org/UA/Machinery/",
+      "@language": "en"
+    },
+    "http://opcfoundation.org/UA/WoT-Binding/v1.1/opc-ua-wot-binding.context.jsonld",
+    {
+      "title": {
+        "@id": "https://www.w3.org/2019/wot/td#title",
+        "@language": null
       }
     }
-  }
+  ],
+  "@type": [
+    "tm:ThingModel",
+    "uav:dataType"
+  ],
+  "uav:bindingVersion": "1.1",
+  "title": "JointDataType",
+  "uav:browseName": "ns1:JointDataType",
+  "uav:id": "nsu=http://opcfoundation.org/UA/IJT/Base/;i=3028",
+  "description": "This structure provides the joint information. Joint is the physical outcome of the joining operation which determines the properties of the point where multiple parts are assembled.",
+  "uav:dataTypeDefinitions": [
+    {
+      "@id": "nsu=http://opcfoundation.org/UA/IJT/Base/;i=3028",
+      "@type": "uav:StructureDefinition",
+      "uav:dataTypeName": "ns1:JointDataType",
+      "uav:dataTypeId": "nsu=http://opcfoundation.org/UA/IJT/Base/;i=3028",
+      "uav:binaryEncodingId": "nsu=http://opcfoundation.org/UA/IJT/Base/;i=5110",
+      "uav:jsonEncodingId": "nsu=http://opcfoundation.org/UA/IJT/Base/;i=5076",
+      "uav:xmlEncodingId": "nsu=http://opcfoundation.org/UA/IJT/Base/;i=5111",
+      "uav:dataTypeSubtypeOf": {
+        "uav:dataTypeId": "i=22"
+      },
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": "en"
+        }
+      },
+      "title": "JointDataType",
+      "description": "This structure provides the joint information. Joint is the physical outcome of the joining operation which determines the properties of the point where multiple parts are assembled.",
+      "uav:structureType": "StructureWithOptionalFields",
+      "uav:fields": [
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "JointId",
+          "uav:fieldDataTypeId": "i=31918",
+          "uav:valueRank": -1,
+          "uav:isOptional": false,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "It is the identifier of the joint."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "JointOriginId",
+          "uav:fieldDataTypeId": "i=31918",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "It is an identifier to track the changes made to the original instance in the system.\n\nExample: It can point to the identifier of the object when it was created for the first time. It should be an existing ID in the system if it is available else it can be NULL if it is not tracked in a joining system."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "JointDesignId",
+          "uav:fieldDataTypeId": "i=31918",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "It is the identifier of the associated joint design."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "CreationTime",
+          "uav:fieldDataTypeId": "i=294",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "It is the time when the joint was created."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "LastUpdatedTime",
+          "uav:fieldDataTypeId": "i=294",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "It is the time when the joint was updated last time. If it is not available, it can be same as CreationTime."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "Name",
+          "uav:fieldDataTypeId": "i=12",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "It is the name of the joint."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "Description",
+          "uav:fieldDataTypeId": "i=21",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "It is the description of the joint."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "Classification",
+          "uav:fieldDataTypeId": "i=4",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "It is the classification of the joint."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "ClassificationDetails",
+          "uav:fieldDataTypeId": "i=21",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "It is the details of the classification. It can also be used to provide any other type of classification.\n\nExamples: Safety Critical, etc."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "JointStatus",
+          "uav:fieldDataTypeId": "i=31918",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "It is the status of the joint.\nExamples: Ok, InUse, NotInUse, NotYetDone, etc."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "AssociatedEntities",
+          "uav:fieldDataTypeId": "nsu=http://opcfoundation.org/UA/IJT/Base/;i=3010",
+          "uav:valueRank": 1,
+          "uav:arrayDimensions": [
+            0
+          ],
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "It is the list of entities associated to the joint.\nExamples: JoiningProcessId, JobId, QualityProcessId, SimulationProcessId, etc."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "JoiningTechnology",
+          "uav:fieldDataTypeId": "i=21",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "It is a human readable text to identify the joining technology."
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "rel": "ua:HasSupertype",
+      "href": "i=22",
+      "uav:refId": "i=45"
+    },
+    {
+      "rel": "tm:extends",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/94665f1eaae2fc75126e05a4d2dee890ffb7c7357b1238d74b1b1a10cc4c52f5/versions/1.05.07",
+      "type": "application/tm\u002Bjson"
+    }
+  ],
+  "uav:nodes": {
+    "@type": "uav:NodeModel",
+    "profileVersion": "1.0",
+    "namespaceUris": [
+      "http://opcfoundation.org/UA/IJT/Base/",
+      "http://opcfoundation.org/UA/Machinery/Result/",
+      "http://opcfoundation.org/UA/AMB/",
+      "http://opcfoundation.org/UA/DI/",
+      "http://opcfoundation.org/UA/Machinery/"
+    ],
+    "models": [
+      {
+        "modelUri": "http://opcfoundation.org/UA/IJT/Base/",
+        "version": "1.01.0",
+        "publicationDate": "2025-10-06T00:00:00Z",
+        "modelVersion": "1.1.0",
+        "requiredModels": [
+          {
+            "modelUri": "http://opcfoundation.org/UA/",
+            "version": "1.05.05",
+            "publicationDate": "2025-06-30T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/DI/",
+            "version": "1.04.0",
+            "publicationDate": "2022-11-03T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/AMB/",
+            "version": "1.01.1",
+            "publicationDate": "2024-02-27T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/IA/",
+            "version": "1.01.4",
+            "publicationDate": "2025-05-23T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/Machinery/",
+            "version": "1.04.0",
+            "publicationDate": "2025-07-01T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/Machinery/Result/",
+            "version": "1.01.0",
+            "publicationDate": "2025-07-01T00:00:00Z"
+          }
+        ]
+      }
+    ],
+    "aliases": [
+      {
+        "alias": "Boolean",
+        "value": "i=1"
+      },
+      {
+        "alias": "Byte",
+        "value": "i=3"
+      },
+      {
+        "alias": "Int16",
+        "value": "i=4"
+      },
+      {
+        "alias": "Int32",
+        "value": "i=6"
+      },
+      {
+        "alias": "UInt32",
+        "value": "i=7"
+      },
+      {
+        "alias": "Int64",
+        "value": "i=8"
+      },
+      {
+        "alias": "UInt64",
+        "value": "i=9"
+      },
+      {
+        "alias": "Double",
+        "value": "i=11"
+      },
+      {
+        "alias": "String",
+        "value": "i=12"
+      },
+      {
+        "alias": "DateTime",
+        "value": "i=13"
+      },
+      {
+        "alias": "ByteString",
+        "value": "i=15"
+      },
+      {
+        "alias": "QualifiedName",
+        "value": "i=20"
+      },
+      {
+        "alias": "LocalizedText",
+        "value": "i=21"
+      },
+      {
+        "alias": "Number",
+        "value": "i=26"
+      },
+      {
+        "alias": "UInteger",
+        "value": "i=28"
+      },
+      {
+        "alias": "HasModellingRule",
+        "value": "i=37"
+      },
+      {
+        "alias": "HasEncoding",
+        "value": "i=38"
+      },
+      {
+        "alias": "HasDescription",
+        "value": "i=39"
+      },
+      {
+        "alias": "HasTypeDefinition",
+        "value": "i=40"
+      },
+      {
+        "alias": "GeneratesEvent",
+        "value": "i=41"
+      },
+      {
+        "alias": "HasSubtype",
+        "value": "i=45"
+      },
+      {
+        "alias": "HasProperty",
+        "value": "i=46"
+      },
+      {
+        "alias": "HasComponent",
+        "value": "i=47"
+      },
+      {
+        "alias": "IdType",
+        "value": "i=256"
+      },
+      {
+        "alias": "Duration",
+        "value": "i=290"
+      },
+      {
+        "alias": "NumericRange",
+        "value": "i=291"
+      },
+      {
+        "alias": "UtcTime",
+        "value": "i=294"
+      },
+      {
+        "alias": "Argument",
+        "value": "i=296"
+      },
+      {
+        "alias": "EUInformation",
+        "value": "i=887"
+      },
+      {
+        "alias": "HasInterface",
+        "value": "i=17603"
+      },
+      {
+        "alias": "HasAddIn",
+        "value": "i=17604"
+      },
+      {
+        "alias": "UriString",
+        "value": "i=23751"
+      },
+      {
+        "alias": "HasStructuredComponent",
+        "value": "i=24136"
+      },
+      {
+        "alias": "TrimmedString",
+        "value": "i=31918"
+      },
+      {
+        "alias": "DeviceHealthEnumeration",
+        "value": "ns=4;i=6244"
+      },
+      {
+        "alias": "ResultEvaluationEnum",
+        "value": "ns=2;i=3002"
+      },
+      {
+        "alias": "ResultDataType",
+        "value": "ns=2;i=3008"
+      },
+      {
+        "alias": "ResultCounterDataType",
+        "value": "ns=1;i=3004"
+      },
+      {
+        "alias": "ErrorInformationDataType",
+        "value": "ns=1;i=3006"
+      },
+      {
+        "alias": "ResultValueDataType",
+        "value": "ns=1;i=3007"
+      },
+      {
+        "alias": "KeyValueDataType",
+        "value": "ns=1;i=3008"
+      },
+      {
+        "alias": "StepResultDataType",
+        "value": "ns=1;i=3009"
+      },
+      {
+        "alias": "EntityDataType",
+        "value": "ns=1;i=3010"
+      },
+      {
+        "alias": "JoiningTraceDataType",
+        "value": "ns=1;i=3012"
+      },
+      {
+        "alias": "StepTraceDataType",
+        "value": "ns=1;i=3013"
+      },
+      {
+        "alias": "TraceContentDataType",
+        "value": "ns=1;i=3014"
+      },
+      {
+        "alias": "DesignValueDataType",
+        "value": "ns=1;i=3015"
+      },
+      {
+        "alias": "SignalDataType",
+        "value": "ns=1;i=3019"
+      },
+      {
+        "alias": "JoiningResultMetaDataType",
+        "value": "ns=1;i=3020"
+      },
+      {
+        "alias": "ReportedValueDataType",
+        "value": "ns=1;i=3022"
+      },
+      {
+        "alias": "JoiningProcessMetaDataType",
+        "value": "ns=1;i=3024"
+      }
+    ],
+    "nodes": [
+      {
+        "nodeClass": "DataType",
+        "nodeId": "ns=1;i=3028",
+        "browseName": "1:JointDataType",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "JointDataType"
+          }
+        ],
+        "description": [
+          {
+            "locale": "en",
+            "value": "This structure provides the joint information. Joint is the physical outcome of the joining operation which determines the properties of the point where multiple parts are assembled."
+          }
+        ],
+        "category": [
+          "IJT Send Joint",
+          "IJT Get Joint List",
+          "IJT Get Joint",
+          "IJT Joint Data"
+        ],
+        "documentation": "https://reference.opcfoundation.org/IJT/Base/v100/docs/10.15",
+        "references": [
+          {
+            "referenceType": "HasEncoding",
+            "target": "ns=1;i=5110"
+          },
+          {
+            "referenceType": "HasEncoding",
+            "target": "ns=1;i=5076"
+          },
+          {
+            "referenceType": "HasEncoding",
+            "target": "ns=1;i=5111"
+          },
+          {
+            "referenceType": "HasSubtype",
+            "isForward": false,
+            "target": "i=22"
+          }
+        ],
+        "definition": {
+          "name": "1:JointDataType",
+          "baseType": "",
+          "fields": [
+            {
+              "name": "JointId",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "It is the identifier of the joint."
+                }
+              ],
+              "dataType": "TrimmedString",
+              "arrayDimensions": ""
+            },
+            {
+              "name": "JointOriginId",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "It is an identifier to track the changes made to the original instance in the system.\n\nExample: It can point to the identifier of the object when it was created for the first time. It should be an existing ID in the system if it is available else it can be NULL if it is not tracked in a joining system."
+                }
+              ],
+              "dataType": "TrimmedString",
+              "arrayDimensions": "",
+              "isOptional": true
+            },
+            {
+              "name": "JointDesignId",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "It is the identifier of the associated joint design."
+                }
+              ],
+              "dataType": "TrimmedString",
+              "arrayDimensions": "",
+              "isOptional": true
+            },
+            {
+              "name": "CreationTime",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "It is the time when the joint was created."
+                }
+              ],
+              "dataType": "UtcTime",
+              "arrayDimensions": "",
+              "isOptional": true
+            },
+            {
+              "name": "LastUpdatedTime",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "It is the time when the joint was updated last time. If it is not available, it can be same as CreationTime."
+                }
+              ],
+              "dataType": "UtcTime",
+              "arrayDimensions": "",
+              "isOptional": true
+            },
+            {
+              "name": "Name",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "It is the name of the joint."
+                }
+              ],
+              "dataType": "String",
+              "arrayDimensions": "",
+              "isOptional": true
+            },
+            {
+              "name": "Description",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "It is the description of the joint."
+                }
+              ],
+              "dataType": "LocalizedText",
+              "arrayDimensions": "",
+              "isOptional": true
+            },
+            {
+              "name": "Classification",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "It is the classification of the joint."
+                }
+              ],
+              "dataType": "Int16",
+              "arrayDimensions": "",
+              "isOptional": true
+            },
+            {
+              "name": "ClassificationDetails",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "It is the details of the classification. It can also be used to provide any other type of classification.\n\nExamples: Safety Critical, etc."
+                }
+              ],
+              "dataType": "LocalizedText",
+              "arrayDimensions": "",
+              "isOptional": true
+            },
+            {
+              "name": "JointStatus",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "It is the status of the joint.\nExamples: Ok, InUse, NotInUse, NotYetDone, etc."
+                }
+              ],
+              "dataType": "TrimmedString",
+              "arrayDimensions": "",
+              "isOptional": true
+            },
+            {
+              "name": "AssociatedEntities",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "It is the list of entities associated to the joint.\nExamples: JoiningProcessId, JobId, QualityProcessId, SimulationProcessId, etc."
+                }
+              ],
+              "dataType": "EntityDataType",
+              "valueRank": 1,
+              "arrayDimensions": "0",
+              "isOptional": true
+            },
+            {
+              "name": "JoiningTechnology",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "It is a human readable text to identify the joining technology."
+                }
+              ],
+              "dataType": "LocalizedText",
+              "arrayDimensions": "",
+              "isOptional": true
+            }
+          ]
+        },
+        "superType": "i=22"
+      }
+    ]
+  },
+  "uav:fullName": "org.opcfoundation.UA.IJT.Base.JointDataType",
+  "uav:typeName": "org.opcfoundation.UA.IJT.Base.JointDataType"
 }
