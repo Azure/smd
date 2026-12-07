@@ -1,65 +1,689 @@
 {
+  "id": "urn:org.opcfoundation.UA.MTConnect.v2.MTConditionEventType",
+  "version": {
+    "model": "2.00.01"
+  },
   "@context": [
     "https://www.w3.org/2022/wot/td/v1.1",
     {
-      "dov": "http://azure.com/DigitalOperations/vocab#"
-    }
-  ],
-  "@type": "tm:ThingModel",
-  "id": "urn:org.opcfoundation.UA.MTConnect.v2.MTConditionEventType",
-  "title": "MTConnect_v2_MTConditionEventType",
-  "dov:typeRef": "org.opcfoundation.UA.MTConnect.v2.MTConditionEventType",
-  "dov:isEvent": true,
-  "links": [
+      "uav": "http://opcfoundation.org/UA/WoT-Binding/",
+      "ua": "http://opcfoundation.org/UA/",
+      "qudt": "http://qudt.org/schema/qudt/",
+      "ns1": "http://opcfoundation.org/UA/MTConnect/v2/"
+    },
+    "http://opcfoundation.org/UA/WoT-Binding/v1.1/opc-ua-wot-binding.context.jsonld",
     {
-      "rel": "tm:extends",
-      "href": "urn:org.opcfoundation.UA.ConditionType",
-      "type": "application/tm+json"
+      "title": {
+        "@id": "https://www.w3.org/2019/wot/td#title",
+        "@language": null
+      },
+      "description": {
+        "@id": "https://www.w3.org/2019/wot/td#description",
+        "@language": null
+      }
     }
   ],
-  "schemaDefinitions": {
-    "MTSeverityDataType": {
-      "type": "object",
-      "dov:typeRef": "org.opcfoundation.UA.MTConnect.v2.MTSeverityDataType",
-      "const": {
-        "FAULT": 0,
-        "NORMAL": 1,
-        "WARNING": 2
+  "@type": [
+    "tm:ThingModel",
+    "uav:eventType"
+  ],
+  "uav:bindingVersion": "1.1",
+  "title": "MTConditionEventType",
+  "uav:browseName": "ns1:MTConditionEventType",
+  "uav:id": "nsu=http://opcfoundation.org/UA/MTConnect/v2/;i=4326",
+  "description": "\n      The condition type is derived from the UA \\uamodel{ContitionType}. When\n      the \\mtmodel{Warning} or \\mtmodel{Fault} state occurs, an\n      \\mtuatype{MTConditionEventType} \\uamodel{Event} is created with the\n      \\mtmodel{ActiveState} set to \\uamodel{True} and \\uamodel{Retain} set to\n      \\uamodel{True}. The severity is used to represent the MTConnect condition\n      states of Warning and Fault with the values of 500 and 1000 respectively.\n      A new \\uamodel{NodeId} will be created for every unique instance of the\n      MTConnect \\mtmodel{Condition} reported. When the \\mtmodel{Condition} goes\n      back to Normal, the \\mtmodel{ActiveState} is set to \\uamodel{False} and\n      \\uamodel{Retain} is also set to \\uamodel{False} with the \\uamodel{NodeId}\n      of the associated \\mtmodel{Condition}. If multiple MTConnect\n      \\mtmodel{Condition}s have been cleared at the same time, all currently\n      active \\mtuatype{MTConditionEventType} \\uamodel{Event}s will need to\n      deactivated. The \\mtuatype{MTConditionEventType} must set the\n      \\uamodel{BaseEvent} \\uamodel{SourceNode} to the related\n      \\mtuatype{MTConditionType} that represents the meta-data for this\n      Condition. The \\mtuatype{MTConditionEventType} will never be instantiated\n      in the \\uaterm{AddressSpace} as an \\uamodel{Object}. \n    ",
+  "data": {
+    "type": "object",
+    "uav:fieldOrder": [
+      "EventId",
+      "EventType",
+      "SourceNode",
+      "SourceName",
+      "Time",
+      "ReceiveTime",
+      "Message",
+      "Severity",
+      "ConditionId",
+      "ConditionName",
+      "BranchId",
+      "Retain",
+      "ConditionClassId",
+      "ConditionClassName",
+      "Quality",
+      "LastSeverity",
+      "Comment",
+      "ClientUserId",
+      "EnabledState",
+      "ActiveState",
+      "DataItemId",
+      "MTSeverity",
+      "MTSubTypeName",
+      "MTTypeName",
+      "NativeCode",
+      "NativeSeverity",
+      "Qualifier"
+    ],
+    "properties": {
+      "EventId": {
+        "type": "string",
+        "contentEncoding": "base64"
       },
-      "description": "",
-      "properties": {
-        "FAULT": {
-          "description": "Fault value for a condition element.",
-          "type": "integer"
-        },
-        "NORMAL": {
-          "description": "Normal value for a condition element.",
-          "type": "integer"
-        },
-        "WARNING": {
-          "description": "Warning value for a condition element.",
-          "type": "integer"
+      "EventType": {
+        "type": "string"
+      },
+      "SourceNode": {
+        "type": "string"
+      },
+      "SourceName": {
+        "type": "string"
+      },
+      "Time": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "ReceiveTime": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "Message": {
+        "type": "string"
+      },
+      "Severity": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 1000
+      },
+      "ConditionId": {
+        "type": "string"
+      },
+      "ConditionName": {
+        "type": "string"
+      },
+      "BranchId": {
+        "type": "string"
+      },
+      "Retain": {
+        "type": "boolean"
+      },
+      "ConditionClassId": {
+        "type": "string"
+      },
+      "ConditionClassName": {
+        "type": "string"
+      },
+      "Quality": {
+        "type": "string"
+      },
+      "LastSeverity": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 1000
+      },
+      "Comment": {
+        "type": "string"
+      },
+      "ClientUserId": {
+        "type": "string"
+      },
+      "EnabledState": {
+        "type": "object",
+        "uav:fieldOrder": [
+          "Id",
+          "Name"
+        ],
+        "properties": {
+          "Id": {
+            "type": "boolean"
+          },
+          "Name": {
+            "type": "string"
+          }
         }
+      },
+      "ActiveState": {
+        "@context": {
+          "title": {
+            "@id": "https://www.w3.org/2019/wot/td#title",
+            "@language": null
+          },
+          "description": {
+            "@id": "https://www.w3.org/2019/wot/td#description",
+            "@language": null
+          }
+        },
+        "type": "string",
+        "title": "ActiveState",
+        "description": "\n      The condition type is derived from the UA \\uamodel{ContitionType}. When\n      the \\mtmodel{Warning} or \\mtmodel{Fault} state occurs, an\n      \\mtuatype{MTConditionEventType} \\uamodel{Event} is created with the\n      \\mtmodel{ActiveState} set to \\uamodel{True} and \\uamodel{Retain} set to\n      \\uamodel{True}. The severity is used to represent the MTConnect condition\n      states of Warning and Fault with the values of 500 and 1000 respectively.\n      A new \\uamodel{NodeId} will be created for every unique instance of the\n      MTConnect \\mtmodel{Condition} reported. When the \\mtmodel{Condition} goes\n      back to Normal, the \\mtmodel{ActiveState} is set to \\uamodel{False} and\n      \\uamodel{Retain} is also set to \\uamodel{False} with the \\uamodel{NodeId}\n      of the associated \\mtmodel{Condition}. If multiple MTConnect\n      \\mtmodel{Condition}s have been cleared at the same time, all currently\n      active \\mtuatype{MTConditionEventType} \\uamodel{Event}s will need to\n      deactivated. The \\mtuatype{MTConditionEventType} must set the\n      \\uamodel{BaseEvent} \\uamodel{SourceNode} to the related\n      \\mtuatype{MTConditionType} that represents the meta-data for this\n      Condition. The \\mtuatype{MTConditionEventType} will never be instantiated\n      in the \\uaterm{AddressSpace} as an \\uamodel{Object}. \n    ",
+        "uav:browseName": "ns1:ActiveState",
+        "uav:id": "nsu=http://opcfoundation.org/UA/MTConnect/v2/;i=4336",
+        "uav:mapToType": "i=21",
+        "uav:valueRank": -1,
+        "uav:modellingRule": "Mandatory",
+        "uav:typeName": "org.opcfoundation.UA.LocalizedText"
+      },
+      "DataItemId": {
+        "@context": {
+          "title": {
+            "@id": "https://www.w3.org/2019/wot/td#title",
+            "@language": null
+          },
+          "description": {
+            "@id": "https://www.w3.org/2019/wot/td#description",
+            "@language": null
+          }
+        },
+        "type": "string",
+        "title": "DataItemId",
+        "description": "\n      The condition type is derived from the UA \\uamodel{ContitionType}. When\n      the \\mtmodel{Warning} or \\mtmodel{Fault} state occurs, an\n      \\mtuatype{MTConditionEventType} \\uamodel{Event} is created with the\n      \\mtmodel{ActiveState} set to \\uamodel{True} and \\uamodel{Retain} set to\n      \\uamodel{True}. The severity is used to represent the MTConnect condition\n      states of Warning and Fault with the values of 500 and 1000 respectively.\n      A new \\uamodel{NodeId} will be created for every unique instance of the\n      MTConnect \\mtmodel{Condition} reported. When the \\mtmodel{Condition} goes\n      back to Normal, the \\mtmodel{ActiveState} is set to \\uamodel{False} and\n      \\uamodel{Retain} is also set to \\uamodel{False} with the \\uamodel{NodeId}\n      of the associated \\mtmodel{Condition}. If multiple MTConnect\n      \\mtmodel{Condition}s have been cleared at the same time, all currently\n      active \\mtuatype{MTConditionEventType} \\uamodel{Event}s will need to\n      deactivated. The \\mtuatype{MTConditionEventType} must set the\n      \\uamodel{BaseEvent} \\uamodel{SourceNode} to the related\n      \\mtuatype{MTConditionType} that represents the meta-data for this\n      Condition. The \\mtuatype{MTConditionEventType} will never be instantiated\n      in the \\uaterm{AddressSpace} as an \\uamodel{Object}. \n    ",
+        "uav:browseName": "ns1:DataItemId",
+        "uav:id": "nsu=http://opcfoundation.org/UA/MTConnect/v2/;i=4327",
+        "uav:mapToType": "i=12",
+        "uav:valueRank": -1,
+        "uav:modellingRule": "Mandatory",
+        "uav:typeName": "org.opcfoundation.UA.String"
+      },
+      "MTSeverity": {
+        "@context": {
+          "title": {
+            "@id": "https://www.w3.org/2019/wot/td#title",
+            "@language": null
+          },
+          "description": {
+            "@id": "https://www.w3.org/2019/wot/td#description",
+            "@language": null
+          }
+        },
+        "type": "integer",
+        "title": "MTSeverity",
+        "description": "\n      The condition type is derived from the UA \\uamodel{ContitionType}. When\n      the \\mtmodel{Warning} or \\mtmodel{Fault} state occurs, an\n      \\mtuatype{MTConditionEventType} \\uamodel{Event} is created with the\n      \\mtmodel{ActiveState} set to \\uamodel{True} and \\uamodel{Retain} set to\n      \\uamodel{True}. The severity is used to represent the MTConnect condition\n      states of Warning and Fault with the values of 500 and 1000 respectively.\n      A new \\uamodel{NodeId} will be created for every unique instance of the\n      MTConnect \\mtmodel{Condition} reported. When the \\mtmodel{Condition} goes\n      back to Normal, the \\mtmodel{ActiveState} is set to \\uamodel{False} and\n      \\uamodel{Retain} is also set to \\uamodel{False} with the \\uamodel{NodeId}\n      of the associated \\mtmodel{Condition}. If multiple MTConnect\n      \\mtmodel{Condition}s have been cleared at the same time, all currently\n      active \\mtuatype{MTConditionEventType} \\uamodel{Event}s will need to\n      deactivated. The \\mtuatype{MTConditionEventType} must set the\n      \\uamodel{BaseEvent} \\uamodel{SourceNode} to the related\n      \\mtuatype{MTConditionType} that represents the meta-data for this\n      Condition. The \\mtuatype{MTConditionEventType} will never be instantiated\n      in the \\uaterm{AddressSpace} as an \\uamodel{Object}. \n    ",
+        "uav:browseName": "ns1:MTSeverity",
+        "uav:id": "nsu=http://opcfoundation.org/UA/MTConnect/v2/;i=4328",
+        "uav:mapToType": "nsu=http://opcfoundation.org/UA/MTConnect/v2/;i=2669",
+        "uav:valueRank": -1,
+        "uav:modellingRule": "Mandatory",
+        "uav:typeName": "org.opcfoundation.UA.MTConnect.v2.MTSeverityDataType",
+        "oneOf": [
+          {
+            "const": 0,
+            "uav:enumName": "FAULT"
+          },
+          {
+            "const": 1,
+            "uav:enumName": "NORMAL"
+          },
+          {
+            "const": 2,
+            "uav:enumName": "WARNING"
+          }
+        ]
+      },
+      "MTSubTypeName": {
+        "@context": {
+          "title": {
+            "@id": "https://www.w3.org/2019/wot/td#title",
+            "@language": null
+          },
+          "description": {
+            "@id": "https://www.w3.org/2019/wot/td#description",
+            "@language": null
+          }
+        },
+        "type": "string",
+        "title": "MTSubTypeName",
+        "description": "\n      The condition type is derived from the UA \\uamodel{ContitionType}. When\n      the \\mtmodel{Warning} or \\mtmodel{Fault} state occurs, an\n      \\mtuatype{MTConditionEventType} \\uamodel{Event} is created with the\n      \\mtmodel{ActiveState} set to \\uamodel{True} and \\uamodel{Retain} set to\n      \\uamodel{True}. The severity is used to represent the MTConnect condition\n      states of Warning and Fault with the values of 500 and 1000 respectively.\n      A new \\uamodel{NodeId} will be created for every unique instance of the\n      MTConnect \\mtmodel{Condition} reported. When the \\mtmodel{Condition} goes\n      back to Normal, the \\mtmodel{ActiveState} is set to \\uamodel{False} and\n      \\uamodel{Retain} is also set to \\uamodel{False} with the \\uamodel{NodeId}\n      of the associated \\mtmodel{Condition}. If multiple MTConnect\n      \\mtmodel{Condition}s have been cleared at the same time, all currently\n      active \\mtuatype{MTConditionEventType} \\uamodel{Event}s will need to\n      deactivated. The \\mtuatype{MTConditionEventType} must set the\n      \\uamodel{BaseEvent} \\uamodel{SourceNode} to the related\n      \\mtuatype{MTConditionType} that represents the meta-data for this\n      Condition. The \\mtuatype{MTConditionEventType} will never be instantiated\n      in the \\uaterm{AddressSpace} as an \\uamodel{Object}. \n    ",
+        "uav:browseName": "ns1:MTSubTypeName",
+        "uav:id": "nsu=http://opcfoundation.org/UA/MTConnect/v2/;i=4329",
+        "uav:mapToType": "i=12",
+        "uav:valueRank": -1,
+        "uav:modellingRule": "Mandatory",
+        "uav:typeName": "org.opcfoundation.UA.String"
+      },
+      "MTTypeName": {
+        "@context": {
+          "title": {
+            "@id": "https://www.w3.org/2019/wot/td#title",
+            "@language": null
+          },
+          "description": {
+            "@id": "https://www.w3.org/2019/wot/td#description",
+            "@language": null
+          }
+        },
+        "type": "string",
+        "title": "MTTypeName",
+        "description": "\n      The condition type is derived from the UA \\uamodel{ContitionType}. When\n      the \\mtmodel{Warning} or \\mtmodel{Fault} state occurs, an\n      \\mtuatype{MTConditionEventType} \\uamodel{Event} is created with the\n      \\mtmodel{ActiveState} set to \\uamodel{True} and \\uamodel{Retain} set to\n      \\uamodel{True}. The severity is used to represent the MTConnect condition\n      states of Warning and Fault with the values of 500 and 1000 respectively.\n      A new \\uamodel{NodeId} will be created for every unique instance of the\n      MTConnect \\mtmodel{Condition} reported. When the \\mtmodel{Condition} goes\n      back to Normal, the \\mtmodel{ActiveState} is set to \\uamodel{False} and\n      \\uamodel{Retain} is also set to \\uamodel{False} with the \\uamodel{NodeId}\n      of the associated \\mtmodel{Condition}. If multiple MTConnect\n      \\mtmodel{Condition}s have been cleared at the same time, all currently\n      active \\mtuatype{MTConditionEventType} \\uamodel{Event}s will need to\n      deactivated. The \\mtuatype{MTConditionEventType} must set the\n      \\uamodel{BaseEvent} \\uamodel{SourceNode} to the related\n      \\mtuatype{MTConditionType} that represents the meta-data for this\n      Condition. The \\mtuatype{MTConditionEventType} will never be instantiated\n      in the \\uaterm{AddressSpace} as an \\uamodel{Object}. \n    ",
+        "uav:browseName": "ns1:MTTypeName",
+        "uav:id": "nsu=http://opcfoundation.org/UA/MTConnect/v2/;i=4330",
+        "uav:mapToType": "i=12",
+        "uav:valueRank": -1,
+        "uav:modellingRule": "Mandatory",
+        "uav:typeName": "org.opcfoundation.UA.String"
+      },
+      "NativeCode": {
+        "@context": {
+          "title": {
+            "@id": "https://www.w3.org/2019/wot/td#title",
+            "@language": null
+          },
+          "description": {
+            "@id": "https://www.w3.org/2019/wot/td#description",
+            "@language": null
+          }
+        },
+        "type": "string",
+        "title": "NativeCode",
+        "description": "\n      The condition type is derived from the UA \\uamodel{ContitionType}. When\n      the \\mtmodel{Warning} or \\mtmodel{Fault} state occurs, an\n      \\mtuatype{MTConditionEventType} \\uamodel{Event} is created with the\n      \\mtmodel{ActiveState} set to \\uamodel{True} and \\uamodel{Retain} set to\n      \\uamodel{True}. The severity is used to represent the MTConnect condition\n      states of Warning and Fault with the values of 500 and 1000 respectively.\n      A new \\uamodel{NodeId} will be created for every unique instance of the\n      MTConnect \\mtmodel{Condition} reported. When the \\mtmodel{Condition} goes\n      back to Normal, the \\mtmodel{ActiveState} is set to \\uamodel{False} and\n      \\uamodel{Retain} is also set to \\uamodel{False} with the \\uamodel{NodeId}\n      of the associated \\mtmodel{Condition}. If multiple MTConnect\n      \\mtmodel{Condition}s have been cleared at the same time, all currently\n      active \\mtuatype{MTConditionEventType} \\uamodel{Event}s will need to\n      deactivated. The \\mtuatype{MTConditionEventType} must set the\n      \\uamodel{BaseEvent} \\uamodel{SourceNode} to the related\n      \\mtuatype{MTConditionType} that represents the meta-data for this\n      Condition. The \\mtuatype{MTConditionEventType} will never be instantiated\n      in the \\uaterm{AddressSpace} as an \\uamodel{Object}. \n    ",
+        "uav:browseName": "ns1:NativeCode",
+        "uav:id": "nsu=http://opcfoundation.org/UA/MTConnect/v2/;i=4331",
+        "uav:mapToType": "i=12",
+        "uav:valueRank": -1,
+        "uav:modellingRule": "Optional",
+        "uav:typeName": "org.opcfoundation.UA.String"
+      },
+      "NativeSeverity": {
+        "@context": {
+          "title": {
+            "@id": "https://www.w3.org/2019/wot/td#title",
+            "@language": null
+          },
+          "description": {
+            "@id": "https://www.w3.org/2019/wot/td#description",
+            "@language": null
+          }
+        },
+        "type": "string",
+        "title": "NativeSeverity",
+        "description": "\n      The condition type is derived from the UA \\uamodel{ContitionType}. When\n      the \\mtmodel{Warning} or \\mtmodel{Fault} state occurs, an\n      \\mtuatype{MTConditionEventType} \\uamodel{Event} is created with the\n      \\mtmodel{ActiveState} set to \\uamodel{True} and \\uamodel{Retain} set to\n      \\uamodel{True}. The severity is used to represent the MTConnect condition\n      states of Warning and Fault with the values of 500 and 1000 respectively.\n      A new \\uamodel{NodeId} will be created for every unique instance of the\n      MTConnect \\mtmodel{Condition} reported. When the \\mtmodel{Condition} goes\n      back to Normal, the \\mtmodel{ActiveState} is set to \\uamodel{False} and\n      \\uamodel{Retain} is also set to \\uamodel{False} with the \\uamodel{NodeId}\n      of the associated \\mtmodel{Condition}. If multiple MTConnect\n      \\mtmodel{Condition}s have been cleared at the same time, all currently\n      active \\mtuatype{MTConditionEventType} \\uamodel{Event}s will need to\n      deactivated. The \\mtuatype{MTConditionEventType} must set the\n      \\uamodel{BaseEvent} \\uamodel{SourceNode} to the related\n      \\mtuatype{MTConditionType} that represents the meta-data for this\n      Condition. The \\mtuatype{MTConditionEventType} will never be instantiated\n      in the \\uaterm{AddressSpace} as an \\uamodel{Object}. \n    ",
+        "uav:browseName": "ns1:NativeSeverity",
+        "uav:id": "nsu=http://opcfoundation.org/UA/MTConnect/v2/;i=4332",
+        "uav:mapToType": "i=12",
+        "uav:valueRank": -1,
+        "uav:modellingRule": "Optional",
+        "uav:typeName": "org.opcfoundation.UA.String"
+      },
+      "Qualifier": {
+        "@context": {
+          "title": {
+            "@id": "https://www.w3.org/2019/wot/td#title",
+            "@language": null
+          },
+          "description": {
+            "@id": "https://www.w3.org/2019/wot/td#description",
+            "@language": null
+          }
+        },
+        "type": "integer",
+        "title": "Qualifier",
+        "description": "\n      The condition type is derived from the UA \\uamodel{ContitionType}. When\n      the \\mtmodel{Warning} or \\mtmodel{Fault} state occurs, an\n      \\mtuatype{MTConditionEventType} \\uamodel{Event} is created with the\n      \\mtmodel{ActiveState} set to \\uamodel{True} and \\uamodel{Retain} set to\n      \\uamodel{True}. The severity is used to represent the MTConnect condition\n      states of Warning and Fault with the values of 500 and 1000 respectively.\n      A new \\uamodel{NodeId} will be created for every unique instance of the\n      MTConnect \\mtmodel{Condition} reported. When the \\mtmodel{Condition} goes\n      back to Normal, the \\mtmodel{ActiveState} is set to \\uamodel{False} and\n      \\uamodel{Retain} is also set to \\uamodel{False} with the \\uamodel{NodeId}\n      of the associated \\mtmodel{Condition}. If multiple MTConnect\n      \\mtmodel{Condition}s have been cleared at the same time, all currently\n      active \\mtuatype{MTConditionEventType} \\uamodel{Event}s will need to\n      deactivated. The \\mtuatype{MTConditionEventType} must set the\n      \\uamodel{BaseEvent} \\uamodel{SourceNode} to the related\n      \\mtuatype{MTConditionType} that represents the meta-data for this\n      Condition. The \\mtuatype{MTConditionEventType} will never be instantiated\n      in the \\uaterm{AddressSpace} as an \\uamodel{Object}. \n    ",
+        "uav:browseName": "ns1:Qualifier",
+        "uav:id": "nsu=http://opcfoundation.org/UA/MTConnect/v2/;i=4333",
+        "uav:mapToType": "nsu=http://opcfoundation.org/UA/MTConnect/v2/;i=2668",
+        "uav:valueRank": -1,
+        "uav:modellingRule": "Optional",
+        "uav:typeName": "org.opcfoundation.UA.MTConnect.v2.QualifierDataType",
+        "oneOf": [
+          {
+            "const": 0,
+            "uav:enumName": "HIGH"
+          },
+          {
+            "const": 1,
+            "uav:enumName": "LOW"
+          }
+        ]
       }
     },
-    "QualifierDataType": {
-      "type": "object",
-      "dov:typeRef": "org.opcfoundation.UA.MTConnect.v2.QualifierDataType",
-      "const": {
-        "HIGH": 0,
-        "LOW": 1
-      },
-      "description": "",
-      "properties": {
-        "HIGH": {
-          "description": "High qualifier value for a condition element.",
-          "type": "integer"
+    "required": [
+      "EventId",
+      "EventType",
+      "SourceNode",
+      "SourceName",
+      "Time",
+      "ReceiveTime",
+      "Message",
+      "Severity",
+      "ConditionId",
+      "ConditionName",
+      "BranchId",
+      "Retain",
+      "ConditionClassId",
+      "ConditionClassName",
+      "Quality",
+      "LastSeverity",
+      "Comment",
+      "ClientUserId",
+      "EnabledState",
+      "ActiveState",
+      "DataItemId",
+      "MTSeverity",
+      "MTSubTypeName",
+      "MTTypeName"
+    ]
+  },
+  "properties": {
+    "ActiveState": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
         },
-        "LOW": {
-          "description": "Low qualifier value for a condition element.",
-          "type": "integer"
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
         }
-      }
+      },
+      "title": "ActiveState",
+      "description": "\n      The condition type is derived from the UA \\uamodel{ContitionType}. When\n      the \\mtmodel{Warning} or \\mtmodel{Fault} state occurs, an\n      \\mtuatype{MTConditionEventType} \\uamodel{Event} is created with the\n      \\mtmodel{ActiveState} set to \\uamodel{True} and \\uamodel{Retain} set to\n      \\uamodel{True}. The severity is used to represent the MTConnect condition\n      states of Warning and Fault with the values of 500 and 1000 respectively.\n      A new \\uamodel{NodeId} will be created for every unique instance of the\n      MTConnect \\mtmodel{Condition} reported. When the \\mtmodel{Condition} goes\n      back to Normal, the \\mtmodel{ActiveState} is set to \\uamodel{False} and\n      \\uamodel{Retain} is also set to \\uamodel{False} with the \\uamodel{NodeId}\n      of the associated \\mtmodel{Condition}. If multiple MTConnect\n      \\mtmodel{Condition}s have been cleared at the same time, all currently\n      active \\mtuatype{MTConditionEventType} \\uamodel{Event}s will need to\n      deactivated. The \\mtuatype{MTConditionEventType} must set the\n      \\uamodel{BaseEvent} \\uamodel{SourceNode} to the related\n      \\mtuatype{MTConditionType} that represents the meta-data for this\n      Condition. The \\mtuatype{MTConditionEventType} will never be instantiated\n      in the \\uaterm{AddressSpace} as an \\uamodel{Object}. \n    ",
+      "uav:browseName": "ns1:ActiveState",
+      "uav:id": "nsu=http://opcfoundation.org/UA/MTConnect/v2/;i=4336",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/df80e7eb624746dc4afbc3101b5c3e3d3476a113fe608eb492d4d0eb3d70c3af/versions/2.00.01",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "string",
+      "uav:mapToType": "i=21",
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.MTConnect.v2.ActiveState",
+      "uav:typeName": "org.opcfoundation.UA.LocalizedText"
+    },
+    "DataItemId": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "DataItemId",
+      "description": "\n      The condition type is derived from the UA \\uamodel{ContitionType}. When\n      the \\mtmodel{Warning} or \\mtmodel{Fault} state occurs, an\n      \\mtuatype{MTConditionEventType} \\uamodel{Event} is created with the\n      \\mtmodel{ActiveState} set to \\uamodel{True} and \\uamodel{Retain} set to\n      \\uamodel{True}. The severity is used to represent the MTConnect condition\n      states of Warning and Fault with the values of 500 and 1000 respectively.\n      A new \\uamodel{NodeId} will be created for every unique instance of the\n      MTConnect \\mtmodel{Condition} reported. When the \\mtmodel{Condition} goes\n      back to Normal, the \\mtmodel{ActiveState} is set to \\uamodel{False} and\n      \\uamodel{Retain} is also set to \\uamodel{False} with the \\uamodel{NodeId}\n      of the associated \\mtmodel{Condition}. If multiple MTConnect\n      \\mtmodel{Condition}s have been cleared at the same time, all currently\n      active \\mtuatype{MTConditionEventType} \\uamodel{Event}s will need to\n      deactivated. The \\mtuatype{MTConditionEventType} must set the\n      \\uamodel{BaseEvent} \\uamodel{SourceNode} to the related\n      \\mtuatype{MTConditionType} that represents the meta-data for this\n      Condition. The \\mtuatype{MTConditionEventType} will never be instantiated\n      in the \\uaterm{AddressSpace} as an \\uamodel{Object}. \n    ",
+      "uav:browseName": "ns1:DataItemId",
+      "uav:id": "nsu=http://opcfoundation.org/UA/MTConnect/v2/;i=4327",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/df80e7eb624746dc4afbc3101b5c3e3d3476a113fe608eb492d4d0eb3d70c3af/versions/2.00.01",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "string",
+      "uav:mapToType": "i=12",
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.MTConnect.v2.DataItemId",
+      "uav:typeName": "org.opcfoundation.UA.String"
+    },
+    "MTSeverity": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "MTSeverity",
+      "description": "\n      The condition type is derived from the UA \\uamodel{ContitionType}. When\n      the \\mtmodel{Warning} or \\mtmodel{Fault} state occurs, an\n      \\mtuatype{MTConditionEventType} \\uamodel{Event} is created with the\n      \\mtmodel{ActiveState} set to \\uamodel{True} and \\uamodel{Retain} set to\n      \\uamodel{True}. The severity is used to represent the MTConnect condition\n      states of Warning and Fault with the values of 500 and 1000 respectively.\n      A new \\uamodel{NodeId} will be created for every unique instance of the\n      MTConnect \\mtmodel{Condition} reported. When the \\mtmodel{Condition} goes\n      back to Normal, the \\mtmodel{ActiveState} is set to \\uamodel{False} and\n      \\uamodel{Retain} is also set to \\uamodel{False} with the \\uamodel{NodeId}\n      of the associated \\mtmodel{Condition}. If multiple MTConnect\n      \\mtmodel{Condition}s have been cleared at the same time, all currently\n      active \\mtuatype{MTConditionEventType} \\uamodel{Event}s will need to\n      deactivated. The \\mtuatype{MTConditionEventType} must set the\n      \\uamodel{BaseEvent} \\uamodel{SourceNode} to the related\n      \\mtuatype{MTConditionType} that represents the meta-data for this\n      Condition. The \\mtuatype{MTConditionEventType} will never be instantiated\n      in the \\uaterm{AddressSpace} as an \\uamodel{Object}. \n    ",
+      "uav:browseName": "ns1:MTSeverity",
+      "uav:id": "nsu=http://opcfoundation.org/UA/MTConnect/v2/;i=4328",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/df80e7eb624746dc4afbc3101b5c3e3d3476a113fe608eb492d4d0eb3d70c3af/versions/2.00.01",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "integer",
+      "uav:mapToType": "nsu=http://opcfoundation.org/UA/MTConnect/v2/;i=2669",
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.MTConnect.v2.MTSeverity",
+      "uav:typeName": "org.opcfoundation.UA.MTConnect.v2.MTSeverityDataType",
+      "oneOf": [
+        {
+          "const": 0,
+          "uav:enumName": "FAULT"
+        },
+        {
+          "const": 1,
+          "uav:enumName": "NORMAL"
+        },
+        {
+          "const": 2,
+          "uav:enumName": "WARNING"
+        }
+      ],
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "MTSubTypeName": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "MTSubTypeName",
+      "description": "\n      The condition type is derived from the UA \\uamodel{ContitionType}. When\n      the \\mtmodel{Warning} or \\mtmodel{Fault} state occurs, an\n      \\mtuatype{MTConditionEventType} \\uamodel{Event} is created with the\n      \\mtmodel{ActiveState} set to \\uamodel{True} and \\uamodel{Retain} set to\n      \\uamodel{True}. The severity is used to represent the MTConnect condition\n      states of Warning and Fault with the values of 500 and 1000 respectively.\n      A new \\uamodel{NodeId} will be created for every unique instance of the\n      MTConnect \\mtmodel{Condition} reported. When the \\mtmodel{Condition} goes\n      back to Normal, the \\mtmodel{ActiveState} is set to \\uamodel{False} and\n      \\uamodel{Retain} is also set to \\uamodel{False} with the \\uamodel{NodeId}\n      of the associated \\mtmodel{Condition}. If multiple MTConnect\n      \\mtmodel{Condition}s have been cleared at the same time, all currently\n      active \\mtuatype{MTConditionEventType} \\uamodel{Event}s will need to\n      deactivated. The \\mtuatype{MTConditionEventType} must set the\n      \\uamodel{BaseEvent} \\uamodel{SourceNode} to the related\n      \\mtuatype{MTConditionType} that represents the meta-data for this\n      Condition. The \\mtuatype{MTConditionEventType} will never be instantiated\n      in the \\uaterm{AddressSpace} as an \\uamodel{Object}. \n    ",
+      "uav:browseName": "ns1:MTSubTypeName",
+      "uav:id": "nsu=http://opcfoundation.org/UA/MTConnect/v2/;i=4329",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/df80e7eb624746dc4afbc3101b5c3e3d3476a113fe608eb492d4d0eb3d70c3af/versions/2.00.01",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "string",
+      "uav:mapToType": "i=12",
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.MTConnect.v2.MTSubTypeName.N_73c006559e92",
+      "uav:typeName": "org.opcfoundation.UA.String"
+    },
+    "MTTypeName": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "MTTypeName",
+      "description": "\n      The condition type is derived from the UA \\uamodel{ContitionType}. When\n      the \\mtmodel{Warning} or \\mtmodel{Fault} state occurs, an\n      \\mtuatype{MTConditionEventType} \\uamodel{Event} is created with the\n      \\mtmodel{ActiveState} set to \\uamodel{True} and \\uamodel{Retain} set to\n      \\uamodel{True}. The severity is used to represent the MTConnect condition\n      states of Warning and Fault with the values of 500 and 1000 respectively.\n      A new \\uamodel{NodeId} will be created for every unique instance of the\n      MTConnect \\mtmodel{Condition} reported. When the \\mtmodel{Condition} goes\n      back to Normal, the \\mtmodel{ActiveState} is set to \\uamodel{False} and\n      \\uamodel{Retain} is also set to \\uamodel{False} with the \\uamodel{NodeId}\n      of the associated \\mtmodel{Condition}. If multiple MTConnect\n      \\mtmodel{Condition}s have been cleared at the same time, all currently\n      active \\mtuatype{MTConditionEventType} \\uamodel{Event}s will need to\n      deactivated. The \\mtuatype{MTConditionEventType} must set the\n      \\uamodel{BaseEvent} \\uamodel{SourceNode} to the related\n      \\mtuatype{MTConditionType} that represents the meta-data for this\n      Condition. The \\mtuatype{MTConditionEventType} will never be instantiated\n      in the \\uaterm{AddressSpace} as an \\uamodel{Object}. \n    ",
+      "uav:browseName": "ns1:MTTypeName",
+      "uav:id": "nsu=http://opcfoundation.org/UA/MTConnect/v2/;i=4330",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/df80e7eb624746dc4afbc3101b5c3e3d3476a113fe608eb492d4d0eb3d70c3af/versions/2.00.01",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "string",
+      "uav:mapToType": "i=12",
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.MTConnect.v2.MTTypeName.N_9bfc1f34d814",
+      "uav:typeName": "org.opcfoundation.UA.String"
+    },
+    "NativeCode": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "NativeCode",
+      "description": "\n      The condition type is derived from the UA \\uamodel{ContitionType}. When\n      the \\mtmodel{Warning} or \\mtmodel{Fault} state occurs, an\n      \\mtuatype{MTConditionEventType} \\uamodel{Event} is created with the\n      \\mtmodel{ActiveState} set to \\uamodel{True} and \\uamodel{Retain} set to\n      \\uamodel{True}. The severity is used to represent the MTConnect condition\n      states of Warning and Fault with the values of 500 and 1000 respectively.\n      A new \\uamodel{NodeId} will be created for every unique instance of the\n      MTConnect \\mtmodel{Condition} reported. When the \\mtmodel{Condition} goes\n      back to Normal, the \\mtmodel{ActiveState} is set to \\uamodel{False} and\n      \\uamodel{Retain} is also set to \\uamodel{False} with the \\uamodel{NodeId}\n      of the associated \\mtmodel{Condition}. If multiple MTConnect\n      \\mtmodel{Condition}s have been cleared at the same time, all currently\n      active \\mtuatype{MTConditionEventType} \\uamodel{Event}s will need to\n      deactivated. The \\mtuatype{MTConditionEventType} must set the\n      \\uamodel{BaseEvent} \\uamodel{SourceNode} to the related\n      \\mtuatype{MTConditionType} that represents the meta-data for this\n      Condition. The \\mtuatype{MTConditionEventType} will never be instantiated\n      in the \\uaterm{AddressSpace} as an \\uamodel{Object}. \n    ",
+      "uav:browseName": "ns1:NativeCode",
+      "uav:id": "nsu=http://opcfoundation.org/UA/MTConnect/v2/;i=4331",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/df80e7eb624746dc4afbc3101b5c3e3d3476a113fe608eb492d4d0eb3d70c3af/versions/2.00.01",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "string",
+      "uav:mapToType": "i=12",
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.MTConnect.v2.NativeCode.N_98c6352908d8",
+      "uav:typeName": "org.opcfoundation.UA.String"
+    },
+    "NativeSeverity": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "NativeSeverity",
+      "description": "\n      The condition type is derived from the UA \\uamodel{ContitionType}. When\n      the \\mtmodel{Warning} or \\mtmodel{Fault} state occurs, an\n      \\mtuatype{MTConditionEventType} \\uamodel{Event} is created with the\n      \\mtmodel{ActiveState} set to \\uamodel{True} and \\uamodel{Retain} set to\n      \\uamodel{True}. The severity is used to represent the MTConnect condition\n      states of Warning and Fault with the values of 500 and 1000 respectively.\n      A new \\uamodel{NodeId} will be created for every unique instance of the\n      MTConnect \\mtmodel{Condition} reported. When the \\mtmodel{Condition} goes\n      back to Normal, the \\mtmodel{ActiveState} is set to \\uamodel{False} and\n      \\uamodel{Retain} is also set to \\uamodel{False} with the \\uamodel{NodeId}\n      of the associated \\mtmodel{Condition}. If multiple MTConnect\n      \\mtmodel{Condition}s have been cleared at the same time, all currently\n      active \\mtuatype{MTConditionEventType} \\uamodel{Event}s will need to\n      deactivated. The \\mtuatype{MTConditionEventType} must set the\n      \\uamodel{BaseEvent} \\uamodel{SourceNode} to the related\n      \\mtuatype{MTConditionType} that represents the meta-data for this\n      Condition. The \\mtuatype{MTConditionEventType} will never be instantiated\n      in the \\uaterm{AddressSpace} as an \\uamodel{Object}. \n    ",
+      "uav:browseName": "ns1:NativeSeverity",
+      "uav:id": "nsu=http://opcfoundation.org/UA/MTConnect/v2/;i=4332",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/df80e7eb624746dc4afbc3101b5c3e3d3476a113fe608eb492d4d0eb3d70c3af/versions/2.00.01",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "string",
+      "uav:mapToType": "i=12",
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.MTConnect.v2.NativeSeverity",
+      "uav:typeName": "org.opcfoundation.UA.String"
+    },
+    "Qualifier": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "Qualifier",
+      "description": "\n      The condition type is derived from the UA \\uamodel{ContitionType}. When\n      the \\mtmodel{Warning} or \\mtmodel{Fault} state occurs, an\n      \\mtuatype{MTConditionEventType} \\uamodel{Event} is created with the\n      \\mtmodel{ActiveState} set to \\uamodel{True} and \\uamodel{Retain} set to\n      \\uamodel{True}. The severity is used to represent the MTConnect condition\n      states of Warning and Fault with the values of 500 and 1000 respectively.\n      A new \\uamodel{NodeId} will be created for every unique instance of the\n      MTConnect \\mtmodel{Condition} reported. When the \\mtmodel{Condition} goes\n      back to Normal, the \\mtmodel{ActiveState} is set to \\uamodel{False} and\n      \\uamodel{Retain} is also set to \\uamodel{False} with the \\uamodel{NodeId}\n      of the associated \\mtmodel{Condition}. If multiple MTConnect\n      \\mtmodel{Condition}s have been cleared at the same time, all currently\n      active \\mtuatype{MTConditionEventType} \\uamodel{Event}s will need to\n      deactivated. The \\mtuatype{MTConditionEventType} must set the\n      \\uamodel{BaseEvent} \\uamodel{SourceNode} to the related\n      \\mtuatype{MTConditionType} that represents the meta-data for this\n      Condition. The \\mtuatype{MTConditionEventType} will never be instantiated\n      in the \\uaterm{AddressSpace} as an \\uamodel{Object}. \n    ",
+      "uav:browseName": "ns1:Qualifier",
+      "uav:id": "nsu=http://opcfoundation.org/UA/MTConnect/v2/;i=4333",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/df80e7eb624746dc4afbc3101b5c3e3d3476a113fe608eb492d4d0eb3d70c3af/versions/2.00.01",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "integer",
+      "uav:mapToType": "nsu=http://opcfoundation.org/UA/MTConnect/v2/;i=2668",
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.MTConnect.v2.Qualifier",
+      "uav:typeName": "org.opcfoundation.UA.MTConnect.v2.QualifierDataType",
+      "oneOf": [
+        {
+          "const": 0,
+          "uav:enumName": "HIGH"
+        },
+        {
+          "const": 1,
+          "uav:enumName": "LOW"
+        }
+      ],
+      "minimum": -2147483648,
+      "maximum": 2147483647
     }
   },
   "tm:optional": [
@@ -67,62 +691,537 @@
     "/properties/NativeSeverity",
     "/properties/Qualifier"
   ],
-  "properties": {
-    "ActiveState": {
-      "dov:namespace": "http://opcfoundation.org/UA/MTConnect/v2/",
-      "description": "       The condition type is derived from the UA \\uamodel{ContitionType}. When       the \\mtmodel{Warning} or \\mtmodel{Fault} state occurs, an       \\mtuatype{MTConditionEventType} \\uamodel{Event} is created with the       \\mtmodel{ActiveState} set to \\uamodel{True} and \\uamodel{Retain} set to       \\uamodel{True}. The severity is used to represent the MTConnect condition       states of Warning and Fault with the values of 500 and 1000 respectively.       A new \\uamodel{NodeId} will be created for every unique instance of the       MTConnect \\mtmodel{Condition} reported. When the \\mtmodel{Condition} goes       back to Normal, the \\mtmodel{ActiveState} is set to \\uamodel{False} and       \\uamodel{Retain} is also set to \\uamodel{False} with the \\uamodel{NodeId}       of the associated \\mtmodel{Condition}. If multiple MTConnect       \\mtmodel{Condition}s have been cleared at the same time, all currently       active \\mtuatype{MTConditionEventType} \\uamodel{Event}s will need to       deactivated. The \\mtuatype{MTConditionEventType} must set the       \\uamodel{BaseEvent} \\uamodel{SourceNode} to the related       \\mtuatype{MTConditionType} that represents the meta-data for this       Condition. The \\mtuatype{MTConditionEventType} will never be instantiated       in the \\uaterm{AddressSpace} as an \\uamodel{Object}.      ",
-      "type": "string",
-      "readOnly": true
+  "links": [
+    {
+      "rel": "ua:HasSupertype",
+      "href": "i=2782",
+      "uav:refId": "i=45"
     },
-    "DataItemId": {
-      "dov:namespace": "http://opcfoundation.org/UA/MTConnect/v2/",
-      "description": "       The condition type is derived from the UA \\uamodel{ContitionType}. When       the \\mtmodel{Warning} or \\mtmodel{Fault} state occurs, an       \\mtuatype{MTConditionEventType} \\uamodel{Event} is created with the       \\mtmodel{ActiveState} set to \\uamodel{True} and \\uamodel{Retain} set to       \\uamodel{True}. The severity is used to represent the MTConnect condition       states of Warning and Fault with the values of 500 and 1000 respectively.       A new \\uamodel{NodeId} will be created for every unique instance of the       MTConnect \\mtmodel{Condition} reported. When the \\mtmodel{Condition} goes       back to Normal, the \\mtmodel{ActiveState} is set to \\uamodel{False} and       \\uamodel{Retain} is also set to \\uamodel{False} with the \\uamodel{NodeId}       of the associated \\mtmodel{Condition}. If multiple MTConnect       \\mtmodel{Condition}s have been cleared at the same time, all currently       active \\mtuatype{MTConditionEventType} \\uamodel{Event}s will need to       deactivated. The \\mtuatype{MTConditionEventType} must set the       \\uamodel{BaseEvent} \\uamodel{SourceNode} to the related       \\mtuatype{MTConditionType} that represents the meta-data for this       Condition. The \\mtuatype{MTConditionEventType} will never be instantiated       in the \\uaterm{AddressSpace} as an \\uamodel{Object}.      ",
-      "type": "string",
-      "readOnly": true
-    },
-    "MTSeverity": {
-      "dov:namespace": "http://opcfoundation.org/UA/MTConnect/v2/",
-      "title": "MTSeverityDataType",
-      "description": "       The condition type is derived from the UA \\uamodel{ContitionType}. When       the \\mtmodel{Warning} or \\mtmodel{Fault} state occurs, an       \\mtuatype{MTConditionEventType} \\uamodel{Event} is created with the       \\mtmodel{ActiveState} set to \\uamodel{True} and \\uamodel{Retain} set to       \\uamodel{True}. The severity is used to represent the MTConnect condition       states of Warning and Fault with the values of 500 and 1000 respectively.       A new \\uamodel{NodeId} will be created for every unique instance of the       MTConnect \\mtmodel{Condition} reported. When the \\mtmodel{Condition} goes       back to Normal, the \\mtmodel{ActiveState} is set to \\uamodel{False} and       \\uamodel{Retain} is also set to \\uamodel{False} with the \\uamodel{NodeId}       of the associated \\mtmodel{Condition}. If multiple MTConnect       \\mtmodel{Condition}s have been cleared at the same time, all currently       active \\mtuatype{MTConditionEventType} \\uamodel{Event}s will need to       deactivated. The \\mtuatype{MTConditionEventType} must set the       \\uamodel{BaseEvent} \\uamodel{SourceNode} to the related       \\mtuatype{MTConditionType} that represents the meta-data for this       Condition. The \\mtuatype{MTConditionEventType} will never be instantiated       in the \\uaterm{AddressSpace} as an \\uamodel{Object}.      ",
-      "dov:typeRef": "org.opcfoundation.UA.MTConnect.v2.MTSeverityDataType",
-      "type": "integer",
-      "minimum": -2147483648,
-      "maximum": 2147483647,
-      "readOnly": true
-    },
-    "MTSubTypeName": {
-      "dov:namespace": "http://opcfoundation.org/UA/MTConnect/v2/",
-      "description": "       The condition type is derived from the UA \\uamodel{ContitionType}. When       the \\mtmodel{Warning} or \\mtmodel{Fault} state occurs, an       \\mtuatype{MTConditionEventType} \\uamodel{Event} is created with the       \\mtmodel{ActiveState} set to \\uamodel{True} and \\uamodel{Retain} set to       \\uamodel{True}. The severity is used to represent the MTConnect condition       states of Warning and Fault with the values of 500 and 1000 respectively.       A new \\uamodel{NodeId} will be created for every unique instance of the       MTConnect \\mtmodel{Condition} reported. When the \\mtmodel{Condition} goes       back to Normal, the \\mtmodel{ActiveState} is set to \\uamodel{False} and       \\uamodel{Retain} is also set to \\uamodel{False} with the \\uamodel{NodeId}       of the associated \\mtmodel{Condition}. If multiple MTConnect       \\mtmodel{Condition}s have been cleared at the same time, all currently       active \\mtuatype{MTConditionEventType} \\uamodel{Event}s will need to       deactivated. The \\mtuatype{MTConditionEventType} must set the       \\uamodel{BaseEvent} \\uamodel{SourceNode} to the related       \\mtuatype{MTConditionType} that represents the meta-data for this       Condition. The \\mtuatype{MTConditionEventType} will never be instantiated       in the \\uaterm{AddressSpace} as an \\uamodel{Object}.      ",
-      "type": "string",
-      "readOnly": true
-    },
-    "MTTypeName": {
-      "dov:namespace": "http://opcfoundation.org/UA/MTConnect/v2/",
-      "description": "       The condition type is derived from the UA \\uamodel{ContitionType}. When       the \\mtmodel{Warning} or \\mtmodel{Fault} state occurs, an       \\mtuatype{MTConditionEventType} \\uamodel{Event} is created with the       \\mtmodel{ActiveState} set to \\uamodel{True} and \\uamodel{Retain} set to       \\uamodel{True}. The severity is used to represent the MTConnect condition       states of Warning and Fault with the values of 500 and 1000 respectively.       A new \\uamodel{NodeId} will be created for every unique instance of the       MTConnect \\mtmodel{Condition} reported. When the \\mtmodel{Condition} goes       back to Normal, the \\mtmodel{ActiveState} is set to \\uamodel{False} and       \\uamodel{Retain} is also set to \\uamodel{False} with the \\uamodel{NodeId}       of the associated \\mtmodel{Condition}. If multiple MTConnect       \\mtmodel{Condition}s have been cleared at the same time, all currently       active \\mtuatype{MTConditionEventType} \\uamodel{Event}s will need to       deactivated. The \\mtuatype{MTConditionEventType} must set the       \\uamodel{BaseEvent} \\uamodel{SourceNode} to the related       \\mtuatype{MTConditionType} that represents the meta-data for this       Condition. The \\mtuatype{MTConditionEventType} will never be instantiated       in the \\uaterm{AddressSpace} as an \\uamodel{Object}.      ",
-      "type": "string",
-      "readOnly": true
-    },
-    "NativeCode": {
-      "dov:namespace": "http://opcfoundation.org/UA/MTConnect/v2/",
-      "description": "       The condition type is derived from the UA \\uamodel{ContitionType}. When       the \\mtmodel{Warning} or \\mtmodel{Fault} state occurs, an       \\mtuatype{MTConditionEventType} \\uamodel{Event} is created with the       \\mtmodel{ActiveState} set to \\uamodel{True} and \\uamodel{Retain} set to       \\uamodel{True}. The severity is used to represent the MTConnect condition       states of Warning and Fault with the values of 500 and 1000 respectively.       A new \\uamodel{NodeId} will be created for every unique instance of the       MTConnect \\mtmodel{Condition} reported. When the \\mtmodel{Condition} goes       back to Normal, the \\mtmodel{ActiveState} is set to \\uamodel{False} and       \\uamodel{Retain} is also set to \\uamodel{False} with the \\uamodel{NodeId}       of the associated \\mtmodel{Condition}. If multiple MTConnect       \\mtmodel{Condition}s have been cleared at the same time, all currently       active \\mtuatype{MTConditionEventType} \\uamodel{Event}s will need to       deactivated. The \\mtuatype{MTConditionEventType} must set the       \\uamodel{BaseEvent} \\uamodel{SourceNode} to the related       \\mtuatype{MTConditionType} that represents the meta-data for this       Condition. The \\mtuatype{MTConditionEventType} will never be instantiated       in the \\uaterm{AddressSpace} as an \\uamodel{Object}.      ",
-      "type": "string",
-      "readOnly": true
-    },
-    "NativeSeverity": {
-      "dov:namespace": "http://opcfoundation.org/UA/MTConnect/v2/",
-      "description": "       The condition type is derived from the UA \\uamodel{ContitionType}. When       the \\mtmodel{Warning} or \\mtmodel{Fault} state occurs, an       \\mtuatype{MTConditionEventType} \\uamodel{Event} is created with the       \\mtmodel{ActiveState} set to \\uamodel{True} and \\uamodel{Retain} set to       \\uamodel{True}. The severity is used to represent the MTConnect condition       states of Warning and Fault with the values of 500 and 1000 respectively.       A new \\uamodel{NodeId} will be created for every unique instance of the       MTConnect \\mtmodel{Condition} reported. When the \\mtmodel{Condition} goes       back to Normal, the \\mtmodel{ActiveState} is set to \\uamodel{False} and       \\uamodel{Retain} is also set to \\uamodel{False} with the \\uamodel{NodeId}       of the associated \\mtmodel{Condition}. If multiple MTConnect       \\mtmodel{Condition}s have been cleared at the same time, all currently       active \\mtuatype{MTConditionEventType} \\uamodel{Event}s will need to       deactivated. The \\mtuatype{MTConditionEventType} must set the       \\uamodel{BaseEvent} \\uamodel{SourceNode} to the related       \\mtuatype{MTConditionType} that represents the meta-data for this       Condition. The \\mtuatype{MTConditionEventType} will never be instantiated       in the \\uaterm{AddressSpace} as an \\uamodel{Object}.      ",
-      "type": "string",
-      "readOnly": true
-    },
-    "Qualifier": {
-      "dov:namespace": "http://opcfoundation.org/UA/MTConnect/v2/",
-      "title": "QualifierDataType",
-      "description": "       The condition type is derived from the UA \\uamodel{ContitionType}. When       the \\mtmodel{Warning} or \\mtmodel{Fault} state occurs, an       \\mtuatype{MTConditionEventType} \\uamodel{Event} is created with the       \\mtmodel{ActiveState} set to \\uamodel{True} and \\uamodel{Retain} set to       \\uamodel{True}. The severity is used to represent the MTConnect condition       states of Warning and Fault with the values of 500 and 1000 respectively.       A new \\uamodel{NodeId} will be created for every unique instance of the       MTConnect \\mtmodel{Condition} reported. When the \\mtmodel{Condition} goes       back to Normal, the \\mtmodel{ActiveState} is set to \\uamodel{False} and       \\uamodel{Retain} is also set to \\uamodel{False} with the \\uamodel{NodeId}       of the associated \\mtmodel{Condition}. If multiple MTConnect       \\mtmodel{Condition}s have been cleared at the same time, all currently       active \\mtuatype{MTConditionEventType} \\uamodel{Event}s will need to       deactivated. The \\mtuatype{MTConditionEventType} must set the       \\uamodel{BaseEvent} \\uamodel{SourceNode} to the related       \\mtuatype{MTConditionType} that represents the meta-data for this       Condition. The \\mtuatype{MTConditionEventType} will never be instantiated       in the \\uaterm{AddressSpace} as an \\uamodel{Object}.      ",
-      "dov:typeRef": "org.opcfoundation.UA.MTConnect.v2.QualifierDataType",
-      "type": "integer",
-      "minimum": -2147483648,
-      "maximum": 2147483647,
-      "readOnly": true
+    {
+      "rel": "tm:extends",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/613fe64b98381e2a35455b4ee0f05d129ec1af5402162674a19dd6f6b54408dd/versions/1.05.07",
+      "type": "application/tm\u002Bjson"
     }
-  }
+  ],
+  "uav:nodes": {
+    "@type": "uav:NodeModel",
+    "profileVersion": "1.0",
+    "namespaceUris": [
+      "http://opcfoundation.org/UA/MTConnect/v2/"
+    ],
+    "models": [
+      {
+        "modelUri": "http://opcfoundation.org/UA/MTConnect/v2/",
+        "version": "2.00.01",
+        "publicationDate": "2020-06-05T00:00:00Z",
+        "requiredModels": [
+          {
+            "modelUri": "http://opcfoundation.org/UA/",
+            "version": "1.04.6",
+            "publicationDate": "2020-04-14T00:00:00Z"
+          }
+        ]
+      }
+    ],
+    "aliases": [
+      {
+        "alias": "Boolean",
+        "value": "i=1"
+      },
+      {
+        "alias": "Byte",
+        "value": "i=3"
+      },
+      {
+        "alias": "ByteString",
+        "value": "i=15"
+      },
+      {
+        "alias": "DateTime",
+        "value": "i=13"
+      },
+      {
+        "alias": "Double",
+        "value": "i=11"
+      },
+      {
+        "alias": "ExpandedNodeId",
+        "value": "i=18"
+      },
+      {
+        "alias": "Float",
+        "value": "i=10"
+      },
+      {
+        "alias": "Guid",
+        "value": "i=14"
+      },
+      {
+        "alias": "HasComponent",
+        "value": "i=47"
+      },
+      {
+        "alias": "HasDescription",
+        "value": "i=39"
+      },
+      {
+        "alias": "HasEncoding",
+        "value": "i=38"
+      },
+      {
+        "alias": "HasEventSource",
+        "value": "i=36"
+      },
+      {
+        "alias": "HasModellingRule",
+        "value": "i=37"
+      },
+      {
+        "alias": "HasNotifier",
+        "value": "i=48"
+      },
+      {
+        "alias": "HasProperty",
+        "value": "i=46"
+      },
+      {
+        "alias": "HasSubtype",
+        "value": "i=45"
+      },
+      {
+        "alias": "HasTypeDefinition",
+        "value": "i=40"
+      },
+      {
+        "alias": "Int16",
+        "value": "i=4"
+      },
+      {
+        "alias": "Int32",
+        "value": "i=6"
+      },
+      {
+        "alias": "Int64",
+        "value": "i=8"
+      },
+      {
+        "alias": "Integer",
+        "value": "i=27"
+      },
+      {
+        "alias": "LocalizedText",
+        "value": "i=21"
+      },
+      {
+        "alias": "NodeId",
+        "value": "i=17"
+      },
+      {
+        "alias": "Number",
+        "value": "i=26"
+      },
+      {
+        "alias": "Organizes",
+        "value": "i=35"
+      },
+      {
+        "alias": "QualifiedName",
+        "value": "i=20"
+      },
+      {
+        "alias": "SByte",
+        "value": "i=2"
+      },
+      {
+        "alias": "StatusCode",
+        "value": "i=19"
+      },
+      {
+        "alias": "String",
+        "value": "i=12"
+      },
+      {
+        "alias": "Structure",
+        "value": "i=22"
+      },
+      {
+        "alias": "UInt16",
+        "value": "i=5"
+      },
+      {
+        "alias": "UInt32",
+        "value": "i=7"
+      },
+      {
+        "alias": "UInt64",
+        "value": "i=9"
+      },
+      {
+        "alias": "UInteger",
+        "value": "i=28"
+      },
+      {
+        "alias": "XmlElement",
+        "value": "i=16"
+      }
+    ],
+    "lastModified": "2013-12-31T00:00:00Z",
+    "nodes": [
+      {
+        "nodeClass": "ObjectType",
+        "nodeId": "ns=1;i=4326",
+        "browseName": "1:MTConditionEventType",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "MTConditionEventType"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "\n      The condition type is derived from the UA \\uamodel{ContitionType}. When\n      the \\mtmodel{Warning} or \\mtmodel{Fault} state occurs, an\n      \\mtuatype{MTConditionEventType} \\uamodel{Event} is created with the\n      \\mtmodel{ActiveState} set to \\uamodel{True} and \\uamodel{Retain} set to\n      \\uamodel{True}. The severity is used to represent the MTConnect condition\n      states of Warning and Fault with the values of 500 and 1000 respectively.\n      A new \\uamodel{NodeId} will be created for every unique instance of the\n      MTConnect \\mtmodel{Condition} reported. When the \\mtmodel{Condition} goes\n      back to Normal, the \\mtmodel{ActiveState} is set to \\uamodel{False} and\n      \\uamodel{Retain} is also set to \\uamodel{False} with the \\uamodel{NodeId}\n      of the associated \\mtmodel{Condition}. If multiple MTConnect\n      \\mtmodel{Condition}s have been cleared at the same time, all currently\n      active \\mtuatype{MTConditionEventType} \\uamodel{Event}s will need to\n      deactivated. The \\mtuatype{MTConditionEventType} must set the\n      \\uamodel{BaseEvent} \\uamodel{SourceNode} to the related\n      \\mtuatype{MTConditionType} that represents the meta-data for this\n      Condition. The \\mtuatype{MTConditionEventType} will never be instantiated\n      in the \\uaterm{AddressSpace} as an \\uamodel{Object}. \n    "
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasSubtype",
+            "isForward": false,
+            "target": "i=2782"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=4336"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=4327"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=4328"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=4329"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=4330"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=4331"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=4332"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=4333"
+          }
+        ],
+        "superType": "i=2782"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=4336",
+        "browseName": "1:ActiveState",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ActiveState"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "\n      The condition type is derived from the UA \\uamodel{ContitionType}. When\n      the \\mtmodel{Warning} or \\mtmodel{Fault} state occurs, an\n      \\mtuatype{MTConditionEventType} \\uamodel{Event} is created with the\n      \\mtmodel{ActiveState} set to \\uamodel{True} and \\uamodel{Retain} set to\n      \\uamodel{True}. The severity is used to represent the MTConnect condition\n      states of Warning and Fault with the values of 500 and 1000 respectively.\n      A new \\uamodel{NodeId} will be created for every unique instance of the\n      MTConnect \\mtmodel{Condition} reported. When the \\mtmodel{Condition} goes\n      back to Normal, the \\mtmodel{ActiveState} is set to \\uamodel{False} and\n      \\uamodel{Retain} is also set to \\uamodel{False} with the \\uamodel{NodeId}\n      of the associated \\mtmodel{Condition}. If multiple MTConnect\n      \\mtmodel{Condition}s have been cleared at the same time, all currently\n      active \\mtuatype{MTConditionEventType} \\uamodel{Event}s will need to\n      deactivated. The \\mtuatype{MTConditionEventType} must set the\n      \\uamodel{BaseEvent} \\uamodel{SourceNode} to the related\n      \\mtuatype{MTConditionType} that represents the meta-data for this\n      Condition. The \\mtuatype{MTConditionEventType} will never be instantiated\n      in the \\uaterm{AddressSpace} as an \\uamodel{Object}. \n    "
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=4326"
+          }
+        ],
+        "parentNodeId": "ns=1;i=4326",
+        "dataType": "LocalizedText",
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=4327",
+        "browseName": "1:DataItemId",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "DataItemId"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "\n      The condition type is derived from the UA \\uamodel{ContitionType}. When\n      the \\mtmodel{Warning} or \\mtmodel{Fault} state occurs, an\n      \\mtuatype{MTConditionEventType} \\uamodel{Event} is created with the\n      \\mtmodel{ActiveState} set to \\uamodel{True} and \\uamodel{Retain} set to\n      \\uamodel{True}. The severity is used to represent the MTConnect condition\n      states of Warning and Fault with the values of 500 and 1000 respectively.\n      A new \\uamodel{NodeId} will be created for every unique instance of the\n      MTConnect \\mtmodel{Condition} reported. When the \\mtmodel{Condition} goes\n      back to Normal, the \\mtmodel{ActiveState} is set to \\uamodel{False} and\n      \\uamodel{Retain} is also set to \\uamodel{False} with the \\uamodel{NodeId}\n      of the associated \\mtmodel{Condition}. If multiple MTConnect\n      \\mtmodel{Condition}s have been cleared at the same time, all currently\n      active \\mtuatype{MTConditionEventType} \\uamodel{Event}s will need to\n      deactivated. The \\mtuatype{MTConditionEventType} must set the\n      \\uamodel{BaseEvent} \\uamodel{SourceNode} to the related\n      \\mtuatype{MTConditionType} that represents the meta-data for this\n      Condition. The \\mtuatype{MTConditionEventType} will never be instantiated\n      in the \\uaterm{AddressSpace} as an \\uamodel{Object}. \n    "
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=4326"
+          }
+        ],
+        "parentNodeId": "ns=1;i=4326",
+        "dataType": "String",
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=4328",
+        "browseName": "1:MTSeverity",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "MTSeverity"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "\n      The condition type is derived from the UA \\uamodel{ContitionType}. When\n      the \\mtmodel{Warning} or \\mtmodel{Fault} state occurs, an\n      \\mtuatype{MTConditionEventType} \\uamodel{Event} is created with the\n      \\mtmodel{ActiveState} set to \\uamodel{True} and \\uamodel{Retain} set to\n      \\uamodel{True}. The severity is used to represent the MTConnect condition\n      states of Warning and Fault with the values of 500 and 1000 respectively.\n      A new \\uamodel{NodeId} will be created for every unique instance of the\n      MTConnect \\mtmodel{Condition} reported. When the \\mtmodel{Condition} goes\n      back to Normal, the \\mtmodel{ActiveState} is set to \\uamodel{False} and\n      \\uamodel{Retain} is also set to \\uamodel{False} with the \\uamodel{NodeId}\n      of the associated \\mtmodel{Condition}. If multiple MTConnect\n      \\mtmodel{Condition}s have been cleared at the same time, all currently\n      active \\mtuatype{MTConditionEventType} \\uamodel{Event}s will need to\n      deactivated. The \\mtuatype{MTConditionEventType} must set the\n      \\uamodel{BaseEvent} \\uamodel{SourceNode} to the related\n      \\mtuatype{MTConditionType} that represents the meta-data for this\n      Condition. The \\mtuatype{MTConditionEventType} will never be instantiated\n      in the \\uaterm{AddressSpace} as an \\uamodel{Object}. \n    "
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=4326"
+          }
+        ],
+        "parentNodeId": "ns=1;i=4326",
+        "dataType": "ns=1;i=2669",
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=4329",
+        "browseName": "1:MTSubTypeName",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "MTSubTypeName"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "\n      The condition type is derived from the UA \\uamodel{ContitionType}. When\n      the \\mtmodel{Warning} or \\mtmodel{Fault} state occurs, an\n      \\mtuatype{MTConditionEventType} \\uamodel{Event} is created with the\n      \\mtmodel{ActiveState} set to \\uamodel{True} and \\uamodel{Retain} set to\n      \\uamodel{True}. The severity is used to represent the MTConnect condition\n      states of Warning and Fault with the values of 500 and 1000 respectively.\n      A new \\uamodel{NodeId} will be created for every unique instance of the\n      MTConnect \\mtmodel{Condition} reported. When the \\mtmodel{Condition} goes\n      back to Normal, the \\mtmodel{ActiveState} is set to \\uamodel{False} and\n      \\uamodel{Retain} is also set to \\uamodel{False} with the \\uamodel{NodeId}\n      of the associated \\mtmodel{Condition}. If multiple MTConnect\n      \\mtmodel{Condition}s have been cleared at the same time, all currently\n      active \\mtuatype{MTConditionEventType} \\uamodel{Event}s will need to\n      deactivated. The \\mtuatype{MTConditionEventType} must set the\n      \\uamodel{BaseEvent} \\uamodel{SourceNode} to the related\n      \\mtuatype{MTConditionType} that represents the meta-data for this\n      Condition. The \\mtuatype{MTConditionEventType} will never be instantiated\n      in the \\uaterm{AddressSpace} as an \\uamodel{Object}. \n    "
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=4326"
+          }
+        ],
+        "parentNodeId": "ns=1;i=4326",
+        "dataType": "String",
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=4330",
+        "browseName": "1:MTTypeName",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "MTTypeName"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "\n      The condition type is derived from the UA \\uamodel{ContitionType}. When\n      the \\mtmodel{Warning} or \\mtmodel{Fault} state occurs, an\n      \\mtuatype{MTConditionEventType} \\uamodel{Event} is created with the\n      \\mtmodel{ActiveState} set to \\uamodel{True} and \\uamodel{Retain} set to\n      \\uamodel{True}. The severity is used to represent the MTConnect condition\n      states of Warning and Fault with the values of 500 and 1000 respectively.\n      A new \\uamodel{NodeId} will be created for every unique instance of the\n      MTConnect \\mtmodel{Condition} reported. When the \\mtmodel{Condition} goes\n      back to Normal, the \\mtmodel{ActiveState} is set to \\uamodel{False} and\n      \\uamodel{Retain} is also set to \\uamodel{False} with the \\uamodel{NodeId}\n      of the associated \\mtmodel{Condition}. If multiple MTConnect\n      \\mtmodel{Condition}s have been cleared at the same time, all currently\n      active \\mtuatype{MTConditionEventType} \\uamodel{Event}s will need to\n      deactivated. The \\mtuatype{MTConditionEventType} must set the\n      \\uamodel{BaseEvent} \\uamodel{SourceNode} to the related\n      \\mtuatype{MTConditionType} that represents the meta-data for this\n      Condition. The \\mtuatype{MTConditionEventType} will never be instantiated\n      in the \\uaterm{AddressSpace} as an \\uamodel{Object}. \n    "
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=4326"
+          }
+        ],
+        "parentNodeId": "ns=1;i=4326",
+        "dataType": "String",
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=4331",
+        "browseName": "1:NativeCode",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "NativeCode"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "\n      The condition type is derived from the UA \\uamodel{ContitionType}. When\n      the \\mtmodel{Warning} or \\mtmodel{Fault} state occurs, an\n      \\mtuatype{MTConditionEventType} \\uamodel{Event} is created with the\n      \\mtmodel{ActiveState} set to \\uamodel{True} and \\uamodel{Retain} set to\n      \\uamodel{True}. The severity is used to represent the MTConnect condition\n      states of Warning and Fault with the values of 500 and 1000 respectively.\n      A new \\uamodel{NodeId} will be created for every unique instance of the\n      MTConnect \\mtmodel{Condition} reported. When the \\mtmodel{Condition} goes\n      back to Normal, the \\mtmodel{ActiveState} is set to \\uamodel{False} and\n      \\uamodel{Retain} is also set to \\uamodel{False} with the \\uamodel{NodeId}\n      of the associated \\mtmodel{Condition}. If multiple MTConnect\n      \\mtmodel{Condition}s have been cleared at the same time, all currently\n      active \\mtuatype{MTConditionEventType} \\uamodel{Event}s will need to\n      deactivated. The \\mtuatype{MTConditionEventType} must set the\n      \\uamodel{BaseEvent} \\uamodel{SourceNode} to the related\n      \\mtuatype{MTConditionType} that represents the meta-data for this\n      Condition. The \\mtuatype{MTConditionEventType} will never be instantiated\n      in the \\uaterm{AddressSpace} as an \\uamodel{Object}. \n    "
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=4326"
+          }
+        ],
+        "parentNodeId": "ns=1;i=4326",
+        "dataType": "String",
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=4332",
+        "browseName": "1:NativeSeverity",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "NativeSeverity"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "\n      The condition type is derived from the UA \\uamodel{ContitionType}. When\n      the \\mtmodel{Warning} or \\mtmodel{Fault} state occurs, an\n      \\mtuatype{MTConditionEventType} \\uamodel{Event} is created with the\n      \\mtmodel{ActiveState} set to \\uamodel{True} and \\uamodel{Retain} set to\n      \\uamodel{True}. The severity is used to represent the MTConnect condition\n      states of Warning and Fault with the values of 500 and 1000 respectively.\n      A new \\uamodel{NodeId} will be created for every unique instance of the\n      MTConnect \\mtmodel{Condition} reported. When the \\mtmodel{Condition} goes\n      back to Normal, the \\mtmodel{ActiveState} is set to \\uamodel{False} and\n      \\uamodel{Retain} is also set to \\uamodel{False} with the \\uamodel{NodeId}\n      of the associated \\mtmodel{Condition}. If multiple MTConnect\n      \\mtmodel{Condition}s have been cleared at the same time, all currently\n      active \\mtuatype{MTConditionEventType} \\uamodel{Event}s will need to\n      deactivated. The \\mtuatype{MTConditionEventType} must set the\n      \\uamodel{BaseEvent} \\uamodel{SourceNode} to the related\n      \\mtuatype{MTConditionType} that represents the meta-data for this\n      Condition. The \\mtuatype{MTConditionEventType} will never be instantiated\n      in the \\uaterm{AddressSpace} as an \\uamodel{Object}. \n    "
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=4326"
+          }
+        ],
+        "parentNodeId": "ns=1;i=4326",
+        "dataType": "String",
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=4333",
+        "browseName": "1:Qualifier",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Qualifier"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "\n      The condition type is derived from the UA \\uamodel{ContitionType}. When\n      the \\mtmodel{Warning} or \\mtmodel{Fault} state occurs, an\n      \\mtuatype{MTConditionEventType} \\uamodel{Event} is created with the\n      \\mtmodel{ActiveState} set to \\uamodel{True} and \\uamodel{Retain} set to\n      \\uamodel{True}. The severity is used to represent the MTConnect condition\n      states of Warning and Fault with the values of 500 and 1000 respectively.\n      A new \\uamodel{NodeId} will be created for every unique instance of the\n      MTConnect \\mtmodel{Condition} reported. When the \\mtmodel{Condition} goes\n      back to Normal, the \\mtmodel{ActiveState} is set to \\uamodel{False} and\n      \\uamodel{Retain} is also set to \\uamodel{False} with the \\uamodel{NodeId}\n      of the associated \\mtmodel{Condition}. If multiple MTConnect\n      \\mtmodel{Condition}s have been cleared at the same time, all currently\n      active \\mtuatype{MTConditionEventType} \\uamodel{Event}s will need to\n      deactivated. The \\mtuatype{MTConditionEventType} must set the\n      \\uamodel{BaseEvent} \\uamodel{SourceNode} to the related\n      \\mtuatype{MTConditionType} that represents the meta-data for this\n      Condition. The \\mtuatype{MTConditionEventType} will never be instantiated\n      in the \\uaterm{AddressSpace} as an \\uamodel{Object}. \n    "
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=4326"
+          }
+        ],
+        "parentNodeId": "ns=1;i=4326",
+        "dataType": "ns=1;i=2668",
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Optional"
+      }
+    ]
+  },
+  "uav:fullName": "org.opcfoundation.UA.MTConnect.v2.MTConditionEventType",
+  "uav:typeName": "org.opcfoundation.UA.MTConnect.v2.MTConditionEventType"
 }

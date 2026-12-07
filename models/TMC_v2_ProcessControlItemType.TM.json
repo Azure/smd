@@ -1,126 +1,956 @@
 {
+  "id": "urn:org.opcfoundation.UA.TMC.v2.ProcessControlItemType",
+  "version": {
+    "model": "2.00.1"
+  },
   "@context": [
     "https://www.w3.org/2022/wot/td/v1.1",
     {
-      "dov": "http://azure.com/DigitalOperations/vocab#"
-    }
-  ],
-  "@type": "tm:ThingModel",
-  "id": "urn:org.opcfoundation.UA.TMC.v2.ProcessControlItemType",
-  "title": "TMC_v2_ProcessControlItemType",
-  "dov:typeRef": "org.opcfoundation.UA.TMC.v2.ProcessControlItemType",
-  "links": [
+      "uav": "http://opcfoundation.org/UA/WoT-Binding/",
+      "ua": "http://opcfoundation.org/UA/",
+      "qudt": "http://qudt.org/schema/qudt/",
+      "ns1": "http://opcfoundation.org/UA/TMC/v2/",
+      "ns2": "http://opcfoundation.org/UA/DI/",
+      "ns3": "http://opcfoundation.org/UA/PackML/"
+    },
+    "http://opcfoundation.org/UA/WoT-Binding/v1.1/opc-ua-wot-binding.context.jsonld",
     {
-      "rel": "tm:extends",
-      "href": "urn:org.opcfoundation.UA.TMC.v2.ProcessItemType",
-      "type": "application/tm+json"
+      "title": {
+        "@id": "https://www.w3.org/2019/wot/td#title",
+        "@language": null
+      },
+      "description": {
+        "@id": "https://www.w3.org/2019/wot/td#description",
+        "@language": null
+      }
     }
   ],
+  "@type": [
+    "tm:ThingModel",
+    "uav:objectType"
+  ],
+  "uav:bindingVersion": "1.1",
+  "title": "ProcessControlItemType",
+  "uav:browseName": "ns1:ProcessControlItemType",
+  "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=1040",
+  "description": "The ProcessControlItem Object Type describes a generic control loop including the measured variable to be controlled (PV), the desired value for the variable (SP) and the signal to the actuator (CV) to bring the PV to match the SP.",
+  "properties": {
+    "OperatorControl": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "OperatorControl",
+      "description": "The OperatorControl variable qualifies the source of the ProcessControlItem Value when RemoteControl is False, otherwise OperatorControl is undefined. When OperatorControl is True, the underlying system exposes the information that the ProcessControlItem Value is modified by the operator with respect to the nominal value, e.g. NominalRate, a.k.a. design speed for a speed control loop. When OperatorControl is False, the underlying system exposes the information that the ProcessControlItem Value is not modified by the operator.",
+      "uav:browseName": "ns1:OperatorControl",
+      "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=20298",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/02f7ba1f0d0c04783cc30c58dc94f5b4a8e297a7c568b3950ccb0f764120d516/versions/2.00.1",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "boolean",
+      "uav:mapToType": "i=1",
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.TMC.v2.OperatorControl.N_bb927707000c",
+      "uav:typeName": "org.opcfoundation.UA.Boolean"
+    },
+    "RemoteControl": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "RemoteControl",
+      "description": "The RemoteControl variable lets the underlying system expose which system is currently in control of the ProcessControlItem. More specifically, if RemoteControl is True, the underlying system copies the RemoteValue to the ProcesControlItem Value to drive it, i.e. the ProcessControlItem is remotely controlled. If RemoteControl is False, the underlying system is not using RemoteValue to drive the ProcessControlItem, but another value that is exposed as the ProcessControlItem Value, i.e. the ProcessControlItem is locally controlled.\nA client requests (resp. releases) control of the ProcessControlItem by setting RemoteControl to True (resp. False) preferably by invoking the SetRemoteControl Method. If the client does not support methods, then the client sets RemoteControl to True. The underlying system will reset RemoteControl to False if remote control is not activated.",
+      "uav:browseName": "ns1:RemoteControl",
+      "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=6040",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/02f7ba1f0d0c04783cc30c58dc94f5b4a8e297a7c568b3950ccb0f764120d516/versions/2.00.1",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "boolean",
+      "uav:mapToType": "i=1",
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.TMC.v2.RemoteControl.N_e1ee0e203d98",
+      "uav:typeName": "org.opcfoundation.UA.Boolean"
+    },
+    "RemoteControlEnable": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "RemoteControlEnable",
+      "description": "The RemoteControlEnable variable exposes when the underlying system is ready to activate the RemoteControl upon a request by a client. When RemoteControlEnable is False, the underlying system is not ready and will not activate a request to remotely control the ProcessControlItem.",
+      "uav:browseName": "ns1:RemoteControlEnable",
+      "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=20265",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/02f7ba1f0d0c04783cc30c58dc94f5b4a8e297a7c568b3950ccb0f764120d516/versions/2.00.1",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "boolean",
+      "uav:mapToType": "i=1",
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.TMC.v2.RemoteControlEnable.N_c87921f1747d",
+      "uav:typeName": "org.opcfoundation.UA.Boolean"
+    },
+    "RemoteValue": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "RemoteValue",
+      "description": "The value set by the client to override the object value.",
+      "uav:browseName": "ns1:RemoteValue",
+      "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=6039",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/a03c9b153d966a3a1a426f92f74baaac3f42c7950bcba9a61743ae0952fdda73/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "number",
+      "uav:mapToType": "i=11",
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.TMC.v2.RemoteValue.N_9079f85a5816",
+      "uav:typeName": "org.opcfoundation.UA.Double"
+    }
+  },
   "actions": {
     "SetRemoteControl": {
-      "dov:namespace": "http://opcfoundation.org/UA/TMC/v2/",
+      "@type": "uav:method",
+      "title": "SetRemoteControl",
       "description": "The SetRemoteControl Method enables or disables the remote control mode.",
+      "uav:browseName": "ns1:SetRemoteControl",
+      "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=7001",
       "input": {
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.TMC.v2.InputArguments",
-        "required": [
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "Enable"
         ],
         "properties": {
           "Enable": {
+            "type": "boolean",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
             "description": "The flag enables (True) or disables (False) the remote control mode.",
-            "type": "boolean"
+            "uav:mapToType": "i=1",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.Boolean"
           }
-        }
+        },
+        "required": [
+          "Enable"
+        ]
       },
       "output": {
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.TMC.v2.OutputArguments",
-        "required": [
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "ExecutionFeedback"
         ],
         "properties": {
           "ExecutionFeedback": {
-            "title": "MethodExecutionFeedbackType",
-            "description": "The MethodExecutionFeedbackType provides suitable feedback, both positive and negative, to an OPC UA client invoking a method.",
             "type": "object",
-            "dov:typeRef": "org.opcfoundation.UA.TMC.v2.MethodExecutionFeedbackType",
-            "required": [
-              "Success",
-              "Message"
-            ],
             "properties": {
               "Success": {
+                "type": "boolean",
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
+                  }
+                },
                 "description": "Returns True in case of successful execution.",
-                "type": "boolean"
+                "uav:mapToType": "i=1",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.Boolean"
               },
               "Message": {
-                "description": "Array of detailed messages describing the reason for the unsuccessful execution or notice to the user.",
                 "type": "array",
                 "items": {
+                  "type": "object",
+                  "@context": {
+                    "title": {
+                      "@id": "https://www.w3.org/2019/wot/td#title",
+                      "@language": null
+                    },
+                    "description": {
+                      "@id": "https://www.w3.org/2019/wot/td#description",
+                      "@language": null
+                    }
+                  },
                   "title": "MessageType",
                   "description": "The MessageType provides a uniquely identified localised text.",
-                  "type": "object",
-                  "dov:typeRef": "org.opcfoundation.UA.TMC.v2.MessageType",
+                  "properties": {
+                    "ID": {
+                      "type": "string",
+                      "@context": {
+                        "description": {
+                          "@id": "https://www.w3.org/2019/wot/td#description",
+                          "@language": null
+                        }
+                      },
+                      "description": "Unique identifier for the localised text.",
+                      "uav:mapToType": "i=12",
+                      "uav:valueRank": -1,
+                      "uav:typeName": "org.opcfoundation.UA.String"
+                    },
+                    "LocalText": {
+                      "type": "string",
+                      "@context": {
+                        "description": {
+                          "@id": "https://www.w3.org/2019/wot/td#description",
+                          "@language": null
+                        }
+                      },
+                      "description": "The localized text.",
+                      "uav:mapToType": "i=21",
+                      "uav:valueRank": -1,
+                      "uav:typeName": "org.opcfoundation.UA.LocalizedText"
+                    }
+                  },
                   "required": [
                     "ID",
                     "LocalText"
                   ],
-                  "properties": {
-                    "ID": {
-                      "description": "Unique identifier for the localised text.",
-                      "type": "string"
-                    },
-                    "LocalText": {
-                      "description": "The localized text.",
-                      "type": "string"
-                    }
+                  "uav:typeName": "org.opcfoundation.UA.TMC.v2.MessageType",
+                  "additionalProperties": false,
+                  "uav:fieldOrder": [
+                    "ID",
+                    "LocalText"
+                  ]
+                },
+                "@context": {
+                  "description": {
+                    "@id": "https://www.w3.org/2019/wot/td#description",
+                    "@language": null
                   }
-                }
+                },
+                "description": "Array of detailed messages describing the reason for the unsuccessful execution or notice to the user.",
+                "uav:mapToType": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=3002",
+                "uav:valueRank": 1,
+                "uav:arrayDimensions": [
+                  0
+                ],
+                "uav:typeName": "org.opcfoundation.UA.TMC.v2.MessageType"
               }
-            }
+            },
+            "required": [
+              "Success",
+              "Message"
+            ],
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "description": "The extended feedback returning a detailed message in case of execution failure.",
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=3009",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.TMC.v2.MethodExecutionFeedbackType",
+            "additionalProperties": false,
+            "uav:fieldOrder": [
+              "Success",
+              "Message"
+            ]
           }
-        }
-      }
+        },
+        "required": [
+          "ExecutionFeedback"
+        ]
+      },
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.TMC.v2.SetRemoteControl.N_99f8e6bba2f5"
     }
   },
-  "properties": {
-    "OperatorControl": {
-      "dov:namespace": "http://opcfoundation.org/UA/TMC/v2/",
-      "description": "The OperatorControl variable qualifies the source of the ProcessControlItem Value when RemoteControl is False, otherwise OperatorControl is undefined. When OperatorControl is True, the underlying system exposes the information that the ProcessControlItem Value is modified by the operator with respect to the nominal value, e.g. NominalRate, a.k.a. design speed for a speed control loop. When OperatorControl is False, the underlying system exposes the information that the ProcessControlItem Value is not modified by the operator.",
-      "type": "boolean",
-      "readOnly": true
+  "links": [
+    {
+      "rel": "ua:HasSupertype",
+      "href": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=1046",
+      "uav:refId": "i=45",
+      "uav:refName": "ProcessItemType"
     },
-    "RemoteControl": {
-      "dov:namespace": "http://opcfoundation.org/UA/TMC/v2/",
-      "description": "The RemoteControl variable lets the underlying system expose which system is currently in control of the ProcessControlItem. More specifically, if RemoteControl is True, the underlying system copies the RemoteValue to the ProcesControlItem Value to drive it, i.e. the ProcessControlItem is remotely controlled. If RemoteControl is False, the underlying system is not using RemoteValue to drive the ProcessControlItem, but another value that is exposed as the ProcessControlItem Value, i.e. the ProcessControlItem is locally controlled. A client requests (resp. releases) control of the ProcessControlItem by setting RemoteControl to True (resp. False) preferably by invoking the SetRemoteControl Method. If the client does not support methods, then the client sets RemoteControl to True. The underlying system will reset RemoteControl to False if remote control is not activated.",
-      "type": "boolean",
-      "readOnly": false
-    },
-    "RemoteControlEnable": {
-      "dov:namespace": "http://opcfoundation.org/UA/TMC/v2/",
-      "description": "The RemoteControlEnable variable exposes when the underlying system is ready to activate the RemoteControl upon a request by a client. When RemoteControlEnable is False, the underlying system is not ready and will not activate a request to remotely control the ProcessControlItem.",
-      "type": "boolean",
-      "readOnly": true
-    },
-    "RemoteValue": {
-      "dov:namespace": "http://opcfoundation.org/UA/TMC/v2/",
-      "description": "The value set by the client to override the object value.",
-      "type": "number",
-      "minimum": -1.80e+308,
-      "maximum": 1.80e+308,
-      "readOnly": false
+    {
+      "rel": "tm:extends",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/bd8dffb1db67ad32db6e3c887a23e05672ea64239c35108898dc88a76a4a537c/versions/2.00.1",
+      "type": "application/tm\u002Bjson"
     }
-  },
-  "events": {
-    "RemoteValue": {
-      "dov:namespace": "http://opcfoundation.org/UA/TMC/v2/",
-      "data": {
-        "description": "The value set by the client to override the object value.",
-        "type": "number",
-        "minimum": -1.80e+308,
-        "maximum": 1.80e+308
+  ],
+  "uav:nodes": {
+    "@type": "uav:NodeModel",
+    "profileVersion": "1.0",
+    "namespaceUris": [
+      "http://opcfoundation.org/UA/TMC/v2/",
+      "http://opcfoundation.org/UA/DI/",
+      "http://opcfoundation.org/UA/PackML/"
+    ],
+    "models": [
+      {
+        "modelUri": "http://opcfoundation.org/UA/TMC/v2/",
+        "version": "2.00.1",
+        "publicationDate": "2022-07-25T00:00:00Z",
+        "requiredModels": [
+          {
+            "modelUri": "http://opcfoundation.org/UA/",
+            "version": "1.05.01",
+            "publicationDate": "2022-01-24T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/DI/",
+            "version": "1.03.0",
+            "publicationDate": "2021-03-09T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/PackML/",
+            "version": "1.01",
+            "publicationDate": "2020-10-08T11:08:00Z"
+          }
+        ]
       }
-    }
-  }
+    ],
+    "aliases": [
+      {
+        "alias": "Boolean",
+        "value": "i=1"
+      },
+      {
+        "alias": "UInt16",
+        "value": "i=5"
+      },
+      {
+        "alias": "Int32",
+        "value": "i=6"
+      },
+      {
+        "alias": "UInt32",
+        "value": "i=7"
+      },
+      {
+        "alias": "UInt64",
+        "value": "i=9"
+      },
+      {
+        "alias": "Double",
+        "value": "i=11"
+      },
+      {
+        "alias": "String",
+        "value": "i=12"
+      },
+      {
+        "alias": "DateTime",
+        "value": "i=13"
+      },
+      {
+        "alias": "ByteString",
+        "value": "i=15"
+      },
+      {
+        "alias": "NodeId",
+        "value": "i=17"
+      },
+      {
+        "alias": "ExpandedNodeId",
+        "value": "i=18"
+      },
+      {
+        "alias": "StatusCode",
+        "value": "i=19"
+      },
+      {
+        "alias": "LocalizedText",
+        "value": "i=21"
+      },
+      {
+        "alias": "Number",
+        "value": "i=26"
+      },
+      {
+        "alias": "Image",
+        "value": "i=30"
+      },
+      {
+        "alias": "HasModellingRule",
+        "value": "i=37"
+      },
+      {
+        "alias": "HasEncoding",
+        "value": "i=38"
+      },
+      {
+        "alias": "HasDescription",
+        "value": "i=39"
+      },
+      {
+        "alias": "HasTypeDefinition",
+        "value": "i=40"
+      },
+      {
+        "alias": "GeneratesEvent",
+        "value": "i=41"
+      },
+      {
+        "alias": "HasSubtype",
+        "value": "i=45"
+      },
+      {
+        "alias": "HasProperty",
+        "value": "i=46"
+      },
+      {
+        "alias": "HasComponent",
+        "value": "i=47"
+      },
+      {
+        "alias": "FromState",
+        "value": "i=51"
+      },
+      {
+        "alias": "ToState",
+        "value": "i=52"
+      },
+      {
+        "alias": "HasCause",
+        "value": "i=53"
+      },
+      {
+        "alias": "HasEffect",
+        "value": "i=54"
+      },
+      {
+        "alias": "HasSubStateMachine",
+        "value": "i=117"
+      },
+      {
+        "alias": "IdType",
+        "value": "i=256"
+      },
+      {
+        "alias": "Duration",
+        "value": "i=290"
+      },
+      {
+        "alias": "NumericRange",
+        "value": "i=291"
+      },
+      {
+        "alias": "UtcTime",
+        "value": "i=294"
+      },
+      {
+        "alias": "Argument",
+        "value": "i=296"
+      },
+      {
+        "alias": "Range",
+        "value": "i=884"
+      },
+      {
+        "alias": "EUInformation",
+        "value": "i=887"
+      },
+      {
+        "alias": "AlwaysGeneratesEvent",
+        "value": "i=3065"
+      },
+      {
+        "alias": "EnumValueType",
+        "value": "i=7594"
+      },
+      {
+        "alias": "TimeZoneDataType",
+        "value": "i=8912"
+      },
+      {
+        "alias": "HasTrueSubState",
+        "value": "i=9004"
+      },
+      {
+        "alias": "HasGuard",
+        "value": "i=15112"
+      },
+      {
+        "alias": "MessageType",
+        "value": "ns=1;i=3002"
+      },
+      {
+        "alias": "DataDefinitionType",
+        "value": "ns=1;i=3003"
+      },
+      {
+        "alias": "DataSetEntryType",
+        "value": "ns=1;i=3004"
+      },
+      {
+        "alias": "ParameterDependencyEnumeration",
+        "value": "ns=1;i=3005"
+      },
+      {
+        "alias": "StateEnumeration",
+        "value": "ns=1;i=3008"
+      },
+      {
+        "alias": "MaterialDefinitionType",
+        "value": "ns=1;i=3010"
+      },
+      {
+        "alias": "DataValueType",
+        "value": "ns=1;i=3011"
+      },
+      {
+        "alias": "MaterialLotType",
+        "value": "ns=1;i=3012"
+      },
+      {
+        "alias": "MaterialPointType",
+        "value": "ns=1;i=3013"
+      },
+      {
+        "alias": "MaterialStorageBufferDataType",
+        "value": "ns=1;i=3014"
+      },
+      {
+        "alias": "StorageLogicEnumeration",
+        "value": "ns=1;i=3015"
+      },
+      {
+        "alias": "ProductionOrderHeaderType",
+        "value": "ns=1;i=3016"
+      },
+      {
+        "alias": "ProductionStatusEnumeration",
+        "value": "ns=1;i=3017"
+      },
+      {
+        "alias": "DataSetType",
+        "value": "ns=1;i=3018"
+      },
+      {
+        "alias": "MaterialIntegrityAgentEnumeration",
+        "value": "ns=1;i=3020"
+      },
+      {
+        "alias": "DataSetDefinitionType",
+        "value": "ns=1;i=3021"
+      },
+      {
+        "alias": "ControlModeEnumeration",
+        "value": "ns=1;i=3023"
+      },
+      {
+        "alias": "MaterialSublotType",
+        "value": "ns=1;i=3025"
+      },
+      {
+        "alias": "MotorDirectionEnumeration",
+        "value": "ns=1;i=3026"
+      },
+      {
+        "alias": "RootCauseMessageType",
+        "value": "ns=1;i=3029"
+      },
+      {
+        "alias": "RootCauseGroupType",
+        "value": "ns=1;i=3030"
+      },
+      {
+        "alias": "StorageMixingLogicEnumeration",
+        "value": "ns=1;i=3035"
+      },
+      {
+        "alias": "MaterialListItemType",
+        "value": "ns=1;i=3036"
+      },
+      {
+        "alias": "MaterialListType",
+        "value": "ns=1;i=3037"
+      },
+      {
+        "alias": "ProductionOrderType",
+        "value": "ns=1;i=3038"
+      },
+      {
+        "alias": "MaterialStockStatusEnumeration",
+        "value": "ns=1;i=3039"
+      },
+      {
+        "alias": "MaterialValidationStatusEnumeration",
+        "value": "ns=1;i=3040"
+      }
+    ],
+    "nodes": [
+      {
+        "nodeClass": "ObjectType",
+        "nodeId": "ns=1;i=1040",
+        "browseName": "1:ProcessControlItemType",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ProcessControlItemType"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "The ProcessControlItem Object Type describes a generic control loop including the measured variable to be controlled (PV), the desired value for the variable (SP) and the signal to the actuator (CV) to bring the PV to match the SP."
+          }
+        ],
+        "documentation": "https://reference.opcfoundation.org/TMC/v200/docs/8.45.1",
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=20298"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6040"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=20265"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6039"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=7001"
+          },
+          {
+            "referenceType": "HasSubtype",
+            "isForward": false,
+            "target": "ns=1;i=1046"
+          }
+        ],
+        "superType": "ns=1;i=1046"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=20298",
+        "browseName": "1:OperatorControl",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OperatorControl"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "The OperatorControl variable qualifies the source of the ProcessControlItem Value when RemoteControl is False, otherwise OperatorControl is undefined. When OperatorControl is True, the underlying system exposes the information that the ProcessControlItem Value is modified by the operator with respect to the nominal value, e.g. NominalRate, a.k.a. design speed for a speed control loop. When OperatorControl is False, the underlying system exposes the information that the ProcessControlItem Value is not modified by the operator."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1040"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1040",
+        "dataType": "Boolean",
+        "arrayDimensions": "",
+        "accessLevel": 5,
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6040",
+        "browseName": "1:RemoteControl",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "RemoteControl"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "The RemoteControl variable lets the underlying system expose which system is currently in control of the ProcessControlItem. More specifically, if RemoteControl is True, the underlying system copies the RemoteValue to the ProcesControlItem Value to drive it, i.e. the ProcessControlItem is remotely controlled. If RemoteControl is False, the underlying system is not using RemoteValue to drive the ProcessControlItem, but another value that is exposed as the ProcessControlItem Value, i.e. the ProcessControlItem is locally controlled.\nA client requests (resp. releases) control of the ProcessControlItem by setting RemoteControl to True (resp. False) preferably by invoking the SetRemoteControl Method. If the client does not support methods, then the client sets RemoteControl to True. The underlying system will reset RemoteControl to False if remote control is not activated."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1040"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1040",
+        "dataType": "Boolean",
+        "arrayDimensions": "",
+        "accessLevel": 7,
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=20265",
+        "browseName": "1:RemoteControlEnable",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "RemoteControlEnable"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "The RemoteControlEnable variable exposes when the underlying system is ready to activate the RemoteControl upon a request by a client. When RemoteControlEnable is False, the underlying system is not ready and will not activate a request to remotely control the ProcessControlItem."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1040"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1040",
+        "dataType": "Boolean",
+        "arrayDimensions": "",
+        "accessLevel": 5,
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6039",
+        "browseName": "1:RemoteValue",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "RemoteValue"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "The value set by the client to override the object value."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1040"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1040",
+        "dataType": "Double",
+        "arrayDimensions": "",
+        "accessLevel": 7,
+        "typeDefinition": "i=63",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=7001",
+        "browseName": "1:SetRemoteControl",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "SetRemoteControl"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "The SetRemoteControl Method enables or disables the remote control mode."
+          }
+        ],
+        "documentation": "https://reference.opcfoundation.org/TMC/v200/docs/8.45.2",
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6041"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6042"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1040"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1040",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6041",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7001"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7001",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EEnable\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=1\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description\u003E\n                                \u003Cuax:Text\u003EThe flag enables (True) or disables (False) the remote control mode.\u003C/uax:Text\u003E\n                            \u003C/uax:Description\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n            \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6042",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7001"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7001",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EExecutionFeedback\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ens=1;i=3009\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description\u003E\n                                \u003Cuax:Text\u003EThe extended feedback returning a detailed message in case of execution failure.\u003C/uax:Text\u003E\n                            \u003C/uax:Description\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n            \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      }
+    ]
+  },
+  "uav:fullName": "org.opcfoundation.UA.TMC.v2.ProcessControlItemType",
+  "uav:typeName": "org.opcfoundation.UA.TMC.v2.ProcessControlItemType"
 }

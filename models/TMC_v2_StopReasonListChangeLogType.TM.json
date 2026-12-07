@@ -1,74 +1,826 @@
 {
+  "id": "urn:org.opcfoundation.UA.TMC.v2.StopReasonListChangeLogType",
+  "version": {
+    "model": "2.00.1"
+  },
   "@context": [
     "https://www.w3.org/2022/wot/td/v1.1",
     {
-      "dov": "http://azure.com/DigitalOperations/vocab#"
-    }
-  ],
-  "@type": "tm:ThingModel",
-  "id": "urn:org.opcfoundation.UA.TMC.v2.StopReasonListChangeLogType",
-  "title": "TMC_v2_StopReasonListChangeLogType",
-  "dov:typeRef": "org.opcfoundation.UA.TMC.v2.StopReasonListChangeLogType",
-  "dov:isEvent": true,
-  "links": [
+      "uav": "http://opcfoundation.org/UA/WoT-Binding/",
+      "ua": "http://opcfoundation.org/UA/",
+      "qudt": "http://qudt.org/schema/qudt/",
+      "ns1": "http://opcfoundation.org/UA/TMC/v2/",
+      "ns2": "http://opcfoundation.org/UA/DI/",
+      "ns3": "http://opcfoundation.org/UA/PackML/"
+    },
+    "http://opcfoundation.org/UA/WoT-Binding/v1.1/opc-ua-wot-binding.context.jsonld",
     {
-      "rel": "tm:extends",
-      "href": "urn:org.opcfoundation.UA.TMC.v2.MachineContextLogType",
-      "type": "application/tm+json"
+      "title": {
+        "@id": "https://www.w3.org/2019/wot/td#title",
+        "@language": null
+      },
+      "description": {
+        "@id": "https://www.w3.org/2019/wot/td#description",
+        "@language": null
+      }
     }
   ],
+  "@type": [
+    "tm:ThingModel",
+    "uav:eventType"
+  ],
+  "uav:bindingVersion": "1.1",
+  "title": "StopReasonListChangeLogType",
+  "uav:browseName": "ns1:StopReasonListChangeLogType",
+  "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=1015",
+  "description": "The StopReasonListChangeLogType event is generated when the stop reason list changes.",
+  "data": {
+    "type": "object",
+    "uav:fieldOrder": [
+      "EventId",
+      "EventType",
+      "SourceNode",
+      "SourceName",
+      "Time",
+      "ReceiveTime",
+      "Message",
+      "Severity",
+      "NewStopReasonMessages",
+      "OldStopReasonMessages"
+    ],
+    "properties": {
+      "EventId": {
+        "type": "string",
+        "contentEncoding": "base64"
+      },
+      "EventType": {
+        "type": "string"
+      },
+      "SourceNode": {
+        "type": "string"
+      },
+      "SourceName": {
+        "type": "string"
+      },
+      "Time": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "ReceiveTime": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "Message": {
+        "type": "string"
+      },
+      "Severity": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 1000
+      },
+      "NewStopReasonMessages": {
+        "@context": {
+          "title": {
+            "@id": "https://www.w3.org/2019/wot/td#title",
+            "@language": null
+          },
+          "description": {
+            "@id": "https://www.w3.org/2019/wot/td#description",
+            "@language": null
+          }
+        },
+        "type": "array",
+        "items": {
+          "type": "object",
+          "uav:typeName": "org.opcfoundation.UA.TMC.v2.MessageType",
+          "additionalProperties": false,
+          "properties": {
+            "ID": {
+              "uav:typeName": "org.opcfoundation.UA.String",
+              "type": "string",
+              "uav:mapToType": "i=12",
+              "uav:valueRank": -1,
+              "description": "Unique identifier for the localised text.",
+              "@context": {
+                "description": {
+                  "@id": "https://www.w3.org/2019/wot/td#description",
+                  "@language": null
+                }
+              }
+            },
+            "LocalText": {
+              "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+              "type": "string",
+              "uav:mapToType": "i=21",
+              "uav:valueRank": -1,
+              "description": "The localized text.",
+              "@context": {
+                "description": {
+                  "@id": "https://www.w3.org/2019/wot/td#description",
+                  "@language": null
+                }
+              }
+            }
+          },
+          "uav:fieldOrder": [
+            "ID",
+            "LocalText"
+          ],
+          "required": [
+            "ID",
+            "LocalText"
+          ]
+        },
+        "title": "NewStopReasonMessages",
+        "description": "The list of modified stop reasons.",
+        "uav:browseName": "ns1:NewStopReasonMessages",
+        "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=6172",
+        "uav:mapToType": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=3002",
+        "uav:valueRank": 1,
+        "uav:arrayDimensions": [
+          0
+        ],
+        "uav:modellingRule": "Mandatory",
+        "uav:typeName": "org.opcfoundation.UA.TMC.v2.MessageType"
+      },
+      "OldStopReasonMessages": {
+        "@context": {
+          "title": {
+            "@id": "https://www.w3.org/2019/wot/td#title",
+            "@language": null
+          },
+          "description": {
+            "@id": "https://www.w3.org/2019/wot/td#description",
+            "@language": null
+          }
+        },
+        "type": "array",
+        "items": {
+          "type": "object",
+          "uav:typeName": "org.opcfoundation.UA.TMC.v2.MessageType",
+          "additionalProperties": false,
+          "properties": {
+            "ID": {
+              "uav:typeName": "org.opcfoundation.UA.String",
+              "type": "string",
+              "uav:mapToType": "i=12",
+              "uav:valueRank": -1,
+              "description": "Unique identifier for the localised text.",
+              "@context": {
+                "description": {
+                  "@id": "https://www.w3.org/2019/wot/td#description",
+                  "@language": null
+                }
+              }
+            },
+            "LocalText": {
+              "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+              "type": "string",
+              "uav:mapToType": "i=21",
+              "uav:valueRank": -1,
+              "description": "The localized text.",
+              "@context": {
+                "description": {
+                  "@id": "https://www.w3.org/2019/wot/td#description",
+                  "@language": null
+                }
+              }
+            }
+          },
+          "uav:fieldOrder": [
+            "ID",
+            "LocalText"
+          ],
+          "required": [
+            "ID",
+            "LocalText"
+          ]
+        },
+        "title": "OldStopReasonMessages",
+        "description": "The list of stop reasons prior to the change.",
+        "uav:browseName": "ns1:OldStopReasonMessages",
+        "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=6171",
+        "uav:mapToType": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=3002",
+        "uav:valueRank": 1,
+        "uav:arrayDimensions": [
+          0
+        ],
+        "uav:modellingRule": "Mandatory",
+        "uav:typeName": "org.opcfoundation.UA.TMC.v2.MessageType"
+      }
+    },
+    "required": [
+      "EventId",
+      "EventType",
+      "SourceNode",
+      "SourceName",
+      "Time",
+      "ReceiveTime",
+      "Message",
+      "Severity",
+      "NewStopReasonMessages",
+      "OldStopReasonMessages"
+    ]
+  },
   "properties": {
     "NewStopReasonMessages": {
-      "dov:namespace": "http://opcfoundation.org/UA/TMC/v2/",
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "NewStopReasonMessages",
       "description": "The list of modified stop reasons.",
+      "uav:browseName": "ns1:NewStopReasonMessages",
+      "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=6172",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0fe0c10dd61b2626ae31e49147747cc2e11a4113a426a2ecb19a4fe75dc83494/versions/2.00.1",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
       "type": "array",
       "items": {
-        "title": "MessageType",
-        "description": "The MessageType provides a uniquely identified localised text.",
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.TMC.v2.MessageType",
+        "properties": {
+          "ID": {
+            "type": "string",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "description": "Unique identifier for the localised text.",
+            "uav:mapToType": "i=12",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.String"
+          },
+          "LocalText": {
+            "type": "string",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "description": "The localized text.",
+            "uav:mapToType": "i=21",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.LocalizedText"
+          }
+        },
         "required": [
           "ID",
           "LocalText"
         ],
-        "properties": {
-          "ID": {
-            "description": "Unique identifier for the localised text.",
-            "type": "string"
-          },
-          "LocalText": {
-            "description": "The localized text.",
-            "type": "string"
-          }
-        }
+        "uav:typeName": "org.opcfoundation.UA.TMC.v2.MessageType",
+        "additionalProperties": false,
+        "uav:fieldOrder": [
+          "ID",
+          "LocalText"
+        ]
       },
-      "readOnly": true
+      "uav:mapToType": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=3002",
+      "uav:valueRank": 1,
+      "uav:arrayDimensions": [
+        0
+      ],
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.TMC.v2.NewStopReasonMessages",
+      "uav:typeName": "org.opcfoundation.UA.TMC.v2.MessageType"
     },
     "OldStopReasonMessages": {
-      "dov:namespace": "http://opcfoundation.org/UA/TMC/v2/",
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "OldStopReasonMessages",
       "description": "The list of stop reasons prior to the change.",
+      "uav:browseName": "ns1:OldStopReasonMessages",
+      "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=6171",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0fe0c10dd61b2626ae31e49147747cc2e11a4113a426a2ecb19a4fe75dc83494/versions/2.00.1",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
       "type": "array",
       "items": {
-        "title": "MessageType",
-        "description": "The MessageType provides a uniquely identified localised text.",
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.TMC.v2.MessageType",
+        "properties": {
+          "ID": {
+            "type": "string",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "description": "Unique identifier for the localised text.",
+            "uav:mapToType": "i=12",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.String"
+          },
+          "LocalText": {
+            "type": "string",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "description": "The localized text.",
+            "uav:mapToType": "i=21",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.LocalizedText"
+          }
+        },
         "required": [
           "ID",
           "LocalText"
         ],
-        "properties": {
-          "ID": {
-            "description": "Unique identifier for the localised text.",
-            "type": "string"
-          },
-          "LocalText": {
-            "description": "The localized text.",
-            "type": "string"
-          }
-        }
+        "uav:typeName": "org.opcfoundation.UA.TMC.v2.MessageType",
+        "additionalProperties": false,
+        "uav:fieldOrder": [
+          "ID",
+          "LocalText"
+        ]
       },
-      "readOnly": true
+      "uav:mapToType": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=3002",
+      "uav:valueRank": 1,
+      "uav:arrayDimensions": [
+        0
+      ],
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.TMC.v2.OldStopReasonMessages",
+      "uav:typeName": "org.opcfoundation.UA.TMC.v2.MessageType"
     }
-  }
+  },
+  "links": [
+    {
+      "rel": "ua:HasSupertype",
+      "href": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=1089",
+      "uav:refId": "i=45",
+      "uav:refName": "MachineContextLogType"
+    },
+    {
+      "rel": "tm:extends",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/63aec9fd7b2fb8a9c0c23c47ec2a19d6edc04475c9fa58036a9739d0471216dc/versions/2.00.1",
+      "type": "application/tm\u002Bjson"
+    }
+  ],
+  "uav:nodes": {
+    "@type": "uav:NodeModel",
+    "profileVersion": "1.0",
+    "namespaceUris": [
+      "http://opcfoundation.org/UA/TMC/v2/",
+      "http://opcfoundation.org/UA/DI/",
+      "http://opcfoundation.org/UA/PackML/"
+    ],
+    "models": [
+      {
+        "modelUri": "http://opcfoundation.org/UA/TMC/v2/",
+        "version": "2.00.1",
+        "publicationDate": "2022-07-25T00:00:00Z",
+        "requiredModels": [
+          {
+            "modelUri": "http://opcfoundation.org/UA/",
+            "version": "1.05.01",
+            "publicationDate": "2022-01-24T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/DI/",
+            "version": "1.03.0",
+            "publicationDate": "2021-03-09T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/PackML/",
+            "version": "1.01",
+            "publicationDate": "2020-10-08T11:08:00Z"
+          }
+        ]
+      }
+    ],
+    "aliases": [
+      {
+        "alias": "Boolean",
+        "value": "i=1"
+      },
+      {
+        "alias": "UInt16",
+        "value": "i=5"
+      },
+      {
+        "alias": "Int32",
+        "value": "i=6"
+      },
+      {
+        "alias": "UInt32",
+        "value": "i=7"
+      },
+      {
+        "alias": "UInt64",
+        "value": "i=9"
+      },
+      {
+        "alias": "Double",
+        "value": "i=11"
+      },
+      {
+        "alias": "String",
+        "value": "i=12"
+      },
+      {
+        "alias": "DateTime",
+        "value": "i=13"
+      },
+      {
+        "alias": "ByteString",
+        "value": "i=15"
+      },
+      {
+        "alias": "NodeId",
+        "value": "i=17"
+      },
+      {
+        "alias": "ExpandedNodeId",
+        "value": "i=18"
+      },
+      {
+        "alias": "StatusCode",
+        "value": "i=19"
+      },
+      {
+        "alias": "LocalizedText",
+        "value": "i=21"
+      },
+      {
+        "alias": "Number",
+        "value": "i=26"
+      },
+      {
+        "alias": "Image",
+        "value": "i=30"
+      },
+      {
+        "alias": "HasModellingRule",
+        "value": "i=37"
+      },
+      {
+        "alias": "HasEncoding",
+        "value": "i=38"
+      },
+      {
+        "alias": "HasDescription",
+        "value": "i=39"
+      },
+      {
+        "alias": "HasTypeDefinition",
+        "value": "i=40"
+      },
+      {
+        "alias": "GeneratesEvent",
+        "value": "i=41"
+      },
+      {
+        "alias": "HasSubtype",
+        "value": "i=45"
+      },
+      {
+        "alias": "HasProperty",
+        "value": "i=46"
+      },
+      {
+        "alias": "HasComponent",
+        "value": "i=47"
+      },
+      {
+        "alias": "FromState",
+        "value": "i=51"
+      },
+      {
+        "alias": "ToState",
+        "value": "i=52"
+      },
+      {
+        "alias": "HasCause",
+        "value": "i=53"
+      },
+      {
+        "alias": "HasEffect",
+        "value": "i=54"
+      },
+      {
+        "alias": "HasSubStateMachine",
+        "value": "i=117"
+      },
+      {
+        "alias": "IdType",
+        "value": "i=256"
+      },
+      {
+        "alias": "Duration",
+        "value": "i=290"
+      },
+      {
+        "alias": "NumericRange",
+        "value": "i=291"
+      },
+      {
+        "alias": "UtcTime",
+        "value": "i=294"
+      },
+      {
+        "alias": "Argument",
+        "value": "i=296"
+      },
+      {
+        "alias": "Range",
+        "value": "i=884"
+      },
+      {
+        "alias": "EUInformation",
+        "value": "i=887"
+      },
+      {
+        "alias": "AlwaysGeneratesEvent",
+        "value": "i=3065"
+      },
+      {
+        "alias": "EnumValueType",
+        "value": "i=7594"
+      },
+      {
+        "alias": "TimeZoneDataType",
+        "value": "i=8912"
+      },
+      {
+        "alias": "HasTrueSubState",
+        "value": "i=9004"
+      },
+      {
+        "alias": "HasGuard",
+        "value": "i=15112"
+      },
+      {
+        "alias": "MessageType",
+        "value": "ns=1;i=3002"
+      },
+      {
+        "alias": "DataDefinitionType",
+        "value": "ns=1;i=3003"
+      },
+      {
+        "alias": "DataSetEntryType",
+        "value": "ns=1;i=3004"
+      },
+      {
+        "alias": "ParameterDependencyEnumeration",
+        "value": "ns=1;i=3005"
+      },
+      {
+        "alias": "StateEnumeration",
+        "value": "ns=1;i=3008"
+      },
+      {
+        "alias": "MaterialDefinitionType",
+        "value": "ns=1;i=3010"
+      },
+      {
+        "alias": "DataValueType",
+        "value": "ns=1;i=3011"
+      },
+      {
+        "alias": "MaterialLotType",
+        "value": "ns=1;i=3012"
+      },
+      {
+        "alias": "MaterialPointType",
+        "value": "ns=1;i=3013"
+      },
+      {
+        "alias": "MaterialStorageBufferDataType",
+        "value": "ns=1;i=3014"
+      },
+      {
+        "alias": "StorageLogicEnumeration",
+        "value": "ns=1;i=3015"
+      },
+      {
+        "alias": "ProductionOrderHeaderType",
+        "value": "ns=1;i=3016"
+      },
+      {
+        "alias": "ProductionStatusEnumeration",
+        "value": "ns=1;i=3017"
+      },
+      {
+        "alias": "DataSetType",
+        "value": "ns=1;i=3018"
+      },
+      {
+        "alias": "MaterialIntegrityAgentEnumeration",
+        "value": "ns=1;i=3020"
+      },
+      {
+        "alias": "DataSetDefinitionType",
+        "value": "ns=1;i=3021"
+      },
+      {
+        "alias": "ControlModeEnumeration",
+        "value": "ns=1;i=3023"
+      },
+      {
+        "alias": "MaterialSublotType",
+        "value": "ns=1;i=3025"
+      },
+      {
+        "alias": "MotorDirectionEnumeration",
+        "value": "ns=1;i=3026"
+      },
+      {
+        "alias": "RootCauseMessageType",
+        "value": "ns=1;i=3029"
+      },
+      {
+        "alias": "RootCauseGroupType",
+        "value": "ns=1;i=3030"
+      },
+      {
+        "alias": "StorageMixingLogicEnumeration",
+        "value": "ns=1;i=3035"
+      },
+      {
+        "alias": "MaterialListItemType",
+        "value": "ns=1;i=3036"
+      },
+      {
+        "alias": "MaterialListType",
+        "value": "ns=1;i=3037"
+      },
+      {
+        "alias": "ProductionOrderType",
+        "value": "ns=1;i=3038"
+      },
+      {
+        "alias": "MaterialStockStatusEnumeration",
+        "value": "ns=1;i=3039"
+      },
+      {
+        "alias": "MaterialValidationStatusEnumeration",
+        "value": "ns=1;i=3040"
+      }
+    ],
+    "nodes": [
+      {
+        "nodeClass": "ObjectType",
+        "nodeId": "ns=1;i=1015",
+        "browseName": "1:StopReasonListChangeLogType",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "StopReasonListChangeLogType"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "The StopReasonListChangeLogType event is generated when the stop reason list changes."
+          }
+        ],
+        "documentation": "https://reference.opcfoundation.org/TMC/v200/docs/9.16",
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6172"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6171"
+          },
+          {
+            "referenceType": "GeneratesEvent",
+            "isForward": false,
+            "target": "ns=1;i=1013"
+          },
+          {
+            "referenceType": "HasSubtype",
+            "isForward": false,
+            "target": "ns=1;i=1089"
+          }
+        ],
+        "superType": "ns=1;i=1089"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6172",
+        "browseName": "1:NewStopReasonMessages",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "NewStopReasonMessages"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "The list of modified stop reasons."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1015"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1015",
+        "dataType": "MessageType",
+        "valueRank": 1,
+        "arrayDimensions": "0",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6171",
+        "browseName": "1:OldStopReasonMessages",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OldStopReasonMessages"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "The list of stop reasons prior to the change."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1015"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1015",
+        "dataType": "MessageType",
+        "valueRank": 1,
+        "arrayDimensions": "0",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      }
+    ]
+  },
+  "uav:fullName": "org.opcfoundation.UA.TMC.v2.StopReasonListChangeLogType",
+  "uav:typeName": "org.opcfoundation.UA.TMC.v2.StopReasonListChangeLogType"
 }

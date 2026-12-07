@@ -1,169 +1,929 @@
 {
+  "id": "urn:org.opcfoundation.UA.IJT.Base.JoiningSystemResultType",
+  "version": {
+    "model": "1.01.0"
+  },
   "@context": [
     "https://www.w3.org/2022/wot/td/v1.1",
     {
-      "dov": "http://azure.com/DigitalOperations/vocab#"
-    }
-  ],
-  "@type": "tm:ThingModel",
-  "id": "urn:org.opcfoundation.UA.IJT.Base.JoiningSystemResultType",
-  "title": "IJT_Base_JoiningSystemResultType",
-  "dov:typeRef": "org.opcfoundation.UA.IJT.Base.JoiningSystemResultType",
-  "links": [],
-  "schemaDefinitions": {
-    "JoiningSystemResultType": {
-      "title": "ResultDataType",
-      "description": "Contains fields that were created during the execution of a recipe.",
-      "type": "object",
-      "dov:typeRef": "org.opcfoundation.UA.IJT.Base.JoiningSystemResultType",
-      "required": [
-        "ResultMetaData",
-        "ResultContent"
-      ],
-      "properties": {
-        "ResultMetaData": {
-          "title": "ResultMetaDataType",
-          "description": "Meta data of a result, describing the result.",
-          "type": "object",
-          "dov:typeRef": "org.opcfoundation.UA.Machinery.Result.ResultMetaDataType",
-          "required": [
-            "ResultId"
-          ],
-          "properties": {
-            "ResultId": {
-              "description": "System-wide unique identifier, which is assigned by the system. This ID can be used for fetching exactly this result using the method GetResultById and it is identical to the ResultId of the ResultReadyEventType. If the system does not manage resultIds, it should always be set to “NA”. ",
-              "type": "string"
-            },
-            "HasTransferableDataOnFile": {
-              "description": "Indicates that additional data for this result can be retrieved by temporary file transfer. If not provided, it is assumed that no file is available. ",
-              "type": "boolean"
-            },
-            "IsPartial": {
-              "description": "Indicates whether the result is the partial result of a total result. When not all samples are finished yet the result is 'partial'. If not provided, it is assumed to be a total result. ",
-              "type": "boolean"
-            },
-            "IsSimulated": {
-              "description": "Indicates whether the result was created in simulation mode. Simulation mode implies that the result is only generated for testing purposes and not based on real production data. If not provided, it is assumed to not be simulated. ",
-              "type": "boolean"
-            },
-            "ResultState": {
-              "description": "ResultState provides information about the current state of the process or measurement creating a result. Applications may use negative values for application-specific states. All other values shall only be used as defined in the following: 0 – Undefined initial value 1 – Completed: Processing was carried out completely 2 – Processing: Processing has not been finished yet 3 – Aborted: Processing was stopped at some point before completion 4 – Failed: Processing failed in some way ",
-              "type": "integer",
-              "minimum": -2147483648,
-              "maximum": 2147483647
-            },
-            "StepId": {
-              "description": "Identifies the step which produced the result. Although the system-wide unique JobId would be sufficient to identify the job which the result belongs to, this makes for easier filtering without keeping track of JobIds. This specification does not define how the stepId is transmitted to the system. Typically, it is provided by the client when starting an execution.",
-              "type": "string"
-            },
-            "PartId": {
-              "description": "Identifies the part used to produce the result. Although the system-wide unique JobId would be sufficient to identify the job which the result belongs to, this makes for easier filtering without keeping track of JobIds. This specification does not define how the partId is transmitted to the system. Typically, it is provided by the client when starting the job.",
-              "type": "string"
-            },
-            "ExternalRecipeId": {
-              "description": "External ID of the recipe in use which produced the result. The External ID is managed by the environment. This specification does not define how the externalRecipeId is transmitted to the system. Typically, it is provided by the client.",
-              "type": "string"
-            },
-            "InternalRecipeId": {
-              "description": "Internal ID of the recipe in use which produced the result. This ID is system-wide unique and it is assigned by the system.",
-              "type": "string"
-            },
-            "ProductId": {
-              "description": "Identifies the product used to produce the result. This specification does not define how the externalRecipeId is transmitted to the system. Typically, it is provided by the client.",
-              "type": "string"
-            },
-            "ExternalConfigurationId": {
-              "description": "External ID of the Configuration in use while the result was produced. It is managed by the Environment. This specification does not define how the externalConfigurationId is transmitted to the system. Typically, it is provided by the client.",
-              "type": "string"
-            },
-            "InternalConfigurationId": {
-              "description": "Internal ID of the Configuration in use while the result was produced. This ID is system-wide unique and it is assigned by the system.",
-              "type": "string"
-            },
-            "JobId": {
-              "description": "Identifies the job which produced the result. This ID is system-wide unique and it is assigned by the system. ",
-              "type": "string"
-            },
-            "CreationTime": {
-              "description": "CreationTime indicates the time when the result was created. Creation time on the measurement system (not the receive time of the server). It is recommended to always provide the creationTime. ",
-              "type": "string",
-              "format": "time"
-            },
-            "ProcessingTimes": {
-              "title": "ProcessingTimesDataType",
-              "description": "Contains measured times that were generated during the execution of a recipe.",
-              "type": "object",
-              "dov:typeRef": "org.opcfoundation.UA.Machinery.Result.ProcessingTimesDataType",
-              "required": [
-                "StartTime",
-                "EndTime"
-              ],
-              "properties": {
-                "StartTime": {
-                  "description": "Contains the time when the system started execution of the recipe.",
-                  "type": "string",
-                  "format": "time"
-                },
-                "EndTime": {
-                  "description": "Contains the time when the system finished (or stopped/aborted) execution of the recipe.",
-                  "type": "string",
-                  "format": "time"
-                },
-                "AcquisitionDuration": {
-                  "description": "Time spent by the system acquiring data.",
-                  "type": "string",
-                  "pattern": "^P(?!$)(?:(?:(?:(?:\\d+Y)|(?:\\d+\\.\\d+Y$))?(?:(?:\\d+M)|(?:\\d+\\.\\d+M$))?)|(?:(?:(?:\\d+W)|(?:\\d+\\.\\d+W$))?))(?:(?:\\d+D)|(?:\\d+\\.\\d+D$))?(?:T(?!$)(?:(?:\\d+H)|(?:\\d+\\.\\d+H$))?(?:(?:\\d+M)|(?:\\d+\\.\\d+M$))?(?:\\d+(?:\\.\\d+)?S)?)?$"
-                },
-                "ProcessingDuration": {
-                  "description": "Time spent by the system processing data.",
-                  "type": "string",
-                  "pattern": "^P(?!$)(?:(?:(?:(?:\\d+Y)|(?:\\d+\\.\\d+Y$))?(?:(?:\\d+M)|(?:\\d+\\.\\d+M$))?)|(?:(?:(?:\\d+W)|(?:\\d+\\.\\d+W$))?))(?:(?:\\d+D)|(?:\\d+\\.\\d+D$))?(?:T(?!$)(?:(?:\\d+H)|(?:\\d+\\.\\d+H$))?(?:(?:\\d+M)|(?:\\d+\\.\\d+M$))?(?:\\d+(?:\\.\\d+)?S)?)?$"
-                }
-              }
-            },
-            "ResultUri": {
-              "description": "Path to the actual measured result, managed external to the server.",
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            },
-            "ResultEvaluation": {
-              "title": "ResultEvaluationEnum",
-              "description": "The ResultEvaluation indicates whether the result was in tolerance.",
-              "dov:typeRef": "org.opcfoundation.UA.Machinery.Result.ResultEvaluationEnum",
-              "type": "integer",
-              "minimum": -2147483648,
-              "maximum": 2147483647
-            },
-            "ResultEvaluationCode": {
-              "description": "Vendor-specific code describing more details on resultEvaluation.",
-              "type": "integer",
-              "minimum": -9223372036854775808,
-              "maximum": 9223372036854775807
-            },
-            "ResultEvaluationDetails": {
-              "description": "The optional EvaluationDetails provides high level status information in a user-friendly text. This can be left empty for successful operations.",
-              "type": "string"
-            },
-            "FileFormat": {
-              "description": "The format in which the measurement results are available (e.g. QDAS, CSV, …) using the ResultTransfer Object. If multiple file formats are provided, the GenerateFileForRead of ResultTransfer should contain corresponding transferOptions, to select the file format. This specification does not define those transferOptions.",
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          }
-        },
-        "ResultContent": {
-          "description": "Abstract data type to be subtyped from to hold result data created by the selected recipe.",
-          "type": "array",
-          "items": {
-            "description": "Stand-in for an unspecified data type.",
-            "type": "string"
-          }
-        }
+      "uav": "http://opcfoundation.org/UA/WoT-Binding/",
+      "ua": "http://opcfoundation.org/UA/",
+      "qudt": "http://qudt.org/schema/qudt/",
+      "ns1": "http://opcfoundation.org/UA/IJT/Base/",
+      "ns2": "http://opcfoundation.org/UA/Machinery/Result/",
+      "ns3": "http://opcfoundation.org/UA/AMB/",
+      "ns4": "http://opcfoundation.org/UA/DI/",
+      "ns5": "http://opcfoundation.org/UA/Machinery/",
+      "@language": "en"
+    },
+    "http://opcfoundation.org/UA/WoT-Binding/v1.1/opc-ua-wot-binding.context.jsonld",
+    {
+      "title": {
+        "@id": "https://www.w3.org/2019/wot/td#title",
+        "@language": null
       }
     }
-  }
+  ],
+  "@type": [
+    "tm:ThingModel",
+    "uav:variableType"
+  ],
+  "uav:bindingVersion": "1.1",
+  "title": "JoiningSystemResultType",
+  "uav:browseName": "ns1:JoiningSystemResultType",
+  "uav:id": "nsu=http://opcfoundation.org/UA/IJT/Base/;i=2014",
+  "description": "The JoiningSystemResultType is a subtype of ResultType. It is used to expose the information of the ResultDataType in individual sub-variables.",
+  "links": [
+    {
+      "rel": "ua:HasStructuredComponent",
+      "href": "nsu=http://opcfoundation.org/UA/IJT/Base/;i=6003",
+      "uav:refId": "i=24136",
+      "uav:refName": "ResultMetaData"
+    },
+    {
+      "rel": "ua:HasSupertype",
+      "href": "nsu=http://opcfoundation.org/UA/Machinery/Result/;i=2001",
+      "uav:refId": "i=45"
+    },
+    {
+      "rel": "tm:extends",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/6145e4f668c06382ae4571757af5f9049c32202a9b1bfb4e8d77d284dda60ba3/versions/1.01.0",
+      "type": "application/tm\u002Bjson"
+    }
+  ],
+  "uav:nodes": {
+    "@type": "uav:NodeModel",
+    "profileVersion": "1.0",
+    "namespaceUris": [
+      "http://opcfoundation.org/UA/IJT/Base/",
+      "http://opcfoundation.org/UA/Machinery/Result/",
+      "http://opcfoundation.org/UA/AMB/",
+      "http://opcfoundation.org/UA/DI/",
+      "http://opcfoundation.org/UA/Machinery/"
+    ],
+    "models": [
+      {
+        "modelUri": "http://opcfoundation.org/UA/IJT/Base/",
+        "version": "1.01.0",
+        "publicationDate": "2025-10-06T00:00:00Z",
+        "modelVersion": "1.1.0",
+        "requiredModels": [
+          {
+            "modelUri": "http://opcfoundation.org/UA/",
+            "version": "1.05.05",
+            "publicationDate": "2025-06-30T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/DI/",
+            "version": "1.04.0",
+            "publicationDate": "2022-11-03T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/AMB/",
+            "version": "1.01.1",
+            "publicationDate": "2024-02-27T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/IA/",
+            "version": "1.01.4",
+            "publicationDate": "2025-05-23T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/Machinery/",
+            "version": "1.04.0",
+            "publicationDate": "2025-07-01T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/Machinery/Result/",
+            "version": "1.01.0",
+            "publicationDate": "2025-07-01T00:00:00Z"
+          }
+        ]
+      }
+    ],
+    "aliases": [
+      {
+        "alias": "Boolean",
+        "value": "i=1"
+      },
+      {
+        "alias": "Byte",
+        "value": "i=3"
+      },
+      {
+        "alias": "Int16",
+        "value": "i=4"
+      },
+      {
+        "alias": "Int32",
+        "value": "i=6"
+      },
+      {
+        "alias": "UInt32",
+        "value": "i=7"
+      },
+      {
+        "alias": "Int64",
+        "value": "i=8"
+      },
+      {
+        "alias": "UInt64",
+        "value": "i=9"
+      },
+      {
+        "alias": "Double",
+        "value": "i=11"
+      },
+      {
+        "alias": "String",
+        "value": "i=12"
+      },
+      {
+        "alias": "DateTime",
+        "value": "i=13"
+      },
+      {
+        "alias": "ByteString",
+        "value": "i=15"
+      },
+      {
+        "alias": "QualifiedName",
+        "value": "i=20"
+      },
+      {
+        "alias": "LocalizedText",
+        "value": "i=21"
+      },
+      {
+        "alias": "Number",
+        "value": "i=26"
+      },
+      {
+        "alias": "UInteger",
+        "value": "i=28"
+      },
+      {
+        "alias": "HasModellingRule",
+        "value": "i=37"
+      },
+      {
+        "alias": "HasEncoding",
+        "value": "i=38"
+      },
+      {
+        "alias": "HasDescription",
+        "value": "i=39"
+      },
+      {
+        "alias": "HasTypeDefinition",
+        "value": "i=40"
+      },
+      {
+        "alias": "GeneratesEvent",
+        "value": "i=41"
+      },
+      {
+        "alias": "HasSubtype",
+        "value": "i=45"
+      },
+      {
+        "alias": "HasProperty",
+        "value": "i=46"
+      },
+      {
+        "alias": "HasComponent",
+        "value": "i=47"
+      },
+      {
+        "alias": "IdType",
+        "value": "i=256"
+      },
+      {
+        "alias": "Duration",
+        "value": "i=290"
+      },
+      {
+        "alias": "NumericRange",
+        "value": "i=291"
+      },
+      {
+        "alias": "UtcTime",
+        "value": "i=294"
+      },
+      {
+        "alias": "Argument",
+        "value": "i=296"
+      },
+      {
+        "alias": "EUInformation",
+        "value": "i=887"
+      },
+      {
+        "alias": "HasInterface",
+        "value": "i=17603"
+      },
+      {
+        "alias": "HasAddIn",
+        "value": "i=17604"
+      },
+      {
+        "alias": "UriString",
+        "value": "i=23751"
+      },
+      {
+        "alias": "HasStructuredComponent",
+        "value": "i=24136"
+      },
+      {
+        "alias": "TrimmedString",
+        "value": "i=31918"
+      },
+      {
+        "alias": "DeviceHealthEnumeration",
+        "value": "ns=4;i=6244"
+      },
+      {
+        "alias": "ResultEvaluationEnum",
+        "value": "ns=2;i=3002"
+      },
+      {
+        "alias": "ResultDataType",
+        "value": "ns=2;i=3008"
+      },
+      {
+        "alias": "ResultCounterDataType",
+        "value": "ns=1;i=3004"
+      },
+      {
+        "alias": "ErrorInformationDataType",
+        "value": "ns=1;i=3006"
+      },
+      {
+        "alias": "ResultValueDataType",
+        "value": "ns=1;i=3007"
+      },
+      {
+        "alias": "KeyValueDataType",
+        "value": "ns=1;i=3008"
+      },
+      {
+        "alias": "StepResultDataType",
+        "value": "ns=1;i=3009"
+      },
+      {
+        "alias": "EntityDataType",
+        "value": "ns=1;i=3010"
+      },
+      {
+        "alias": "JoiningTraceDataType",
+        "value": "ns=1;i=3012"
+      },
+      {
+        "alias": "StepTraceDataType",
+        "value": "ns=1;i=3013"
+      },
+      {
+        "alias": "TraceContentDataType",
+        "value": "ns=1;i=3014"
+      },
+      {
+        "alias": "DesignValueDataType",
+        "value": "ns=1;i=3015"
+      },
+      {
+        "alias": "SignalDataType",
+        "value": "ns=1;i=3019"
+      },
+      {
+        "alias": "JoiningResultMetaDataType",
+        "value": "ns=1;i=3020"
+      },
+      {
+        "alias": "ReportedValueDataType",
+        "value": "ns=1;i=3022"
+      },
+      {
+        "alias": "JoiningProcessMetaDataType",
+        "value": "ns=1;i=3024"
+      }
+    ],
+    "nodes": [
+      {
+        "nodeClass": "VariableType",
+        "nodeId": "ns=1;i=2014",
+        "browseName": "1:JoiningSystemResultType",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "JoiningSystemResultType"
+          }
+        ],
+        "description": [
+          {
+            "locale": "en",
+            "value": "The JoiningSystemResultType is a subtype of ResultType. It is used to expose the information of the ResultDataType in individual sub-variables."
+          }
+        ],
+        "category": [
+          "IJT Result Variable Access",
+          "IJT Requested Result Variable Access"
+        ],
+        "documentation": "https://reference.opcfoundation.org/IJT/Base/v100/docs/9.2",
+        "references": [
+          {
+            "referenceType": "HasStructuredComponent",
+            "target": "ns=1;i=6003"
+          },
+          {
+            "referenceType": "HasSubtype",
+            "isForward": false,
+            "target": "ns=2;i=2001"
+          }
+        ],
+        "valueXml": "\u003Cuax:ExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:TypeId\u003E\n                    \u003Cuax:Identifier\u003Ens=2;i=5009\u003C/uax:Identifier\u003E\n                \u003C/uax:TypeId\u003E\n                \u003Cuax:Body\u003E\n                    \u003CResultDataType xmlns=\u0022http://opcfoundation.org/UA/Machinery/Result/Types.xsd\u0022\u003E\n                        \u003CResultMetaData\u003E\n                            \u003CTypeId xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                                \u003CIdentifier\u003Ens=2;i=5006\u003C/Identifier\u003E\n                            \u003C/TypeId\u003E\n                            \u003CBody xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                                \u003CResultMetaDataType xmlns=\u0022http://opcfoundation.org/UA/Machinery/Result/Types.xsd\u0022\u003E\n                                    \u003CEncodingMask\u003E0\u003C/EncodingMask\u003E\n                                    \u003CResultId\u003E\u003C/ResultId\u003E\n                                \u003C/ResultMetaDataType\u003E\n                            \u003C/Body\u003E\n                        \u003C/ResultMetaData\u003E\n                        \u003CResultContent /\u003E\n                    \u003C/ResultDataType\u003E\n                \u003C/uax:Body\u003E\n            \u003C/uax:ExtensionObject\u003E",
+        "dataType": "ResultDataType",
+        "arrayDimensions": "",
+        "superType": "ns=2;i=2001"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6003",
+        "browseName": "2:ResultMetaData",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ResultMetaData"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasStructuredComponent",
+            "target": "ns=1;i=6139"
+          },
+          {
+            "referenceType": "HasStructuredComponent",
+            "target": "ns=1;i=6137"
+          },
+          {
+            "referenceType": "HasStructuredComponent",
+            "target": "ns=1;i=6124"
+          },
+          {
+            "referenceType": "HasStructuredComponent",
+            "target": "ns=1;i=6101"
+          },
+          {
+            "referenceType": "HasStructuredComponent",
+            "target": "ns=1;i=6173"
+          },
+          {
+            "referenceType": "HasStructuredComponent",
+            "target": "ns=1;i=6135"
+          },
+          {
+            "referenceType": "HasStructuredComponent",
+            "target": "ns=1;i=6136"
+          },
+          {
+            "referenceType": "HasStructuredComponent",
+            "target": "ns=1;i=6098"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasStructuredComponent",
+            "target": "ns=1;i=6100"
+          },
+          {
+            "referenceType": "HasStructuredComponent",
+            "target": "ns=1;i=6010"
+          },
+          {
+            "referenceType": "HasStructuredComponent",
+            "target": "ns=1;i=6138"
+          },
+          {
+            "referenceType": "HasStructuredComponent",
+            "target": "ns=1;i=6160"
+          },
+          {
+            "referenceType": "HasStructuredComponent",
+            "target": "ns=1;i=6099"
+          },
+          {
+            "referenceType": "HasStructuredComponent",
+            "isForward": false,
+            "target": "ns=1;i=2014"
+          }
+        ],
+        "parentNodeId": "ns=1;i=2014",
+        "dataType": "JoiningResultMetaDataType",
+        "arrayDimensions": "",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=63"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6139",
+        "browseName": "1:AssemblyType",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "AssemblyType"
+          }
+        ],
+        "description": [
+          {
+            "locale": "en",
+            "value": "It provides the type of joining operation."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasStructuredComponent",
+            "isForward": false,
+            "target": "ns=1;i=6003"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6003",
+        "valueXml": "\u003Cuax:Byte xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E0\u003C/uax:Byte\u003E",
+        "dataType": "Byte",
+        "arrayDimensions": "",
+        "modellingRule": "Optional",
+        "typeDefinition": "i=63"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6137",
+        "browseName": "1:AssociatedEntities",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "AssociatedEntities"
+          }
+        ],
+        "description": [
+          {
+            "locale": "en",
+            "value": "It is a list of identifiers associated to the given result. \nExamples: ProductId, VIN, SocketId, JointId, JoiningProcessId, etc."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasStructuredComponent",
+            "isForward": false,
+            "target": "ns=1;i=6003"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6003",
+        "dataType": "EntityDataType",
+        "valueRank": 1,
+        "arrayDimensions": "0",
+        "modellingRule": "Optional",
+        "typeDefinition": "i=63"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6124",
+        "browseName": "1:Classification",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Classification"
+          }
+        ],
+        "description": [
+          {
+            "locale": "en",
+            "value": "It provides information on the classification of the result in the joining system."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasStructuredComponent",
+            "isForward": false,
+            "target": "ns=1;i=6003"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6003",
+        "valueXml": "\u003Cuax:Byte xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E0\u003C/uax:Byte\u003E",
+        "dataType": "Byte",
+        "arrayDimensions": "",
+        "modellingRule": "Optional",
+        "typeDefinition": "i=63"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6101",
+        "browseName": "1:Description",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Description"
+          }
+        ],
+        "description": [
+          {
+            "locale": "en",
+            "value": "It is the additional information associated with the result. It can contain information on the ResultContent."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasStructuredComponent",
+            "isForward": false,
+            "target": "ns=1;i=6003"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6003",
+        "valueXml": "\u003Cuax:LocalizedText xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022 /\u003E",
+        "dataType": "LocalizedText",
+        "arrayDimensions": "",
+        "modellingRule": "Optional",
+        "typeDefinition": "i=63"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6173",
+        "browseName": "1:ExtendedMetaData",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ExtendedMetaData"
+          }
+        ],
+        "description": [
+          {
+            "locale": "en",
+            "value": "It is used to send any additional meta data which cannot be sent using the existing properties. It shall be used only for sending meta data but not any content."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasStructuredComponent",
+            "isForward": false,
+            "target": "ns=1;i=6003"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6003",
+        "dataType": "KeyValueDataType",
+        "valueRank": 1,
+        "arrayDimensions": "0",
+        "modellingRule": "Optional",
+        "typeDefinition": "i=63"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6135",
+        "browseName": "1:InterventionType",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InterventionType"
+          }
+        ],
+        "description": [
+          {
+            "locale": "en",
+            "value": "It provides information on type of intervention which has occurred during the joining operation."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasStructuredComponent",
+            "isForward": false,
+            "target": "ns=1;i=6003"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6003",
+        "valueXml": "\u003Cuax:Byte xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E0\u003C/uax:Byte\u003E",
+        "dataType": "Byte",
+        "arrayDimensions": "",
+        "modellingRule": "Optional",
+        "typeDefinition": "i=63"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6136",
+        "browseName": "1:IsGeneratedOffline",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "IsGeneratedOffline"
+          }
+        ],
+        "description": [
+          {
+            "locale": "en",
+            "value": "It indicates that the result is generated when the asset was offline. The default value is false.\nNote: The definition of offline status is application specific.\nExample: Wireless tool performing joining in radio shadow."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasStructuredComponent",
+            "isForward": false,
+            "target": "ns=1;i=6003"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6003",
+        "valueXml": "\u003Cuax:Boolean xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003Efalse\u003C/uax:Boolean\u003E",
+        "dataType": "Boolean",
+        "arrayDimensions": "",
+        "modellingRule": "Optional",
+        "typeDefinition": "i=63"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6098",
+        "browseName": "1:JoiningTechnology",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "JoiningTechnology"
+          }
+        ],
+        "description": [
+          {
+            "locale": "en",
+            "value": "It is a human readable text to identify the joining technology."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasStructuredComponent",
+            "isForward": false,
+            "target": "ns=1;i=6003"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6003",
+        "valueXml": "\u003Cuax:LocalizedText xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022 /\u003E",
+        "dataType": "LocalizedText",
+        "arrayDimensions": "",
+        "modellingRule": "Optional",
+        "typeDefinition": "i=63"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6100",
+        "browseName": "1:Name",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Name"
+          }
+        ],
+        "description": [
+          {
+            "locale": "en",
+            "value": "It is the user-friendly name of the result."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasStructuredComponent",
+            "isForward": false,
+            "target": "ns=1;i=6003"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6003",
+        "valueXml": "\u003Cuax:String xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\u003C/uax:String\u003E",
+        "dataType": "String",
+        "arrayDimensions": "",
+        "modellingRule": "Optional",
+        "typeDefinition": "i=63"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6010",
+        "browseName": "1:OperationMode",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OperationMode"
+          }
+        ],
+        "description": [
+          {
+            "locale": "en",
+            "value": "It provides information on how the joining operation was performed."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasStructuredComponent",
+            "isForward": false,
+            "target": "ns=1;i=6003"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6003",
+        "valueXml": "\u003Cuax:Byte xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E0\u003C/uax:Byte\u003E",
+        "dataType": "Byte",
+        "arrayDimensions": "",
+        "typeDefinition": "i=63",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6138",
+        "browseName": "1:ResultCounters",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ResultCounters"
+          }
+        ],
+        "description": [
+          {
+            "locale": "en",
+            "value": "It is a list of counters associated to the given result. \nExamples: Batch Counter, Retry Counter, Channel Counter, etc."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasStructuredComponent",
+            "isForward": false,
+            "target": "ns=1;i=6003"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6003",
+        "dataType": "ResultCounterDataType",
+        "valueRank": 1,
+        "arrayDimensions": "0",
+        "modellingRule": "Optional",
+        "typeDefinition": "i=63"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6160",
+        "browseName": "2:ResultId",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ResultId"
+          }
+        ],
+        "description": [
+          {
+            "locale": "en",
+            "value": "System-wide unique identifier, which is assigned by the system. This ID can be used for fetching exactly this result using the method GetResultById and it is identical to the ResultId of the ResultReadyEventType.\nIf the system does not manage resultIds, it should always be set to \u201CNA\u201D.\n"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasStructuredComponent",
+            "isForward": false,
+            "target": "ns=1;i=6003"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6003",
+        "valueXml": "\u003Cuax:String xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\u003C/uax:String\u003E",
+        "dataType": "TrimmedString",
+        "arrayDimensions": "",
+        "typeDefinition": "i=63",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6099",
+        "browseName": "1:SequenceNumber",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "SequenceNumber"
+          }
+        ],
+        "description": [
+          {
+            "locale": "en",
+            "value": "It is a human readable text to identify the joining technology."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasStructuredComponent",
+            "isForward": false,
+            "target": "ns=1;i=6003"
+          }
+        ],
+        "parentNodeId": "ns=1;i=6003",
+        "valueXml": "\u003Cuax:Int64 xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E0\u003C/uax:Int64\u003E",
+        "dataType": "Int64",
+        "arrayDimensions": "",
+        "modellingRule": "Optional",
+        "typeDefinition": "i=63"
+      }
+    ]
+  },
+  "uav:fullName": "org.opcfoundation.UA.IJT.Base.JoiningSystemResultType",
+  "uav:typeName": "org.opcfoundation.UA.IJT.Base.JoiningSystemResultType"
 }

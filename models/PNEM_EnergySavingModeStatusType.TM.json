@@ -1,179 +1,490 @@
 {
+  "id": "urn:org.opcfoundation.UA.PNEM.EnergySavingModeStatusType",
+  "version": {
+    "model": "1.0.0"
+  },
   "@context": [
     "https://www.w3.org/2022/wot/td/v1.1",
     {
-      "dov": "http://azure.com/DigitalOperations/vocab#"
-    }
-  ],
-  "@type": "tm:ThingModel",
-  "id": "urn:org.opcfoundation.UA.PNEM.EnergySavingModeStatusType",
-  "title": "PNEM_EnergySavingModeStatusType",
-  "dov:typeRef": "org.opcfoundation.UA.PNEM.EnergySavingModeStatusType",
-  "links": [
+      "uav": "http://opcfoundation.org/UA/WoT-Binding/",
+      "ua": "http://opcfoundation.org/UA/",
+      "qudt": "http://qudt.org/schema/qudt/",
+      "ns1": "http://opcfoundation.org/UA/PNEM/",
+      "ns2": "http://opcfoundation.org/UA/DI/"
+    },
+    "http://opcfoundation.org/UA/WoT-Binding/v1.1/opc-ua-wot-binding.context.jsonld",
     {
-      "rel": "tm:extends",
-      "href": "urn:org.opcfoundation.UA.BaseObjectType",
-      "type": "application/tm+json"
+      "title": {
+        "@id": "https://www.w3.org/2019/wot/td#title",
+        "@language": null
+      }
     }
   ],
-  "tm:optional": [
-    "/properties/CurrentTransitionData",
-    "/events/CurrentTransitionData"
+  "@type": [
+    "tm:ThingModel",
+    "uav:objectType"
   ],
+  "uav:bindingVersion": "1.1",
+  "title": "EnergySavingModeStatusType",
+  "uav:browseName": "ns1:EnergySavingModeStatusType",
+  "uav:id": "nsu=http://opcfoundation.org/UA/PNEM/;i=1002",
   "properties": {
     "CurrentTransitionData": {
-      "dov:namespace": "http://opcfoundation.org/UA/PNEM/",
-      "title": "StandbyModeTransitionDataType",
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "CurrentTransitionData",
+      "uav:browseName": "ns1:CurrentTransitionData",
+      "uav:id": "nsu=http://opcfoundation.org/UA/PNEM/;i=6023",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/a03c9b153d966a3a1a426f92f74baaac3f42c7950bcba9a61743ae0952fdda73/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
       "type": "object",
-      "dov:typeRef": "org.opcfoundation.UA.PNEM.StandbyModeTransitionDataType",
+      "properties": {
+        "IDDestination": {
+          "type": "integer",
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "Identification of destination energy saving mode.",
+          "uav:mapToType": "i=3",
+          "uav:valueRank": -1,
+          "uav:typeName": "org.opcfoundation.UA.Byte"
+        },
+        "CurrentTimeToDestination": {
+          "type": "number",
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "Time needed to reach the mode IDDestination. Shall be a \u201CWorst case\u201D value if ongoing (dynamic) time value is not supported. Shall be 0 if destination energy saving mode is reached.",
+          "uav:mapToType": "i=290",
+          "uav:valueRank": -1,
+          "uav:typeName": "org.opcfoundation.UA.Duration"
+        },
+        "CurrentTimeToOperate": {
+          "type": "number",
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "Time needed to reach READY_TO_OPERATE if the energy saving mode is not regularly terminated. The server might update the value after reaching the destination state as long as the TimeMinLengthOfStay of the destination state is not reached.",
+          "uav:mapToType": "i=290",
+          "uav:valueRank": -1,
+          "uav:typeName": "org.opcfoundation.UA.Duration"
+        },
+        "EnergyConsumptionToDestination": {
+          "type": "number",
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "Energy consumption for actual transition. Shall be 0 if not in a transition state.",
+          "uav:mapToType": "i=10",
+          "uav:valueRank": -1,
+          "uav:typeName": "org.opcfoundation.UA.Float"
+        }
+      },
       "required": [
         "IDDestination",
         "CurrentTimeToDestination",
         "CurrentTimeToOperate",
         "EnergyConsumptionToDestination"
       ],
-      "properties": {
-        "IDDestination": {
-          "description": "Identification of destination energy saving mode.",
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 255
-        },
-        "CurrentTimeToDestination": {
-          "description": "Time needed to reach the mode IDDestination. Shall be a “Worst case” value if ongoing (dynamic) time value is not supported. Shall be 0 if destination energy saving mode is reached.",
-          "type": "string",
-          "pattern": "^P(?!$)(?:(?:(?:(?:\\d+Y)|(?:\\d+\\.\\d+Y$))?(?:(?:\\d+M)|(?:\\d+\\.\\d+M$))?)|(?:(?:(?:\\d+W)|(?:\\d+\\.\\d+W$))?))(?:(?:\\d+D)|(?:\\d+\\.\\d+D$))?(?:T(?!$)(?:(?:\\d+H)|(?:\\d+\\.\\d+H$))?(?:(?:\\d+M)|(?:\\d+\\.\\d+M$))?(?:\\d+(?:\\.\\d+)?S)?)?$"
-        },
-        "CurrentTimeToOperate": {
-          "description": "Time needed to reach READY_TO_OPERATE if the energy saving mode is not regularly terminated. The server might update the value after reaching the destination state as long as the TimeMinLengthOfStay of the destination state is not reached.",
-          "type": "string",
-          "pattern": "^P(?!$)(?:(?:(?:(?:\\d+Y)|(?:\\d+\\.\\d+Y$))?(?:(?:\\d+M)|(?:\\d+\\.\\d+M$))?)|(?:(?:(?:\\d+W)|(?:\\d+\\.\\d+W$))?))(?:(?:\\d+D)|(?:\\d+\\.\\d+D$))?(?:T(?!$)(?:(?:\\d+H)|(?:\\d+\\.\\d+H$))?(?:(?:\\d+M)|(?:\\d+\\.\\d+M$))?(?:\\d+(?:\\.\\d+)?S)?)?$"
-        },
-        "EnergyConsumptionToDestination": {
-          "description": "Energy consumption for actual transition. Shall be 0 if not in a transition state.",
-          "type": "number",
-          "minimum": -3.40e+38,
-          "maximum": 3.40e+38
-        }
-      },
-      "readOnly": true
+      "uav:mapToType": "nsu=http://opcfoundation.org/UA/PNEM/;i=3002",
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.PNEM.CurrentTransitionData",
+      "uav:typeName": "org.opcfoundation.UA.PNEM.StandbyModeTransitionDataType",
+      "additionalProperties": false,
+      "uav:fieldOrder": [
+        "IDDestination",
+        "CurrentTimeToDestination",
+        "CurrentTimeToOperate",
+        "EnergyConsumptionToDestination"
+      ]
     },
     "StateInformation": {
-      "dov:namespace": "http://opcfoundation.org/UA/PNEM/",
-      "title": "EnergyStateInformationDataType",
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "StateInformation",
+      "uav:browseName": "ns1:StateInformation",
+      "uav:id": "nsu=http://opcfoundation.org/UA/PNEM/;i=6024",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/a03c9b153d966a3a1a426f92f74baaac3f42c7950bcba9a61743ae0952fdda73/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
       "type": "object",
-      "dov:typeRef": "org.opcfoundation.UA.PNEM.EnergyStateInformationDataType",
+      "properties": {
+        "IDSource": {
+          "type": "integer",
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "PROFIenergy mode ID of current energy saving mode. Servers not implementing PROFIenergy shall always set this field to 0.",
+          "uav:mapToType": "i=3",
+          "uav:valueRank": -1,
+          "uav:typeName": "org.opcfoundation.UA.Byte"
+        },
+        "IDDestination": {
+          "type": "integer",
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "PROFIenergy mode ID of destination energy saving mode. Servers not implementing PROFIenergy shall always set this field to 0.",
+          "uav:mapToType": "i=3",
+          "uav:valueRank": -1,
+          "uav:typeName": "org.opcfoundation.UA.Byte"
+        },
+        "RegularTimeToOperate": {
+          "type": "number",
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "Time needed to reach READY_TO_OPERATE if the energy saving mode is regularly terminated. Shall be 0 if IDSource is equal to 0xFF (The StandbyManagementStatus variable has the value READY_TO_OPERATE).",
+          "uav:mapToType": "i=290",
+          "uav:valueRank": -1,
+          "uav:typeName": "org.opcfoundation.UA.Duration"
+        },
+        "ModePowerConsumption": {
+          "type": "number",
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "Power consumption in actual state.",
+          "uav:mapToType": "i=10",
+          "uav:valueRank": -1,
+          "uav:typeName": "org.opcfoundation.UA.Float"
+        }
+      },
       "required": [
         "IDSource",
         "IDDestination",
         "RegularTimeToOperate",
         "ModePowerConsumption"
       ],
-      "properties": {
-        "IDSource": {
-          "description": "PROFIenergy mode ID of current energy saving mode. Servers not implementing PROFIenergy shall always set this field to 0.",
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 255
-        },
-        "IDDestination": {
-          "description": "PROFIenergy mode ID of destination energy saving mode. Servers not implementing PROFIenergy shall always set this field to 0.",
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 255
-        },
-        "RegularTimeToOperate": {
-          "description": "Time needed to reach READY_TO_OPERATE if the energy saving mode is regularly terminated. Shall be 0 if IDSource is equal to 0xFF (The StandbyManagementStatus variable has the value READY_TO_OPERATE).",
-          "type": "string",
-          "pattern": "^P(?!$)(?:(?:(?:(?:\\d+Y)|(?:\\d+\\.\\d+Y$))?(?:(?:\\d+M)|(?:\\d+\\.\\d+M$))?)|(?:(?:(?:\\d+W)|(?:\\d+\\.\\d+W$))?))(?:(?:\\d+D)|(?:\\d+\\.\\d+D$))?(?:T(?!$)(?:(?:\\d+H)|(?:\\d+\\.\\d+H$))?(?:(?:\\d+M)|(?:\\d+\\.\\d+M$))?(?:\\d+(?:\\.\\d+)?S)?)?$"
-        },
-        "ModePowerConsumption": {
-          "description": "Power consumption in actual state.",
-          "type": "number",
-          "minimum": -3.40e+38,
-          "maximum": 3.40e+38
-        }
-      },
-      "readOnly": true
+      "uav:mapToType": "nsu=http://opcfoundation.org/UA/PNEM/;i=3003",
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.PNEM.StateInformation",
+      "uav:typeName": "org.opcfoundation.UA.PNEM.EnergyStateInformationDataType",
+      "additionalProperties": false,
+      "uav:fieldOrder": [
+        "IDSource",
+        "IDDestination",
+        "RegularTimeToOperate",
+        "ModePowerConsumption"
+      ]
     }
   },
-  "events": {
-    "CurrentTransitionData": {
-      "dov:namespace": "http://opcfoundation.org/UA/PNEM/",
-      "data": {
-        "title": "StandbyModeTransitionDataType",
-        "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.PNEM.StandbyModeTransitionDataType",
-        "required": [
-          "IDDestination",
-          "CurrentTimeToDestination",
-          "CurrentTimeToOperate",
-          "EnergyConsumptionToDestination"
-        ],
-        "properties": {
-          "IDDestination": {
-            "description": "Identification of destination energy saving mode.",
-            "type": "integer",
-            "minimum": 0,
-            "maximum": 255
-          },
-          "CurrentTimeToDestination": {
-            "description": "Time needed to reach the mode IDDestination. Shall be a “Worst case” value if ongoing (dynamic) time value is not supported. Shall be 0 if destination energy saving mode is reached.",
-            "type": "string",
-            "pattern": "^P(?!$)(?:(?:(?:(?:\\d+Y)|(?:\\d+\\.\\d+Y$))?(?:(?:\\d+M)|(?:\\d+\\.\\d+M$))?)|(?:(?:(?:\\d+W)|(?:\\d+\\.\\d+W$))?))(?:(?:\\d+D)|(?:\\d+\\.\\d+D$))?(?:T(?!$)(?:(?:\\d+H)|(?:\\d+\\.\\d+H$))?(?:(?:\\d+M)|(?:\\d+\\.\\d+M$))?(?:\\d+(?:\\.\\d+)?S)?)?$"
-          },
-          "CurrentTimeToOperate": {
-            "description": "Time needed to reach READY_TO_OPERATE if the energy saving mode is not regularly terminated. The server might update the value after reaching the destination state as long as the TimeMinLengthOfStay of the destination state is not reached.",
-            "type": "string",
-            "pattern": "^P(?!$)(?:(?:(?:(?:\\d+Y)|(?:\\d+\\.\\d+Y$))?(?:(?:\\d+M)|(?:\\d+\\.\\d+M$))?)|(?:(?:(?:\\d+W)|(?:\\d+\\.\\d+W$))?))(?:(?:\\d+D)|(?:\\d+\\.\\d+D$))?(?:T(?!$)(?:(?:\\d+H)|(?:\\d+\\.\\d+H$))?(?:(?:\\d+M)|(?:\\d+\\.\\d+M$))?(?:\\d+(?:\\.\\d+)?S)?)?$"
-          },
-          "EnergyConsumptionToDestination": {
-            "description": "Energy consumption for actual transition. Shall be 0 if not in a transition state.",
-            "type": "number",
-            "minimum": -3.40e+38,
-            "maximum": 3.40e+38
-          }
-        }
-      }
+  "tm:optional": [
+    "/properties/CurrentTransitionData"
+  ],
+  "links": [
+    {
+      "rel": "ua:HasSupertype",
+      "href": "i=58",
+      "uav:refId": "i=45"
     },
-    "StateInformation": {
-      "dov:namespace": "http://opcfoundation.org/UA/PNEM/",
-      "data": {
-        "title": "EnergyStateInformationDataType",
-        "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.PNEM.EnergyStateInformationDataType",
-        "required": [
-          "IDSource",
-          "IDDestination",
-          "RegularTimeToOperate",
-          "ModePowerConsumption"
-        ],
-        "properties": {
-          "IDSource": {
-            "description": "PROFIenergy mode ID of current energy saving mode. Servers not implementing PROFIenergy shall always set this field to 0.",
-            "type": "integer",
-            "minimum": 0,
-            "maximum": 255
-          },
-          "IDDestination": {
-            "description": "PROFIenergy mode ID of destination energy saving mode. Servers not implementing PROFIenergy shall always set this field to 0.",
-            "type": "integer",
-            "minimum": 0,
-            "maximum": 255
-          },
-          "RegularTimeToOperate": {
-            "description": "Time needed to reach READY_TO_OPERATE if the energy saving mode is regularly terminated. Shall be 0 if IDSource is equal to 0xFF (The StandbyManagementStatus variable has the value READY_TO_OPERATE).",
-            "type": "string",
-            "pattern": "^P(?!$)(?:(?:(?:(?:\\d+Y)|(?:\\d+\\.\\d+Y$))?(?:(?:\\d+M)|(?:\\d+\\.\\d+M$))?)|(?:(?:(?:\\d+W)|(?:\\d+\\.\\d+W$))?))(?:(?:\\d+D)|(?:\\d+\\.\\d+D$))?(?:T(?!$)(?:(?:\\d+H)|(?:\\d+\\.\\d+H$))?(?:(?:\\d+M)|(?:\\d+\\.\\d+M$))?(?:\\d+(?:\\.\\d+)?S)?)?$"
-          },
-          "ModePowerConsumption": {
-            "description": "Power consumption in actual state.",
-            "type": "number",
-            "minimum": -3.40e+38,
-            "maximum": 3.40e+38
-          }
-        }
-      }
+    {
+      "rel": "tm:extends",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/2a48adb38f2881d840a076523f897adfa9c11c122fca25baaadd0bbdfe4e9dbc/versions/1.05.07",
+      "type": "application/tm\u002Bjson"
     }
-  }
+  ],
+  "uav:nodes": {
+    "@type": "uav:NodeModel",
+    "profileVersion": "1.0",
+    "namespaceUris": [
+      "http://opcfoundation.org/UA/PNEM/",
+      "http://opcfoundation.org/UA/DI/"
+    ],
+    "models": [
+      {
+        "modelUri": "http://opcfoundation.org/UA/PNEM/",
+        "version": "1.0.0",
+        "publicationDate": "2021-03-11T00:00:00Z",
+        "requiredModels": [
+          {
+            "modelUri": "http://opcfoundation.org/UA/",
+            "version": "1.04.7",
+            "publicationDate": "2020-07-15T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/DI/",
+            "version": "1.02.2",
+            "publicationDate": "2020-06-02T00:00:00Z"
+          }
+        ]
+      }
+    ],
+    "aliases": [
+      {
+        "alias": "Boolean",
+        "value": "i=1"
+      },
+      {
+        "alias": "Byte",
+        "value": "i=3"
+      },
+      {
+        "alias": "UInt16",
+        "value": "i=5"
+      },
+      {
+        "alias": "UInt32",
+        "value": "i=7"
+      },
+      {
+        "alias": "Float",
+        "value": "i=10"
+      },
+      {
+        "alias": "Double",
+        "value": "i=11"
+      },
+      {
+        "alias": "String",
+        "value": "i=12"
+      },
+      {
+        "alias": "DateTime",
+        "value": "i=13"
+      },
+      {
+        "alias": "ByteString",
+        "value": "i=15"
+      },
+      {
+        "alias": "LocalizedText",
+        "value": "i=21"
+      },
+      {
+        "alias": "Number",
+        "value": "i=26"
+      },
+      {
+        "alias": "HasModellingRule",
+        "value": "i=37"
+      },
+      {
+        "alias": "HasEncoding",
+        "value": "i=38"
+      },
+      {
+        "alias": "HasDescription",
+        "value": "i=39"
+      },
+      {
+        "alias": "HasTypeDefinition",
+        "value": "i=40"
+      },
+      {
+        "alias": "HasSubtype",
+        "value": "i=45"
+      },
+      {
+        "alias": "HasProperty",
+        "value": "i=46"
+      },
+      {
+        "alias": "HasComponent",
+        "value": "i=47"
+      },
+      {
+        "alias": "IdType",
+        "value": "i=256"
+      },
+      {
+        "alias": "Duration",
+        "value": "i=290"
+      },
+      {
+        "alias": "NumericRange",
+        "value": "i=291"
+      },
+      {
+        "alias": "Argument",
+        "value": "i=296"
+      },
+      {
+        "alias": "EUInformation",
+        "value": "i=887"
+      },
+      {
+        "alias": "EnumValueType",
+        "value": "i=7594"
+      },
+      {
+        "alias": "StandbyModeTransitionDataType",
+        "value": "ns=1;i=3002"
+      },
+      {
+        "alias": "EnergyStateInformationDataType",
+        "value": "ns=1;i=3003"
+      },
+      {
+        "alias": "PeVersionDataType",
+        "value": "ns=1;i=3004"
+      },
+      {
+        "alias": "AcPeDataType",
+        "value": "ns=1;i=3005"
+      },
+      {
+        "alias": "AcPpDataType",
+        "value": "ns=1;i=3006"
+      },
+      {
+        "alias": "PeClassEnumeration",
+        "value": "ns=1;i=3007"
+      },
+      {
+        "alias": "PeSubclassEnumeration",
+        "value": "ns=1;i=3008"
+      },
+      {
+        "alias": "AccuracyClassEnumeration",
+        "value": "ns=1;i=3009"
+      },
+      {
+        "alias": "AccuracyDomainEnumeration",
+        "value": "ns=1;i=3010"
+      }
+    ],
+    "nodes": [
+      {
+        "nodeClass": "ObjectType",
+        "nodeId": "ns=1;i=1002",
+        "browseName": "1:EnergySavingModeStatusType",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "EnergySavingModeStatusType"
+          }
+        ],
+        "documentation": "https://reference.opcfoundation.org/v104/PNEM/v100/docs/8.1.3",
+        "references": [
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6023"
+          },
+          {
+            "referenceType": "HasSubtype",
+            "isForward": false,
+            "target": "i=58"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6024"
+          }
+        ],
+        "superType": "i=58"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6023",
+        "browseName": "1:CurrentTransitionData",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "CurrentTransitionData"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1002"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1002",
+        "dataType": "StandbyModeTransitionDataType",
+        "arrayDimensions": "",
+        "typeDefinition": "i=63",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6024",
+        "browseName": "1:StateInformation",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "StateInformation"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1002"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1002",
+        "valueXml": "\u003Cuax:ExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003Cuax:TypeId\u003E\n          \u003Cuax:Identifier\u003Ens=1;i=5005\u003C/uax:Identifier\u003E\n        \u003C/uax:TypeId\u003E\n        \u003Cuax:Body\u003E\n          \u003CEnergyStateInformationDataType xmlns=\u0022http://opcfoundation.org/UA/PNEM/Types.xsd\u0022\u003E\n            \u003CIDSource\u003E0\u003C/IDSource\u003E\n            \u003CIDDestination\u003E0\u003C/IDDestination\u003E\n            \u003CRegularTimeToOperate\u003E0\u003C/RegularTimeToOperate\u003E\n            \u003CModePowerConsumption\u003E0\u003C/ModePowerConsumption\u003E\n          \u003C/EnergyStateInformationDataType\u003E\n        \u003C/uax:Body\u003E\n      \u003C/uax:ExtensionObject\u003E",
+        "dataType": "EnergyStateInformationDataType",
+        "arrayDimensions": "",
+        "typeDefinition": "i=63",
+        "modellingRule": "Mandatory"
+      }
+    ]
+  },
+  "uav:fullName": "org.opcfoundation.UA.PNEM.EnergySavingModeStatusType",
+  "uav:typeName": "org.opcfoundation.UA.PNEM.EnergySavingModeStatusType"
 }

@@ -1,222 +1,279 @@
 {
+  "id": "urn:org.opcfoundation.UA.PROFINET.IPnEquipmentType",
+  "version": {
+    "model": "1.0.1"
+  },
   "@context": [
     "https://www.w3.org/2022/wot/td/v1.1",
     {
-      "dov": "http://azure.com/DigitalOperations/vocab#"
+      "uav": "http://opcfoundation.org/UA/WoT-Binding/",
+      "ua": "http://opcfoundation.org/UA/",
+      "qudt": "http://qudt.org/schema/qudt/",
+      "ns1": "http://opcfoundation.org/UA/PROFINET/"
+    },
+    "http://opcfoundation.org/UA/WoT-Binding/v1.1/opc-ua-wot-binding.context.jsonld",
+    {
+      "title": {
+        "@id": "https://www.w3.org/2019/wot/td#title",
+        "@language": null
+      }
     }
   ],
-  "@type": "tm:ThingModel",
-  "id": "urn:org.opcfoundation.UA.PROFINET.IPnEquipmentType",
-  "title": "PROFINET_IPnEquipmentType",
-  "dov:typeRef": "org.opcfoundation.UA.PROFINET.IPnEquipmentType",
-  "links": [
-    {
-      "rel": "tm:extends",
-      "href": "urn:org.opcfoundation.UA.BaseInterfaceType",
-      "type": "application/tm+json"
-    },
-    {
-      "rel": "dov:component",
-      "dov:refName": "Alarms",
-      "href": "urn:org.opcfoundation.UA.FolderType",
-      "type": "application/tm+json"
-    },
-    {
-      "rel": "dov:reference",
-      "dov:refName": "Assets",
-      "href": "urn:org.opcfoundation.UA.PROFINET.PnAssetContainerType",
-      "type": "application/tm+json"
-    },
-    {
-      "rel": "dov:reference",
-      "dov:refName": "IM",
-      "href": "urn:org.opcfoundation.UA.PROFINET.PnIdentificationType",
-      "type": "application/tm+json"
-    },
-    {
-      "rel": "dov:capability",
-      "dov:refName": "Interfaces",
-      "href": "urn:org.opcfoundation.UA.PROFINET.PnInterfaceContainerType",
-      "type": "application/tm+json"
-    },
-    {
-      "rel": "dov:reference",
-      "dov:refName": "Modules",
-      "href": "urn:org.opcfoundation.UA.PROFINET.PnRealModuleContainerType",
-      "type": "application/tm+json"
-    }
+  "@type": [
+    "tm:ThingModel",
+    "uav:objectType"
   ],
-  "schemaDefinitions": {
-    "PnChannelAccumulativeEnumeration": {
-      "type": "object",
-      "dov:typeRef": "org.opcfoundation.UA.PROFINET.PnChannelAccumulativeEnumeration",
-      "const": {
-        "SINGLE": 0,
-        "ACCUMULATIVE": 256
-      },
-      "properties": {
-        "SINGLE": {
-          "description": "Single channel  Diagnosis only for the reported channel ",
-          "type": "integer"
-        },
-        "ACCUMULATIVE": {
-          "description": "Multiple channel  Accumulative diagnosis from more than one channel ",
-          "type": "integer"
-        }
-      }
-    },
-    "PnChannelDirectionEnumeration": {
-      "type": "object",
-      "dov:typeRef": "org.opcfoundation.UA.PROFINET.PnChannelDirectionEnumeration",
-      "const": {
-        "MANUFACTURER_SPECIFIC": 0,
-        "INPUT_CHANNEL": 8192,
-        "OUTPUT_CHANNEL": 16384,
-        "BIDIRECTIONAL_CHANNEL": 24576
-      },
-      "properties": {
-        "MANUFACTURER_SPECIFIC": {
-          "description": "Manufacturer specific",
-          "type": "integer"
-        },
-        "INPUT_CHANNEL": {
-          "description": "Input",
-          "type": "integer"
-        },
-        "OUTPUT_CHANNEL": {
-          "description": "Output",
-          "type": "integer"
-        },
-        "BIDIRECTIONAL_CHANNEL": {
-          "description": "Input/Output",
-          "type": "integer"
-        }
-      }
-    },
-    "PnChannelMaintenanceEnumeration": {
-      "type": "object",
-      "dov:typeRef": "org.opcfoundation.UA.PROFINET.PnChannelMaintenanceEnumeration",
-      "const": {
-        "FAULT": 0,
-        "MAINTENANCE_REQUIRED": 512,
-        "MAINTENANCE_DEMANDED": 1024,
-        "USE_QUALIFIED_CHANNEL_QUALIFIER": 1536
-      },
-      "properties": {
-        "FAULT": {
-          "description": "Fault",
-          "type": "integer"
-        },
-        "MAINTENANCE_REQUIRED": {
-          "description": "Maintenance required",
-          "type": "integer"
-        },
-        "MAINTENANCE_DEMANDED": {
-          "description": "Maintenance demanded",
-          "type": "integer"
-        },
-        "USE_QUALIFIED_CHANNEL_QUALIFIER": {
-          "description": "Use QualifiedChannelQualifier variable",
-          "type": "integer"
-        }
-      }
-    },
-    "PnChannelSpecifierEnumeration": {
-      "type": "object",
-      "dov:typeRef": "org.opcfoundation.UA.PROFINET.PnChannelSpecifierEnumeration",
-      "const": {
-        "ALL_DISAPPEARS": 0,
-        "APPEARS": 2048,
-        "DISAPPEARS": 4096,
-        "DISAPPEARS_OTHER_REMAIN": 6144
-      },
-      "properties": {
-        "ALL_DISAPPEARS": {
-          "description": "The Diagnosis ASE contains no longer any entries (of any severity) for this channel",
-          "type": "integer"
-        },
-        "APPEARS": {
-          "description": "An event appears and/or exists further The Diagnosis ASE contains this and possible other entries for this channel. ",
-          "type": "integer"
-        },
-        "DISAPPEARS": {
-          "description": "An event disappears and/or exists no longer The Diagnosis ASE contains no longer any entries of the same severity for this channel ",
-          "type": "integer"
-        },
-        "DISAPPEARS_OTHER_REMAIN": {
-          "description": "An event disappears The Diagnosis ASE still contains other entries of the same severity for this channel ",
-          "type": "integer"
-        }
-      }
-    },
-    "PnChannelTypeEnumeration": {
-      "type": "object",
-      "dov:typeRef": "org.opcfoundation.UA.PROFINET.PnChannelTypeEnumeration",
-      "const": {
-        "UNSPECIFIC": 0,
-        "S1BIT": 1,
-        "S2BIT": 2,
-        "S4BIT": 3,
-        "S8BIT": 4,
-        "S16BIT": 5,
-        "S32BIT": 6,
-        "S64BIT": 7
-      },
-      "properties": {
-        "UNSPECIFIC": {
-          "description": "Shall be used if the field ChannelNumber contains the value 0x8000 (submodule) Furthermore, it shall be used if none of the below defined types are appropriate. ",
-          "type": "integer"
-        },
-        "S1BIT": {
-          "description": "The data length of this channel is 1 Bit.",
-          "type": "integer"
-        },
-        "S2BIT": {
-          "description": "The data length of this channel is 2 Bit.",
-          "type": "integer"
-        },
-        "S4BIT": {
-          "description": "The data length of this channel is 4 Bit.",
-          "type": "integer"
-        },
-        "S8BIT": {
-          "description": "The data length of this channel is 8 Bit.",
-          "type": "integer"
-        },
-        "S16BIT": {
-          "description": "The data length of this channel is 16 Bit.",
-          "type": "integer"
-        },
-        "S32BIT": {
-          "description": "The data length of this channel is 32 Bit.",
-          "type": "integer"
-        },
-        "S64BIT": {
-          "description": "The data length of this channel is 64 Bit.",
-          "type": "integer"
-        }
-      }
-    }
-  },
-  "tm:optional": [
-    "/actions/ShowLocation",
-    "/properties/Diagnosis",
-    "/properties/Vendor",
-    "/events/Diagnosis"
-  ],
-  "actions": {
-    "ShowLocation": {
-      "dov:namespace": "http://opcfoundation.org/UA/PROFINET/"
-    }
-  },
+  "uav:bindingVersion": "1.1",
+  "title": "IPnEquipmentType",
+  "uav:browseName": "ns1:IPnEquipmentType",
+  "uav:id": "nsu=http://opcfoundation.org/UA/PROFINET/;i=1032",
+  "uav:isAbstract": true,
   "properties": {
     "Diagnosis": {
-      "dov:namespace": "http://opcfoundation.org/UA/PROFINET/",
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "Diagnosis",
+      "uav:browseName": "ns1:Diagnosis",
+      "uav:id": "nsu=http://opcfoundation.org/UA/PROFINET/;i=6176",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/a03c9b153d966a3a1a426f92f74baaac3f42c7950bcba9a61743ae0952fdda73/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
       "type": "array",
       "items": {
-        "title": "PnDeviceDiagnosisDataType",
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.PROFINET.PnDeviceDiagnosisDataType",
+        "properties": {
+          "API": {
+            "type": "integer",
+            "uav:mapToType": "i=7",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.UInt32"
+          },
+          "Slot": {
+            "type": "integer",
+            "uav:mapToType": "i=5",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.UInt16"
+          },
+          "Subslot": {
+            "type": "integer",
+            "uav:mapToType": "i=5",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.UInt16"
+          },
+          "ChannelNumber": {
+            "type": "integer",
+            "uav:mapToType": "i=5",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.UInt16"
+          },
+          "Type": {
+            "type": "integer",
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/PROFINET/;i=3010",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.PROFINET.PnChannelTypeEnumeration",
+            "oneOf": [
+              {
+                "const": 0,
+                "uav:enumName": "UNSPECIFIC"
+              },
+              {
+                "const": 1,
+                "uav:enumName": "1BIT"
+              },
+              {
+                "const": 2,
+                "uav:enumName": "2BIT"
+              },
+              {
+                "const": 3,
+                "uav:enumName": "4BIT"
+              },
+              {
+                "const": 4,
+                "uav:enumName": "8BIT"
+              },
+              {
+                "const": 5,
+                "uav:enumName": "16BIT"
+              },
+              {
+                "const": 6,
+                "uav:enumName": "32BIT"
+              },
+              {
+                "const": 7,
+                "uav:enumName": "64BIT"
+              }
+            ]
+          },
+          "Accumulative": {
+            "type": "integer",
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/PROFINET/;i=3011",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.PROFINET.PnChannelAccumulativeEnumeration",
+            "oneOf": [
+              {
+                "const": 0,
+                "uav:enumName": "SINGLE"
+              },
+              {
+                "const": 256,
+                "uav:enumName": "ACCUMULATIVE"
+              }
+            ]
+          },
+          "Maintenance": {
+            "type": "integer",
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/PROFINET/;i=3012",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.PROFINET.PnChannelMaintenanceEnumeration",
+            "oneOf": [
+              {
+                "const": 0,
+                "uav:enumName": "FAULT"
+              },
+              {
+                "const": 512,
+                "uav:enumName": "MAINTENANCE_REQUIRED"
+              },
+              {
+                "const": 1024,
+                "uav:enumName": "MAINTENANCE_DEMANDED"
+              },
+              {
+                "const": 1536,
+                "uav:enumName": "USE_QUALIFIED_CHANNEL_QUALIFIER"
+              }
+            ]
+          },
+          "Specifier": {
+            "type": "integer",
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/PROFINET/;i=3013",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.PROFINET.PnChannelSpecifierEnumeration",
+            "oneOf": [
+              {
+                "const": 0,
+                "uav:enumName": "ALL_DISAPPEARS"
+              },
+              {
+                "const": 2048,
+                "uav:enumName": "APPEARS"
+              },
+              {
+                "const": 4096,
+                "uav:enumName": "DISAPPEARS"
+              },
+              {
+                "const": 6144,
+                "uav:enumName": "DISAPPEARS_OTHER_REMAIN"
+              }
+            ]
+          },
+          "Direction": {
+            "type": "integer",
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/PROFINET/;i=3014",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.PROFINET.PnChannelDirectionEnumeration",
+            "oneOf": [
+              {
+                "const": 0,
+                "uav:enumName": "MANUFACTURER_SPECIFIC"
+              },
+              {
+                "const": 8192,
+                "uav:enumName": "INPUT_CHANNEL"
+              },
+              {
+                "const": 16384,
+                "uav:enumName": "OUTPUT_CHANNEL"
+              },
+              {
+                "const": 24576,
+                "uav:enumName": "BIDIRECTIONAL_CHANNEL"
+              }
+            ]
+          },
+          "UserStructureIdentifier": {
+            "type": "integer",
+            "uav:mapToType": "i=5",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.UInt16"
+          },
+          "ChannelErrorType": {
+            "type": "integer",
+            "uav:mapToType": "i=5",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.UInt16"
+          },
+          "ExtChannelErrorType": {
+            "type": "integer",
+            "uav:mapToType": "i=5",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.UInt16"
+          },
+          "ExtChannelAddValue": {
+            "type": "integer",
+            "uav:mapToType": "i=7",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.UInt32"
+          },
+          "QualifiedChannelQualifier": {
+            "type": "integer",
+            "uav:mapToType": "i=7",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.UInt32"
+          },
+          "ManufacturerData": {
+            "type": "string",
+            "contentEncoding": "base64",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "description": "Manufacturer specific diagnosis data",
+            "uav:mapToType": "i=15",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.ByteString"
+          },
+          "Message": {
+            "type": "string",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "description": "Diagnosis message read from the GSDML",
+            "uav:mapToType": "i=21",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.LocalizedText"
+          },
+          "HelpText": {
+            "type": "string",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "description": "Help text read from the GSDML",
+            "uav:mapToType": "i=21",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.LocalizedText"
+          }
+        },
         "required": [
           "API",
           "Slot",
@@ -236,235 +293,1680 @@
           "Message",
           "HelpText"
         ],
-        "properties": {
-          "API": {
-            "type": "integer",
-            "minimum": 0,
-            "maximum": 4294967295
-          },
-          "Slot": {
-            "type": "integer",
-            "minimum": 0,
-            "maximum": 65535
-          },
-          "Subslot": {
-            "type": "integer",
-            "minimum": 0,
-            "maximum": 65535
-          },
-          "ChannelNumber": {
-            "type": "integer",
-            "minimum": 0,
-            "maximum": 65535
-          },
-          "Type": {
-            "title": "PnChannelTypeEnumeration",
-            "dov:typeRef": "org.opcfoundation.UA.PROFINET.PnChannelTypeEnumeration",
-            "type": "integer",
-            "minimum": -2147483648,
-            "maximum": 2147483647
-          },
-          "Accumulative": {
-            "title": "PnChannelAccumulativeEnumeration",
-            "dov:typeRef": "org.opcfoundation.UA.PROFINET.PnChannelAccumulativeEnumeration",
-            "type": "integer",
-            "minimum": -2147483648,
-            "maximum": 2147483647
-          },
-          "Maintenance": {
-            "title": "PnChannelMaintenanceEnumeration",
-            "dov:typeRef": "org.opcfoundation.UA.PROFINET.PnChannelMaintenanceEnumeration",
-            "type": "integer",
-            "minimum": -2147483648,
-            "maximum": 2147483647
-          },
-          "Specifier": {
-            "title": "PnChannelSpecifierEnumeration",
-            "dov:typeRef": "org.opcfoundation.UA.PROFINET.PnChannelSpecifierEnumeration",
-            "type": "integer",
-            "minimum": -2147483648,
-            "maximum": 2147483647
-          },
-          "Direction": {
-            "title": "PnChannelDirectionEnumeration",
-            "dov:typeRef": "org.opcfoundation.UA.PROFINET.PnChannelDirectionEnumeration",
-            "type": "integer",
-            "minimum": -2147483648,
-            "maximum": 2147483647
-          },
-          "UserStructureIdentifier": {
-            "type": "integer",
-            "minimum": 0,
-            "maximum": 65535
-          },
-          "ChannelErrorType": {
-            "type": "integer",
-            "minimum": 0,
-            "maximum": 65535
-          },
-          "ExtChannelErrorType": {
-            "type": "integer",
-            "minimum": 0,
-            "maximum": 65535
-          },
-          "ExtChannelAddValue": {
-            "type": "integer",
-            "minimum": 0,
-            "maximum": 4294967295
-          },
-          "QualifiedChannelQualifier": {
-            "type": "integer",
-            "minimum": 0,
-            "maximum": 4294967295
-          },
-          "ManufacturerData": {
-            "description": "Manufacturer specific diagnosis data",
-            "type": "string",
-            "contentEncoding": "base64"
-          },
-          "Message": {
-            "description": "Diagnosis message read from the GSDML",
-            "type": "string"
-          },
-          "HelpText": {
-            "description": "Help text read from the GSDML",
-            "type": "string"
-          }
-        }
+        "uav:typeName": "org.opcfoundation.UA.PROFINET.PnDeviceDiagnosisDataType",
+        "additionalProperties": false,
+        "uav:fieldOrder": [
+          "API",
+          "Slot",
+          "Subslot",
+          "ChannelNumber",
+          "Type",
+          "Accumulative",
+          "Maintenance",
+          "Specifier",
+          "Direction",
+          "UserStructureIdentifier",
+          "ChannelErrorType",
+          "ExtChannelErrorType",
+          "ExtChannelAddValue",
+          "QualifiedChannelQualifier",
+          "ManufacturerData",
+          "Message",
+          "HelpText"
+        ]
       },
-      "readOnly": true
+      "uav:mapToType": "nsu=http://opcfoundation.org/UA/PROFINET/;i=3019",
+      "uav:valueRank": 1,
+      "uav:arrayDimensions": [
+        0
+      ],
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.PROFINET.Diagnosis.N_90e97e8cf41b",
+      "uav:typeName": "org.opcfoundation.UA.PROFINET.PnDeviceDiagnosisDataType"
     },
     "Vendor": {
-      "dov:namespace": "http://opcfoundation.org/UA/PROFINET/",
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "Vendor",
+      "uav:browseName": "ns1:Vendor",
+      "uav:id": "nsu=http://opcfoundation.org/UA/PROFINET/;i=6175",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/dd50457608b1ee022a40dfeae2da27556b3a576a89818c18da63e031fa6c71da/versions/1.0.1",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
       "type": "string",
-      "readOnly": true
+      "uav:mapToType": "i=12",
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.PROFINET.Vendor",
+      "uav:typeName": "org.opcfoundation.UA.String"
+    }
+  },
+  "actions": {
+    "ShowLocation": {
+      "@type": "uav:method",
+      "title": "ShowLocation",
+      "uav:browseName": "ns1:ShowLocation",
+      "uav:id": "nsu=http://opcfoundation.org/UA/PROFINET/;i=7005",
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.PROFINET.ShowLocation"
     }
   },
   "events": {
-    "Diagnosis": {
-      "dov:namespace": "http://opcfoundation.org/UA/PROFINET/",
+    "PnAssetChangedEventType": {
+      "@type": "uav:eventType",
+      "title": "PnAssetChangedEventType",
+      "uav:browseName": "ns1:PnAssetChangedEventType",
+      "uav:id": "nsu=http://opcfoundation.org/UA/PROFINET/;i=1003",
+      "tm:ref": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/124c354419782808f63deaf97bd417ea06c6a08c58554ab1b58bebdde48de096/versions/1.0.1",
       "data": {
-        "type": "array",
-        "items": {
-          "title": "PnDeviceDiagnosisDataType",
-          "type": "object",
-          "dov:typeRef": "org.opcfoundation.UA.PROFINET.PnDeviceDiagnosisDataType",
-          "required": [
-            "API",
-            "Slot",
-            "Subslot",
-            "ChannelNumber",
-            "Type",
-            "Accumulative",
-            "Maintenance",
-            "Specifier",
-            "Direction",
-            "UserStructureIdentifier",
-            "ChannelErrorType",
-            "ExtChannelErrorType",
-            "ExtChannelAddValue",
-            "QualifiedChannelQualifier",
-            "ManufacturerData",
-            "Message",
-            "HelpText"
-          ],
-          "properties": {
-            "API": {
-              "type": "integer",
-              "minimum": 0,
-              "maximum": 4294967295
+        "type": "object",
+        "uav:fieldOrder": [
+          "EventId",
+          "EventType",
+          "SourceNode",
+          "SourceName",
+          "Time",
+          "ReceiveTime",
+          "Message",
+          "Severity",
+          "AssetChange",
+          "AssetType"
+        ],
+        "properties": {
+          "EventId": {
+            "type": "string",
+            "contentEncoding": "base64"
+          },
+          "EventType": {
+            "type": "string"
+          },
+          "SourceNode": {
+            "type": "string"
+          },
+          "SourceName": {
+            "type": "string"
+          },
+          "Time": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "ReceiveTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "Message": {
+            "type": "string"
+          },
+          "Severity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "AssetChange": {
+            "@context": {
+              "title": {
+                "@id": "https://www.w3.org/2019/wot/td#title",
+                "@language": null
+              }
             },
-            "Slot": {
-              "type": "integer",
-              "minimum": 0,
-              "maximum": 65535
+            "type": "integer",
+            "title": "AssetChange",
+            "uav:browseName": "ns1:AssetChange",
+            "uav:id": "nsu=http://opcfoundation.org/UA/PROFINET/;i=6041",
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/PROFINET/;i=3016",
+            "uav:valueRank": -1,
+            "uav:modellingRule": "Mandatory",
+            "uav:typeName": "org.opcfoundation.UA.PROFINET.PnAssetChangeEnumeration",
+            "oneOf": [
+              {
+                "const": 0,
+                "uav:enumName": "INSERTED"
+              },
+              {
+                "const": 1,
+                "uav:enumName": "REMOVED"
+              },
+              {
+                "const": 2,
+                "uav:enumName": "CHANGED"
+              }
+            ]
+          },
+          "AssetType": {
+            "@context": {
+              "title": {
+                "@id": "https://www.w3.org/2019/wot/td#title",
+                "@language": null
+              }
             },
-            "Subslot": {
-              "type": "integer",
-              "minimum": 0,
-              "maximum": 65535
-            },
-            "ChannelNumber": {
-              "type": "integer",
-              "minimum": 0,
-              "maximum": 65535
-            },
-            "Type": {
-              "title": "PnChannelTypeEnumeration",
-              "dov:typeRef": "org.opcfoundation.UA.PROFINET.PnChannelTypeEnumeration",
-              "type": "integer",
-              "minimum": -2147483648,
-              "maximum": 2147483647
-            },
-            "Accumulative": {
-              "title": "PnChannelAccumulativeEnumeration",
-              "dov:typeRef": "org.opcfoundation.UA.PROFINET.PnChannelAccumulativeEnumeration",
-              "type": "integer",
-              "minimum": -2147483648,
-              "maximum": 2147483647
-            },
-            "Maintenance": {
-              "title": "PnChannelMaintenanceEnumeration",
-              "dov:typeRef": "org.opcfoundation.UA.PROFINET.PnChannelMaintenanceEnumeration",
-              "type": "integer",
-              "minimum": -2147483648,
-              "maximum": 2147483647
-            },
-            "Specifier": {
-              "title": "PnChannelSpecifierEnumeration",
-              "dov:typeRef": "org.opcfoundation.UA.PROFINET.PnChannelSpecifierEnumeration",
-              "type": "integer",
-              "minimum": -2147483648,
-              "maximum": 2147483647
-            },
-            "Direction": {
-              "title": "PnChannelDirectionEnumeration",
-              "dov:typeRef": "org.opcfoundation.UA.PROFINET.PnChannelDirectionEnumeration",
-              "type": "integer",
-              "minimum": -2147483648,
-              "maximum": 2147483647
-            },
-            "UserStructureIdentifier": {
-              "type": "integer",
-              "minimum": 0,
-              "maximum": 65535
-            },
-            "ChannelErrorType": {
-              "type": "integer",
-              "minimum": 0,
-              "maximum": 65535
-            },
-            "ExtChannelErrorType": {
-              "type": "integer",
-              "minimum": 0,
-              "maximum": 65535
-            },
-            "ExtChannelAddValue": {
-              "type": "integer",
-              "minimum": 0,
-              "maximum": 4294967295
-            },
-            "QualifiedChannelQualifier": {
-              "type": "integer",
-              "minimum": 0,
-              "maximum": 4294967295
-            },
-            "ManufacturerData": {
-              "description": "Manufacturer specific diagnosis data",
-              "type": "string",
-              "contentEncoding": "base64"
-            },
-            "Message": {
-              "description": "Diagnosis message read from the GSDML",
-              "type": "string"
-            },
-            "HelpText": {
-              "description": "Help text read from the GSDML",
-              "type": "string"
-            }
+            "type": "integer",
+            "title": "AssetType",
+            "uav:browseName": "ns1:AssetType",
+            "uav:id": "nsu=http://opcfoundation.org/UA/PROFINET/;i=6040",
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/PROFINET/;i=3015",
+            "uav:valueRank": -1,
+            "uav:modellingRule": "Mandatory",
+            "uav:typeName": "org.opcfoundation.UA.PROFINET.PnAssetTypeEnumeration",
+            "oneOf": [
+              {
+                "const": 0,
+                "uav:enumName": "DEVICE"
+              },
+              {
+                "const": 1,
+                "uav:enumName": "MODULE"
+              },
+              {
+                "const": 2,
+                "uav:enumName": "SUBMODULE"
+              },
+              {
+                "const": 3,
+                "uav:enumName": "ASSET"
+              }
+            ]
           }
-        }
-      }
+        },
+        "required": [
+          "EventId",
+          "EventType",
+          "SourceNode",
+          "SourceName",
+          "Time",
+          "ReceiveTime",
+          "Message",
+          "Severity",
+          "AssetChange",
+          "AssetType"
+        ]
+      },
+      "uav:typeName": "org.opcfoundation.UA.PROFINET.PnAssetChangedEventType"
+    },
+    "PnDiagnosisAlarmType": {
+      "@type": "uav:eventType",
+      "title": "PnDiagnosisAlarmType",
+      "uav:browseName": "ns1:PnDiagnosisAlarmType",
+      "uav:id": "nsu=http://opcfoundation.org/UA/PROFINET/;i=1002",
+      "tm:ref": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/9fe85e91a3378e79253e3f4cf128f48e6d00da41d0b5ba97251e48c75faf06cd/versions/1.0.1",
+      "uav:conditionType": "ua:AlarmConditionType",
+      "uav:conditionTypeId": "i=2915",
+      "data": {
+        "type": "object",
+        "uav:fieldOrder": [
+          "EventId",
+          "EventType",
+          "SourceNode",
+          "SourceName",
+          "Time",
+          "ReceiveTime",
+          "Message",
+          "Severity",
+          "ConditionId",
+          "ConditionName",
+          "BranchId",
+          "Retain",
+          "ConditionClassId",
+          "ConditionClassName",
+          "Quality",
+          "LastSeverity",
+          "Comment",
+          "ClientUserId",
+          "EnabledState",
+          "AckedState",
+          "ConfirmedState",
+          "ActiveState",
+          "InputNode",
+          "SuppressedOrShelved",
+          "Accumulative",
+          "API",
+          "ChannelErrorType",
+          "ChannelNumber",
+          "Direction",
+          "ExtChannelAddValue",
+          "ExtChannelErrorType",
+          "HelpText",
+          "Maintenance",
+          "ManufacturerData",
+          "QualifiedChannelQualifier",
+          "Slot",
+          "Specifier",
+          "Subslot",
+          "Type",
+          "UserStructureIdentifier"
+        ],
+        "properties": {
+          "EventId": {
+            "type": "string",
+            "contentEncoding": "base64"
+          },
+          "EventType": {
+            "type": "string"
+          },
+          "SourceNode": {
+            "type": "string"
+          },
+          "SourceName": {
+            "type": "string"
+          },
+          "Time": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "ReceiveTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "Message": {
+            "type": "string"
+          },
+          "Severity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "ConditionId": {
+            "type": "string"
+          },
+          "ConditionName": {
+            "type": "string"
+          },
+          "BranchId": {
+            "type": "string"
+          },
+          "Retain": {
+            "type": "boolean"
+          },
+          "ConditionClassId": {
+            "type": "string"
+          },
+          "ConditionClassName": {
+            "type": "string"
+          },
+          "Quality": {
+            "type": "string"
+          },
+          "LastSeverity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "Comment": {
+            "type": "string"
+          },
+          "ClientUserId": {
+            "type": "string"
+          },
+          "EnabledState": {
+            "type": "object",
+            "uav:fieldOrder": [
+              "Id",
+              "Name"
+            ],
+            "properties": {
+              "Id": {
+                "type": "boolean"
+              },
+              "Name": {
+                "type": "string"
+              }
+            }
+          },
+          "AckedState": {
+            "type": "object",
+            "uav:fieldOrder": [
+              "Id",
+              "Name"
+            ],
+            "properties": {
+              "Id": {
+                "type": "boolean"
+              },
+              "Name": {
+                "type": "string"
+              }
+            }
+          },
+          "ConfirmedState": {
+            "type": "object",
+            "uav:fieldOrder": [
+              "Id",
+              "Name"
+            ],
+            "properties": {
+              "Id": {
+                "type": "boolean"
+              },
+              "Name": {
+                "type": "string"
+              }
+            }
+          },
+          "ActiveState": {
+            "type": "object",
+            "uav:fieldOrder": [
+              "Id",
+              "Name"
+            ],
+            "properties": {
+              "Id": {
+                "type": "boolean"
+              },
+              "Name": {
+                "type": "string"
+              }
+            }
+          },
+          "InputNode": {
+            "type": "string"
+          },
+          "SuppressedOrShelved": {
+            "type": "boolean"
+          },
+          "Accumulative": {
+            "@context": {
+              "title": {
+                "@id": "https://www.w3.org/2019/wot/td#title",
+                "@language": null
+              }
+            },
+            "type": "integer",
+            "title": "Accumulative",
+            "uav:browseName": "ns1:Accumulative",
+            "uav:id": "nsu=http://opcfoundation.org/UA/PROFINET/;i=6029",
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/PROFINET/;i=3011",
+            "uav:valueRank": -1,
+            "uav:modellingRule": "Mandatory",
+            "uav:typeName": "org.opcfoundation.UA.PROFINET.PnChannelAccumulativeEnumeration",
+            "oneOf": [
+              {
+                "const": 0,
+                "uav:enumName": "SINGLE"
+              },
+              {
+                "const": 256,
+                "uav:enumName": "ACCUMULATIVE"
+              }
+            ]
+          },
+          "API": {
+            "@context": {
+              "title": {
+                "@id": "https://www.w3.org/2019/wot/td#title",
+                "@language": null
+              }
+            },
+            "type": "integer",
+            "title": "API",
+            "uav:browseName": "ns1:API",
+            "uav:id": "nsu=http://opcfoundation.org/UA/PROFINET/;i=6024",
+            "uav:mapToType": "i=7",
+            "uav:valueRank": -1,
+            "uav:modellingRule": "Mandatory",
+            "uav:typeName": "org.opcfoundation.UA.UInt32"
+          },
+          "ChannelErrorType": {
+            "@context": {
+              "title": {
+                "@id": "https://www.w3.org/2019/wot/td#title",
+                "@language": null
+              }
+            },
+            "type": "integer",
+            "title": "ChannelErrorType",
+            "uav:browseName": "ns1:ChannelErrorType",
+            "uav:id": "nsu=http://opcfoundation.org/UA/PROFINET/;i=6034",
+            "uav:mapToType": "i=5",
+            "uav:valueRank": -1,
+            "uav:modellingRule": "Mandatory",
+            "uav:typeName": "org.opcfoundation.UA.UInt16"
+          },
+          "ChannelNumber": {
+            "@context": {
+              "title": {
+                "@id": "https://www.w3.org/2019/wot/td#title",
+                "@language": null
+              }
+            },
+            "type": "integer",
+            "title": "ChannelNumber",
+            "uav:browseName": "ns1:ChannelNumber",
+            "uav:id": "nsu=http://opcfoundation.org/UA/PROFINET/;i=6027",
+            "uav:mapToType": "i=5",
+            "uav:valueRank": -1,
+            "uav:modellingRule": "Mandatory",
+            "uav:typeName": "org.opcfoundation.UA.UInt16"
+          },
+          "Direction": {
+            "@context": {
+              "title": {
+                "@id": "https://www.w3.org/2019/wot/td#title",
+                "@language": null
+              }
+            },
+            "type": "integer",
+            "title": "Direction",
+            "uav:browseName": "ns1:Direction",
+            "uav:id": "nsu=http://opcfoundation.org/UA/PROFINET/;i=6032",
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/PROFINET/;i=3014",
+            "uav:valueRank": -1,
+            "uav:modellingRule": "Mandatory",
+            "uav:typeName": "org.opcfoundation.UA.PROFINET.PnChannelDirectionEnumeration",
+            "oneOf": [
+              {
+                "const": 0,
+                "uav:enumName": "MANUFACTURER_SPECIFIC"
+              },
+              {
+                "const": 8192,
+                "uav:enumName": "INPUT_CHANNEL"
+              },
+              {
+                "const": 16384,
+                "uav:enumName": "OUTPUT_CHANNEL"
+              },
+              {
+                "const": 24576,
+                "uav:enumName": "BIDIRECTIONAL_CHANNEL"
+              }
+            ]
+          },
+          "ExtChannelAddValue": {
+            "@context": {
+              "title": {
+                "@id": "https://www.w3.org/2019/wot/td#title",
+                "@language": null
+              }
+            },
+            "type": "integer",
+            "title": "ExtChannelAddValue",
+            "uav:browseName": "ns1:ExtChannelAddValue",
+            "uav:id": "nsu=http://opcfoundation.org/UA/PROFINET/;i=6036",
+            "uav:mapToType": "i=7",
+            "uav:valueRank": -1,
+            "uav:modellingRule": "Optional",
+            "uav:typeName": "org.opcfoundation.UA.UInt32"
+          },
+          "ExtChannelErrorType": {
+            "@context": {
+              "title": {
+                "@id": "https://www.w3.org/2019/wot/td#title",
+                "@language": null
+              }
+            },
+            "type": "integer",
+            "title": "ExtChannelErrorType",
+            "uav:browseName": "ns1:ExtChannelErrorType",
+            "uav:id": "nsu=http://opcfoundation.org/UA/PROFINET/;i=6035",
+            "uav:mapToType": "i=5",
+            "uav:valueRank": -1,
+            "uav:modellingRule": "Optional",
+            "uav:typeName": "org.opcfoundation.UA.UInt16"
+          },
+          "HelpText": {
+            "@context": {
+              "title": {
+                "@id": "https://www.w3.org/2019/wot/td#title",
+                "@language": null
+              }
+            },
+            "type": "string",
+            "title": "HelpText",
+            "uav:browseName": "ns1:HelpText",
+            "uav:id": "nsu=http://opcfoundation.org/UA/PROFINET/;i=6039",
+            "uav:mapToType": "i=21",
+            "uav:valueRank": -1,
+            "uav:modellingRule": "Optional",
+            "uav:typeName": "org.opcfoundation.UA.LocalizedText"
+          },
+          "Maintenance": {
+            "@context": {
+              "title": {
+                "@id": "https://www.w3.org/2019/wot/td#title",
+                "@language": null
+              }
+            },
+            "type": "integer",
+            "title": "Maintenance",
+            "uav:browseName": "ns1:Maintenance",
+            "uav:id": "nsu=http://opcfoundation.org/UA/PROFINET/;i=6030",
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/PROFINET/;i=3012",
+            "uav:valueRank": -1,
+            "uav:modellingRule": "Optional",
+            "uav:typeName": "org.opcfoundation.UA.PROFINET.PnChannelMaintenanceEnumeration",
+            "oneOf": [
+              {
+                "const": 0,
+                "uav:enumName": "FAULT"
+              },
+              {
+                "const": 512,
+                "uav:enumName": "MAINTENANCE_REQUIRED"
+              },
+              {
+                "const": 1024,
+                "uav:enumName": "MAINTENANCE_DEMANDED"
+              },
+              {
+                "const": 1536,
+                "uav:enumName": "USE_QUALIFIED_CHANNEL_QUALIFIER"
+              }
+            ]
+          },
+          "ManufacturerData": {
+            "@context": {
+              "title": {
+                "@id": "https://www.w3.org/2019/wot/td#title",
+                "@language": null
+              }
+            },
+            "type": "string",
+            "contentEncoding": "base64",
+            "title": "ManufacturerData",
+            "uav:browseName": "ns1:ManufacturerData",
+            "uav:id": "nsu=http://opcfoundation.org/UA/PROFINET/;i=6038",
+            "uav:mapToType": "i=15",
+            "uav:valueRank": -1,
+            "uav:modellingRule": "Optional",
+            "uav:typeName": "org.opcfoundation.UA.ByteString"
+          },
+          "QualifiedChannelQualifier": {
+            "@context": {
+              "title": {
+                "@id": "https://www.w3.org/2019/wot/td#title",
+                "@language": null
+              }
+            },
+            "type": "integer",
+            "title": "QualifiedChannelQualifier",
+            "uav:browseName": "ns1:QualifiedChannelQualifier",
+            "uav:id": "nsu=http://opcfoundation.org/UA/PROFINET/;i=6037",
+            "uav:mapToType": "i=7",
+            "uav:valueRank": -1,
+            "uav:modellingRule": "Optional",
+            "uav:typeName": "org.opcfoundation.UA.UInt32"
+          },
+          "Slot": {
+            "@context": {
+              "title": {
+                "@id": "https://www.w3.org/2019/wot/td#title",
+                "@language": null
+              }
+            },
+            "type": "integer",
+            "title": "Slot",
+            "uav:browseName": "ns1:Slot",
+            "uav:id": "nsu=http://opcfoundation.org/UA/PROFINET/;i=6025",
+            "uav:mapToType": "i=5",
+            "uav:valueRank": -1,
+            "uav:modellingRule": "Mandatory",
+            "uav:typeName": "org.opcfoundation.UA.UInt16"
+          },
+          "Specifier": {
+            "@context": {
+              "title": {
+                "@id": "https://www.w3.org/2019/wot/td#title",
+                "@language": null
+              }
+            },
+            "type": "integer",
+            "title": "Specifier",
+            "uav:browseName": "ns1:Specifier",
+            "uav:id": "nsu=http://opcfoundation.org/UA/PROFINET/;i=6031",
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/PROFINET/;i=3013",
+            "uav:valueRank": -1,
+            "uav:modellingRule": "Mandatory",
+            "uav:typeName": "org.opcfoundation.UA.PROFINET.PnChannelSpecifierEnumeration",
+            "oneOf": [
+              {
+                "const": 0,
+                "uav:enumName": "ALL_DISAPPEARS"
+              },
+              {
+                "const": 2048,
+                "uav:enumName": "APPEARS"
+              },
+              {
+                "const": 4096,
+                "uav:enumName": "DISAPPEARS"
+              },
+              {
+                "const": 6144,
+                "uav:enumName": "DISAPPEARS_OTHER_REMAIN"
+              }
+            ]
+          },
+          "Subslot": {
+            "@context": {
+              "title": {
+                "@id": "https://www.w3.org/2019/wot/td#title",
+                "@language": null
+              }
+            },
+            "type": "integer",
+            "title": "Subslot",
+            "uav:browseName": "ns1:Subslot",
+            "uav:id": "nsu=http://opcfoundation.org/UA/PROFINET/;i=6026",
+            "uav:mapToType": "i=5",
+            "uav:valueRank": -1,
+            "uav:modellingRule": "Mandatory",
+            "uav:typeName": "org.opcfoundation.UA.UInt16"
+          },
+          "Type": {
+            "@context": {
+              "title": {
+                "@id": "https://www.w3.org/2019/wot/td#title",
+                "@language": null
+              }
+            },
+            "type": "integer",
+            "title": "Type",
+            "uav:browseName": "ns1:Type",
+            "uav:id": "nsu=http://opcfoundation.org/UA/PROFINET/;i=6028",
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/PROFINET/;i=3010",
+            "uav:valueRank": -1,
+            "uav:modellingRule": "Mandatory",
+            "uav:typeName": "org.opcfoundation.UA.PROFINET.PnChannelTypeEnumeration",
+            "oneOf": [
+              {
+                "const": 0,
+                "uav:enumName": "UNSPECIFIC"
+              },
+              {
+                "const": 1,
+                "uav:enumName": "1BIT"
+              },
+              {
+                "const": 2,
+                "uav:enumName": "2BIT"
+              },
+              {
+                "const": 3,
+                "uav:enumName": "4BIT"
+              },
+              {
+                "const": 4,
+                "uav:enumName": "8BIT"
+              },
+              {
+                "const": 5,
+                "uav:enumName": "16BIT"
+              },
+              {
+                "const": 6,
+                "uav:enumName": "32BIT"
+              },
+              {
+                "const": 7,
+                "uav:enumName": "64BIT"
+              }
+            ]
+          },
+          "UserStructureIdentifier": {
+            "@context": {
+              "title": {
+                "@id": "https://www.w3.org/2019/wot/td#title",
+                "@language": null
+              }
+            },
+            "type": "integer",
+            "title": "UserStructureIdentifier",
+            "uav:browseName": "ns1:UserStructureIdentifier",
+            "uav:id": "nsu=http://opcfoundation.org/UA/PROFINET/;i=6033",
+            "uav:mapToType": "i=5",
+            "uav:valueRank": -1,
+            "uav:modellingRule": "Mandatory",
+            "uav:typeName": "org.opcfoundation.UA.UInt16"
+          }
+        },
+        "required": [
+          "EventId",
+          "EventType",
+          "SourceNode",
+          "SourceName",
+          "Time",
+          "ReceiveTime",
+          "Message",
+          "Severity",
+          "ConditionId",
+          "ConditionName",
+          "BranchId",
+          "Retain",
+          "ConditionClassId",
+          "ConditionClassName",
+          "Quality",
+          "LastSeverity",
+          "Comment",
+          "ClientUserId",
+          "EnabledState",
+          "Accumulative",
+          "API",
+          "ChannelErrorType",
+          "ChannelNumber",
+          "Direction",
+          "Slot",
+          "Specifier",
+          "Subslot",
+          "Type",
+          "UserStructureIdentifier"
+        ]
+      },
+      "uav:typeName": "org.opcfoundation.UA.PROFINET.PnDiagnosisAlarmType"
     }
-  }
+  },
+  "tm:optional": [
+    "/properties/Diagnosis",
+    "/properties/Vendor",
+    "/actions/ShowLocation"
+  ],
+  "links": [
+    {
+      "rel": "ua:HasComponent",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/4992dc71d8e1738fe5857b5e7026fc0ade9018a80af08deca806848b575ae472/versions/1.05.07",
+      "uav:refId": "i=47",
+      "uav:declaration": {
+        "uav:id": "nsu=http://opcfoundation.org/UA/PROFINET/;i=5041",
+        "uav:browseName": "ns1:Alarms",
+        "uav:modellingRule": "Optional"
+      },
+      "type": "application/tm\u002Bjson"
+    },
+    {
+      "rel": "ua:HasComponent",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/58a5186161a2f84a9a34e1959240f55a78e3b7315a71cffe76407da31f1e026c/versions/1.0.1",
+      "uav:refId": "i=47",
+      "uav:declaration": {
+        "uav:id": "nsu=http://opcfoundation.org/UA/PROFINET/;i=5039",
+        "uav:browseName": "ns1:Assets",
+        "uav:modellingRule": "Optional"
+      },
+      "type": "application/tm\u002Bjson"
+    },
+    {
+      "rel": "ua:HasComponent",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/c364e4fc4d05e06af2a5142ad9e4b8c77dc0948d08f4c8657224e90cc87eef2e/versions/1.0.1",
+      "uav:refId": "i=47",
+      "uav:declaration": {
+        "uav:id": "nsu=http://opcfoundation.org/UA/PROFINET/;i=5040",
+        "uav:browseName": "ns1:IM",
+        "uav:modellingRule": "Optional"
+      },
+      "type": "application/tm\u002Bjson"
+    },
+    {
+      "rel": "ua:HasComponent",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/fe553928e042ea6ee0dcf5489e1d41b6ab997039b3f35be497c8fcebfad5504e/versions/1.0.1",
+      "uav:refId": "i=47",
+      "uav:declaration": {
+        "uav:id": "nsu=http://opcfoundation.org/UA/PROFINET/;i=5037",
+        "uav:browseName": "ns1:Interfaces",
+        "uav:modellingRule": "Mandatory"
+      },
+      "type": "application/tm\u002Bjson"
+    },
+    {
+      "rel": "ua:HasSupertype",
+      "href": "i=17602",
+      "uav:refId": "i=45"
+    },
+    {
+      "rel": "tm:extends",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/246ae599f7d07985e7671368ffe1a9841c6836c0baaa5680a2dc2a3d12863220/versions/1.05.07",
+      "type": "application/tm\u002Bjson"
+    },
+    {
+      "rel": "ua:HasComponent",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/d5af2454c3766b95f2aa40af3629034e39018cead467dad59e1b9ee680aa67b8/versions/1.0.1",
+      "uav:refId": "i=47",
+      "uav:declaration": {
+        "uav:id": "nsu=http://opcfoundation.org/UA/PROFINET/;i=5038",
+        "uav:browseName": "ns1:Modules",
+        "uav:modellingRule": "Optional"
+      },
+      "type": "application/tm\u002Bjson"
+    },
+    {
+      "rel": "ua:InterfaceOf",
+      "href": "nsu=http://opcfoundation.org/UA/PROFINET/;i=5042",
+      "uav:refId": "i=17603",
+      "uav:refName": "\u003CPnEquipments\u003E"
+    },
+    {
+      "rel": "ua:HasSubtype",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0473c6fe4c9ccd7392bc45f492ff6ea6d884282d05fe3290dd60862c9c73865b/versions/1.0.1",
+      "uav:refId": "i=45",
+      "uav:refName": "IPnControllerType",
+      "type": "application/tm\u002Bjson"
+    },
+    {
+      "rel": "ua:HasSubtype",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/355863aee32edae3da51b6a02702d930f6b14273a552cb005d8ac0a24ed82ccb/versions/1.0.1",
+      "uav:refId": "i=45",
+      "uav:refName": "IPnDeviceType",
+      "type": "application/tm\u002Bjson"
+    }
+  ],
+  "uav:nodes": {
+    "@type": "uav:NodeModel",
+    "profileVersion": "1.0",
+    "namespaceUris": [
+      "http://opcfoundation.org/UA/PROFINET/"
+    ],
+    "models": [
+      {
+        "modelUri": "http://opcfoundation.org/UA/PROFINET/",
+        "version": "1.0.1",
+        "publicationDate": "2021-04-13T00:00:00Z",
+        "requiredModels": [
+          {
+            "modelUri": "http://opcfoundation.org/UA/",
+            "version": "1.04.7",
+            "publicationDate": "2020-07-15T00:00:00Z"
+          }
+        ]
+      }
+    ],
+    "aliases": [
+      {
+        "alias": "Boolean",
+        "value": "i=1"
+      },
+      {
+        "alias": "Byte",
+        "value": "i=3"
+      },
+      {
+        "alias": "UInt16",
+        "value": "i=5"
+      },
+      {
+        "alias": "UInt32",
+        "value": "i=7"
+      },
+      {
+        "alias": "String",
+        "value": "i=12"
+      },
+      {
+        "alias": "DateTime",
+        "value": "i=13"
+      },
+      {
+        "alias": "Guid",
+        "value": "i=14"
+      },
+      {
+        "alias": "ByteString",
+        "value": "i=15"
+      },
+      {
+        "alias": "LocalizedText",
+        "value": "i=21"
+      },
+      {
+        "alias": "HasModellingRule",
+        "value": "i=37"
+      },
+      {
+        "alias": "HasEncoding",
+        "value": "i=38"
+      },
+      {
+        "alias": "HasDescription",
+        "value": "i=39"
+      },
+      {
+        "alias": "HasTypeDefinition",
+        "value": "i=40"
+      },
+      {
+        "alias": "GeneratesEvent",
+        "value": "i=41"
+      },
+      {
+        "alias": "HasSubtype",
+        "value": "i=45"
+      },
+      {
+        "alias": "HasProperty",
+        "value": "i=46"
+      },
+      {
+        "alias": "HasComponent",
+        "value": "i=47"
+      },
+      {
+        "alias": "IdType",
+        "value": "i=256"
+      },
+      {
+        "alias": "NumericRange",
+        "value": "i=291"
+      },
+      {
+        "alias": "Argument",
+        "value": "i=296"
+      },
+      {
+        "alias": "EnumValueType",
+        "value": "i=7594"
+      },
+      {
+        "alias": "HasInterface",
+        "value": "i=17603"
+      },
+      {
+        "alias": "PnDeviceRoleOptionSet",
+        "value": "ns=1;i=3002"
+      },
+      {
+        "alias": "PnDeviceStateEnumeration",
+        "value": "ns=1;i=3003"
+      },
+      {
+        "alias": "PnARStateEnumeration",
+        "value": "ns=1;i=3004"
+      },
+      {
+        "alias": "PnARTypeEnumeration",
+        "value": "ns=1;i=3005"
+      },
+      {
+        "alias": "PnModuleStateEnumeration",
+        "value": "ns=1;i=3006"
+      },
+      {
+        "alias": "PnSubmoduleAddInfoEnumeration",
+        "value": "ns=1;i=3007"
+      },
+      {
+        "alias": "PnSubmoduleARInfoEnumeration",
+        "value": "ns=1;i=3008"
+      },
+      {
+        "alias": "PnSubmoduleIdentInfoEnumeration",
+        "value": "ns=1;i=3009"
+      },
+      {
+        "alias": "PnChannelTypeEnumeration",
+        "value": "ns=1;i=3010"
+      },
+      {
+        "alias": "PnChannelAccumulativeEnumeration",
+        "value": "ns=1;i=3011"
+      },
+      {
+        "alias": "PnChannelMaintenanceEnumeration",
+        "value": "ns=1;i=3012"
+      },
+      {
+        "alias": "PnChannelSpecifierEnumeration",
+        "value": "ns=1;i=3013"
+      },
+      {
+        "alias": "PnChannelDirectionEnumeration",
+        "value": "ns=1;i=3014"
+      },
+      {
+        "alias": "PnAssetTypeEnumeration",
+        "value": "ns=1;i=3015"
+      },
+      {
+        "alias": "PnAssetChangeEnumeration",
+        "value": "ns=1;i=3016"
+      },
+      {
+        "alias": "PnLinkStateEnumeration",
+        "value": "ns=1;i=3017"
+      },
+      {
+        "alias": "PnPortStateEnumeration",
+        "value": "ns=1;i=3018"
+      },
+      {
+        "alias": "PnDeviceDiagnosisDataType",
+        "value": "ns=1;i=3019"
+      },
+      {
+        "alias": "PnIM5DataType",
+        "value": "ns=1;i=3020"
+      },
+      {
+        "alias": "HasPnRealModule",
+        "value": "ns=1;i=4002"
+      },
+      {
+        "alias": "HasPnRealSubmodule",
+        "value": "ns=1;i=4003"
+      },
+      {
+        "alias": "HasPnExpectedModule",
+        "value": "ns=1;i=4004"
+      },
+      {
+        "alias": "HasPnExpectedSubmodule",
+        "value": "ns=1;i=4005"
+      },
+      {
+        "alias": "HasPnAsset",
+        "value": "ns=1;i=4006"
+      },
+      {
+        "alias": "HasPnInterface",
+        "value": "ns=1;i=4007"
+      },
+      {
+        "alias": "HasPnPort",
+        "value": "ns=1;i=4008"
+      },
+      {
+        "alias": "CommLinkTo",
+        "value": "ns=1;i=4015"
+      },
+      {
+        "alias": "HasPnApplicationRelation",
+        "value": "ns=1;i=4016"
+      }
+    ],
+    "nodes": [
+      {
+        "nodeClass": "ObjectType",
+        "nodeId": "ns=1;i=1032",
+        "browseName": "1:IPnEquipmentType",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "IPnEquipmentType"
+          }
+        ],
+        "documentation": "https://reference.opcfoundation.org/v104/PROFINET/v101/docs/6.3.1/#6.3.1.3.1",
+        "references": [
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=5041"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=5039"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6176"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=5040"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=5037"
+          },
+          {
+            "referenceType": "HasSubtype",
+            "isForward": false,
+            "target": "i=17602"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=5038"
+          },
+          {
+            "referenceType": "GeneratesEvent",
+            "target": "ns=1;i=1003"
+          },
+          {
+            "referenceType": "GeneratesEvent",
+            "target": "ns=1;i=1002"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=7005"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6175"
+          },
+          {
+            "referenceType": "HasInterface",
+            "isForward": false,
+            "target": "ns=1;i=5042"
+          }
+        ],
+        "isAbstract": true,
+        "superType": "i=17602"
+      },
+      {
+        "nodeClass": "Object",
+        "nodeId": "ns=1;i=5041",
+        "browseName": "1:Alarms",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Alarms"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1032"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=61"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1032",
+        "typeDefinition": "i=61",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Object",
+        "nodeId": "ns=1;i=5039",
+        "browseName": "1:Assets",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Assets"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1032"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "ns=1;i=1007"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1032",
+        "modellingRule": "Optional",
+        "typeDefinition": "ns=1;i=1007"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6176",
+        "browseName": "1:Diagnosis",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Diagnosis"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1032"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1032",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ens=1;i=5005\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003CPnDeviceDiagnosisDataType xmlns=\u0022http://opcfoundation.org/UA/PROFINET/Types.xsd\u0022\u003E\n              \u003CAPI\u003E0\u003C/API\u003E\n              \u003CSlot\u003E0\u003C/Slot\u003E\n              \u003CSubslot\u003E0\u003C/Subslot\u003E\n              \u003CChannelNumber\u003E0\u003C/ChannelNumber\u003E\n              \u003CType\u003EUNSPECIFIC_0\u003C/Type\u003E\n              \u003CAccumulative\u003ESINGLE_0\u003C/Accumulative\u003E\n              \u003CMaintenance\u003EFAULT_0\u003C/Maintenance\u003E\n              \u003CSpecifier\u003EALL_DISAPPEARS_0\u003C/Specifier\u003E\n              \u003CDirection\u003EMANUFACTURER_SPECIFIC_0\u003C/Direction\u003E\n              \u003CUserStructureIdentifier\u003E0\u003C/UserStructureIdentifier\u003E\n              \u003CChannelErrorType\u003E0\u003C/ChannelErrorType\u003E\n              \u003CExtChannelErrorType\u003E0\u003C/ExtChannelErrorType\u003E\n              \u003CExtChannelAddValue\u003E0\u003C/ExtChannelAddValue\u003E\n              \u003CQualifiedChannelQualifier\u003E0\u003C/QualifiedChannelQualifier\u003E\n              \u003CManufacturerData\u003E\n              \u003C/ManufacturerData\u003E\n              \u003CMessage /\u003E\n              \u003CHelpText /\u003E\n            \u003C/PnDeviceDiagnosisDataType\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n      \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "PnDeviceDiagnosisDataType",
+        "valueRank": 1,
+        "arrayDimensions": "0",
+        "typeDefinition": "i=63",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Object",
+        "nodeId": "ns=1;i=5040",
+        "browseName": "1:IM",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "IM"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6167"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1032"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6168"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "ns=1;i=1005"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6169"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6170"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6171"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6172"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6173"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6174"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1032",
+        "modellingRule": "Optional",
+        "typeDefinition": "ns=1;i=1005"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6167",
+        "browseName": "1:HardwareRevision",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "HardwareRevision"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=5040"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5040",
+        "dataType": "String",
+        "arrayDimensions": "",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6168",
+        "browseName": "1:OrderId",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OrderId"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=5040"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5040",
+        "dataType": "String",
+        "arrayDimensions": "",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6169",
+        "browseName": "1:ProfileId",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ProfileId"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=5040"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5040",
+        "dataType": "UInt32",
+        "arrayDimensions": "",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6170",
+        "browseName": "1:ProfileSpecificType",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ProfileSpecificType"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=5040"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5040",
+        "dataType": "UInt16",
+        "arrayDimensions": "",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6171",
+        "browseName": "1:SerialNumber",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "SerialNumber"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=5040"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5040",
+        "dataType": "String",
+        "arrayDimensions": "",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6172",
+        "browseName": "1:SoftwareRevision",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "SoftwareRevision"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=5040"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5040",
+        "dataType": "String",
+        "arrayDimensions": "",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6173",
+        "browseName": "1:VendorId",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "VendorId"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=5040"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5040",
+        "dataType": "UInt16",
+        "arrayDimensions": "",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6174",
+        "browseName": "1:Version",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Version"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=5040"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5040",
+        "dataType": "String",
+        "arrayDimensions": "",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Object",
+        "nodeId": "ns=1;i=5037",
+        "browseName": "1:Interfaces",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Interfaces"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1032"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "ns=1;i=1009"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1032",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "ns=1;i=1009"
+      },
+      {
+        "nodeClass": "Object",
+        "nodeId": "ns=1;i=5038",
+        "browseName": "1:Modules",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Modules"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1032"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "ns=1;i=1026"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1032",
+        "modellingRule": "Optional",
+        "typeDefinition": "ns=1;i=1026"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=7005",
+        "browseName": "1:ShowLocation",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ShowLocation"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1032"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1032",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6175",
+        "browseName": "1:Vendor",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Vendor"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1032"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1032",
+        "dataType": "String",
+        "arrayDimensions": "",
+        "modellingRule": "Optional",
+        "typeDefinition": "i=68"
+      }
+    ]
+  },
+  "uav:fullName": "org.opcfoundation.UA.PROFINET.IPnEquipmentType",
+  "uav:typeName": "org.opcfoundation.UA.PROFINET.IPnEquipmentType"
 }

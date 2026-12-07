@@ -1,308 +1,743 @@
 {
+  "id": "urn:org.opcfoundation.UA.MachineVision.ResultDataType",
+  "version": {
+    "model": "1.0.0"
+  },
   "@context": [
     "https://www.w3.org/2022/wot/td/v1.1",
     {
-      "dov": "http://azure.com/DigitalOperations/vocab#"
-    }
-  ],
-  "@type": "tm:ThingModel",
-  "id": "urn:org.opcfoundation.UA.MachineVision.ResultDataType",
-  "title": "MachineVision_ResultDataType",
-  "dov:typeRef": "org.opcfoundation.UA.MachineVision.ResultDataType",
-  "links": [],
-  "schemaDefinitions": {
-    "ResultDataType": {
-      "type": "object",
-      "dov:typeRef": "org.opcfoundation.UA.MachineVision.ResultDataType",
-      "required": [
-        "ResultId",
-        "IsPartial",
-        "ResultState",
-        "InternalRecipeId",
-        "InternalConfigurationId",
-        "JobId",
-        "CreationTime"
-      ],
-      "properties": {
-        "ResultId": {
-          "title": "ResultIdDataType",
-          "description": "System-wide unique identifier, which is assigned by the system. This ID can be used for fetching exactly this result using the pertinent result management methods and it is identical to the ResultId of the ResultReadyEventType.",
-          "type": "object",
-          "dov:typeRef": "org.opcfoundation.UA.MachineVision.ResultIdDataType",
-          "required": [
-            "Id"
-          ],
-          "properties": {
-            "Id": {
-              "description": "Id is a system-wide unique identifier/name for identifying the generated result.",
-              "type": "string"
-            }
-          }
-        },
-        "HasTransferableDataOnFile": {
-          "description": "Indicates that additional data for this result can be retrieved by temporary file transfer.",
-          "type": "boolean"
-        },
-        "IsPartial": {
-          "description": "Indicates whether the result is the partial result of a total result.",
-          "type": "boolean"
-        },
-        "IsSimulated": {
-          "description": "Indicates whether the system was in simulation mode when the result was created.",
-          "type": "boolean"
-        },
-        "ResultState": {
-          "description": "ResultState provides information about the current state of a result and the ResultStateDataType is defined in Section 12.18.",
-          "type": "integer",
-          "minimum": -2147483648,
-          "maximum": 2147483647
-        },
-        "MeasId": {
-          "title": "MeasIdDataType",
-          "description": "This identifier is given by the client when starting a single job or continuous execution and transmitted to the vision system. It is used to identify the respective result data generated for this job. Although the system-wide unique JobId would be sufficient to identify the job which the result belongs to, this makes for easier filtering on the part of the client without keeping track of JobIds.",
-          "type": "object",
-          "dov:typeRef": "org.opcfoundation.UA.MachineVision.MeasIdDataType",
-          "required": [
-            "Id"
-          ],
-          "properties": {
-            "Id": {
-              "description": "Id is an identifier/name for identifying the measurement operation. This identifier is passed by the client to the vision system so no assumptions can be made about its uniqueness or other properties.",
-              "type": "string"
-            },
-            "Description": {
-              "description": "Optional short human readable description of the measurement.",
-              "type": "string"
-            }
-          }
-        },
-        "PartId": {
-          "title": "PartIdDataType",
-          "description": "A PartId is given by the client when starting the job; although the system-wide unique JobId would be sufficient to identify the job which the result belongs to, this makes for easier filtering on the part of the client without keeping track of JobIds.",
-          "type": "object",
-          "dov:typeRef": "org.opcfoundation.UA.MachineVision.PartIdDataType",
-          "required": [
-            "Id"
-          ],
-          "properties": {
-            "Id": {
-              "description": "Describes the connection between a unit under test and a result, which was created during the processing of a recipe applied on this unit under test. Usually passed by the client with a Start method call and not changed by the server.",
-              "type": "string"
-            },
-            "Description": {
-              "description": "Optional short human readable description of the part.",
-              "type": "string"
-            }
-          }
-        },
-        "ExternalRecipeId": {
-          "title": "BinaryIdBaseDataType",
-          "description": "External Id of the recipe in use which produced the result. The ExternalID is only managed by the environment.",
-          "type": "object",
-          "dov:typeRef": "org.opcfoundation.UA.MachineVision.BinaryIdBaseDataType",
-          "required": [
-            "Id"
-          ],
-          "properties": {
-            "Id": {
-              "description": "Id is a system-wide unique name for identifying the recipe.",
-              "type": "string"
-            },
-            "Version": {
-              "description": "Represents an optional version number of the identified recipe. It is recommended to be of the format Major.minor.patch.build or a subset thereof, but the actual format is implementation defined.",
-              "type": "string"
-            },
-            "Hash": {
-              "description": "Represents an optional hash of the binary content of the actual recipe (as it would be transmitted by the transfer methods). The hash is supposed to be provided by the environment if existing. The environment shall use the same hash function on all recipes so that a difference in the hash indicates a difference in the recipe. It is recommended to use the SHA-256 algorithm for computing the hash, however, the actual algorithm is implementation-defined.",
-              "type": "string",
-              "contentEncoding": "base64"
-            },
-            "HashAlgorithm": {
-              "description": "Name of the hash function used. Required if internally and externally computed hashes are to be compared.",
-              "type": "string"
-            },
-            "Description": {
-              "description": "Optional short human readable description of the configuration.",
-              "type": "string"
-            }
-          }
-        },
-        "InternalRecipeId": {
-          "title": "BinaryIdBaseDataType",
-          "description": "Internal Id of the recipe in use which produced the result. This ID is system-wide unique and is assigned by the vision system.",
-          "type": "object",
-          "dov:typeRef": "org.opcfoundation.UA.MachineVision.BinaryIdBaseDataType",
-          "required": [
-            "Id"
-          ],
-          "properties": {
-            "Id": {
-              "description": "Id is a system-wide unique name for identifying the recipe.",
-              "type": "string"
-            },
-            "Version": {
-              "description": "Represents an optional version number of the identified recipe. It is recommended to be of the format Major.minor.patch.build or a subset thereof, but the actual format is implementation defined.",
-              "type": "string"
-            },
-            "Hash": {
-              "description": "Represents an optional hash of the binary content of the actual recipe (as it would be transmitted by the transfer methods). The hash is supposed to be provided by the environment if existing. The environment shall use the same hash function on all recipes so that a difference in the hash indicates a difference in the recipe. It is recommended to use the SHA-256 algorithm for computing the hash, however, the actual algorithm is implementation-defined.",
-              "type": "string",
-              "contentEncoding": "base64"
-            },
-            "HashAlgorithm": {
-              "description": "Name of the hash function used. Required if internally and externally computed hashes are to be compared.",
-              "type": "string"
-            },
-            "Description": {
-              "description": "Optional short human readable description of the configuration.",
-              "type": "string"
-            }
-          }
-        },
-        "ProductId": {
-          "title": "ProductIdDataType",
-          "description": "productId which was used to trigger the job which created the result.",
-          "type": "object",
-          "dov:typeRef": "org.opcfoundation.UA.MachineVision.ProductIdDataType",
-          "required": [
-            "Id"
-          ],
-          "properties": {
-            "Id": {
-              "description": "Id is a system-wide unique identifier/name for identifying the product.",
-              "type": "string"
-            },
-            "Description": {
-              "description": "Optional short human readable description of the configuration",
-              "type": "string"
-            }
-          }
-        },
-        "ExternalConfigurationId": {
-          "title": "BinaryIdBaseDataType",
-          "description": "External Id of the configuration in use which produced the result. The ExternalID is only managed by the environment.",
-          "type": "object",
-          "dov:typeRef": "org.opcfoundation.UA.MachineVision.BinaryIdBaseDataType",
-          "required": [
-            "Id"
-          ],
-          "properties": {
-            "Id": {
-              "description": "Id is a system-wide unique name for identifying the recipe.",
-              "type": "string"
-            },
-            "Version": {
-              "description": "Represents an optional version number of the identified recipe. It is recommended to be of the format Major.minor.patch.build or a subset thereof, but the actual format is implementation defined.",
-              "type": "string"
-            },
-            "Hash": {
-              "description": "Represents an optional hash of the binary content of the actual recipe (as it would be transmitted by the transfer methods). The hash is supposed to be provided by the environment if existing. The environment shall use the same hash function on all recipes so that a difference in the hash indicates a difference in the recipe. It is recommended to use the SHA-256 algorithm for computing the hash, however, the actual algorithm is implementation-defined.",
-              "type": "string",
-              "contentEncoding": "base64"
-            },
-            "HashAlgorithm": {
-              "description": "Name of the hash function used. Required if internally and externally computed hashes are to be compared.",
-              "type": "string"
-            },
-            "Description": {
-              "description": "Optional short human readable description of the configuration.",
-              "type": "string"
-            }
-          }
-        },
-        "InternalConfigurationId": {
-          "title": "BinaryIdBaseDataType",
-          "description": "Internal Id of the configuration in use which produced the result. This ID is system-wide unique and is assigned by the vision system.",
-          "type": "object",
-          "dov:typeRef": "org.opcfoundation.UA.MachineVision.BinaryIdBaseDataType",
-          "required": [
-            "Id"
-          ],
-          "properties": {
-            "Id": {
-              "description": "Id is a system-wide unique name for identifying the recipe.",
-              "type": "string"
-            },
-            "Version": {
-              "description": "Represents an optional version number of the identified recipe. It is recommended to be of the format Major.minor.patch.build or a subset thereof, but the actual format is implementation defined.",
-              "type": "string"
-            },
-            "Hash": {
-              "description": "Represents an optional hash of the binary content of the actual recipe (as it would be transmitted by the transfer methods). The hash is supposed to be provided by the environment if existing. The environment shall use the same hash function on all recipes so that a difference in the hash indicates a difference in the recipe. It is recommended to use the SHA-256 algorithm for computing the hash, however, the actual algorithm is implementation-defined.",
-              "type": "string",
-              "contentEncoding": "base64"
-            },
-            "HashAlgorithm": {
-              "description": "Name of the hash function used. Required if internally and externally computed hashes are to be compared.",
-              "type": "string"
-            },
-            "Description": {
-              "description": "Optional short human readable description of the configuration.",
-              "type": "string"
-            }
-          }
-        },
-        "JobId": {
-          "title": "JobIdDataType",
-          "description": "The ID of the job, created by the transition from state Ready to state SingleExecution or to state ContinuousExecution which produced the result.",
-          "type": "object",
-          "dov:typeRef": "org.opcfoundation.UA.MachineVision.JobIdDataType",
-          "required": [
-            "Id"
-          ],
-          "properties": {
-            "Id": {
-              "description": "Id is a system-wide unique identifier/name for identifying the job carried out.",
-              "type": "string"
-            }
-          }
-        },
-        "CreationTime": {
-          "description": "CreationTime indicates the time when the result was created. ",
-          "type": "string",
-          "format": "time"
-        },
-        "ProcessingTimes": {
-          "title": "ProcessingTimesDataType",
-          "description": "Collection of different processing times that were needed to create the result.",
-          "type": "object",
-          "dov:typeRef": "org.opcfoundation.UA.MachineVision.ProcessingTimesDataType",
-          "required": [
-            "StartTime",
-            "EndTime"
-          ],
-          "properties": {
-            "StartTime": {
-              "description": "Contains the time when the vision system started execution of the recipe.",
-              "type": "string",
-              "format": "time"
-            },
-            "EndTime": {
-              "description": "Contains the time when the vision system finished (or stopped/aborted) execution of the recipe.",
-              "type": "string",
-              "format": "time"
-            },
-            "AcquisitionDuration": {
-              "description": "Time spent by the vision system acquiring images.",
-              "type": "string",
-              "pattern": "^P(?!$)(?:(?:(?:(?:\\d+Y)|(?:\\d+\\.\\d+Y$))?(?:(?:\\d+M)|(?:\\d+\\.\\d+M$))?)|(?:(?:(?:\\d+W)|(?:\\d+\\.\\d+W$))?))(?:(?:\\d+D)|(?:\\d+\\.\\d+D$))?(?:T(?!$)(?:(?:\\d+H)|(?:\\d+\\.\\d+H$))?(?:(?:\\d+M)|(?:\\d+\\.\\d+M$))?(?:\\d+(?:\\.\\d+)?S)?)?$"
-            },
-            "ProcessingDuration": {
-              "description": "Time spent by the vision system processing data.",
-              "type": "string",
-              "pattern": "^P(?!$)(?:(?:(?:(?:\\d+Y)|(?:\\d+\\.\\d+Y$))?(?:(?:\\d+M)|(?:\\d+\\.\\d+M$))?)|(?:(?:(?:\\d+W)|(?:\\d+\\.\\d+W$))?))(?:(?:\\d+D)|(?:\\d+\\.\\d+D$))?(?:T(?!$)(?:(?:\\d+H)|(?:\\d+\\.\\d+H$))?(?:(?:\\d+M)|(?:\\d+\\.\\d+M$))?(?:\\d+(?:\\.\\d+)?S)?)?$"
-            }
-          }
-        },
-        "ResultContent": {
-          "description": "Abstract data type to be subtyped from to hold result data created by the selected recipe.",
-          "type": "array",
-          "items": {
-            "description": "Stand-in for an unspecified data type.",
-            "type": "string"
-          }
-        }
+      "uav": "http://opcfoundation.org/UA/WoT-Binding/",
+      "ua": "http://opcfoundation.org/UA/",
+      "qudt": "http://qudt.org/schema/qudt/",
+      "ns1": "http://opcfoundation.org/UA/MachineVision"
+    },
+    "http://opcfoundation.org/UA/WoT-Binding/v1.1/opc-ua-wot-binding.context.jsonld",
+    {
+      "title": {
+        "@id": "https://www.w3.org/2019/wot/td#title",
+        "@language": null
       }
     }
-  }
+  ],
+  "@type": [
+    "tm:ThingModel",
+    "uav:dataType"
+  ],
+  "uav:bindingVersion": "1.1",
+  "title": "ResultDataType",
+  "uav:browseName": "ns1:ResultDataType",
+  "uav:id": "nsu=http://opcfoundation.org/UA/MachineVision;i=3006",
+  "uav:dataTypeDefinitions": [
+    {
+      "@id": "nsu=http://opcfoundation.org/UA/MachineVision;i=3006",
+      "@type": "uav:StructureDefinition",
+      "uav:dataTypeName": "ns1:ResultDataType",
+      "uav:dataTypeId": "nsu=http://opcfoundation.org/UA/MachineVision;i=3006",
+      "uav:binaryEncodingId": "nsu=http://opcfoundation.org/UA/MachineVision;i=5018",
+      "uav:xmlEncodingId": "nsu=http://opcfoundation.org/UA/MachineVision;i=5019",
+      "uav:defaultEncodings": [
+        "Binary",
+        "XML"
+      ],
+      "uav:dataTypeSubtypeOf": {
+        "uav:dataTypeId": "i=22"
+      },
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "ResultDataType",
+      "uav:structureType": "StructureWithOptionalFields",
+      "uav:fields": [
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "ResultId",
+          "uav:fieldDataTypeId": "nsu=http://opcfoundation.org/UA/MachineVision;i=3021",
+          "uav:valueRank": -1,
+          "uav:isOptional": false,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "System-wide unique identifier, which is assigned by the system. This ID can be used for fetching exactly this result using the pertinent result management methods and it is identical to the ResultId of the ResultReadyEventType."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "HasTransferableDataOnFile",
+          "uav:fieldDataTypeId": "i=1",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "Indicates that additional data for this result can be retrieved by temporary file transfer."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "IsPartial",
+          "uav:fieldDataTypeId": "i=1",
+          "uav:valueRank": -1,
+          "uav:isOptional": false,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "Indicates whether the result is the partial result of a total result."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "IsSimulated",
+          "uav:fieldDataTypeId": "i=1",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "Indicates whether the system was in simulation mode when the result was created."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "ResultState",
+          "uav:fieldDataTypeId": "nsu=http://opcfoundation.org/UA/MachineVision;i=3009",
+          "uav:valueRank": -1,
+          "uav:isOptional": false,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "ResultState provides information about the current state of a result and the ResultStateDataType is defined in Section 12.18."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "MeasId",
+          "uav:fieldDataTypeId": "nsu=http://opcfoundation.org/UA/MachineVision;i=3015",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "This identifier is given by the client when starting a single job or continuous execution and transmitted to the vision system. It is used to identify the respective result data generated for this job. Although the system-wide unique JobId would be sufficient to identify the job which the result belongs to, this makes for easier filtering on the part of the client without keeping track of JobIds."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "PartId",
+          "uav:fieldDataTypeId": "nsu=http://opcfoundation.org/UA/MachineVision;i=3004",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "A PartId is given by the client when starting the job; although the system-wide unique JobId would be sufficient to identify the job which the result belongs to, this makes for easier filtering on the part of the client without keeping track of JobIds."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "ExternalRecipeId",
+          "uav:fieldDataTypeId": "nsu=http://opcfoundation.org/UA/MachineVision;i=3002",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "External Id of the recipe in use which produced the result. The ExternalID is only managed by the environment."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "InternalRecipeId",
+          "uav:fieldDataTypeId": "nsu=http://opcfoundation.org/UA/MachineVision;i=3013",
+          "uav:valueRank": -1,
+          "uav:isOptional": false,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "Internal Id of the recipe in use which produced the result. This ID is system-wide unique and is assigned by the vision system."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "ProductId",
+          "uav:fieldDataTypeId": "nsu=http://opcfoundation.org/UA/MachineVision;i=3003",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "productId which was used to trigger the job which created the result."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "ExternalConfigurationId",
+          "uav:fieldDataTypeId": "nsu=http://opcfoundation.org/UA/MachineVision;i=3008",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "External Id of the configuration in use which produced the result. The ExternalID is only managed by the environment."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "InternalConfigurationId",
+          "uav:fieldDataTypeId": "nsu=http://opcfoundation.org/UA/MachineVision;i=3008",
+          "uav:valueRank": -1,
+          "uav:isOptional": false,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "Internal Id of the configuration in use which produced the result. This ID is system-wide unique and is assigned by the vision system."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "JobId",
+          "uav:fieldDataTypeId": "nsu=http://opcfoundation.org/UA/MachineVision;i=3016",
+          "uav:valueRank": -1,
+          "uav:isOptional": false,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "The ID of the job, created by the transition from state Ready to state SingleExecution or to state ContinuousExecution which produced the result."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "CreationTime",
+          "uav:fieldDataTypeId": "i=294",
+          "uav:valueRank": -1,
+          "uav:isOptional": false,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "CreationTime indicates the time when the result was created. "
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "ProcessingTimes",
+          "uav:fieldDataTypeId": "nsu=http://opcfoundation.org/UA/MachineVision;i=3005",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "Collection of different processing times that were needed to create the result."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "ResultContent",
+          "uav:fieldDataTypeId": "i=24",
+          "uav:valueRank": 1,
+          "uav:arrayDimensions": [
+            1
+          ],
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "Abstract data type to be subtyped from to hold result data created by the selected recipe."
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "rel": "ua:HasSupertype",
+      "href": "i=22",
+      "uav:refId": "i=45"
+    },
+    {
+      "rel": "tm:extends",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/94665f1eaae2fc75126e05a4d2dee890ffb7c7357b1238d74b1b1a10cc4c52f5/versions/1.05.07",
+      "type": "application/tm\u002Bjson"
+    }
+  ],
+  "uav:nodes": {
+    "@type": "uav:NodeModel",
+    "profileVersion": "1.0",
+    "namespaceUris": [
+      "http://opcfoundation.org/UA/MachineVision"
+    ],
+    "models": [
+      {
+        "modelUri": "http://opcfoundation.org/UA/MachineVision",
+        "version": "1.0.0",
+        "publicationDate": "2019-07-11T10:18:27Z",
+        "requiredModels": [
+          {
+            "modelUri": "http://opcfoundation.org/UA/",
+            "version": "1.04",
+            "publicationDate": "2018-05-15T00:00:00Z"
+          }
+        ]
+      }
+    ],
+    "aliases": [
+      {
+        "alias": "Boolean",
+        "value": "i=1"
+      },
+      {
+        "alias": "UInt16",
+        "value": "i=5"
+      },
+      {
+        "alias": "Int32",
+        "value": "i=6"
+      },
+      {
+        "alias": "UInt32",
+        "value": "i=7"
+      },
+      {
+        "alias": "UInt64",
+        "value": "i=9"
+      },
+      {
+        "alias": "String",
+        "value": "i=12"
+      },
+      {
+        "alias": "DateTime",
+        "value": "i=13"
+      },
+      {
+        "alias": "ByteString",
+        "value": "i=15"
+      },
+      {
+        "alias": "NodeId",
+        "value": "i=17"
+      },
+      {
+        "alias": "LocalizedText",
+        "value": "i=21"
+      },
+      {
+        "alias": "HasModellingRule",
+        "value": "i=37"
+      },
+      {
+        "alias": "HasEncoding",
+        "value": "i=38"
+      },
+      {
+        "alias": "HasDescription",
+        "value": "i=39"
+      },
+      {
+        "alias": "HasTypeDefinition",
+        "value": "i=40"
+      },
+      {
+        "alias": "HasSubtype",
+        "value": "i=45"
+      },
+      {
+        "alias": "HasProperty",
+        "value": "i=46"
+      },
+      {
+        "alias": "HasComponent",
+        "value": "i=47"
+      },
+      {
+        "alias": "FromState",
+        "value": "i=51"
+      },
+      {
+        "alias": "ToState",
+        "value": "i=52"
+      },
+      {
+        "alias": "HasCause",
+        "value": "i=53"
+      },
+      {
+        "alias": "HasEffect",
+        "value": "i=54"
+      },
+      {
+        "alias": "HasSubStateMachine",
+        "value": "i=117"
+      },
+      {
+        "alias": "IdType",
+        "value": "i=256"
+      },
+      {
+        "alias": "Duration",
+        "value": "i=290"
+      },
+      {
+        "alias": "NumericRange",
+        "value": "i=291"
+      },
+      {
+        "alias": "UtcTime",
+        "value": "i=294"
+      },
+      {
+        "alias": "Argument",
+        "value": "i=296"
+      },
+      {
+        "alias": "EnumValueType",
+        "value": "i=7594"
+      },
+      {
+        "alias": "RecipeIdExternalDataType",
+        "value": "ns=1;i=3002"
+      },
+      {
+        "alias": "ProductIdDataType",
+        "value": "ns=1;i=3003"
+      },
+      {
+        "alias": "PartIdDataType",
+        "value": "ns=1;i=3004"
+      },
+      {
+        "alias": "ProcessingTimesDataType",
+        "value": "ns=1;i=3005"
+      },
+      {
+        "alias": "ResultDataType",
+        "value": "ns=1;i=3006"
+      },
+      {
+        "alias": "ConfigurationDataType",
+        "value": "ns=1;i=3007"
+      },
+      {
+        "alias": "ConfigurationIdDataType",
+        "value": "ns=1;i=3008"
+      },
+      {
+        "alias": "ResultStateDataType",
+        "value": "ns=1;i=3009"
+      },
+      {
+        "alias": "RecipeIdInternalDataType",
+        "value": "ns=1;i=3013"
+      },
+      {
+        "alias": "MeasIdDataType",
+        "value": "ns=1;i=3015"
+      },
+      {
+        "alias": "JobIdDataType",
+        "value": "ns=1;i=3016"
+      },
+      {
+        "alias": "TrimmedString",
+        "value": "ns=1;i=3017"
+      },
+      {
+        "alias": "ProductDataType",
+        "value": "ns=1;i=3020"
+      },
+      {
+        "alias": "ResultIdDataType",
+        "value": "ns=1;i=3021"
+      },
+      {
+        "alias": "SystemStateDataType",
+        "value": "ns=1;i=3023"
+      },
+      {
+        "alias": "SystemStateDescriptionDataType",
+        "value": "ns=1;i=3024"
+      },
+      {
+        "alias": "FromTransition",
+        "value": "ns=1;i=4002"
+      },
+      {
+        "alias": "ToTransition",
+        "value": "ns=1;i=4003"
+      }
+    ],
+    "nodes": [
+      {
+        "nodeClass": "DataType",
+        "nodeId": "ns=1;i=3006",
+        "browseName": "1:ResultDataType",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ResultDataType"
+          }
+        ],
+        "documentation": "https://reference.opcfoundation.org/v104/MachineVision/v100/docs/12.17",
+        "references": [
+          {
+            "referenceType": "HasEncoding",
+            "target": "ns=1;i=5018"
+          },
+          {
+            "referenceType": "HasEncoding",
+            "target": "ns=1;i=5019"
+          },
+          {
+            "referenceType": "HasSubtype",
+            "isForward": false,
+            "target": "i=22"
+          }
+        ],
+        "definition": {
+          "name": "1:ResultDataType",
+          "baseType": "",
+          "fields": [
+            {
+              "name": "ResultId",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "System-wide unique identifier, which is assigned by the system. This ID can be used for fetching exactly this result using the pertinent result management methods and it is identical to the ResultId of the ResultReadyEventType."
+                }
+              ],
+              "dataType": "ResultIdDataType",
+              "arrayDimensions": ""
+            },
+            {
+              "name": "HasTransferableDataOnFile",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "Indicates that additional data for this result can be retrieved by temporary file transfer."
+                }
+              ],
+              "dataType": "Boolean",
+              "arrayDimensions": "",
+              "isOptional": true
+            },
+            {
+              "name": "IsPartial",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "Indicates whether the result is the partial result of a total result."
+                }
+              ],
+              "dataType": "Boolean",
+              "arrayDimensions": ""
+            },
+            {
+              "name": "IsSimulated",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "Indicates whether the system was in simulation mode when the result was created."
+                }
+              ],
+              "dataType": "Boolean",
+              "arrayDimensions": "",
+              "isOptional": true
+            },
+            {
+              "name": "ResultState",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "ResultState provides information about the current state of a result and the ResultStateDataType is defined in Section 12.18."
+                }
+              ],
+              "dataType": "ResultStateDataType",
+              "arrayDimensions": ""
+            },
+            {
+              "name": "MeasId",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "This identifier is given by the client when starting a single job or continuous execution and transmitted to the vision system. It is used to identify the respective result data generated for this job. Although the system-wide unique JobId would be sufficient to identify the job which the result belongs to, this makes for easier filtering on the part of the client without keeping track of JobIds."
+                }
+              ],
+              "dataType": "MeasIdDataType",
+              "arrayDimensions": "",
+              "isOptional": true
+            },
+            {
+              "name": "PartId",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "A PartId is given by the client when starting the job; although the system-wide unique JobId would be sufficient to identify the job which the result belongs to, this makes for easier filtering on the part of the client without keeping track of JobIds."
+                }
+              ],
+              "dataType": "PartIdDataType",
+              "arrayDimensions": "",
+              "isOptional": true
+            },
+            {
+              "name": "ExternalRecipeId",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "External Id of the recipe in use which produced the result. The ExternalID is only managed by the environment."
+                }
+              ],
+              "dataType": "RecipeIdExternalDataType",
+              "arrayDimensions": "",
+              "isOptional": true
+            },
+            {
+              "name": "InternalRecipeId",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "Internal Id of the recipe in use which produced the result. This ID is system-wide unique and is assigned by the vision system."
+                }
+              ],
+              "dataType": "RecipeIdInternalDataType",
+              "arrayDimensions": ""
+            },
+            {
+              "name": "ProductId",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "productId which was used to trigger the job which created the result."
+                }
+              ],
+              "dataType": "ProductIdDataType",
+              "arrayDimensions": "",
+              "isOptional": true
+            },
+            {
+              "name": "ExternalConfigurationId",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "External Id of the configuration in use which produced the result. The ExternalID is only managed by the environment."
+                }
+              ],
+              "dataType": "ConfigurationIdDataType",
+              "arrayDimensions": "",
+              "isOptional": true
+            },
+            {
+              "name": "InternalConfigurationId",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "Internal Id of the configuration in use which produced the result. This ID is system-wide unique and is assigned by the vision system."
+                }
+              ],
+              "dataType": "ConfigurationIdDataType",
+              "arrayDimensions": ""
+            },
+            {
+              "name": "JobId",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "The ID of the job, created by the transition from state Ready to state SingleExecution or to state ContinuousExecution which produced the result."
+                }
+              ],
+              "dataType": "JobIdDataType",
+              "arrayDimensions": ""
+            },
+            {
+              "name": "CreationTime",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "CreationTime indicates the time when the result was created. "
+                }
+              ],
+              "dataType": "UtcTime",
+              "arrayDimensions": ""
+            },
+            {
+              "name": "ProcessingTimes",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "Collection of different processing times that were needed to create the result."
+                }
+              ],
+              "dataType": "ProcessingTimesDataType",
+              "arrayDimensions": "",
+              "isOptional": true
+            },
+            {
+              "name": "ResultContent",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "Abstract data type to be subtyped from to hold result data created by the selected recipe."
+                }
+              ],
+              "dataType": "i=24",
+              "valueRank": 1,
+              "arrayDimensions": "1",
+              "isOptional": true
+            }
+          ]
+        },
+        "superType": "i=22"
+      }
+    ]
+  },
+  "uav:fullName": "org.opcfoundation.UA.MachineVision.ResultDataType",
+  "uav:typeName": "org.opcfoundation.UA.MachineVision.ResultDataType"
 }

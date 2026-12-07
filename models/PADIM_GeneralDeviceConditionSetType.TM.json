@@ -1,74 +1,745 @@
 {
+  "id": "urn:org.opcfoundation.UA.PADIM.GeneralDeviceConditionSetType",
+  "version": {
+    "model": "1.02.0"
+  },
   "@context": [
     "https://www.w3.org/2022/wot/td/v1.1",
     {
-      "dov": "http://azure.com/DigitalOperations/vocab#"
-    }
-  ],
-  "@type": "tm:ThingModel",
-  "id": "urn:org.opcfoundation.UA.PADIM.GeneralDeviceConditionSetType",
-  "title": "PADIM_GeneralDeviceConditionSetType",
-  "dov:typeRef": "org.opcfoundation.UA.PADIM.GeneralDeviceConditionSetType",
-  "links": [
+      "uav": "http://opcfoundation.org/UA/WoT-Binding/",
+      "ua": "http://opcfoundation.org/UA/",
+      "qudt": "http://qudt.org/schema/qudt/",
+      "ns1": "http://opcfoundation.org/UA/DI/",
+      "ns2": "http://opcfoundation.org/UA/Dictionary/IRDI",
+      "ns3": "http://opcfoundation.org/UA/PADIM/"
+    },
+    "http://opcfoundation.org/UA/WoT-Binding/v1.1/opc-ua-wot-binding.context.jsonld",
     {
-      "rel": "tm:extends",
-      "href": "urn:org.opcfoundation.UA.BaseObjectType",
-      "type": "application/tm+json"
-    }
-  ],
-  "tm:optional": [
-    "/properties/InternalTemperature",
-    "/properties/OperationCycleCounter",
-    "/properties/OperationDuration",
-    "/properties/PowerOnDuration",
-    "/properties/ResidualLife",
-    "/events/InternalTemperature"
-  ],
-  "properties": {
-    "InternalTemperature": {
-      "dov:namespace": "http://opcfoundation.org/UA/PADIM/",
-      "type": "number",
-      "minimum": -3.40e+38,
-      "maximum": 3.40e+38,
-      "readOnly": true
-    },
-    "OperationCycleCounter": {
-      "dov:namespace": "http://opcfoundation.org/UA/DI/",
-      "description": "Operation cycle counter is counting the times the Device switches from not performing an activity to performing an activity. For example, each time a valve starts moving, is counted. This value shall only increase during the lifetime of the Device and shall not be reset when the Device is restarted.",
-      "type": "integer",
-      "minimum": 0,
-      "readOnly": true
-    },
-    "OperationDuration": {
-      "dov:namespace": "http://opcfoundation.org/UA/DI/",
-      "description": "Operation duration is the duration the Device has been powered and performing an activity. This counter is intended for Devices where a distinction is made between switched on and in operation. For example, a drive might be powered on but not operating. It is not intended for Devices always performing an activity like sensors always measuring data. This value shall only increase during the lifetime of the Device and shall not be reset when the Device is restarted. The OperationDuration is provided as Duration, i.e., in milliseconds or even fractions of a millisecond. However, the Server is not expected to update the value in such a high frequency, but maybe once a minute or once an hour, depending on the application.",
-      "type": "string",
-      "pattern": "^P(?!$)(?:(?:(?:(?:\\d+Y)|(?:\\d+\\.\\d+Y$))?(?:(?:\\d+M)|(?:\\d+\\.\\d+M$))?)|(?:(?:(?:\\d+W)|(?:\\d+\\.\\d+W$))?))(?:(?:\\d+D)|(?:\\d+\\.\\d+D$))?(?:T(?!$)(?:(?:\\d+H)|(?:\\d+\\.\\d+H$))?(?:(?:\\d+M)|(?:\\d+\\.\\d+M$))?(?:\\d+(?:\\.\\d+)?S)?)?$",
-      "readOnly": true
-    },
-    "PowerOnDuration": {
-      "dov:namespace": "http://opcfoundation.org/UA/DI/",
-      "description": "Power on duration is the duration the Device has been powered. The main purpose is to determine the time in which degradation of the Device occurred. The details, when the time is counted, is implementation-specific. Companion specifications might define specific rules. Typically, when the Device has supply voltage and the main CPU is running, the time is counted. This may include any kind of sleep mode, but may not include pure Wake on LAN. This value shall only increase during the lifetime of the Device and shall not be reset when the Device is restarted. The PowerOnDuration is provided as Duration, i.e., in milliseconds or even fractions of a millisecond. However, the Server is not expected to update the value in such a high frequency, but maybe once a minute or once an hour, depending on the application.",
-      "type": "string",
-      "pattern": "^P(?!$)(?:(?:(?:(?:\\d+Y)|(?:\\d+\\.\\d+Y$))?(?:(?:\\d+M)|(?:\\d+\\.\\d+M$))?)|(?:(?:(?:\\d+W)|(?:\\d+\\.\\d+W$))?))(?:(?:\\d+D)|(?:\\d+\\.\\d+D$))?(?:T(?!$)(?:(?:\\d+H)|(?:\\d+\\.\\d+H$))?(?:(?:\\d+M)|(?:\\d+\\.\\d+M$))?(?:\\d+(?:\\.\\d+)?S)?)?$",
-      "readOnly": true
-    },
-    "ResidualLife": {
-      "dov:namespace": "http://opcfoundation.org/UA/PADIM/",
-      "type": "number",
-      "minimum": -3.40e+38,
-      "maximum": 3.40e+38,
-      "readOnly": true
-    }
-  },
-  "events": {
-    "InternalTemperature": {
-      "dov:namespace": "http://opcfoundation.org/UA/PADIM/",
-      "data": {
-        "type": "number",
-        "minimum": -3.40e+38,
-        "maximum": 3.40e+38
+      "title": {
+        "@id": "https://www.w3.org/2019/wot/td#title",
+        "@language": null
       }
     }
-  }
+  ],
+  "@type": [
+    "tm:ThingModel",
+    "uav:objectType"
+  ],
+  "uav:bindingVersion": "1.1",
+  "title": "GeneralDeviceConditionSetType",
+  "uav:browseName": "ns3:GeneralDeviceConditionSetType",
+  "uav:id": "nsu=http://opcfoundation.org/UA/PADIM/;i=1051",
+  "properties": {
+    "InternalTemperature": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "Internal device temperature",
+      "uav:browseName": "ns3:InternalTemperature",
+      "uav:id": "nsu=http://opcfoundation.org/UA/PADIM/;i=1528",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/4e055f2a80fde2186a4927a62a404490f046ca2c30e0817bf3fd2aaac15d41e4/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "oneOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "array"
+        }
+      ],
+      "uav:mapToType": "i=10",
+      "uav:valueRank": -2,
+      "default": 0,
+      "unit": "\u00B0C",
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.PADIM.InternalTemperature",
+      "uav:typeName": "org.opcfoundation.UA.Float",
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "uav:typeName": "org.opcfoundation.UA.Float",
+              "type": "number"
+            },
+            {
+              "uav:typeName": "org.opcfoundation.UA.Float",
+              "type": "array"
+            }
+          ]
+        }
+      ]
+    },
+    "ResidualLife": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "Residual operational life",
+      "uav:browseName": "ns3:ResidualLife",
+      "uav:id": "nsu=http://opcfoundation.org/UA/PADIM/;i=1529",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/d4a28080da9f3a61c5a4983d844b0b044e60daa951d02cf08748251b30726ef2/versions/1.02.0",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "number",
+      "uav:mapToType": "i=10",
+      "default": 1,
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.PADIM.ResidualLife",
+      "uav:typeName": "org.opcfoundation.UA.Float"
+    },
+    "OperationCycleCounter": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "Operation cycle counter",
+      "description": "Operation cycle counter is counting the times the Device switches from not performing an activity to performing an activity. For example, each time a valve starts moving, is counted. This value shall only increase during the lifetime of the Device and shall not be reset when the Device is restarted.",
+      "uav:browseName": "ns1:OperationCycleCounter",
+      "uav:id": "nsu=http://opcfoundation.org/UA/PADIM/;i=1316",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/d4a28080da9f3a61c5a4983d844b0b044e60daa951d02cf08748251b30726ef2/versions/1.02.0",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "integer",
+      "uav:mapToType": "i=28",
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.PADIM.OperationCycleCounter",
+      "uav:typeName": "org.opcfoundation.UA.UInteger"
+    },
+    "OperationDuration": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "Operation duration",
+      "description": "Operation duration is the duration the Device has been powered and performing an activity. This counter is intended for Devices where a distinction is made between switched on and in operation. For example, a drive might be powered on but not operating. It is not intended for Devices always performing an activity like sensors always measuring data. This value shall only increase during the lifetime of the Device and shall not be reset when the Device is restarted. The OperationDuration is provided as Duration, i.e., in milliseconds or even fractions of a millisecond. However, the Server is not expected to update the value in such a high frequency, but maybe once a minute or once an hour, depending on the application.",
+      "uav:browseName": "ns1:OperationDuration",
+      "uav:id": "nsu=http://opcfoundation.org/UA/PADIM/;i=1317",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/d4a28080da9f3a61c5a4983d844b0b044e60daa951d02cf08748251b30726ef2/versions/1.02.0",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "number",
+      "uav:mapToType": "i=290",
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.PADIM.OperationDuration",
+      "uav:typeName": "org.opcfoundation.UA.Duration"
+    },
+    "PowerOnDuration": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "Power on duration",
+      "description": "Power on duration is the duration the Device has been powered. The main purpose is to determine the time in which degradation of the Device occurred. The details, when the time is counted, is implementation-specific. Companion specifications might define specific rules. Typically, when the Device has supply voltage and the main CPU is running, the time is counted. This may include any kind of sleep mode, but may not include pure Wake on LAN. This value shall only increase during the lifetime of the Device and shall not be reset when the Device is restarted. The PowerOnDuration is provided as Duration, i.e., in milliseconds or even fractions of a millisecond. However, the Server is not expected to update the value in such a high frequency, but maybe once a minute or once an hour, depending on the application.",
+      "uav:browseName": "ns1:PowerOnDuration",
+      "uav:id": "nsu=http://opcfoundation.org/UA/PADIM/;i=1318",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/d4a28080da9f3a61c5a4983d844b0b044e60daa951d02cf08748251b30726ef2/versions/1.02.0",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "number",
+      "uav:mapToType": "i=290",
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.PADIM.PowerOnDuration",
+      "uav:typeName": "org.opcfoundation.UA.Duration"
+    },
+    "EngineeringUnits": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "Unit",
+      "uav:browseName": "EngineeringUnits",
+      "uav:id": "nsu=http://opcfoundation.org/UA/PADIM/;i=1564",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "nsu=http://opcfoundation.org/UA/PADIM/;i=1528",
+          "uav:refId": "i=46"
+        }
+      ],
+      "type": "string",
+      "uav:mapToType": "i=887",
+      "uav:engineeringUnits": {
+        "namespaceUri": "http://www.opcfoundation.org/UA/units/cdd/IEC62720",
+        "unitId": 705741427,
+        "displayName": "\u00B0C",
+        "description": "degree Celsius"
+      },
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.PADIM.EngineeringUnits.N_b07a4b40e4ec",
+      "uav:typeName": "org.opcfoundation.UA.EUInformation.N_3ee29279e3d6"
+    }
+  },
+  "tm:optional": [
+    "/properties/InternalTemperature",
+    "/properties/ResidualLife",
+    "/properties/OperationCycleCounter",
+    "/properties/OperationDuration",
+    "/properties/PowerOnDuration"
+  ],
+  "links": [
+    {
+      "rel": "ua:HasSupertype",
+      "href": "i=58",
+      "uav:refId": "i=45"
+    },
+    {
+      "rel": "tm:extends",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/2a48adb38f2881d840a076523f897adfa9c11c122fca25baaadd0bbdfe4e9dbc/versions/1.05.07",
+      "type": "application/tm\u002Bjson"
+    },
+    {
+      "rel": "ua:HasInterface",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/e84e321420f2b111c2a949c54287aab232d23c63b0c8a275907436cb2512630a/versions/1.05.0",
+      "uav:refId": "i=17603",
+      "type": "application/tm\u002Bjson"
+    }
+  ],
+  "uav:nodes": {
+    "@type": "uav:NodeModel",
+    "profileVersion": "1.0",
+    "namespaceUris": [
+      "http://opcfoundation.org/UA/DI/",
+      "http://opcfoundation.org/UA/Dictionary/IRDI",
+      "http://opcfoundation.org/UA/PADIM/"
+    ],
+    "models": [
+      {
+        "modelUri": "http://opcfoundation.org/UA/PADIM/",
+        "version": "1.02.0",
+        "publicationDate": "2025-11-26T00:00:00Z",
+        "requiredModels": [
+          {
+            "modelUri": "http://opcfoundation.org/UA/",
+            "version": "1.05.02",
+            "publicationDate": "2022-06-28T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/DI/",
+            "version": "1.04.0",
+            "publicationDate": "2022-11-03T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/Dictionary/IRDI",
+            "version": "1.02.0",
+            "publicationDate": "2025-11-26T00:00:00Z"
+          }
+        ]
+      }
+    ],
+    "aliases": [
+      {
+        "alias": "Boolean",
+        "value": "i=1"
+      },
+      {
+        "alias": "SByte",
+        "value": "i=2"
+      },
+      {
+        "alias": "Byte",
+        "value": "i=3"
+      },
+      {
+        "alias": "Int16",
+        "value": "i=4"
+      },
+      {
+        "alias": "UInt16",
+        "value": "i=5"
+      },
+      {
+        "alias": "Int32",
+        "value": "i=6"
+      },
+      {
+        "alias": "UInt32",
+        "value": "i=7"
+      },
+      {
+        "alias": "Int64",
+        "value": "i=8"
+      },
+      {
+        "alias": "UInt64",
+        "value": "i=9"
+      },
+      {
+        "alias": "Float",
+        "value": "i=10"
+      },
+      {
+        "alias": "Double",
+        "value": "i=11"
+      },
+      {
+        "alias": "String",
+        "value": "i=12"
+      },
+      {
+        "alias": "DateTime",
+        "value": "i=13"
+      },
+      {
+        "alias": "Guid",
+        "value": "i=14"
+      },
+      {
+        "alias": "ByteString",
+        "value": "i=15"
+      },
+      {
+        "alias": "XmlElement",
+        "value": "i=16"
+      },
+      {
+        "alias": "NodeId",
+        "value": "i=17"
+      },
+      {
+        "alias": "ExpandedNodeId",
+        "value": "i=18"
+      },
+      {
+        "alias": "StatusCode",
+        "value": "i=19"
+      },
+      {
+        "alias": "QualifiedName",
+        "value": "i=20"
+      },
+      {
+        "alias": "LocalizedText",
+        "value": "i=21"
+      },
+      {
+        "alias": "Structure",
+        "value": "i=22"
+      },
+      {
+        "alias": "Number",
+        "value": "i=26"
+      },
+      {
+        "alias": "Integer",
+        "value": "i=27"
+      },
+      {
+        "alias": "UInteger",
+        "value": "i=28"
+      },
+      {
+        "alias": "Enumeration",
+        "value": "i=29"
+      },
+      {
+        "alias": "Organizes",
+        "value": "i=35"
+      },
+      {
+        "alias": "HasEventSource",
+        "value": "i=36"
+      },
+      {
+        "alias": "HasModellingRule",
+        "value": "i=37"
+      },
+      {
+        "alias": "HasEncoding",
+        "value": "i=38"
+      },
+      {
+        "alias": "HasDescription",
+        "value": "i=39"
+      },
+      {
+        "alias": "HasTypeDefinition",
+        "value": "i=40"
+      },
+      {
+        "alias": "HasSubtype",
+        "value": "i=45"
+      },
+      {
+        "alias": "HasProperty",
+        "value": "i=46"
+      },
+      {
+        "alias": "HasComponent",
+        "value": "i=47"
+      },
+      {
+        "alias": "HasNotifier",
+        "value": "i=48"
+      },
+      {
+        "alias": "LocaleId",
+        "value": "i=295"
+      },
+      {
+        "alias": "HasDictionaryEntry",
+        "value": "i=17597"
+      },
+      {
+        "alias": "HasInterface",
+        "value": "i=17603"
+      }
+    ],
+    "lastModified": "2025-11-26T05:33:48Z",
+    "nodes": [
+      {
+        "nodeClass": "ObjectType",
+        "nodeId": "ns=3;i=1051",
+        "browseName": "3:GeneralDeviceConditionSetType",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "GeneralDeviceConditionSetType"
+          }
+        ],
+        "category": [
+          "PA-DIM GeneralDeviceConditionSetType InternalTemperature",
+          "PA-DIM GeneralDeviceConditionSetType OperationCycleCounter",
+          "PA-DIM GeneralDeviceConditionSetType OperationDuration",
+          "PA-DIM GeneralDeviceConditionSetType PowerOnDuration",
+          "PA-DIM GeneralDeviceConditionSetType ResidualLife"
+        ],
+        "documentation": "https://reference.opcfoundation.org/specs/OPC-30081/7.24",
+        "references": [
+          {
+            "referenceType": "HasSubtype",
+            "isForward": false,
+            "target": "i=58"
+          },
+          {
+            "referenceType": "HasInterface",
+            "target": "ns=1;i=480"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=3;i=1528"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=3;i=1529"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=3;i=1316"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=3;i=1317"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=3;i=1318"
+          }
+        ],
+        "superType": "i=58"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=3;i=1528",
+        "browseName": "3:InternalTemperature",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Internal device temperature"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=17497"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasDictionaryEntry",
+            "target": "ns=2;s=0112/2///61987#ABP591#001"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=3;i=1564"
+          }
+        ],
+        "parentNodeId": "ns=3;i=1051",
+        "valueXml": "\u003Cuax:Float xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E0\u003C/uax:Float\u003E",
+        "dataType": "Float",
+        "valueRank": -2,
+        "arrayDimensions": "",
+        "typeDefinition": "i=17497",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=3;i=1564",
+        "browseName": "EngineeringUnits",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Unit"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasDictionaryEntry",
+            "target": "ns=2;s=0112/2///61987#ABA968#004"
+          }
+        ],
+        "parentNodeId": "ns=3;i=1528",
+        "valueXml": "\u003Cuax:ExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003Cuax:TypeId\u003E\n          \u003Cuax:Identifier\u003Ei=888\u003C/uax:Identifier\u003E\n        \u003C/uax:TypeId\u003E\n        \u003Cuax:Body\u003E\n          \u003Cuax:EUInformation\u003E\n            \u003Cuax:NamespaceUri\u003Ehttp://www.opcfoundation.org/UA/units/cdd/IEC62720\u003C/uax:NamespaceUri\u003E\n            \u003Cuax:UnitId\u003E705741427\u003C/uax:UnitId\u003E\n            \u003Cuax:DisplayName\u003E\n              \u003Cuax:Text\u003E\u00B0C\u003C/uax:Text\u003E\n            \u003C/uax:DisplayName\u003E\n            \u003Cuax:Description\u003E\n              \u003Cuax:Text\u003Edegree Celsius\u003C/uax:Text\u003E\n            \u003C/uax:Description\u003E\n          \u003C/uax:EUInformation\u003E\n        \u003C/uax:Body\u003E\n      \u003C/uax:ExtensionObject\u003E",
+        "dataType": "i=887",
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=3;i=1529",
+        "browseName": "3:ResidualLife",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Residual operational life"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasDictionaryEntry",
+            "target": "ns=2;s=0112/2///61987#ABP595#001"
+          }
+        ],
+        "parentNodeId": "ns=3;i=1051",
+        "valueXml": "\u003Cuax:Float xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E1\u003C/uax:Float\u003E",
+        "dataType": "Float",
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=3;i=1316",
+        "browseName": "1:OperationCycleCounter",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Operation cycle counter"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Operation cycle counter is counting the times the Device switches from not performing an activity to performing an activity. For example, each time a valve starts moving, is counted. This value shall only increase during the lifetime of the Device and shall not be reset when the Device is restarted."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasDictionaryEntry",
+            "target": "ns=2;s=0112/2///61987#ABP545#001"
+          }
+        ],
+        "parentNodeId": "ns=3;i=1051",
+        "dataType": "UInteger",
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=3;i=1317",
+        "browseName": "1:OperationDuration",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Operation duration"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Operation duration is the duration the Device has been powered and performing an activity. This counter is intended for Devices where a distinction is made between switched on and in operation. For example, a drive might be powered on but not operating. It is not intended for Devices always performing an activity like sensors always measuring data. This value shall only increase during the lifetime of the Device and shall not be reset when the Device is restarted. The OperationDuration is provided as Duration, i.e., in milliseconds or even fractions of a millisecond. However, the Server is not expected to update the value in such a high frequency, but maybe once a minute or once an hour, depending on the application."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasDictionaryEntry",
+            "target": "ns=2;s=0112/2///61987#ABN639#001"
+          }
+        ],
+        "parentNodeId": "ns=3;i=1051",
+        "valueXml": "\u003Cuax:Double xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E0\u003C/uax:Double\u003E",
+        "dataType": "i=290",
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=3;i=1318",
+        "browseName": "1:PowerOnDuration",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Power on duration"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Power on duration is the duration the Device has been powered. The main purpose is to determine the time in which degradation of the Device occurred. The details, when the time is counted, is implementation-specific. Companion specifications might define specific rules. Typically, when the Device has supply voltage and the main CPU is running, the time is counted. This may include any kind of sleep mode, but may not include pure Wake on LAN. This value shall only increase during the lifetime of the Device and shall not be reset when the Device is restarted. The PowerOnDuration is provided as Duration, i.e., in milliseconds or even fractions of a millisecond. However, the Server is not expected to update the value in such a high frequency, but maybe once a minute or once an hour, depending on the application."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasDictionaryEntry",
+            "target": "ns=2;s=0112/2///61987#ABP550#001"
+          }
+        ],
+        "parentNodeId": "ns=3;i=1051",
+        "valueXml": "\u003Cuax:Double xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E0\u003C/uax:Double\u003E",
+        "dataType": "i=290",
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Optional"
+      }
+    ]
+  },
+  "uav:fullName": "org.opcfoundation.UA.PADIM.GeneralDeviceConditionSetType",
+  "uav:typeName": "org.opcfoundation.UA.PADIM.GeneralDeviceConditionSetType"
 }

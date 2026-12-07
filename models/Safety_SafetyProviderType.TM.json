@@ -1,20 +1,1254 @@
 {
+  "id": "urn:org.opcfoundation.UA.Safety.SafetyProviderType",
+  "version": {
+    "model": "1.05.04"
+  },
   "@context": [
     "https://www.w3.org/2022/wot/td/v1.1",
     {
-      "dov": "http://azure.com/DigitalOperations/vocab#"
+      "uav": "http://opcfoundation.org/UA/WoT-Binding/",
+      "ua": "http://opcfoundation.org/UA/",
+      "qudt": "http://qudt.org/schema/qudt/",
+      "ns1": "http://opcfoundation.org/UA/Safety"
+    },
+    "http://opcfoundation.org/UA/WoT-Binding/v1.1/opc-ua-wot-binding.context.jsonld",
+    {
+      "title": {
+        "@id": "https://www.w3.org/2019/wot/td#title",
+        "@language": null
+      }
     }
   ],
-  "@type": "tm:ThingModel",
-  "id": "urn:org.opcfoundation.UA.Safety.SafetyProviderType",
-  "title": "Safety_SafetyProviderType",
-  "dov:typeRef": "org.opcfoundation.UA.Safety.SafetyProviderType",
-  "dov:isComposite": true,
+  "@type": [
+    "tm:ThingModel",
+    "uav:objectType"
+  ],
+  "uav:bindingVersion": "1.1",
+  "title": "SafetyProviderType",
+  "uav:browseName": "ns1:SafetyProviderType",
+  "uav:id": "nsu=http://opcfoundation.org/UA/Safety;i=1003",
+  "actions": {
+    "ReadSafetyData": {
+      "@type": "uav:method",
+      "title": "ReadSafetyData",
+      "uav:browseName": "ns1:ReadSafetyData",
+      "uav:id": "nsu=http://opcfoundation.org/UA/Safety;i=7001",
+      "input": {
+        "type": "object",
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
+          "InSafetyConsumerID",
+          "InMonitoringNumber",
+          "InFlags"
+        ],
+        "properties": {
+          "InSafetyConsumerID": {
+            "type": "integer",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "description": "SafetyConsumer identifier",
+            "uav:mapToType": "i=7",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.UInt32"
+          },
+          "InMonitoringNumber": {
+            "type": "integer",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "description": "Monitoring Number of the RequestSPDU",
+            "uav:mapToType": "i=7",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.UInt32"
+          },
+          "InFlags": {
+            "type": "integer",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "description": "Byte with non-safety flags from SafetyConsumer",
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/Safety;i=3005",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.Safety.InFlagsType",
+            "minimum": 0,
+            "maximum": 255
+          }
+        },
+        "required": [
+          "InSafetyConsumerID",
+          "InMonitoringNumber",
+          "InFlags"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
+          "OutSafetyData",
+          "OutFlags",
+          "OutSPDU_ID_1",
+          "OutSPDU_ID_2",
+          "OutSPDU_ID_3",
+          "OutSafetyConsumerID",
+          "OutMonitoringNumber",
+          "OutCRC",
+          "OutNonSafetyData"
+        ],
+        "properties": {
+          "OutSafetyData": {
+            "type": "object",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "description": "Safety Data",
+            "uav:mapToType": "i=22",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.Structure"
+          },
+          "OutFlags": {
+            "type": "integer",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "description": "Byte with safety flags from SafetyProvider",
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/Safety;i=3006",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.Safety.OutFlagsType",
+            "minimum": 0,
+            "maximum": 255
+          },
+          "OutSPDU_ID_1": {
+            "type": "integer",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "description": "Safety PDU Identifier Part1",
+            "uav:mapToType": "i=7",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.UInt32"
+          },
+          "OutSPDU_ID_2": {
+            "type": "integer",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "description": "Safety PDU Identifier Part2",
+            "uav:mapToType": "i=7",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.UInt32"
+          },
+          "OutSPDU_ID_3": {
+            "type": "integer",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "description": "Safety PDU Identifier Part3",
+            "uav:mapToType": "i=7",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.UInt32"
+          },
+          "OutSafetyConsumerID": {
+            "type": "integer",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "description": "SafetyConsumer identifier",
+            "uav:mapToType": "i=7",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.UInt32"
+          },
+          "OutMonitoringNumber": {
+            "type": "integer",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "description": "Monitoring Number of the ResponseSPDU",
+            "uav:mapToType": "i=7",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.UInt32"
+          },
+          "OutCRC": {
+            "type": "integer",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "description": "CRC-checksum over the ResponseSPDU",
+            "uav:mapToType": "i=7",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.UInt32"
+          },
+          "OutNonSafetyData": {
+            "type": "object",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "description": "Non-safe data",
+            "uav:mapToType": "i=22",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.Structure"
+          }
+        },
+        "required": [
+          "OutSafetyData",
+          "OutFlags",
+          "OutSPDU_ID_1",
+          "OutSPDU_ID_2",
+          "OutSPDU_ID_3",
+          "OutSafetyConsumerID",
+          "OutMonitoringNumber",
+          "OutCRC",
+          "OutNonSafetyData"
+        ]
+      },
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.Safety.ReadSafetyData"
+    },
+    "ReadSafetyDiagnostics": {
+      "@type": "uav:method",
+      "title": "ReadSafetyDiagnostics",
+      "uav:browseName": "ns1:ReadSafetyDiagnostics",
+      "uav:id": "nsu=http://opcfoundation.org/UA/Safety;i=7002",
+      "output": {
+        "type": "object",
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
+          "InSafetyConsumerID",
+          "InMonitoringNumber",
+          "InFlags",
+          "OutSafetyData",
+          "OutFlags",
+          "OutSPDU_ID_1",
+          "OutSPDU_ID_2",
+          "OutSPDU_ID_3",
+          "OutSafetyConsumerID",
+          "OutMonitoringNumber",
+          "OutCRC",
+          "OutNonSafetyData"
+        ],
+        "properties": {
+          "InSafetyConsumerID": {
+            "type": "integer",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "description": "SafetyConsumer identifier",
+            "uav:mapToType": "i=7",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.UInt32"
+          },
+          "InMonitoringNumber": {
+            "type": "integer",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "description": "Monitoring Number of the RequestSPDU",
+            "uav:mapToType": "i=7",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.UInt32"
+          },
+          "InFlags": {
+            "type": "integer",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "description": "Byte with non-safety flags from SafetyConsumer",
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/Safety;i=3005",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.Safety.InFlagsType",
+            "minimum": 0,
+            "maximum": 255
+          },
+          "OutSafetyData": {
+            "type": "object",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "description": "Safety Data",
+            "uav:mapToType": "i=22",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.Structure"
+          },
+          "OutFlags": {
+            "type": "integer",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "description": "Byte with safety flags from SafetyProvider",
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/Safety;i=3006",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.Safety.OutFlagsType",
+            "minimum": 0,
+            "maximum": 255
+          },
+          "OutSPDU_ID_1": {
+            "type": "integer",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "description": "Safety PDU Identifier Part1",
+            "uav:mapToType": "i=7",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.UInt32"
+          },
+          "OutSPDU_ID_2": {
+            "type": "integer",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "description": "Safety PDU Identifier Part2",
+            "uav:mapToType": "i=7",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.UInt32"
+          },
+          "OutSPDU_ID_3": {
+            "type": "integer",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "description": "Safety PDU Identifier Part3",
+            "uav:mapToType": "i=7",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.UInt32"
+          },
+          "OutSafetyConsumerID": {
+            "type": "integer",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "description": "SafetyConsumer identifier",
+            "uav:mapToType": "i=7",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.UInt32"
+          },
+          "OutMonitoringNumber": {
+            "type": "integer",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "description": "Monitoring Number of the ResponseSPDU",
+            "uav:mapToType": "i=7",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.UInt32"
+          },
+          "OutCRC": {
+            "type": "integer",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "description": "CRC-checksum over the ResponseSPDU",
+            "uav:mapToType": "i=7",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.UInt32"
+          },
+          "OutNonSafetyData": {
+            "type": "object",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "description": "Non-safe data",
+            "uav:mapToType": "i=22",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.Structure"
+          }
+        },
+        "required": [
+          "InSafetyConsumerID",
+          "InMonitoringNumber",
+          "InFlags",
+          "OutSafetyData",
+          "OutFlags",
+          "OutSPDU_ID_1",
+          "OutSPDU_ID_2",
+          "OutSPDU_ID_3",
+          "OutSafetyConsumerID",
+          "OutMonitoringNumber",
+          "OutCRC",
+          "OutNonSafetyData"
+        ]
+      },
+      "uav:modellingRule": "Optional",
+      "uav:fullName": "org.opcfoundation.UA.Safety.ReadSafetyDiagnostics"
+    }
+  },
+  "tm:optional": [
+    "/actions/ReadSafetyData",
+    "/actions/ReadSafetyDiagnostics"
+  ],
   "links": [
     {
+      "rel": "ua:HasSupertype",
+      "href": "nsu=http://opcfoundation.org/UA/Safety;i=1004",
+      "uav:refId": "i=45",
+      "uav:refName": "SafetyObjectsType"
+    },
+    {
       "rel": "tm:extends",
-      "href": "urn:org.opcfoundation.UA.Safety.SafetyObjectsType",
-      "type": "application/tm+json"
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/84e82295b712919f2083778da8545e86bfda200c62b7dc3e8e43fe4b2a231e98/versions/1.05.04",
+      "type": "application/tm\u002Bjson"
+    },
+    {
+      "rel": "ua:HasComponent",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/a424692bcad480dcc00f5266e42ef40ec839765ceeee593ad2c4bc513d5cde37/versions/1.05.04",
+      "uav:refId": "i=47",
+      "uav:declaration": {
+        "uav:id": "nsu=http://opcfoundation.org/UA/Safety;i=5001",
+        "uav:browseName": "ns1:Parameters",
+        "uav:modellingRule": "Mandatory"
+      },
+      "type": "application/tm\u002Bjson"
+    },
+    {
+      "rel": "ua:HasComponent",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/11920178d189a79c7069134ee1804867d275a63a4986b6b26a8c7ad96f6bf8d1/versions/1.05.04",
+      "uav:refId": "i=47",
+      "uav:declaration": {
+        "uav:id": "nsu=http://opcfoundation.org/UA/Safety;i=5000",
+        "uav:browseName": "ns1:SafetyPDUs",
+        "uav:modellingRule": "Optional"
+      },
+      "type": "application/tm\u002Bjson"
     }
-  ]
+  ],
+  "uav:nodes": {
+    "@type": "uav:NodeModel",
+    "profileVersion": "1.0",
+    "namespaceUris": [
+      "http://opcfoundation.org/UA/Safety"
+    ],
+    "models": [
+      {
+        "modelUri": "http://opcfoundation.org/UA/Safety",
+        "xmlSchemaUri": "http://opcfoundation.org/UA/Safety/Types.xsd",
+        "version": "1.05.04",
+        "publicationDate": "2025-02-05T00:00:00Z",
+        "modelVersion": "1.5.4",
+        "requiredModels": [
+          {
+            "modelUri": "http://opcfoundation.org/UA/",
+            "version": "1.05.01",
+            "publicationDate": "2021-10-26T00:00:00Z"
+          }
+        ]
+      }
+    ],
+    "aliases": [
+      {
+        "alias": "Boolean",
+        "value": "i=1"
+      },
+      {
+        "alias": "Byte",
+        "value": "i=3"
+      },
+      {
+        "alias": "UInt16",
+        "value": "i=5"
+      },
+      {
+        "alias": "UInt32",
+        "value": "i=7"
+      },
+      {
+        "alias": "DateTime",
+        "value": "i=13"
+      },
+      {
+        "alias": "String",
+        "value": "i=12"
+      },
+      {
+        "alias": "Guid",
+        "value": "i=14"
+      },
+      {
+        "alias": "LocalizedText",
+        "value": "i=21"
+      },
+      {
+        "alias": "HasComponent",
+        "value": "i=47"
+      },
+      {
+        "alias": "HasProperty",
+        "value": "i=46"
+      },
+      {
+        "alias": "Organizes",
+        "value": "i=35"
+      },
+      {
+        "alias": "HasSubtype",
+        "value": "i=45"
+      },
+      {
+        "alias": "HasTypeDefinition",
+        "value": "i=40"
+      },
+      {
+        "alias": "HasModellingRule",
+        "value": "i=37"
+      },
+      {
+        "alias": "HasEncoding",
+        "value": "i=38"
+      },
+      {
+        "alias": "IdType",
+        "value": "i=256"
+      },
+      {
+        "alias": "NumericRange",
+        "value": "i=291"
+      },
+      {
+        "alias": "Argument",
+        "value": "i=296"
+      },
+      {
+        "alias": "RequestSPDUDataType",
+        "value": "ns=1;i=3003"
+      },
+      {
+        "alias": "ResponseSPDUDataType",
+        "value": "ns=1;i=3004"
+      },
+      {
+        "alias": "InFlagsType",
+        "value": "ns=1;i=3005"
+      },
+      {
+        "alias": "OutFlagsType",
+        "value": "ns=1;i=3006"
+      }
+    ],
+    "lastModified": "2024-06-12T00:00:00Z",
+    "nodes": [
+      {
+        "nodeClass": "ObjectType",
+        "nodeId": "ns=1;i=1003",
+        "browseName": "1:SafetyProviderType",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "SafetyProviderType"
+          }
+        ],
+        "category": [
+          "SafetyProviderParameters"
+        ],
+        "documentation": "https://reference.opcfoundation.org/Safety/docs/6.2.2/#6.2.2.2",
+        "references": [
+          {
+            "referenceType": "HasSubtype",
+            "isForward": false,
+            "target": "ns=1;i=1004"
+          }
+        ],
+        "superType": "ns=1;i=1004"
+      },
+      {
+        "nodeClass": "Object",
+        "nodeId": "ns=1;i=5001",
+        "browseName": "1:Parameters",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Parameters"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Safety parameters of this SafetyProvider"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1003"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "ns=1;i=1002"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1003",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "ns=1;i=1002"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=7001",
+        "browseName": "1:ReadSafetyData",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ReadSafetyData"
+          }
+        ],
+        "category": [
+          "ReadSafetyData"
+        ],
+        "documentation": "https://reference.opcfoundation.org/Safety/docs/6.2.2/#6.2.2.3",
+        "references": [
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1003"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1003",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6007",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7001"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7001",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EInSafetyConsumerID\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=7\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description\u003E\n                                \u003Cuax:Text\u003ESafetyConsumer identifier\u003C/uax:Text\u003E\n                            \u003C/uax:Description\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EInMonitoringNumber\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=7\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description\u003E\n                                \u003Cuax:Text\u003EMonitoring Number of the RequestSPDU\u003C/uax:Text\u003E\n                            \u003C/uax:Description\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EInFlags\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ens=1;i=3005\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description\u003E\n                                \u003Cuax:Text\u003EByte with non-safety flags from SafetyConsumer\u003C/uax:Text\u003E\n                            \u003C/uax:Description\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n            \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "3",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6008",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7001"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7001",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EOutSafetyData\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=22\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description\u003E\n                                \u003Cuax:Text\u003ESafety Data\u003C/uax:Text\u003E\n                            \u003C/uax:Description\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EOutFlags\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ens=1;i=3006\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description\u003E\n                                \u003Cuax:Text\u003EByte with safety flags from SafetyProvider\u003C/uax:Text\u003E\n                            \u003C/uax:Description\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EOutSPDU_ID_1\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=7\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description\u003E\n                                \u003Cuax:Text\u003ESafety PDU Identifier Part1\u003C/uax:Text\u003E\n                            \u003C/uax:Description\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EOutSPDU_ID_2\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=7\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description\u003E\n                                \u003Cuax:Text\u003ESafety PDU Identifier Part2\u003C/uax:Text\u003E\n                            \u003C/uax:Description\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EOutSPDU_ID_3\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=7\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description\u003E\n                                \u003Cuax:Text\u003ESafety PDU Identifier Part3\u003C/uax:Text\u003E\n                            \u003C/uax:Description\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EOutSafetyConsumerID\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=7\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description\u003E\n                                \u003Cuax:Text\u003ESafetyConsumer identifier\u003C/uax:Text\u003E\n                            \u003C/uax:Description\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EOutMonitoringNumber\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=7\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description\u003E\n                                \u003Cuax:Text\u003EMonitoring Number of the ResponseSPDU\u003C/uax:Text\u003E\n                            \u003C/uax:Description\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EOutCRC\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=7\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description\u003E\n                                \u003Cuax:Text\u003ECRC-checksum over the ResponseSPDU\u003C/uax:Text\u003E\n                            \u003C/uax:Description\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EOutNonSafetyData\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=22\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description\u003E\n                                \u003Cuax:Text\u003ENon-safe data\u003C/uax:Text\u003E\n                            \u003C/uax:Description\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n            \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "9",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=7002",
+        "browseName": "1:ReadSafetyDiagnostics",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ReadSafetyDiagnostics"
+          }
+        ],
+        "category": [
+          "ReadSafetyDiagnostics"
+        ],
+        "documentation": "https://reference.opcfoundation.org/Safety/docs/6.2.2/#6.2.2.4",
+        "references": [
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1003"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1003",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6009",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7002"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7002",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EInSafetyConsumerID\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=7\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description\u003E\n                                \u003Cuax:Text\u003ESafetyConsumer identifier\u003C/uax:Text\u003E\n                            \u003C/uax:Description\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EInMonitoringNumber\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=7\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description\u003E\n                                \u003Cuax:Text\u003EMonitoring Number of the RequestSPDU\u003C/uax:Text\u003E\n                            \u003C/uax:Description\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EInFlags\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ens=1;i=3005\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description\u003E\n                                \u003Cuax:Text\u003EByte with non-safety flags from SafetyConsumer\u003C/uax:Text\u003E\n                            \u003C/uax:Description\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EOutSafetyData\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=22\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description\u003E\n                                \u003Cuax:Text\u003ESafety Data\u003C/uax:Text\u003E\n                            \u003C/uax:Description\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EOutFlags\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ens=1;i=3006\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description\u003E\n                                \u003Cuax:Text\u003EByte with safety flags from SafetyProvider\u003C/uax:Text\u003E\n                            \u003C/uax:Description\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EOutSPDU_ID_1\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=7\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description\u003E\n                                \u003Cuax:Text\u003ESafety PDU Identifier Part1\u003C/uax:Text\u003E\n                            \u003C/uax:Description\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EOutSPDU_ID_2\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=7\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description\u003E\n                                \u003Cuax:Text\u003ESafety PDU Identifier Part2\u003C/uax:Text\u003E\n                            \u003C/uax:Description\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EOutSPDU_ID_3\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=7\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description\u003E\n                                \u003Cuax:Text\u003ESafety PDU Identifier Part3\u003C/uax:Text\u003E\n                            \u003C/uax:Description\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EOutSafetyConsumerID\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=7\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description\u003E\n                                \u003Cuax:Text\u003ESafetyConsumer identifier\u003C/uax:Text\u003E\n                            \u003C/uax:Description\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EOutMonitoringNumber\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=7\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description\u003E\n                                \u003Cuax:Text\u003EMonitoring Number of the ResponseSPDU\u003C/uax:Text\u003E\n                            \u003C/uax:Description\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EOutCRC\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=7\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description\u003E\n                                \u003Cuax:Text\u003ECRC-checksum over the ResponseSPDU\u003C/uax:Text\u003E\n                            \u003C/uax:Description\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EOutNonSafetyData\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=22\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description\u003E\n                                \u003Cuax:Text\u003ENon-safe data\u003C/uax:Text\u003E\n                            \u003C/uax:Description\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n            \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "12",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6019",
+        "browseName": "1:SafetyBaseIDActive",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "SafetyBaseIDActive"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Currently active Base-ID of the SafetyProvider"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=5001"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5001",
+        "dataType": "Guid",
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6020",
+        "browseName": "1:SafetyBaseIDConfigured",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "SafetyBaseIDConfigured"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Base-ID of the SafetyProvider as configured via the SPI"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=5001"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5001",
+        "dataType": "Guid",
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6021",
+        "browseName": "1:SafetyProviderDelay",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "SafetyProviderDelay"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "SafetyProviderDelay is the maximum time at the SafetyProvider from receiving the RequestSPDU to start the transmission of ResponseSPDU"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=5001"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5001",
+        "dataType": "UInt32",
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6031",
+        "browseName": "1:SafetyProviderIDActive",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "SafetyProviderIDActive"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Currently active Provider-ID of the SafetyProvider"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=5001"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5001",
+        "dataType": "UInt32",
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6032",
+        "browseName": "1:SafetyProviderIDConfigured",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "SafetyProviderIDConfigured"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Provider-ID of the SafetyProvider as configured via the SPI"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=5001"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5001",
+        "dataType": "UInt32",
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6033",
+        "browseName": "1:SafetyProviderLevel",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "SafetyProviderLevel"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "The maximal SIL the SafetyProvider implementation (hardware \u0026 software) is capable of"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=5001"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5001",
+        "dataType": "Byte",
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6034",
+        "browseName": "1:SafetyPubSubImplemented",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "SafetyPubSubImplemented"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Indicates whether the SafetyProvider supports OPC UA PubSub communication"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=5001"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5001",
+        "dataType": "Boolean",
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6040",
+        "browseName": "1:SafetyServerImplemented",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "SafetyServerImplemented"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Indicates whether the SafetyProvider supports OPC UA Client/Server communication"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=5001"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5001",
+        "dataType": "Boolean",
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6061",
+        "browseName": "1:SafetyStructureIdentifier",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "SafetyStructureIdentifier"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Identifier of the structure type"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=5001"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5001",
+        "dataType": "String",
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6070",
+        "browseName": "1:SafetyStructureSignature",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "SafetyStructureSignature"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=5001"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5001",
+        "dataType": "UInt32",
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6071",
+        "browseName": "1:SafetyStructureSignatureVersion",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "SafetyStructureSignatureVersion"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "Version of the algorithm for calculating the StructureSignature"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=5001"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          }
+        ],
+        "parentNodeId": "ns=1;i=5001",
+        "dataType": "UInt16",
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Object",
+        "nodeId": "ns=1;i=5000",
+        "browseName": "1:SafetyPDUs",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "SafetyPDUs"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1003"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "ns=1;i=1007"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6029"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6030"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1003",
+        "typeDefinition": "ns=1;i=1007",
+        "modellingRule": "Optional"
+      }
+    ]
+  },
+  "uav:fullName": "org.opcfoundation.UA.Safety.SafetyProviderType",
+  "uav:typeName": "org.opcfoundation.UA.Safety.SafetyProviderType"
 }

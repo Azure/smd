@@ -1,80 +1,554 @@
 {
+  "id": "urn:org.opcfoundation.UA.MachineVision.SafetyStateManagementType",
+  "version": {
+    "model": "1.0.0"
+  },
   "@context": [
     "https://www.w3.org/2022/wot/td/v1.1",
     {
-      "dov": "http://azure.com/DigitalOperations/vocab#"
-    }
-  ],
-  "@type": "tm:ThingModel",
-  "id": "urn:org.opcfoundation.UA.MachineVision.SafetyStateManagementType",
-  "title": "MachineVision_SafetyStateManagementType",
-  "dov:typeRef": "org.opcfoundation.UA.MachineVision.SafetyStateManagementType",
-  "links": [
+      "uav": "http://opcfoundation.org/UA/WoT-Binding/",
+      "ua": "http://opcfoundation.org/UA/",
+      "qudt": "http://qudt.org/schema/qudt/",
+      "ns1": "http://opcfoundation.org/UA/MachineVision"
+    },
+    "http://opcfoundation.org/UA/WoT-Binding/v1.1/opc-ua-wot-binding.context.jsonld",
     {
-      "rel": "tm:extends",
-      "href": "urn:org.opcfoundation.UA.BaseObjectType",
-      "type": "application/tm+json"
+      "title": {
+        "@id": "https://www.w3.org/2019/wot/td#title",
+        "@language": null
+      }
     }
   ],
+  "@type": [
+    "tm:ThingModel",
+    "uav:objectType"
+  ],
+  "uav:bindingVersion": "1.1",
+  "title": "SafetyStateManagementType",
+  "uav:browseName": "ns1:SafetyStateManagementType",
+  "uav:id": "nsu=http://opcfoundation.org/UA/MachineVision;i=1009",
+  "properties": {
+    "VisionSafetyInformation": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "VisionSafetyInformation",
+      "uav:browseName": "ns1:VisionSafetyInformation",
+      "uav:id": "nsu=http://opcfoundation.org/UA/MachineVision;i=6042",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/a03c9b153d966a3a1a426f92f74baaac3f42c7950bcba9a61743ae0952fdda73/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "string",
+      "uav:mapToType": "i=12",
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.MachineVision.VisionSafetyInformation",
+      "uav:typeName": "org.opcfoundation.UA.String"
+    },
+    "VisionSafetyTriggered": {
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "VisionSafetyTriggered",
+      "uav:browseName": "ns1:VisionSafetyTriggered",
+      "uav:id": "nsu=http://opcfoundation.org/UA/MachineVision;i=6041",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/a03c9b153d966a3a1a426f92f74baaac3f42c7950bcba9a61743ae0952fdda73/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
+      "type": "boolean",
+      "uav:mapToType": "i=1",
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.MachineVision.VisionSafetyTriggered",
+      "uav:typeName": "org.opcfoundation.UA.Boolean"
+    }
+  },
   "actions": {
     "ReportSafetyState": {
-      "dov:namespace": "http://opcfoundation.org/UA/MachineVision",
+      "@type": "uav:method",
+      "title": "ReportSafetyState",
+      "uav:browseName": "ns1:ReportSafetyState",
+      "uav:id": "nsu=http://opcfoundation.org/UA/MachineVision;i=7043",
       "input": {
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.MachineVision.InputArguments",
-        "required": [
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "SafetyTriggered",
           "SafetyInformation"
         ],
         "properties": {
           "SafetyTriggered": {
-            "type": "boolean"
+            "type": "boolean",
+            "uav:mapToType": "i=1",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.Boolean"
           },
           "SafetyInformation": {
-            "type": "string"
+            "type": "string",
+            "uav:mapToType": "i=12",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.String"
           }
-        }
+        },
+        "required": [
+          "SafetyTriggered",
+          "SafetyInformation"
+        ]
       },
       "output": {
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.MachineVision.OutputArguments",
-        "required": [
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "Error"
         ],
         "properties": {
           "Error": {
             "type": "integer",
-            "minimum": -2147483648,
-            "maximum": 2147483647
+            "uav:mapToType": "i=6",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.Int32"
           }
-        }
-      }
+        },
+        "required": [
+          "Error"
+        ]
+      },
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.MachineVision.ReportSafetyState.N_2005ac4693e3"
     }
   },
-  "properties": {
-    "VisionSafetyInformation": {
-      "dov:namespace": "http://opcfoundation.org/UA/MachineVision",
-      "type": "string",
-      "readOnly": false
+  "links": [
+    {
+      "rel": "ua:HasSupertype",
+      "href": "i=58",
+      "uav:refId": "i=45"
     },
-    "VisionSafetyTriggered": {
-      "dov:namespace": "http://opcfoundation.org/UA/MachineVision",
-      "type": "boolean",
-      "readOnly": false
+    {
+      "rel": "tm:extends",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/2a48adb38f2881d840a076523f897adfa9c11c122fca25baaadd0bbdfe4e9dbc/versions/1.05.07",
+      "type": "application/tm\u002Bjson"
     }
+  ],
+  "uav:nodes": {
+    "@type": "uav:NodeModel",
+    "profileVersion": "1.0",
+    "namespaceUris": [
+      "http://opcfoundation.org/UA/MachineVision"
+    ],
+    "models": [
+      {
+        "modelUri": "http://opcfoundation.org/UA/MachineVision",
+        "version": "1.0.0",
+        "publicationDate": "2019-07-11T10:18:27Z",
+        "requiredModels": [
+          {
+            "modelUri": "http://opcfoundation.org/UA/",
+            "version": "1.04",
+            "publicationDate": "2018-05-15T00:00:00Z"
+          }
+        ]
+      }
+    ],
+    "aliases": [
+      {
+        "alias": "Boolean",
+        "value": "i=1"
+      },
+      {
+        "alias": "UInt16",
+        "value": "i=5"
+      },
+      {
+        "alias": "Int32",
+        "value": "i=6"
+      },
+      {
+        "alias": "UInt32",
+        "value": "i=7"
+      },
+      {
+        "alias": "UInt64",
+        "value": "i=9"
+      },
+      {
+        "alias": "String",
+        "value": "i=12"
+      },
+      {
+        "alias": "DateTime",
+        "value": "i=13"
+      },
+      {
+        "alias": "ByteString",
+        "value": "i=15"
+      },
+      {
+        "alias": "NodeId",
+        "value": "i=17"
+      },
+      {
+        "alias": "LocalizedText",
+        "value": "i=21"
+      },
+      {
+        "alias": "HasModellingRule",
+        "value": "i=37"
+      },
+      {
+        "alias": "HasEncoding",
+        "value": "i=38"
+      },
+      {
+        "alias": "HasDescription",
+        "value": "i=39"
+      },
+      {
+        "alias": "HasTypeDefinition",
+        "value": "i=40"
+      },
+      {
+        "alias": "HasSubtype",
+        "value": "i=45"
+      },
+      {
+        "alias": "HasProperty",
+        "value": "i=46"
+      },
+      {
+        "alias": "HasComponent",
+        "value": "i=47"
+      },
+      {
+        "alias": "FromState",
+        "value": "i=51"
+      },
+      {
+        "alias": "ToState",
+        "value": "i=52"
+      },
+      {
+        "alias": "HasCause",
+        "value": "i=53"
+      },
+      {
+        "alias": "HasEffect",
+        "value": "i=54"
+      },
+      {
+        "alias": "HasSubStateMachine",
+        "value": "i=117"
+      },
+      {
+        "alias": "IdType",
+        "value": "i=256"
+      },
+      {
+        "alias": "Duration",
+        "value": "i=290"
+      },
+      {
+        "alias": "NumericRange",
+        "value": "i=291"
+      },
+      {
+        "alias": "UtcTime",
+        "value": "i=294"
+      },
+      {
+        "alias": "Argument",
+        "value": "i=296"
+      },
+      {
+        "alias": "EnumValueType",
+        "value": "i=7594"
+      },
+      {
+        "alias": "RecipeIdExternalDataType",
+        "value": "ns=1;i=3002"
+      },
+      {
+        "alias": "ProductIdDataType",
+        "value": "ns=1;i=3003"
+      },
+      {
+        "alias": "PartIdDataType",
+        "value": "ns=1;i=3004"
+      },
+      {
+        "alias": "ProcessingTimesDataType",
+        "value": "ns=1;i=3005"
+      },
+      {
+        "alias": "ResultDataType",
+        "value": "ns=1;i=3006"
+      },
+      {
+        "alias": "ConfigurationDataType",
+        "value": "ns=1;i=3007"
+      },
+      {
+        "alias": "ConfigurationIdDataType",
+        "value": "ns=1;i=3008"
+      },
+      {
+        "alias": "ResultStateDataType",
+        "value": "ns=1;i=3009"
+      },
+      {
+        "alias": "RecipeIdInternalDataType",
+        "value": "ns=1;i=3013"
+      },
+      {
+        "alias": "MeasIdDataType",
+        "value": "ns=1;i=3015"
+      },
+      {
+        "alias": "JobIdDataType",
+        "value": "ns=1;i=3016"
+      },
+      {
+        "alias": "TrimmedString",
+        "value": "ns=1;i=3017"
+      },
+      {
+        "alias": "ProductDataType",
+        "value": "ns=1;i=3020"
+      },
+      {
+        "alias": "ResultIdDataType",
+        "value": "ns=1;i=3021"
+      },
+      {
+        "alias": "SystemStateDataType",
+        "value": "ns=1;i=3023"
+      },
+      {
+        "alias": "SystemStateDescriptionDataType",
+        "value": "ns=1;i=3024"
+      },
+      {
+        "alias": "FromTransition",
+        "value": "ns=1;i=4002"
+      },
+      {
+        "alias": "ToTransition",
+        "value": "ns=1;i=4003"
+      }
+    ],
+    "nodes": [
+      {
+        "nodeClass": "ObjectType",
+        "nodeId": "ns=1;i=1009",
+        "browseName": "1:SafetyStateManagementType",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "SafetyStateManagementType"
+          }
+        ],
+        "documentation": "https://reference.opcfoundation.org/v104/MachineVision/v100/docs/7.13.1",
+        "references": [
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=7043"
+          },
+          {
+            "referenceType": "HasSubtype",
+            "isForward": false,
+            "target": "i=58"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6042"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=6041"
+          }
+        ],
+        "superType": "i=58"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=7043",
+        "browseName": "1:ReportSafetyState",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ReportSafetyState"
+          }
+        ],
+        "documentation": "https://reference.opcfoundation.org/v104/MachineVision/v100/docs/7.13.2/#7.13.2.1",
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6222"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6223"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1009"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1009",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6222",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7043"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7043",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003ESafetyTriggered\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ei=1\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003ESafetyInformation\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ei=12\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n      \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "2",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6223",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=7043"
+          }
+        ],
+        "parentNodeId": "ns=1;i=7043",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003Cuax:ExtensionObject\u003E\n          \u003Cuax:TypeId\u003E\n            \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n          \u003C/uax:TypeId\u003E\n          \u003Cuax:Body\u003E\n            \u003Cuax:Argument\u003E\n              \u003Cuax:Name\u003EError\u003C/uax:Name\u003E\n              \u003Cuax:DataType\u003E\n                \u003Cuax:Identifier\u003Ei=6\u003C/uax:Identifier\u003E\n              \u003C/uax:DataType\u003E\n              \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n              \u003Cuax:ArrayDimensions /\u003E\n              \u003Cuax:Description /\u003E\n            \u003C/uax:Argument\u003E\n          \u003C/uax:Body\u003E\n        \u003C/uax:ExtensionObject\u003E\n      \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "Argument",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6042",
+        "browseName": "1:VisionSafetyInformation",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "VisionSafetyInformation"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1009"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1009",
+        "dataType": "String",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "typeDefinition": "i=63",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6041",
+        "browseName": "1:VisionSafetyTriggered",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "VisionSafetyTriggered"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=63"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1009"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1009",
+        "dataType": "Boolean",
+        "arrayDimensions": "",
+        "accessLevel": 3,
+        "typeDefinition": "i=63",
+        "modellingRule": "Mandatory"
+      }
+    ]
   },
-  "events": {
-    "VisionSafetyInformation": {
-      "dov:namespace": "http://opcfoundation.org/UA/MachineVision",
-      "data": {
-        "type": "string"
-      }
-    },
-    "VisionSafetyTriggered": {
-      "dov:namespace": "http://opcfoundation.org/UA/MachineVision",
-      "data": {
-        "type": "boolean"
-      }
-    }
-  }
+  "uav:fullName": "org.opcfoundation.UA.MachineVision.SafetyStateManagementType",
+  "uav:typeName": "org.opcfoundation.UA.MachineVision.SafetyStateManagementType"
 }

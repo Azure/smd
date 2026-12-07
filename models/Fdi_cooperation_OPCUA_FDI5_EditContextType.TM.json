@@ -1,278 +1,290 @@
 {
+  "id": "urn:com.fdi-cooperation.OPCUA.FDI5.EditContextType",
+  "version": {
+    "model": "1.03.00.0001"
+  },
   "@context": [
     "https://www.w3.org/2022/wot/td/v1.1",
     {
-      "dov": "http://azure.com/DigitalOperations/vocab#"
-    }
-  ],
-  "@type": "tm:ThingModel",
-  "id": "urn:com.fdi-cooperation.OPCUA.FDI5.EditContextType",
-  "title": "Fdi_cooperation_OPCUA_FDI5_EditContextType",
-  "dov:typeRef": "com.fdi-cooperation.OPCUA.FDI5.EditContextType",
-  "dov:isComposite": true,
-  "links": [
+      "uav": "http://opcfoundation.org/UA/WoT-Binding/",
+      "ua": "http://opcfoundation.org/UA/",
+      "qudt": "http://qudt.org/schema/qudt/",
+      "ns1": "http://opcfoundation.org/UA/DI/",
+      "ns2": "http://fdi-cooperation.com/OPCUA/FDI5/"
+    },
+    "http://opcfoundation.org/UA/WoT-Binding/v1.1/opc-ua-wot-binding.context.jsonld",
     {
-      "rel": "tm:extends",
-      "href": "urn:org.opcfoundation.UA.BaseObjectType",
-      "type": "application/tm+json"
+      "title": {
+        "@id": "https://www.w3.org/2019/wot/td#title",
+        "@language": null
+      }
     }
   ],
-  "schemaDefinitions": {
-    "WindowModeType": {
-      "type": "object",
-      "dov:typeRef": "com.fdi-cooperation.OPCUA.FDI5.WindowModeType",
-      "const": {
-        "ModalWindow": 1,
-        "NonModalWindow": 2,
-        "UIP": 3
-      },
-      "properties": {
-        "ModalWindow": {
-          "type": "integer"
-        },
-        "NonModalWindow": {
-          "type": "integer"
-        },
-        "UIP": {
-          "type": "integer"
-        }
-      }
-    }
-  },
+  "@type": [
+    "tm:ThingModel",
+    "uav:objectType"
+  ],
+  "uav:bindingVersion": "1.1",
+  "title": "EditContextType",
+  "uav:browseName": "ns2:EditContextType",
+  "uav:id": "nsu=http://fdi-cooperation.com/OPCUA/FDI5/;i=54",
   "actions": {
-    "Apply": {
-      "dov:namespace": "http://fdi-cooperation.com/OPCUA/FDI5/",
-      "input": {
-        "type": "object",
-        "dov:typeRef": "com.fdi-cooperation.OPCUA.FDI5.InputArguments",
-        "required": [
-          "EditContextId"
-        ],
-        "properties": {
-          "EditContextId": {
-            "type": "string"
-          }
-        }
-      },
-      "output": {
-        "type": "object",
-        "dov:typeRef": "com.fdi-cooperation.OPCUA.FDI5.OutputArguments",
-        "required": [
-          "ApplyStatus"
-        ],
-        "properties": {
-          "ApplyStatus": {
-            "title": "ApplyResult",
-            "type": "object",
-            "dov:typeRef": "com.fdi-cooperation.OPCUA.FDI5.ApplyResult",
-            "required": [
-              "Status",
-              "TransferIncidents"
-            ],
-            "properties": {
-              "Status": {
-                "type": "integer",
-                "minimum": -2147483648,
-                "maximum": 2147483647
-              },
-              "TransferIncidents": {
-                "type": "array",
-                "items": {
-                  "title": "TransferIncident",
-                  "type": "object",
-                  "dov:typeRef": "com.fdi-cooperation.OPCUA.FDI5.TransferIncident",
-                  "required": [
-                    "ContextNodeId",
-                    "StatusCode",
-                    "Diagnostics"
-                  ],
-                  "properties": {
-                    "ContextNodeId": {
-                      "type": "string"
-                    },
-                    "StatusCode": {
-                      "type": "string"
-                    },
-                    "Diagnostics": {
-                      "type": "string"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "Discard": {
-      "dov:namespace": "http://fdi-cooperation.com/OPCUA/FDI5/",
-      "input": {
-        "type": "object",
-        "dov:typeRef": "com.fdi-cooperation.OPCUA.FDI5.InputArguments",
-        "required": [
-          "EditContextId"
-        ],
-        "properties": {
-          "EditContextId": {
-            "type": "string"
-          }
-        }
-      },
-      "output": {
-        "type": "object",
-        "dov:typeRef": "com.fdi-cooperation.OPCUA.FDI5.OutputArguments",
-        "required": [
-          "DiscardStatus"
-        ],
-        "properties": {
-          "DiscardStatus": {
-            "type": "integer",
-            "minimum": -2147483648,
-            "maximum": 2147483647
-          }
-        }
-      }
-    },
     "GetEditContext": {
-      "dov:namespace": "http://fdi-cooperation.com/OPCUA/FDI5/",
+      "@type": "uav:method",
+      "title": "GetEditContext",
+      "uav:browseName": "ns2:GetEditContext",
+      "uav:id": "nsu=http://fdi-cooperation.com/OPCUA/FDI5/;i=55",
       "input": {
         "type": "object",
-        "dov:typeRef": "com.fdi-cooperation.OPCUA.FDI5.InputArguments",
-        "required": [
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "ParentId",
           "TargetWindowMode"
         ],
         "properties": {
           "ParentId": {
-            "type": "string"
+            "type": "string",
+            "uav:mapToType": "i=12",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.String"
           },
           "TargetWindowMode": {
-            "title": "WindowModeType",
-            "dov:typeRef": "com.fdi-cooperation.OPCUA.FDI5.WindowModeType",
             "type": "integer",
-            "minimum": -2147483648,
-            "maximum": 2147483647
+            "uav:mapToType": "nsu=http://fdi-cooperation.com/OPCUA/FDI5/;i=194",
+            "uav:valueRank": -1,
+            "uav:typeName": "com.fdi_cooperation.OPCUA.FDI5.WindowModeType",
+            "oneOf": [
+              {
+                "const": 1,
+                "uav:enumName": "ModalWindow"
+              },
+              {
+                "const": 2,
+                "uav:enumName": "NonModalWindow"
+              },
+              {
+                "const": 3,
+                "uav:enumName": "UIP"
+              }
+            ]
           }
-        }
+        },
+        "required": [
+          "ParentId",
+          "TargetWindowMode"
+        ]
       },
       "output": {
         "type": "object",
-        "dov:typeRef": "com.fdi-cooperation.OPCUA.FDI5.OutputArguments",
-        "required": [
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "EditContextId",
           "GetEditContextStatus"
         ],
         "properties": {
           "EditContextId": {
-            "type": "string"
+            "type": "string",
+            "uav:mapToType": "i=12",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.String"
           },
           "GetEditContextStatus": {
             "type": "integer",
-            "minimum": -2147483648,
-            "maximum": 2147483647
+            "uav:mapToType": "i=6",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.Int32"
           }
-        }
-      }
+        },
+        "required": [
+          "EditContextId",
+          "GetEditContextStatus"
+        ]
+      },
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "com.fdi_cooperation.OPCUA.FDI5.GetEditContext"
     },
     "RegisterNodesById": {
-      "dov:namespace": "http://fdi-cooperation.com/OPCUA/FDI5/",
+      "@type": "uav:method",
+      "title": "RegisterNodesById",
+      "uav:browseName": "ns2:RegisterNodesById",
+      "uav:id": "nsu=http://fdi-cooperation.com/OPCUA/FDI5/;i=58",
       "input": {
         "type": "object",
-        "dov:typeRef": "com.fdi-cooperation.OPCUA.FDI5.InputArguments",
-        "required": [
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "EditContextId",
           "NodesToRegister"
         ],
         "properties": {
           "EditContextId": {
-            "type": "string"
+            "type": "string",
+            "uav:mapToType": "i=12",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.String"
           },
           "NodesToRegister": {
             "type": "array",
             "items": {
-              "title": "RegistrationParameters",
               "type": "object",
-              "dov:typeRef": "com.fdi-cooperation.OPCUA.FDI5.RegistrationParameters",
-              "required": [
-                "Path",
-                "SelectionFlags"
-              ],
+              "@context": {
+                "title": {
+                  "@id": "https://www.w3.org/2019/wot/td#title",
+                  "@language": null
+                }
+              },
+              "title": "RegistrationParameters",
               "properties": {
                 "Path": {
-                  "title": "RelativePath",
+                  "uav:mapToType": "i=540",
+                  "uav:valueRank": -1,
+                  "uav:typeName": "org.opcfoundation.UA.RelativePath.N_c58aa8deaf30",
                   "type": "object",
-                  "dov:typeRef": "org.opcfoundation.UA.RelativePath",
-                  "required": [
-                    "Elements"
-                  ],
+                  "additionalProperties": false,
                   "properties": {
                     "Elements": {
+                      "uav:typeName": "org.opcfoundation.UA.RelativePathElement.N_6b14228aa572",
                       "type": "array",
                       "items": {
-                        "title": "RelativePathElement",
+                        "uav:typeName": "org.opcfoundation.UA.RelativePathElement.N_6b14228aa572",
                         "type": "object",
-                        "dov:typeRef": "org.opcfoundation.UA.RelativePathElement",
-                        "required": [
+                        "additionalProperties": false,
+                        "properties": {
+                          "ReferenceTypeId": {
+                            "uav:typeName": "org.opcfoundation.UA.NodeId",
+                            "type": "string",
+                            "uav:mapToType": "i=17",
+                            "uav:valueRank": -1
+                          },
+                          "IsInverse": {
+                            "uav:typeName": "org.opcfoundation.UA.Boolean",
+                            "type": "boolean",
+                            "uav:mapToType": "i=1",
+                            "uav:valueRank": -1
+                          },
+                          "IncludeSubtypes": {
+                            "uav:typeName": "org.opcfoundation.UA.Boolean",
+                            "type": "boolean",
+                            "uav:mapToType": "i=1",
+                            "uav:valueRank": -1
+                          },
+                          "TargetName": {
+                            "uav:typeName": "org.opcfoundation.UA.QualifiedName",
+                            "type": "string",
+                            "uav:mapToType": "i=20",
+                            "uav:valueRank": -1
+                          }
+                        },
+                        "uav:fieldOrder": [
                           "ReferenceTypeId",
                           "IsInverse",
                           "IncludeSubtypes",
                           "TargetName"
                         ],
-                        "properties": {
-                          "ReferenceTypeId": {
-                            "type": "string"
-                          },
-                          "IsInverse": {
-                            "type": "boolean"
-                          },
-                          "IncludeSubtypes": {
-                            "type": "boolean"
-                          },
-                          "TargetName": {
-                            "type": "string"
-                          }
-                        }
-                      }
+                        "required": [
+                          "ReferenceTypeId",
+                          "IsInverse",
+                          "IncludeSubtypes",
+                          "TargetName"
+                        ]
+                      },
+                      "uav:mapToType": "i=537",
+                      "uav:valueRank": 1
                     }
-                  }
+                  },
+                  "uav:fieldOrder": [
+                    "Elements"
+                  ],
+                  "required": [
+                    "Elements"
+                  ]
                 },
                 "SelectionFlags": {
                   "type": "integer",
-                  "minimum": 0,
-                  "maximum": 4294967295
+                  "uav:mapToType": "i=7",
+                  "uav:valueRank": -1,
+                  "uav:typeName": "org.opcfoundation.UA.UInt32"
                 }
-              }
-            }
+              },
+              "required": [
+                "Path",
+                "SelectionFlags"
+              ],
+              "uav:typeName": "com.fdi_cooperation.OPCUA.FDI5.RegistrationParameters.N_e0f3c4e4e1e5",
+              "additionalProperties": false,
+              "uav:fieldOrder": [
+                "Path",
+                "SelectionFlags"
+              ]
+            },
+            "uav:mapToType": "nsu=http://fdi-cooperation.com/OPCUA/FDI5/;i=37",
+            "uav:valueRank": 1,
+            "uav:typeName": "com.fdi_cooperation.OPCUA.FDI5.RegistrationParameters.N_e0f3c4e4e1e5"
           }
-        }
+        },
+        "required": [
+          "EditContextId",
+          "NodesToRegister"
+        ]
       },
       "output": {
         "type": "object",
-        "dov:typeRef": "com.fdi-cooperation.OPCUA.FDI5.OutputArguments",
-        "required": [
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "RegisterNodesStatus"
         ],
         "properties": {
           "RegisterNodesStatus": {
-            "title": "RegisterNodesResult",
             "type": "object",
-            "dov:typeRef": "com.fdi-cooperation.OPCUA.FDI5.RegisterNodesResult",
-            "required": [
-              "Status",
-              "RegisteredNodes"
-            ],
             "properties": {
               "Status": {
                 "type": "integer",
-                "minimum": -2147483648,
-                "maximum": 2147483647
+                "uav:mapToType": "i=6",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.Int32"
               },
               "RegisteredNodes": {
                 "type": "array",
                 "items": {
-                  "title": "RegisteredNode",
                   "type": "object",
-                  "dov:typeRef": "com.fdi-cooperation.OPCUA.FDI5.RegisteredNode",
+                  "@context": {
+                    "title": {
+                      "@id": "https://www.w3.org/2019/wot/td#title",
+                      "@language": null
+                    }
+                  },
+                  "title": "RegisteredNode",
+                  "properties": {
+                    "NodeStatus": {
+                      "type": "integer",
+                      "uav:mapToType": "i=6",
+                      "uav:valueRank": -1,
+                      "uav:typeName": "org.opcfoundation.UA.Int32"
+                    },
+                    "OnlineContextNodeId": {
+                      "type": "string",
+                      "uav:mapToType": "i=17",
+                      "uav:valueRank": -1,
+                      "uav:typeName": "org.opcfoundation.UA.NodeId"
+                    },
+                    "OnlineDeviceNodeId": {
+                      "type": "string",
+                      "uav:mapToType": "i=17",
+                      "uav:valueRank": -1,
+                      "uav:typeName": "org.opcfoundation.UA.NodeId"
+                    },
+                    "OfflineContextNodeId": {
+                      "type": "string",
+                      "uav:mapToType": "i=17",
+                      "uav:valueRank": -1,
+                      "uav:typeName": "org.opcfoundation.UA.NodeId"
+                    },
+                    "OfflineDeviceNodeId": {
+                      "type": "string",
+                      "uav:mapToType": "i=17",
+                      "uav:valueRank": -1,
+                      "uav:typeName": "org.opcfoundation.UA.NodeId"
+                    }
+                  },
                   "required": [
                     "NodeStatus",
                     "OnlineContextNodeId",
@@ -280,131 +292,224 @@
                     "OfflineContextNodeId",
                     "OfflineDeviceNodeId"
                   ],
-                  "properties": {
-                    "NodeStatus": {
-                      "type": "integer",
-                      "minimum": -2147483648,
-                      "maximum": 2147483647
-                    },
-                    "OnlineContextNodeId": {
-                      "type": "string"
-                    },
-                    "OnlineDeviceNodeId": {
-                      "type": "string"
-                    },
-                    "OfflineContextNodeId": {
-                      "type": "string"
-                    },
-                    "OfflineDeviceNodeId": {
-                      "type": "string"
-                    }
-                  }
-                }
+                  "uav:typeName": "com.fdi_cooperation.OPCUA.FDI5.RegisteredNode.N_6365b0713b3f",
+                  "additionalProperties": false,
+                  "uav:fieldOrder": [
+                    "NodeStatus",
+                    "OnlineContextNodeId",
+                    "OnlineDeviceNodeId",
+                    "OfflineContextNodeId",
+                    "OfflineDeviceNodeId"
+                  ]
+                },
+                "uav:mapToType": "nsu=http://fdi-cooperation.com/OPCUA/FDI5/;i=38",
+                "uav:valueRank": 1,
+                "uav:typeName": "com.fdi_cooperation.OPCUA.FDI5.RegisteredNode.N_6365b0713b3f"
               }
-            }
+            },
+            "required": [
+              "Status",
+              "RegisteredNodes"
+            ],
+            "uav:mapToType": "nsu=http://fdi-cooperation.com/OPCUA/FDI5/;i=39",
+            "uav:valueRank": -1,
+            "uav:typeName": "com.fdi_cooperation.OPCUA.FDI5.RegisterNodesResult.N_66ea4aa2bd9c",
+            "additionalProperties": false,
+            "uav:fieldOrder": [
+              "Status",
+              "RegisteredNodes"
+            ]
           }
-        }
-      }
+        },
+        "required": [
+          "RegisterNodesStatus"
+        ]
+      },
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "com.fdi_cooperation.OPCUA.FDI5.RegisterNodesById"
     },
     "RegisterNodesByRelativePath": {
-      "dov:namespace": "http://fdi-cooperation.com/OPCUA/FDI5/",
+      "@type": "uav:method",
+      "title": "RegisterNodesByRelativePath",
+      "uav:browseName": "ns2:RegisterNodesByRelativePath",
+      "uav:id": "nsu=http://fdi-cooperation.com/OPCUA/FDI5/;i=61",
       "input": {
         "type": "object",
-        "dov:typeRef": "com.fdi-cooperation.OPCUA.FDI5.InputArguments",
-        "required": [
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "EditContextId",
           "NodesToRegister"
         ],
         "properties": {
           "EditContextId": {
-            "type": "string"
+            "type": "string",
+            "uav:mapToType": "i=12",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.String"
           },
           "NodesToRegister": {
             "type": "array",
             "items": {
-              "title": "RegistrationParameters",
               "type": "object",
-              "dov:typeRef": "com.fdi-cooperation.OPCUA.FDI5.RegistrationParameters",
-              "required": [
-                "Path",
-                "SelectionFlags"
-              ],
+              "@context": {
+                "title": {
+                  "@id": "https://www.w3.org/2019/wot/td#title",
+                  "@language": null
+                }
+              },
+              "title": "RegistrationParameters",
               "properties": {
                 "Path": {
-                  "title": "RelativePath",
+                  "uav:mapToType": "i=540",
+                  "uav:valueRank": -1,
+                  "uav:typeName": "org.opcfoundation.UA.RelativePath.N_c58aa8deaf30",
                   "type": "object",
-                  "dov:typeRef": "org.opcfoundation.UA.RelativePath",
-                  "required": [
-                    "Elements"
-                  ],
+                  "additionalProperties": false,
                   "properties": {
                     "Elements": {
+                      "uav:typeName": "org.opcfoundation.UA.RelativePathElement.N_6b14228aa572",
                       "type": "array",
                       "items": {
-                        "title": "RelativePathElement",
+                        "uav:typeName": "org.opcfoundation.UA.RelativePathElement.N_6b14228aa572",
                         "type": "object",
-                        "dov:typeRef": "org.opcfoundation.UA.RelativePathElement",
-                        "required": [
+                        "additionalProperties": false,
+                        "properties": {
+                          "ReferenceTypeId": {
+                            "uav:typeName": "org.opcfoundation.UA.NodeId",
+                            "type": "string",
+                            "uav:mapToType": "i=17",
+                            "uav:valueRank": -1
+                          },
+                          "IsInverse": {
+                            "uav:typeName": "org.opcfoundation.UA.Boolean",
+                            "type": "boolean",
+                            "uav:mapToType": "i=1",
+                            "uav:valueRank": -1
+                          },
+                          "IncludeSubtypes": {
+                            "uav:typeName": "org.opcfoundation.UA.Boolean",
+                            "type": "boolean",
+                            "uav:mapToType": "i=1",
+                            "uav:valueRank": -1
+                          },
+                          "TargetName": {
+                            "uav:typeName": "org.opcfoundation.UA.QualifiedName",
+                            "type": "string",
+                            "uav:mapToType": "i=20",
+                            "uav:valueRank": -1
+                          }
+                        },
+                        "uav:fieldOrder": [
                           "ReferenceTypeId",
                           "IsInverse",
                           "IncludeSubtypes",
                           "TargetName"
                         ],
-                        "properties": {
-                          "ReferenceTypeId": {
-                            "type": "string"
-                          },
-                          "IsInverse": {
-                            "type": "boolean"
-                          },
-                          "IncludeSubtypes": {
-                            "type": "boolean"
-                          },
-                          "TargetName": {
-                            "type": "string"
-                          }
-                        }
-                      }
+                        "required": [
+                          "ReferenceTypeId",
+                          "IsInverse",
+                          "IncludeSubtypes",
+                          "TargetName"
+                        ]
+                      },
+                      "uav:mapToType": "i=537",
+                      "uav:valueRank": 1
                     }
-                  }
+                  },
+                  "uav:fieldOrder": [
+                    "Elements"
+                  ],
+                  "required": [
+                    "Elements"
+                  ]
                 },
                 "SelectionFlags": {
                   "type": "integer",
-                  "minimum": 0,
-                  "maximum": 4294967295
+                  "uav:mapToType": "i=7",
+                  "uav:valueRank": -1,
+                  "uav:typeName": "org.opcfoundation.UA.UInt32"
                 }
-              }
-            }
+              },
+              "required": [
+                "Path",
+                "SelectionFlags"
+              ],
+              "uav:typeName": "com.fdi_cooperation.OPCUA.FDI5.RegistrationParameters.N_e0f3c4e4e1e5",
+              "additionalProperties": false,
+              "uav:fieldOrder": [
+                "Path",
+                "SelectionFlags"
+              ]
+            },
+            "uav:mapToType": "nsu=http://fdi-cooperation.com/OPCUA/FDI5/;i=37",
+            "uav:valueRank": 1,
+            "uav:typeName": "com.fdi_cooperation.OPCUA.FDI5.RegistrationParameters.N_e0f3c4e4e1e5"
           }
-        }
+        },
+        "required": [
+          "EditContextId",
+          "NodesToRegister"
+        ]
       },
       "output": {
         "type": "object",
-        "dov:typeRef": "com.fdi-cooperation.OPCUA.FDI5.OutputArguments",
-        "required": [
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "RegisterNodesStatus"
         ],
         "properties": {
           "RegisterNodesStatus": {
-            "title": "RegisterNodesResult",
             "type": "object",
-            "dov:typeRef": "com.fdi-cooperation.OPCUA.FDI5.RegisterNodesResult",
-            "required": [
-              "Status",
-              "RegisteredNodes"
-            ],
             "properties": {
               "Status": {
                 "type": "integer",
-                "minimum": -2147483648,
-                "maximum": 2147483647
+                "uav:mapToType": "i=6",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.Int32"
               },
               "RegisteredNodes": {
                 "type": "array",
                 "items": {
-                  "title": "RegisteredNode",
                   "type": "object",
-                  "dov:typeRef": "com.fdi-cooperation.OPCUA.FDI5.RegisteredNode",
+                  "@context": {
+                    "title": {
+                      "@id": "https://www.w3.org/2019/wot/td#title",
+                      "@language": null
+                    }
+                  },
+                  "title": "RegisteredNode",
+                  "properties": {
+                    "NodeStatus": {
+                      "type": "integer",
+                      "uav:mapToType": "i=6",
+                      "uav:valueRank": -1,
+                      "uav:typeName": "org.opcfoundation.UA.Int32"
+                    },
+                    "OnlineContextNodeId": {
+                      "type": "string",
+                      "uav:mapToType": "i=17",
+                      "uav:valueRank": -1,
+                      "uav:typeName": "org.opcfoundation.UA.NodeId"
+                    },
+                    "OnlineDeviceNodeId": {
+                      "type": "string",
+                      "uav:mapToType": "i=17",
+                      "uav:valueRank": -1,
+                      "uav:typeName": "org.opcfoundation.UA.NodeId"
+                    },
+                    "OfflineContextNodeId": {
+                      "type": "string",
+                      "uav:mapToType": "i=17",
+                      "uav:valueRank": -1,
+                      "uav:typeName": "org.opcfoundation.UA.NodeId"
+                    },
+                    "OfflineDeviceNodeId": {
+                      "type": "string",
+                      "uav:mapToType": "i=17",
+                      "uav:valueRank": -1,
+                      "uav:typeName": "org.opcfoundation.UA.NodeId"
+                    }
+                  },
                   "required": [
                     "NodeStatus",
                     "OnlineContextNodeId",
@@ -412,60 +517,982 @@
                     "OfflineContextNodeId",
                     "OfflineDeviceNodeId"
                   ],
-                  "properties": {
-                    "NodeStatus": {
-                      "type": "integer",
-                      "minimum": -2147483648,
-                      "maximum": 2147483647
-                    },
-                    "OnlineContextNodeId": {
-                      "type": "string"
-                    },
-                    "OnlineDeviceNodeId": {
-                      "type": "string"
-                    },
-                    "OfflineContextNodeId": {
-                      "type": "string"
-                    },
-                    "OfflineDeviceNodeId": {
-                      "type": "string"
-                    }
-                  }
-                }
+                  "uav:typeName": "com.fdi_cooperation.OPCUA.FDI5.RegisteredNode.N_6365b0713b3f",
+                  "additionalProperties": false,
+                  "uav:fieldOrder": [
+                    "NodeStatus",
+                    "OnlineContextNodeId",
+                    "OnlineDeviceNodeId",
+                    "OfflineContextNodeId",
+                    "OfflineDeviceNodeId"
+                  ]
+                },
+                "uav:mapToType": "nsu=http://fdi-cooperation.com/OPCUA/FDI5/;i=38",
+                "uav:valueRank": 1,
+                "uav:typeName": "com.fdi_cooperation.OPCUA.FDI5.RegisteredNode.N_6365b0713b3f"
               }
-            }
+            },
+            "required": [
+              "Status",
+              "RegisteredNodes"
+            ],
+            "uav:mapToType": "nsu=http://fdi-cooperation.com/OPCUA/FDI5/;i=39",
+            "uav:valueRank": -1,
+            "uav:typeName": "com.fdi_cooperation.OPCUA.FDI5.RegisterNodesResult.N_66ea4aa2bd9c",
+            "additionalProperties": false,
+            "uav:fieldOrder": [
+              "Status",
+              "RegisteredNodes"
+            ]
           }
-        }
-      }
+        },
+        "required": [
+          "RegisterNodesStatus"
+        ]
+      },
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "com.fdi_cooperation.OPCUA.FDI5.RegisterNodesByRelativePath"
     },
-    "Reset": {
-      "dov:namespace": "http://fdi-cooperation.com/OPCUA/FDI5/",
+    "Apply": {
+      "@type": "uav:method",
+      "title": "Apply",
+      "uav:browseName": "ns2:Apply",
+      "uav:id": "nsu=http://fdi-cooperation.com/OPCUA/FDI5/;i=64",
       "input": {
         "type": "object",
-        "dov:typeRef": "com.fdi-cooperation.OPCUA.FDI5.InputArguments",
-        "required": [
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "EditContextId"
         ],
         "properties": {
           "EditContextId": {
-            "type": "string"
+            "type": "string",
+            "uav:mapToType": "i=12",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.String"
           }
-        }
+        },
+        "required": [
+          "EditContextId"
+        ]
       },
       "output": {
         "type": "object",
-        "dov:typeRef": "com.fdi-cooperation.OPCUA.FDI5.OutputArguments",
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
+          "ApplyStatus"
+        ],
+        "properties": {
+          "ApplyStatus": {
+            "type": "object",
+            "properties": {
+              "Status": {
+                "type": "integer",
+                "uav:mapToType": "i=6",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.Int32"
+              },
+              "TransferIncidents": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "@context": {
+                    "title": {
+                      "@id": "https://www.w3.org/2019/wot/td#title",
+                      "@language": null
+                    }
+                  },
+                  "title": "TransferIncident",
+                  "properties": {
+                    "ContextNodeId": {
+                      "type": "string",
+                      "uav:mapToType": "i=17",
+                      "uav:valueRank": -1,
+                      "uav:typeName": "org.opcfoundation.UA.NodeId"
+                    },
+                    "StatusCode": {
+                      "uav:mapToType": "i=19",
+                      "uav:valueRank": -1,
+                      "uav:typeName": "org.opcfoundation.UA.StatusCode",
+                      "type": "integer"
+                    },
+                    "Diagnostics": {
+                      "uav:mapToType": "i=25",
+                      "uav:valueRank": -1,
+                      "uav:typeName": "org.opcfoundation.UA.DiagnosticInfo"
+                    }
+                  },
+                  "required": [
+                    "ContextNodeId",
+                    "StatusCode",
+                    "Diagnostics"
+                  ],
+                  "uav:typeName": "com.fdi_cooperation.OPCUA.FDI5.TransferIncident.N_b3dcc38cc610",
+                  "additionalProperties": false,
+                  "uav:fieldOrder": [
+                    "ContextNodeId",
+                    "StatusCode",
+                    "Diagnostics"
+                  ]
+                },
+                "uav:mapToType": "nsu=http://fdi-cooperation.com/OPCUA/FDI5/;i=43",
+                "uav:valueRank": 1,
+                "uav:typeName": "com.fdi_cooperation.OPCUA.FDI5.TransferIncident.N_b3dcc38cc610"
+              }
+            },
+            "required": [
+              "Status",
+              "TransferIncidents"
+            ],
+            "uav:mapToType": "nsu=http://fdi-cooperation.com/OPCUA/FDI5/;i=44",
+            "uav:valueRank": -1,
+            "uav:typeName": "com.fdi_cooperation.OPCUA.FDI5.ApplyResult.N_a76f50e5bf79",
+            "additionalProperties": false,
+            "uav:fieldOrder": [
+              "Status",
+              "TransferIncidents"
+            ]
+          }
+        },
         "required": [
+          "ApplyStatus"
+        ]
+      },
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "com.fdi_cooperation.OPCUA.FDI5.Apply"
+    },
+    "Reset": {
+      "@type": "uav:method",
+      "title": "Reset",
+      "uav:browseName": "ns2:Reset",
+      "uav:id": "nsu=http://fdi-cooperation.com/OPCUA/FDI5/;i=67",
+      "input": {
+        "type": "object",
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
+          "EditContextId"
+        ],
+        "properties": {
+          "EditContextId": {
+            "type": "string",
+            "uav:mapToType": "i=12",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.String"
+          }
+        },
+        "required": [
+          "EditContextId"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "ResetStatus"
         ],
         "properties": {
           "ResetStatus": {
             "type": "integer",
-            "minimum": -2147483648,
-            "maximum": 2147483647
+            "uav:mapToType": "i=6",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.Int32"
           }
-        }
-      }
+        },
+        "required": [
+          "ResetStatus"
+        ]
+      },
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "com.fdi_cooperation.OPCUA.FDI5.Reset"
+    },
+    "Discard": {
+      "@type": "uav:method",
+      "title": "Discard",
+      "uav:browseName": "ns2:Discard",
+      "uav:id": "nsu=http://fdi-cooperation.com/OPCUA/FDI5/;i=70",
+      "input": {
+        "type": "object",
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
+          "EditContextId"
+        ],
+        "properties": {
+          "EditContextId": {
+            "type": "string",
+            "uav:mapToType": "i=12",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.String"
+          }
+        },
+        "required": [
+          "EditContextId"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
+          "DiscardStatus"
+        ],
+        "properties": {
+          "DiscardStatus": {
+            "type": "integer",
+            "uav:mapToType": "i=6",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.Int32"
+          }
+        },
+        "required": [
+          "DiscardStatus"
+        ]
+      },
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "com.fdi_cooperation.OPCUA.FDI5.Discard"
     }
-  }
+  },
+  "links": [
+    {
+      "rel": "ua:HasSupertype",
+      "href": "i=58",
+      "uav:refId": "i=45"
+    },
+    {
+      "rel": "tm:extends",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/2a48adb38f2881d840a076523f897adfa9c11c122fca25baaadd0bbdfe4e9dbc/versions/1.05.07",
+      "type": "application/tm\u002Bjson"
+    }
+  ],
+  "uav:nodes": {
+    "@type": "uav:NodeModel",
+    "profileVersion": "1.0",
+    "namespaceUris": [
+      "http://opcfoundation.org/UA/DI/",
+      "http://fdi-cooperation.com/OPCUA/FDI5/"
+    ],
+    "models": [
+      {
+        "modelUri": "http://fdi-cooperation.com/OPCUA/FDI5/",
+        "version": "1.03.00.0001",
+        "publicationDate": "2026-06-12T00:00:00Z",
+        "requiredModels": [
+          {
+            "modelUri": "http://opcfoundation.org/UA/",
+            "version": "1.04",
+            "publicationDate": "2019-01-31T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/DI/",
+            "version": "1.02",
+            "publicationDate": "2019-05-01T00:00:00Z"
+          }
+        ]
+      }
+    ],
+    "aliases": [
+      {
+        "alias": "Boolean",
+        "value": "i=1"
+      },
+      {
+        "alias": "SByte",
+        "value": "i=2"
+      },
+      {
+        "alias": "Byte",
+        "value": "i=3"
+      },
+      {
+        "alias": "Int16",
+        "value": "i=4"
+      },
+      {
+        "alias": "UInt16",
+        "value": "i=5"
+      },
+      {
+        "alias": "Int32",
+        "value": "i=6"
+      },
+      {
+        "alias": "UInt32",
+        "value": "i=7"
+      },
+      {
+        "alias": "Int64",
+        "value": "i=8"
+      },
+      {
+        "alias": "UInt64",
+        "value": "i=9"
+      },
+      {
+        "alias": "Float",
+        "value": "i=10"
+      },
+      {
+        "alias": "Double",
+        "value": "i=11"
+      },
+      {
+        "alias": "DateTime",
+        "value": "i=13"
+      },
+      {
+        "alias": "String",
+        "value": "i=12"
+      },
+      {
+        "alias": "ByteString",
+        "value": "i=15"
+      },
+      {
+        "alias": "Guid",
+        "value": "i=14"
+      },
+      {
+        "alias": "XmlElement",
+        "value": "i=16"
+      },
+      {
+        "alias": "NodeId",
+        "value": "i=17"
+      },
+      {
+        "alias": "ExpandedNodeId",
+        "value": "i=18"
+      },
+      {
+        "alias": "QualifiedName",
+        "value": "i=20"
+      },
+      {
+        "alias": "LocalizedText",
+        "value": "i=21"
+      },
+      {
+        "alias": "StatusCode",
+        "value": "i=19"
+      },
+      {
+        "alias": "Structure",
+        "value": "i=22"
+      },
+      {
+        "alias": "Number",
+        "value": "i=26"
+      },
+      {
+        "alias": "Integer",
+        "value": "i=27"
+      },
+      {
+        "alias": "UInteger",
+        "value": "i=28"
+      },
+      {
+        "alias": "HasComponent",
+        "value": "i=47"
+      },
+      {
+        "alias": "HasProperty",
+        "value": "i=46"
+      },
+      {
+        "alias": "Organizes",
+        "value": "i=35"
+      },
+      {
+        "alias": "HasEventSource",
+        "value": "i=36"
+      },
+      {
+        "alias": "HasNotifier",
+        "value": "i=48"
+      },
+      {
+        "alias": "HasSubtype",
+        "value": "i=45"
+      },
+      {
+        "alias": "HasTypeDefinition",
+        "value": "i=40"
+      },
+      {
+        "alias": "HasModellingRule",
+        "value": "i=37"
+      },
+      {
+        "alias": "HasEncoding",
+        "value": "i=38"
+      },
+      {
+        "alias": "HasDescription",
+        "value": "i=39"
+      }
+    ],
+    "lastModified": "2020-01-24T09:19:33.336Z",
+    "nodes": [
+      {
+        "nodeClass": "ObjectType",
+        "nodeId": "ns=2;i=54",
+        "browseName": "2:EditContextType",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "EditContextType"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasSubtype",
+            "isForward": false,
+            "target": "i=58"
+          }
+        ],
+        "superType": "i=58"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=2;i=55",
+        "browseName": "2:GetEditContext",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "GetEditContext"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=2;i=54"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          }
+        ],
+        "parentNodeId": "ns=2;i=54",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=2;i=56",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=2;i=55"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          }
+        ],
+        "parentNodeId": "ns=2;i=55",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EParentId\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=12\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003ETargetWindowMode\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ens=2;i=194\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n            \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=2;i=57",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=2;i=55"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          }
+        ],
+        "parentNodeId": "ns=2;i=55",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EEditContextId\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=12\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EGetEditContextStatus\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=6\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n            \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=2;i=58",
+        "browseName": "2:RegisterNodesById",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "RegisterNodesById"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=2;i=54"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          }
+        ],
+        "parentNodeId": "ns=2;i=54",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=2;i=59",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=2;i=58"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          }
+        ],
+        "parentNodeId": "ns=2;i=58",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EEditContextId\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=12\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003ENodesToRegister\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ens=2;i=37\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n            \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=2;i=60",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=2;i=58"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          }
+        ],
+        "parentNodeId": "ns=2;i=58",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003ERegisterNodesStatus\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ens=2;i=39\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n            \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=2;i=61",
+        "browseName": "2:RegisterNodesByRelativePath",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "RegisterNodesByRelativePath"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=2;i=54"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          }
+        ],
+        "parentNodeId": "ns=2;i=54",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=2;i=62",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=2;i=61"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          }
+        ],
+        "parentNodeId": "ns=2;i=61",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EEditContextId\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=12\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003ENodesToRegister\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ens=2;i=37\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n            \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=2;i=63",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=2;i=61"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          }
+        ],
+        "parentNodeId": "ns=2;i=61",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003ERegisterNodesStatus\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ens=2;i=39\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n            \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=2;i=64",
+        "browseName": "2:Apply",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Apply"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=2;i=54"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          }
+        ],
+        "parentNodeId": "ns=2;i=54",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=2;i=65",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=2;i=64"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          }
+        ],
+        "parentNodeId": "ns=2;i=64",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EEditContextId\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=12\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n            \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=2;i=66",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=2;i=64"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          }
+        ],
+        "parentNodeId": "ns=2;i=64",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EApplyStatus\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ens=2;i=44\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n            \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=2;i=67",
+        "browseName": "2:Reset",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Reset"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=2;i=54"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          }
+        ],
+        "parentNodeId": "ns=2;i=54",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=2;i=68",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=2;i=67"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          }
+        ],
+        "parentNodeId": "ns=2;i=67",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EEditContextId\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=12\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n            \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=2;i=69",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=2;i=67"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          }
+        ],
+        "parentNodeId": "ns=2;i=67",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EResetStatus\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=6\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n            \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=2;i=70",
+        "browseName": "2:Discard",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Discard"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=2;i=54"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          }
+        ],
+        "parentNodeId": "ns=2;i=54",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=2;i=71",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=2;i=70"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          }
+        ],
+        "parentNodeId": "ns=2;i=70",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EEditContextId\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=12\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n            \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=2;i=72",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=2;i=70"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          }
+        ],
+        "parentNodeId": "ns=2;i=70",
+        "valueXml": "\u003Cuax:ListOfExtensionObject xmlns:uax=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n                \u003Cuax:ExtensionObject\u003E\n                    \u003Cuax:TypeId\u003E\n                        \u003Cuax:Identifier\u003Ei=297\u003C/uax:Identifier\u003E\n                    \u003C/uax:TypeId\u003E\n                    \u003Cuax:Body\u003E\n                        \u003Cuax:Argument\u003E\n                            \u003Cuax:Name\u003EDiscardStatus\u003C/uax:Name\u003E\n                            \u003Cuax:DataType\u003E\n                                \u003Cuax:Identifier\u003Ei=6\u003C/uax:Identifier\u003E\n                            \u003C/uax:DataType\u003E\n                            \u003Cuax:ValueRank\u003E-1\u003C/uax:ValueRank\u003E\n                            \u003Cuax:ArrayDimensions /\u003E\n                            \u003Cuax:Description /\u003E\n                        \u003C/uax:Argument\u003E\n                    \u003C/uax:Body\u003E\n                \u003C/uax:ExtensionObject\u003E\n            \u003C/uax:ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      }
+    ]
+  },
+  "uav:fullName": "com.fdi_cooperation.OPCUA.FDI5.EditContextType",
+  "uav:typeName": "com.fdi_cooperation.OPCUA.FDI5.EditContextType"
 }

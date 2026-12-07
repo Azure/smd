@@ -1,107 +1,43 @@
 {
+  "id": "urn:org.opcfoundation.UA.Onboarding.DeviceRegistrarType",
+  "version": {
+    "model": "1.05.04"
+  },
   "@context": [
     "https://www.w3.org/2022/wot/td/v1.1",
     {
-      "dov": "http://azure.com/DigitalOperations/vocab#"
-    }
-  ],
-  "@type": "tm:ThingModel",
-  "id": "urn:org.opcfoundation.UA.Onboarding.DeviceRegistrarType",
-  "title": "Onboarding_DeviceRegistrarType",
-  "dov:typeRef": "org.opcfoundation.UA.Onboarding.DeviceRegistrarType",
-  "links": [
-    {
-      "rel": "tm:extends",
-      "href": "urn:org.opcfoundation.UA.BaseObjectType",
-      "type": "application/tm+json"
+      "uav": "http://opcfoundation.org/UA/WoT-Binding/",
+      "ua": "http://opcfoundation.org/UA/",
+      "qudt": "http://qudt.org/schema/qudt/",
+      "ns1": "http://opcfoundation.org/UA/Onboarding/",
+      "ns2": "http://opcfoundation.org/UA/GDS/"
     },
+    "http://opcfoundation.org/UA/WoT-Binding/v1.1/opc-ua-wot-binding.context.jsonld",
     {
-      "rel": "dov:reference",
-      "dov:refName": "Administration",
-      "href": "urn:org.opcfoundation.UA.Onboarding.DeviceRegistrarAdminType",
-      "type": "application/tm+json"
-    }
-  ],
-  "schemaDefinitions": {
-    "ApplicationType": {
-      "type": "object",
-      "dov:typeRef": "org.opcfoundation.UA.ApplicationType",
-      "const": {
-        "Server": 0,
-        "Client": 1,
-        "ClientAndServer": 2,
-        "DiscoveryServer": 3
-      },
-      "properties": {
-        "Server": {
-          "type": "integer"
-        },
-        "Client": {
-          "type": "integer"
-        },
-        "ClientAndServer": {
-          "type": "integer"
-        },
-        "DiscoveryServer": {
-          "type": "integer"
-        }
+      "title": {
+        "@id": "https://www.w3.org/2019/wot/td#title",
+        "@language": null
       }
     }
-  },
+  ],
+  "@type": [
+    "tm:ThingModel",
+    "uav:objectType"
+  ],
+  "uav:bindingVersion": "1.1",
+  "title": "DeviceRegistrarType",
+  "uav:browseName": "ns1:DeviceRegistrarType",
+  "uav:id": "nsu=http://opcfoundation.org/UA/Onboarding/;i=1259",
   "actions": {
-    "GetManagers": {
-      "dov:namespace": "http://opcfoundation.org/UA/Onboarding/",
-      "output": {
-        "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.Onboarding.OutputArguments",
-        "required": [
-          "Managers"
-        ],
-        "properties": {
-          "Managers": {
-            "type": "array",
-            "items": {
-              "title": "ManagerDescription",
-              "type": "object",
-              "dov:typeRef": "org.opcfoundation.UA.Onboarding.ManagerDescription",
-              "required": [
-                "Name",
-                "IsRequired",
-                "PurposeUri",
-                "ProtocolUri",
-                "EndpointUrls"
-              ],
-              "properties": {
-                "Name": {
-                  "type": "string"
-                },
-                "IsRequired": {
-                  "type": "boolean"
-                },
-                "PurposeUri": {
-                  "type": "string"
-                },
-                "ProtocolUri": {
-                  "type": "string"
-                },
-                "EndpointUrls": {
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "ProvideIdentities": {
-      "dov:namespace": "http://opcfoundation.org/UA/Onboarding/",
+      "@type": "uav:method",
+      "title": "ProvideIdentities",
+      "uav:browseName": "ns1:ProvideIdentities",
+      "uav:id": "nsu=http://opcfoundation.org/UA/Onboarding/;i=1260",
       "input": {
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.Onboarding.InputArguments",
-        "required": [
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "Identities",
           "Issuers",
           "Tickets"
@@ -111,28 +47,54 @@
             "type": "array",
             "items": {
               "type": "string",
-              "contentEncoding": "base64"
-            }
+              "contentEncoding": "base64",
+              "uav:typeName": "org.opcfoundation.UA.ByteString"
+            },
+            "uav:mapToType": "i=15",
+            "uav:valueRank": 1,
+            "uav:arrayDimensions": [
+              0
+            ],
+            "uav:typeName": "org.opcfoundation.UA.ByteString"
           },
           "Issuers": {
             "type": "array",
             "items": {
               "type": "string",
-              "contentEncoding": "base64"
-            }
+              "contentEncoding": "base64",
+              "uav:typeName": "org.opcfoundation.UA.ByteString"
+            },
+            "uav:mapToType": "i=15",
+            "uav:valueRank": 1,
+            "uav:arrayDimensions": [
+              0
+            ],
+            "uav:typeName": "org.opcfoundation.UA.ByteString"
           },
           "Tickets": {
             "type": "array",
+            "uav:mapToType": "i=25726",
+            "uav:valueRank": 1,
+            "uav:arrayDimensions": [
+              0
+            ],
+            "uav:typeName": "org.opcfoundation.UA.EncodedTicket",
             "items": {
+              "uav:typeName": "org.opcfoundation.UA.EncodedTicket",
               "type": "string"
             }
           }
-        }
+        },
+        "required": [
+          "Identities",
+          "Issuers",
+          "Tickets"
+        ]
       },
       "output": {
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.Onboarding.OutputArguments",
-        "required": [
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "SelectedIdentity",
           "MatchingTicket",
           "ApplicationId",
@@ -141,12 +103,104 @@
         "properties": {
           "SelectedIdentity": {
             "type": "string",
-            "contentEncoding": "base64"
+            "contentEncoding": "base64",
+            "uav:mapToType": "i=15",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.ByteString"
           },
           "MatchingTicket": {
-            "title": "BaseTicketType",
             "type": "object",
-            "dov:typeRef": "org.opcfoundation.UA.Onboarding.BaseTicketType",
+            "properties": {
+              "ManufacturerName": {
+                "type": "string",
+                "uav:mapToType": "i=12",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.String"
+              },
+              "ModelName": {
+                "type": "string",
+                "uav:mapToType": "i=12",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.String"
+              },
+              "ModelVersion": {
+                "type": "string",
+                "uav:mapToType": "i=12",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.String"
+              },
+              "HardwareRevision": {
+                "type": "string",
+                "uav:mapToType": "i=12",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.String"
+              },
+              "SoftwareRevision": {
+                "type": "string",
+                "uav:mapToType": "i=12",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.String"
+              },
+              "SerialNumber": {
+                "type": "string",
+                "uav:mapToType": "i=12",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.String"
+              },
+              "ManufactureDate": {
+                "type": "string",
+                "format": "date-time",
+                "uav:mapToType": "i=13",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.DateTime"
+              },
+              "Authorities": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "@context": {
+                    "title": {
+                      "@id": "https://www.w3.org/2019/wot/td#title",
+                      "@language": null
+                    }
+                  },
+                  "title": "CertificateAuthorityType",
+                  "properties": {
+                    "AuthorityCertificate": {
+                      "type": "string",
+                      "contentEncoding": "base64",
+                      "uav:mapToType": "i=15",
+                      "uav:valueRank": -1,
+                      "uav:typeName": "org.opcfoundation.UA.ByteString"
+                    },
+                    "IssuerCertificates": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "contentEncoding": "base64",
+                        "uav:typeName": "org.opcfoundation.UA.ByteString"
+                      },
+                      "uav:mapToType": "i=15",
+                      "uav:valueRank": 1,
+                      "uav:typeName": "org.opcfoundation.UA.ByteString"
+                    }
+                  },
+                  "required": [
+                    "AuthorityCertificate",
+                    "IssuerCertificates"
+                  ],
+                  "uav:typeName": "org.opcfoundation.UA.Onboarding.CertificateAuthorityType",
+                  "additionalProperties": false,
+                  "uav:fieldOrder": [
+                    "AuthorityCertificate",
+                    "IssuerCertificates"
+                  ]
+                },
+                "uav:mapToType": "nsu=http://opcfoundation.org/UA/Onboarding/;i=1164",
+                "uav:valueRank": 1,
+                "uav:typeName": "org.opcfoundation.UA.Onboarding.CertificateAuthorityType"
+              }
+            },
             "required": [
               "ManufacturerName",
               "ModelName",
@@ -157,63 +211,67 @@
               "ManufactureDate",
               "Authorities"
             ],
-            "properties": {
-              "ManufacturerName": {
-                "type": "string"
-              },
-              "ModelName": {
-                "type": "string"
-              },
-              "ModelVersion": {
-                "type": "string"
-              },
-              "HardwareRevision": {
-                "type": "string"
-              },
-              "SoftwareRevision": {
-                "type": "string"
-              },
-              "SerialNumber": {
-                "type": "string"
-              },
-              "ManufactureDate": {
-                "type": "string",
-                "format": "date-time"
-              },
-              "Authorities": {
-                "type": "array",
-                "items": {
-                  "title": "CertificateAuthorityType",
-                  "type": "object",
-                  "dov:typeRef": "org.opcfoundation.UA.Onboarding.CertificateAuthorityType",
-                  "required": [
-                    "AuthorityCertificate",
-                    "IssuerCertificates"
-                  ],
-                  "properties": {
-                    "AuthorityCertificate": {
-                      "type": "string",
-                      "contentEncoding": "base64"
-                    },
-                    "IssuerCertificates": {
-                      "type": "array",
-                      "items": {
-                        "type": "string",
-                        "contentEncoding": "base64"
-                      }
-                    }
-                  }
-                }
-              }
-            }
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/Onboarding/;i=1165",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.Onboarding.BaseTicketType",
+            "additionalProperties": true,
+            "uav:fieldOrder": [
+              "ManufacturerName",
+              "ModelName",
+              "ModelVersion",
+              "HardwareRevision",
+              "SoftwareRevision",
+              "SerialNumber",
+              "ManufactureDate",
+              "Authorities"
+            ]
           },
           "ApplicationId": {
-            "type": "string"
+            "type": "string",
+            "uav:mapToType": "i=17",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.NodeId"
           },
           "SoftwareUpdateManager": {
-            "title": "ManagerDescription",
             "type": "object",
-            "dov:typeRef": "org.opcfoundation.UA.Onboarding.ManagerDescription",
+            "properties": {
+              "Name": {
+                "type": "string",
+                "uav:mapToType": "i=21",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.LocalizedText"
+              },
+              "IsRequired": {
+                "type": "boolean",
+                "uav:mapToType": "i=1",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.Boolean"
+              },
+              "PurposeUri": {
+                "type": "string",
+                "format": "uri",
+                "uav:mapToType": "i=23751",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.UriString"
+              },
+              "ProtocolUri": {
+                "type": "string",
+                "format": "uri",
+                "uav:mapToType": "i=23751",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.UriString"
+              },
+              "EndpointUrls": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "uav:typeName": "org.opcfoundation.UA.String"
+                },
+                "uav:mapToType": "i=12",
+                "uav:valueRank": 1,
+                "uav:typeName": "org.opcfoundation.UA.String"
+              }
+            },
             "required": [
               "Name",
               "IsRequired",
@@ -221,44 +279,156 @@
               "ProtocolUri",
               "EndpointUrls"
             ],
-            "properties": {
-              "Name": {
-                "type": "string"
-              },
-              "IsRequired": {
-                "type": "boolean"
-              },
-              "PurposeUri": {
-                "type": "string"
-              },
-              "ProtocolUri": {
-                "type": "string"
-              },
-              "EndpointUrls": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              }
-            }
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/Onboarding/;i=1495",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.Onboarding.ManagerDescription",
+            "additionalProperties": false,
+            "uav:fieldOrder": [
+              "Name",
+              "IsRequired",
+              "PurposeUri",
+              "ProtocolUri",
+              "EndpointUrls"
+            ]
           }
-        }
-      }
+        },
+        "required": [
+          "SelectedIdentity",
+          "MatchingTicket",
+          "ApplicationId",
+          "SoftwareUpdateManager"
+        ]
+      },
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.Onboarding.ProvideIdentities"
     },
-    "RegisterDeviceEndpoint": {
-      "dov:namespace": "http://opcfoundation.org/UA/Onboarding/",
+    "UpdateSoftwareStatus": {
+      "@type": "uav:method",
+      "title": "UpdateSoftwareStatus",
+      "uav:browseName": "ns1:UpdateSoftwareStatus",
+      "uav:id": "nsu=http://opcfoundation.org/UA/Onboarding/;i=1503",
       "input": {
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.Onboarding.InputArguments",
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
+          "ProductInstanceUri",
+          "Status",
+          "SoftwareRevision"
+        ],
+        "properties": {
+          "ProductInstanceUri": {
+            "type": "string",
+            "uav:mapToType": "i=12",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.String"
+          },
+          "Status": {
+            "type": "boolean",
+            "uav:mapToType": "i=1",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.Boolean"
+          },
+          "SoftwareRevision": {
+            "type": "string",
+            "uav:mapToType": "i=12",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.String"
+          }
+        },
         "required": [
+          "ProductInstanceUri",
+          "Status",
+          "SoftwareRevision"
+        ]
+      },
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.Onboarding.UpdateSoftwareStatus"
+    },
+    "RegisterDeviceEndpoint": {
+      "@type": "uav:method",
+      "title": "RegisterDeviceEndpoint",
+      "uav:browseName": "ns1:RegisterDeviceEndpoint",
+      "uav:id": "nsu=http://opcfoundation.org/UA/Onboarding/;i=1263",
+      "input": {
+        "type": "object",
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "Application"
         ],
         "properties": {
           "Application": {
-            "title": "ApplicationDescription",
+            "uav:mapToType": "i=308",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.ApplicationDescription",
             "type": "object",
-            "dov:typeRef": "org.opcfoundation.UA.ApplicationDescription",
-            "required": [
+            "additionalProperties": false,
+            "properties": {
+              "ApplicationUri": {
+                "uav:typeName": "org.opcfoundation.UA.String",
+                "type": "string",
+                "uav:mapToType": "i=12",
+                "uav:valueRank": -1
+              },
+              "ProductUri": {
+                "uav:typeName": "org.opcfoundation.UA.String",
+                "type": "string",
+                "uav:mapToType": "i=12",
+                "uav:valueRank": -1
+              },
+              "ApplicationName": {
+                "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+                "type": "string",
+                "uav:mapToType": "i=21",
+                "uav:valueRank": -1
+              },
+              "ApplicationType": {
+                "uav:typeName": "org.opcfoundation.UA.ApplicationType.N_90ac7622d8d7",
+                "type": "integer",
+                "oneOf": [
+                  {
+                    "const": 0,
+                    "uav:enumName": "Server"
+                  },
+                  {
+                    "const": 1,
+                    "uav:enumName": "Client"
+                  },
+                  {
+                    "const": 2,
+                    "uav:enumName": "ClientAndServer"
+                  },
+                  {
+                    "const": 3,
+                    "uav:enumName": "DiscoveryServer"
+                  }
+                ],
+                "uav:mapToType": "i=307",
+                "uav:valueRank": -1
+              },
+              "GatewayServerUri": {
+                "uav:typeName": "org.opcfoundation.UA.String",
+                "type": "string",
+                "uav:mapToType": "i=12",
+                "uav:valueRank": -1
+              },
+              "DiscoveryProfileUri": {
+                "uav:typeName": "org.opcfoundation.UA.String",
+                "type": "string",
+                "uav:mapToType": "i=12",
+                "uav:valueRank": -1
+              },
+              "DiscoveryUrls": {
+                "uav:typeName": "org.opcfoundation.UA.String",
+                "type": "array",
+                "items": {
+                  "uav:typeName": "org.opcfoundation.UA.String",
+                  "type": "string"
+                },
+                "uav:mapToType": "i=12",
+                "uav:valueRank": 1
+              }
+            },
+            "uav:fieldOrder": [
               "ApplicationUri",
               "ProductUri",
               "ApplicationName",
@@ -267,55 +437,211 @@
               "DiscoveryProfileUri",
               "DiscoveryUrls"
             ],
-            "properties": {
-              "ApplicationUri": {
-                "type": "string"
-              },
-              "ProductUri": {
-                "type": "string"
-              },
-              "ApplicationName": {
-                "type": "string"
-              },
-              "ApplicationType": {
-                "title": "ApplicationType",
-                "dov:typeRef": "org.opcfoundation.UA.ApplicationType",
-                "type": "integer",
-                "minimum": -2147483648,
-                "maximum": 2147483647
-              },
-              "GatewayServerUri": {
-                "type": "string"
-              },
-              "DiscoveryProfileUri": {
-                "type": "string"
-              },
-              "DiscoveryUrls": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              }
-            }
+            "required": [
+              "ApplicationUri",
+              "ProductUri",
+              "ApplicationName",
+              "ApplicationType",
+              "GatewayServerUri",
+              "DiscoveryProfileUri",
+              "DiscoveryUrls"
+            ]
           }
-        }
-      }
+        },
+        "required": [
+          "Application"
+        ]
+      },
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.Onboarding.RegisterDeviceEndpoint"
+    },
+    "GetManagers": {
+      "@type": "uav:method",
+      "title": "GetManagers",
+      "uav:browseName": "ns1:GetManagers",
+      "uav:id": "nsu=http://opcfoundation.org/UA/Onboarding/;i=1505",
+      "output": {
+        "type": "object",
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
+          "Managers"
+        ],
+        "properties": {
+          "Managers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "@context": {
+                "title": {
+                  "@id": "https://www.w3.org/2019/wot/td#title",
+                  "@language": null
+                }
+              },
+              "title": "ManagerDescription",
+              "properties": {
+                "Name": {
+                  "type": "string",
+                  "uav:mapToType": "i=21",
+                  "uav:valueRank": -1,
+                  "uav:typeName": "org.opcfoundation.UA.LocalizedText"
+                },
+                "IsRequired": {
+                  "type": "boolean",
+                  "uav:mapToType": "i=1",
+                  "uav:valueRank": -1,
+                  "uav:typeName": "org.opcfoundation.UA.Boolean"
+                },
+                "PurposeUri": {
+                  "type": "string",
+                  "format": "uri",
+                  "uav:mapToType": "i=23751",
+                  "uav:valueRank": -1,
+                  "uav:typeName": "org.opcfoundation.UA.UriString"
+                },
+                "ProtocolUri": {
+                  "type": "string",
+                  "format": "uri",
+                  "uav:mapToType": "i=23751",
+                  "uav:valueRank": -1,
+                  "uav:typeName": "org.opcfoundation.UA.UriString"
+                },
+                "EndpointUrls": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "uav:typeName": "org.opcfoundation.UA.String"
+                  },
+                  "uav:mapToType": "i=12",
+                  "uav:valueRank": 1,
+                  "uav:typeName": "org.opcfoundation.UA.String"
+                }
+              },
+              "required": [
+                "Name",
+                "IsRequired",
+                "PurposeUri",
+                "ProtocolUri",
+                "EndpointUrls"
+              ],
+              "uav:typeName": "org.opcfoundation.UA.Onboarding.ManagerDescription",
+              "additionalProperties": false,
+              "uav:fieldOrder": [
+                "Name",
+                "IsRequired",
+                "PurposeUri",
+                "ProtocolUri",
+                "EndpointUrls"
+              ]
+            },
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/Onboarding/;i=1495",
+            "uav:valueRank": 1,
+            "uav:arrayDimensions": [
+              0
+            ],
+            "uav:typeName": "org.opcfoundation.UA.Onboarding.ManagerDescription"
+          }
+        },
+        "required": [
+          "Managers"
+        ]
+      },
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.Onboarding.GetManagers"
     },
     "RegisterManagedApplication": {
-      "dov:namespace": "http://opcfoundation.org/UA/Onboarding/",
+      "@type": "uav:method",
+      "title": "RegisterManagedApplication",
+      "uav:browseName": "ns1:RegisterManagedApplication",
+      "uav:id": "nsu=http://opcfoundation.org/UA/Onboarding/;i=1507",
       "input": {
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.Onboarding.InputArguments",
-        "required": [
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "Application",
           "ProtocolUri"
         ],
         "properties": {
           "Application": {
-            "title": "ApplicationRecordDataType",
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/GDS/;i=1",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.GDS.ApplicationRecordDataType",
             "type": "object",
-            "dov:typeRef": "org.opcfoundation.UA.GDS.ApplicationRecordDataType",
-            "required": [
+            "additionalProperties": false,
+            "properties": {
+              "ApplicationId": {
+                "uav:typeName": "org.opcfoundation.UA.NodeId",
+                "type": "string",
+                "uav:mapToType": "i=17",
+                "uav:valueRank": -1
+              },
+              "ApplicationUri": {
+                "uav:typeName": "org.opcfoundation.UA.String",
+                "type": "string",
+                "uav:mapToType": "i=12",
+                "uav:valueRank": -1
+              },
+              "ApplicationType": {
+                "uav:typeName": "org.opcfoundation.UA.ApplicationType.N_90ac7622d8d7",
+                "type": "integer",
+                "oneOf": [
+                  {
+                    "const": 0,
+                    "uav:enumName": "Server"
+                  },
+                  {
+                    "const": 1,
+                    "uav:enumName": "Client"
+                  },
+                  {
+                    "const": 2,
+                    "uav:enumName": "ClientAndServer"
+                  },
+                  {
+                    "const": 3,
+                    "uav:enumName": "DiscoveryServer"
+                  }
+                ],
+                "uav:mapToType": "i=307",
+                "uav:valueRank": -1
+              },
+              "ApplicationNames": {
+                "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+                "type": "array",
+                "items": {
+                  "uav:typeName": "org.opcfoundation.UA.LocalizedText",
+                  "type": "string"
+                },
+                "uav:mapToType": "i=21",
+                "uav:valueRank": 1
+              },
+              "ProductUri": {
+                "uav:typeName": "org.opcfoundation.UA.String",
+                "type": "string",
+                "uav:mapToType": "i=12",
+                "uav:valueRank": -1
+              },
+              "DiscoveryUrls": {
+                "uav:typeName": "org.opcfoundation.UA.String",
+                "type": "array",
+                "items": {
+                  "uav:typeName": "org.opcfoundation.UA.String",
+                  "type": "string"
+                },
+                "uav:mapToType": "i=12",
+                "uav:valueRank": 1
+              },
+              "ServerCapabilities": {
+                "uav:typeName": "org.opcfoundation.UA.String",
+                "type": "array",
+                "items": {
+                  "uav:typeName": "org.opcfoundation.UA.String",
+                  "type": "string"
+                },
+                "uav:mapToType": "i=12",
+                "uav:valueRank": 1
+              }
+            },
+            "uav:fieldOrder": [
               "ApplicationId",
               "ApplicationUri",
               "ApplicationType",
@@ -324,83 +650,3089 @@
               "DiscoveryUrls",
               "ServerCapabilities"
             ],
-            "properties": {
-              "ApplicationId": {
-                "type": "string"
-              },
-              "ApplicationUri": {
-                "type": "string"
-              },
-              "ApplicationType": {
-                "title": "ApplicationType",
-                "dov:typeRef": "org.opcfoundation.UA.ApplicationType",
-                "type": "integer",
-                "minimum": -2147483648,
-                "maximum": 2147483647
-              },
-              "ApplicationNames": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              },
-              "ProductUri": {
-                "type": "string"
-              },
-              "DiscoveryUrls": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              },
-              "ServerCapabilities": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              }
-            }
+            "required": [
+              "ApplicationId",
+              "ApplicationUri",
+              "ApplicationType",
+              "ApplicationNames",
+              "ProductUri",
+              "DiscoveryUrls",
+              "ServerCapabilities"
+            ]
           },
           "ProtocolUri": {
-            "type": "string"
+            "type": "string",
+            "format": "uri",
+            "uav:mapToType": "i=23751",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.UriString"
           }
-        }
+        },
+        "required": [
+          "Application",
+          "ProtocolUri"
+        ]
       },
       "output": {
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.Onboarding.OutputArguments",
-        "required": [
+        "uav:argumentLayout": "named",
+        "uav:fieldOrder": [
           "ApplicationId"
         ],
         "properties": {
           "ApplicationId": {
-            "type": "string"
+            "type": "string",
+            "uav:mapToType": "i=17",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.NodeId"
           }
-        }
-      }
-    },
-    "UpdateSoftwareStatus": {
-      "dov:namespace": "http://opcfoundation.org/UA/Onboarding/",
-      "input": {
-        "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.Onboarding.InputArguments",
+        },
         "required": [
-          "ProductInstanceUri",
-          "Status",
-          "SoftwareRevision"
-        ],
-        "properties": {
-          "ProductInstanceUri": {
-            "type": "string"
-          },
-          "Status": {
-            "type": "boolean"
-          },
-          "SoftwareRevision": {
-            "type": "string"
-          }
-        }
-      }
+          "ApplicationId"
+        ]
+      },
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.Onboarding.RegisterManagedApplication"
     }
-  }
+  },
+  "links": [
+    {
+      "rel": "ua:HasComponent",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/3086031eadfd0cc49bedf6a9460395c1fea35dc0cc9b672930394c1638b5296a/versions/1.05.04",
+      "uav:refId": "i=47",
+      "uav:declaration": {
+        "uav:id": "nsu=http://opcfoundation.org/UA/Onboarding/;i=1265",
+        "uav:browseName": "ns1:Administration",
+        "uav:modellingRule": "Optional"
+      },
+      "type": "application/tm\u002Bjson"
+    },
+    {
+      "rel": "ua:HasSupertype",
+      "href": "i=58",
+      "uav:refId": "i=45"
+    },
+    {
+      "rel": "tm:extends",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/2a48adb38f2881d840a076523f897adfa9c11c122fca25baaadd0bbdfe4e9dbc/versions/1.05.07",
+      "type": "application/tm\u002Bjson"
+    }
+  ],
+  "uav:nodes": {
+    "@type": "uav:NodeModel",
+    "profileVersion": "1.0",
+    "namespaceUris": [
+      "http://opcfoundation.org/UA/Onboarding/",
+      "http://opcfoundation.org/UA/GDS/"
+    ],
+    "models": [
+      {
+        "modelUri": "http://opcfoundation.org/UA/Onboarding/",
+        "xmlSchemaUri": "http://opcfoundation.org/UA/Onboarding/Types.xsd",
+        "version": "1.05.04",
+        "publicationDate": "2025-01-08T00:00:00Z",
+        "modelVersion": "1.5.4",
+        "requiredModels": [
+          {
+            "modelUri": "http://opcfoundation.org/UA/GDS/",
+            "xmlSchemaUri": "http://opcfoundation.org/UA/GDS/Types.xsd"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/",
+            "xmlSchemaUri": "http://opcfoundation.org/UA/2008/02/Types.xsd",
+            "version": "1.05.04",
+            "publicationDate": "2025-01-08T00:00:00Z",
+            "modelVersion": "1.5.4"
+          }
+        ]
+      }
+    ],
+    "aliases": [
+      {
+        "alias": "Boolean",
+        "value": "i=1"
+      },
+      {
+        "alias": "SByte",
+        "value": "i=2"
+      },
+      {
+        "alias": "Byte",
+        "value": "i=3"
+      },
+      {
+        "alias": "Int16",
+        "value": "i=4"
+      },
+      {
+        "alias": "UInt16",
+        "value": "i=5"
+      },
+      {
+        "alias": "Int32",
+        "value": "i=6"
+      },
+      {
+        "alias": "UInt32",
+        "value": "i=7"
+      },
+      {
+        "alias": "Int64",
+        "value": "i=8"
+      },
+      {
+        "alias": "UInt64",
+        "value": "i=9"
+      },
+      {
+        "alias": "Float",
+        "value": "i=10"
+      },
+      {
+        "alias": "Double",
+        "value": "i=11"
+      },
+      {
+        "alias": "DateTime",
+        "value": "i=13"
+      },
+      {
+        "alias": "String",
+        "value": "i=12"
+      },
+      {
+        "alias": "ByteString",
+        "value": "i=15"
+      },
+      {
+        "alias": "Guid",
+        "value": "i=14"
+      },
+      {
+        "alias": "XmlElement",
+        "value": "i=16"
+      },
+      {
+        "alias": "NodeId",
+        "value": "i=17"
+      },
+      {
+        "alias": "ExpandedNodeId",
+        "value": "i=18"
+      },
+      {
+        "alias": "QualifiedName",
+        "value": "i=20"
+      },
+      {
+        "alias": "LocalizedText",
+        "value": "i=21"
+      },
+      {
+        "alias": "StatusCode",
+        "value": "i=19"
+      },
+      {
+        "alias": "Structure",
+        "value": "i=22"
+      },
+      {
+        "alias": "Number",
+        "value": "i=26"
+      },
+      {
+        "alias": "Integer",
+        "value": "i=27"
+      },
+      {
+        "alias": "UInteger",
+        "value": "i=28"
+      },
+      {
+        "alias": "HasComponent",
+        "value": "i=47"
+      },
+      {
+        "alias": "HasProperty",
+        "value": "i=46"
+      },
+      {
+        "alias": "Organizes",
+        "value": "i=35"
+      },
+      {
+        "alias": "HasEventSource",
+        "value": "i=36"
+      },
+      {
+        "alias": "HasNotifier",
+        "value": "i=48"
+      },
+      {
+        "alias": "HasSubtype",
+        "value": "i=45"
+      },
+      {
+        "alias": "HasTypeDefinition",
+        "value": "i=40"
+      },
+      {
+        "alias": "HasModellingRule",
+        "value": "i=37"
+      },
+      {
+        "alias": "HasEncoding",
+        "value": "i=38"
+      },
+      {
+        "alias": "HasDescription",
+        "value": "i=39"
+      },
+      {
+        "alias": "HasCause",
+        "value": "i=53"
+      },
+      {
+        "alias": "ToState",
+        "value": "i=52"
+      },
+      {
+        "alias": "FromState",
+        "value": "i=51"
+      },
+      {
+        "alias": "HasEffect",
+        "value": "i=54"
+      },
+      {
+        "alias": "HasTrueSubState",
+        "value": "i=9004"
+      },
+      {
+        "alias": "HasFalseSubState",
+        "value": "i=9005"
+      },
+      {
+        "alias": "HasDictionaryEntry",
+        "value": "i=17597"
+      },
+      {
+        "alias": "HasCondition",
+        "value": "i=9006"
+      },
+      {
+        "alias": "HasGuard",
+        "value": "i=15112"
+      },
+      {
+        "alias": "HasAddIn",
+        "value": "i=17604"
+      },
+      {
+        "alias": "HasInterface",
+        "value": "i=17603"
+      },
+      {
+        "alias": "GeneratesEvent",
+        "value": "i=41"
+      },
+      {
+        "alias": "AlwaysGeneratesEvent",
+        "value": "i=3065"
+      },
+      {
+        "alias": "HasOrderedComponent",
+        "value": "i=49"
+      },
+      {
+        "alias": "HasAlarmSuppressionGroup",
+        "value": "i=16361"
+      },
+      {
+        "alias": "AlarmGroupMember",
+        "value": "i=16362"
+      },
+      {
+        "alias": "AlarmSuppressionGroupMember",
+        "value": "i=32059"
+      }
+    ],
+    "lastModified": "2025-01-08T00:00:00Z",
+    "nodes": [
+      {
+        "nodeClass": "ObjectType",
+        "nodeId": "ns=1;i=1259",
+        "browseName": "1:DeviceRegistrarType",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "DeviceRegistrarType"
+          }
+        ],
+        "category": [
+          "Onboarding Registrar PullManagement"
+        ],
+        "documentation": "https://reference.opcfoundation.org/Onboarding/docs/9.2.2",
+        "references": [
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=1260"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=1503"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=1263"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=1505"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=1507"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=1265"
+          },
+          {
+            "referenceType": "HasSubtype",
+            "isForward": false,
+            "target": "i=58"
+          }
+        ],
+        "superType": "i=58"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=1260",
+        "browseName": "1:ProvideIdentities",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ProvideIdentities"
+          }
+        ],
+        "documentation": "https://reference.opcfoundation.org/Onboarding/docs/9.2.3",
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=1261"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=1262"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1259"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1259",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=1261",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1260"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1260",
+        "valueXml": "\u003CListOfExtensionObject xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EIdentities\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=15\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E1\u003C/ValueRank\u003E\n              \u003CArrayDimensions\u003E\n                \u003CUInt32\u003E0\u003C/UInt32\u003E\n              \u003C/ArrayDimensions\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EIssuers\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=15\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E1\u003C/ValueRank\u003E\n              \u003CArrayDimensions\u003E\n                \u003CUInt32\u003E0\u003C/UInt32\u003E\n              \u003C/ArrayDimensions\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003ETickets\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=25726\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E1\u003C/ValueRank\u003E\n              \u003CArrayDimensions\u003E\n                \u003CUInt32\u003E0\u003C/UInt32\u003E\n              \u003C/ArrayDimensions\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n      \u003C/ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "3",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=1262",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1260"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1260",
+        "valueXml": "\u003CListOfExtensionObject xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003ESelectedIdentity\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=15\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EMatchingTicket\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ens=1;i=1165\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EApplicationId\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=17\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003ESoftwareUpdateManager\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ens=1;i=1495\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n      \u003C/ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "4",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=1503",
+        "browseName": "1:UpdateSoftwareStatus",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "UpdateSoftwareStatus"
+          }
+        ],
+        "documentation": "https://reference.opcfoundation.org/Onboarding/docs/9.2.4",
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=1504"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1259"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1259",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=1504",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1503"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1503",
+        "valueXml": "\u003CListOfExtensionObject xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EProductInstanceUri\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=12\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EStatus\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=1\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003ESoftwareRevision\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=12\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n      \u003C/ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "3",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=1263",
+        "browseName": "1:RegisterDeviceEndpoint",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "RegisterDeviceEndpoint"
+          }
+        ],
+        "documentation": "https://reference.opcfoundation.org/Onboarding/docs/9.2.5",
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=1264"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1259"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1259",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=1264",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1263"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1263",
+        "valueXml": "\u003CListOfExtensionObject xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EApplication\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=308\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n      \u003C/ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=1505",
+        "browseName": "1:GetManagers",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "GetManagers"
+          }
+        ],
+        "documentation": "https://reference.opcfoundation.org/Onboarding/docs/9.2.6",
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=1506"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1259"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1259",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=1506",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1505"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1505",
+        "valueXml": "\u003CListOfExtensionObject xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EManagers\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ens=1;i=1495\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E1\u003C/ValueRank\u003E\n              \u003CArrayDimensions\u003E\n                \u003CUInt32\u003E0\u003C/UInt32\u003E\n              \u003C/ArrayDimensions\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n      \u003C/ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=1507",
+        "browseName": "1:RegisterManagedApplication",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "RegisterManagedApplication"
+          }
+        ],
+        "documentation": "https://reference.opcfoundation.org/Onboarding/docs/9.2.8",
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=1508"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=1509"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1259"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1259",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=1508",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1507"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1507",
+        "valueXml": "\u003CListOfExtensionObject xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EApplication\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ens=2;i=1\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EProtocolUri\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=23751\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n      \u003C/ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "2",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=1509",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1507"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1507",
+        "valueXml": "\u003CListOfExtensionObject xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EApplicationId\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=17\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n      \u003C/ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Object",
+        "nodeId": "ns=1;i=1265",
+        "browseName": "1:Administration",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Administration"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=1266"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=1269"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=1272"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=1308"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "ns=1;i=1175"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=80"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1259"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1259",
+        "typeDefinition": "ns=1;i=1175",
+        "modellingRule": "Optional"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=1266",
+        "browseName": "1:RegisterTickets",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "RegisterTickets"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=1267"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=1268"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1265"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1265",
+        "methodDeclarationId": "ns=1;i=1176",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=1267",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1266"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1266",
+        "valueXml": "\u003CListOfExtensionObject xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003ETickets\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=25726\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E1\u003C/ValueRank\u003E\n              \u003CArrayDimensions\u003E\n                \u003CUInt32\u003E0\u003C/UInt32\u003E\n              \u003C/ArrayDimensions\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n      \u003C/ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=1268",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1266"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1266",
+        "valueXml": "\u003CListOfExtensionObject xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EResults\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=19\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E1\u003C/ValueRank\u003E\n              \u003CArrayDimensions\u003E\n                \u003CUInt32\u003E0\u003C/UInt32\u003E\n              \u003C/ArrayDimensions\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n      \u003C/ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=1269",
+        "browseName": "1:UnregisterTickets",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "UnregisterTickets"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=1270"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=1271"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1265"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1265",
+        "methodDeclarationId": "ns=1;i=1179",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=1270",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1269"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1269",
+        "valueXml": "\u003CListOfExtensionObject xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003ETickets\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=25726\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E1\u003C/ValueRank\u003E\n              \u003CArrayDimensions\u003E\n                \u003CUInt32\u003E0\u003C/UInt32\u003E\n              \u003C/ArrayDimensions\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n      \u003C/ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=1271",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1269"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1269",
+        "valueXml": "\u003CListOfExtensionObject xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EResults\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=19\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E1\u003C/ValueRank\u003E\n              \u003CArrayDimensions\u003E\n                \u003CUInt32\u003E0\u003C/UInt32\u003E\n              \u003C/ArrayDimensions\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n      \u003C/ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Object",
+        "nodeId": "ns=1;i=1272",
+        "browseName": "1:TicketAuthorities",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "TicketAuthorities"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=1273"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=1274"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=1275"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=1276"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=1280"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=1283"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=1285"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=1288"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=1290"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=1293"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=1295"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=1298"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=1301"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=1304"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=1306"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=12522"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1265"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1265",
+        "typeDefinition": "i=12522",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=1273",
+        "browseName": "Size",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Size"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1272"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1272",
+        "dataType": "UInt64",
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=1274",
+        "browseName": "Writable",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Writable"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1272"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1272",
+        "dataType": "Boolean",
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=1275",
+        "browseName": "UserWritable",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "UserWritable"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1272"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1272",
+        "dataType": "Boolean",
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=1276",
+        "browseName": "OpenCount",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OpenCount"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1272"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1272",
+        "dataType": "UInt16",
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=1280",
+        "browseName": "Open",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Open"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=1281"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=1282"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1272"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1272",
+        "methodDeclarationId": "i=11580",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=1281",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1280"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1280",
+        "valueXml": "\u003CListOfExtensionObject xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EMode\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=3\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n      \u003C/ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=1282",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1280"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1280",
+        "valueXml": "\u003CListOfExtensionObject xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EFileHandle\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=7\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n      \u003C/ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=1283",
+        "browseName": "Close",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Close"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=1284"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1272"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1272",
+        "methodDeclarationId": "i=11583",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=1284",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1283"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1283",
+        "valueXml": "\u003CListOfExtensionObject xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EFileHandle\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=7\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n      \u003C/ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=1285",
+        "browseName": "Read",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Read"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=1286"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=1287"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1272"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1272",
+        "methodDeclarationId": "i=11585",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=1286",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1285"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1285",
+        "valueXml": "\u003CListOfExtensionObject xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EFileHandle\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=7\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003ELength\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=6\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n      \u003C/ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "2",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=1287",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1285"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1285",
+        "valueXml": "\u003CListOfExtensionObject xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EData\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=15\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n      \u003C/ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=1288",
+        "browseName": "Write",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Write"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=1289"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1272"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1272",
+        "methodDeclarationId": "i=11588",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=1289",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1288"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1288",
+        "valueXml": "\u003CListOfExtensionObject xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EFileHandle\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=7\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EData\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=15\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n      \u003C/ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "2",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=1290",
+        "browseName": "GetPosition",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "GetPosition"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=1291"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=1292"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1272"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1272",
+        "methodDeclarationId": "i=11590",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=1291",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1290"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1290",
+        "valueXml": "\u003CListOfExtensionObject xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EFileHandle\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=7\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n      \u003C/ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=1292",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1290"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1290",
+        "valueXml": "\u003CListOfExtensionObject xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EPosition\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=9\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n      \u003C/ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=1293",
+        "browseName": "SetPosition",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "SetPosition"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=1294"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1272"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1272",
+        "methodDeclarationId": "i=11593",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=1294",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1293"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1293",
+        "valueXml": "\u003CListOfExtensionObject xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EFileHandle\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=7\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EPosition\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=9\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n      \u003C/ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "2",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=1295",
+        "browseName": "LastUpdateTime",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "LastUpdateTime"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1272"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1272",
+        "dataType": "i=294",
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=1298",
+        "browseName": "OpenWithMasks",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OpenWithMasks"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=1299"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=1300"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1272"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1272",
+        "methodDeclarationId": "i=12543",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=1299",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1298"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1298",
+        "valueXml": "\u003CListOfExtensionObject xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EMasks\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=7\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n      \u003C/ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=1300",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1298"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1298",
+        "valueXml": "\u003CListOfExtensionObject xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EFileHandle\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=7\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n      \u003C/ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=1301",
+        "browseName": "CloseAndUpdate",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "CloseAndUpdate"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=1302"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=1303"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1272"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1272",
+        "methodDeclarationId": "i=12546",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=1302",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1301"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1301",
+        "valueXml": "\u003CListOfExtensionObject xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EFileHandle\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=7\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n      \u003C/ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=1303",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1301"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1301",
+        "valueXml": "\u003CListOfExtensionObject xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EApplyChangesRequired\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=1\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n      \u003C/ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=1304",
+        "browseName": "AddCertificate",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "AddCertificate"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=1305"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1272"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1272",
+        "methodDeclarationId": "i=12548",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=1305",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1304"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1304",
+        "valueXml": "\u003CListOfExtensionObject xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003ECertificate\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=15\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EIsTrustedCertificate\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=1\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n      \u003C/ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "2",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=1306",
+        "browseName": "RemoveCertificate",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "RemoveCertificate"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=1307"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1272"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1272",
+        "methodDeclarationId": "i=12550",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=1307",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1306"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1306",
+        "valueXml": "\u003CListOfExtensionObject xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EThumbprint\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=12\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EIsTrustedCertificate\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=1\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n      \u003C/ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "2",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Object",
+        "nodeId": "ns=1;i=1308",
+        "browseName": "1:DeviceIdentityAuthorities",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "DeviceIdentityAuthorities"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=1309"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=1310"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=1311"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=1312"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=1316"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=1319"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=1321"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=1324"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=1326"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=1329"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=1331"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=1334"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=1337"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=1340"
+          },
+          {
+            "referenceType": "HasComponent",
+            "target": "ns=1;i=1342"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=12522"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1265"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1265",
+        "typeDefinition": "i=12522",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=1309",
+        "browseName": "Size",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Size"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1308"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1308",
+        "dataType": "UInt64",
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=1310",
+        "browseName": "Writable",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Writable"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1308"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1308",
+        "dataType": "Boolean",
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=1311",
+        "browseName": "UserWritable",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "UserWritable"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1308"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1308",
+        "dataType": "Boolean",
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=1312",
+        "browseName": "OpenCount",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OpenCount"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1308"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1308",
+        "dataType": "UInt16",
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=1316",
+        "browseName": "Open",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Open"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=1317"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=1318"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1308"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1308",
+        "methodDeclarationId": "i=11580",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=1317",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1316"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1316",
+        "valueXml": "\u003CListOfExtensionObject xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EMode\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=3\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n      \u003C/ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=1318",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1316"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1316",
+        "valueXml": "\u003CListOfExtensionObject xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EFileHandle\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=7\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n      \u003C/ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=1319",
+        "browseName": "Close",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Close"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=1320"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1308"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1308",
+        "methodDeclarationId": "i=11583",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=1320",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1319"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1319",
+        "valueXml": "\u003CListOfExtensionObject xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EFileHandle\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=7\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n      \u003C/ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=1321",
+        "browseName": "Read",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Read"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=1322"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=1323"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1308"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1308",
+        "methodDeclarationId": "i=11585",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=1322",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1321"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1321",
+        "valueXml": "\u003CListOfExtensionObject xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EFileHandle\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=7\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003ELength\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=6\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n      \u003C/ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "2",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=1323",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1321"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1321",
+        "valueXml": "\u003CListOfExtensionObject xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EData\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=15\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n      \u003C/ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=1324",
+        "browseName": "Write",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "Write"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=1325"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1308"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1308",
+        "methodDeclarationId": "i=11588",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=1325",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1324"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1324",
+        "valueXml": "\u003CListOfExtensionObject xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EFileHandle\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=7\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EData\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=15\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n      \u003C/ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "2",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=1326",
+        "browseName": "GetPosition",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "GetPosition"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=1327"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=1328"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1308"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1308",
+        "methodDeclarationId": "i=11590",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=1327",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1326"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1326",
+        "valueXml": "\u003CListOfExtensionObject xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EFileHandle\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=7\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n      \u003C/ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=1328",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1326"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1326",
+        "valueXml": "\u003CListOfExtensionObject xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EPosition\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=9\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n      \u003C/ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=1329",
+        "browseName": "SetPosition",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "SetPosition"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=1330"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1308"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1308",
+        "methodDeclarationId": "i=11593",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=1330",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1329"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1329",
+        "valueXml": "\u003CListOfExtensionObject xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EFileHandle\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=7\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EPosition\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=9\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n      \u003C/ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "2",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=1331",
+        "browseName": "LastUpdateTime",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "LastUpdateTime"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1308"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1308",
+        "dataType": "i=294",
+        "arrayDimensions": "",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=1334",
+        "browseName": "OpenWithMasks",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OpenWithMasks"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=1335"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=1336"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1308"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1308",
+        "methodDeclarationId": "i=12543",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=1335",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1334"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1334",
+        "valueXml": "\u003CListOfExtensionObject xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EMasks\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=7\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n      \u003C/ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=1336",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1334"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1334",
+        "valueXml": "\u003CListOfExtensionObject xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EFileHandle\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=7\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n      \u003C/ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=1337",
+        "browseName": "CloseAndUpdate",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "CloseAndUpdate"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=1338"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=1339"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1308"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1308",
+        "methodDeclarationId": "i=12546",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=1338",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1337"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1337",
+        "valueXml": "\u003CListOfExtensionObject xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EFileHandle\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=7\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n      \u003C/ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=1339",
+        "browseName": "OutputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OutputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1337"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1337",
+        "valueXml": "\u003CListOfExtensionObject xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EApplyChangesRequired\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=1\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n      \u003C/ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "1",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=1340",
+        "browseName": "AddCertificate",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "AddCertificate"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=1341"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1308"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1308",
+        "methodDeclarationId": "i=12548",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=1341",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1340"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1340",
+        "valueXml": "\u003CListOfExtensionObject xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003ECertificate\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=15\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EIsTrustedCertificate\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=1\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n      \u003C/ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "2",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Method",
+        "nodeId": "ns=1;i=1342",
+        "browseName": "RemoveCertificate",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "RemoveCertificate"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=1343"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasComponent",
+            "isForward": false,
+            "target": "ns=1;i=1308"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1308",
+        "methodDeclarationId": "i=12550",
+        "modellingRule": "Mandatory"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=1343",
+        "browseName": "InputArguments",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "InputArguments"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1342"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1342",
+        "valueXml": "\u003CListOfExtensionObject xmlns=\u0022http://opcfoundation.org/UA/2008/02/Types.xsd\u0022\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EThumbprint\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=12\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n        \u003CExtensionObject\u003E\n          \u003CTypeId\u003E\n            \u003CIdentifier\u003Ei=297\u003C/Identifier\u003E\n          \u003C/TypeId\u003E\n          \u003CBody\u003E\n            \u003CArgument\u003E\n              \u003CName\u003EIsTrustedCertificate\u003C/Name\u003E\n              \u003CDataType\u003E\n                \u003CIdentifier\u003Ei=1\u003C/Identifier\u003E\n              \u003C/DataType\u003E\n              \u003CValueRank\u003E-1\u003C/ValueRank\u003E\n              \u003CArrayDimensions /\u003E\n            \u003C/Argument\u003E\n          \u003C/Body\u003E\n        \u003C/ExtensionObject\u003E\n      \u003C/ListOfExtensionObject\u003E",
+        "dataType": "i=296",
+        "valueRank": 1,
+        "arrayDimensions": "2",
+        "typeDefinition": "i=68",
+        "modellingRule": "Mandatory"
+      }
+    ]
+  },
+  "uav:fullName": "org.opcfoundation.UA.Onboarding.DeviceRegistrarType",
+  "uav:typeName": "org.opcfoundation.UA.Onboarding.DeviceRegistrarType"
 }

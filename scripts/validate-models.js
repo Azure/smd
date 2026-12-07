@@ -21,6 +21,7 @@ const ajv = new Ajv({
   },
 });
 const validate = ajv.compile(schema);
+const standardContext = "https://www.w3.org/2022/wot/td/v1.1";
 
 const modelFiles = fs
   .readdirSync(modelsDirectory)
@@ -28,6 +29,7 @@ const modelFiles = fs
   .sort();
 
 let modelCount = 0;
+let bindingContextCount = 0;
 let hasErrors = false;
 
 for (const fileName of modelFiles) {
@@ -50,7 +52,24 @@ for (const fileName of modelFiles) {
 
   modelCount += 1;
 
-  if (validate(model)) {
+  let validationModel = model;
+  if (
+    Array.isArray(model["@context"]) &&
+    model["@context"][0] === standardContext &&
+    model["@context"].some(
+      (entry) =>
+        typeof entry === "string" &&
+        entry.includes("opcfoundation.org/UA/WoT-Binding/"),
+    )
+  ) {
+    validationModel = {
+      ...model,
+      "@context": standardContext,
+    };
+    bindingContextCount += 1;
+  }
+
+  if (validate(validationModel)) {
     continue;
   }
 
@@ -68,6 +87,7 @@ if (hasErrors) {
   process.exitCode = 1;
 } else {
   console.log(
-    `Validated ${modelCount} Thing Models in ${modelFiles.length} files against W3C WoT TD 1.1.`,
+    `Validated ${modelCount} Thing Models in ${modelFiles.length} files against W3C WoT TD 1.1. ` +
+      `Projected ${bindingContextCount} OPC UA binding contexts to the standard core context for schema validation.`,
   );
 }

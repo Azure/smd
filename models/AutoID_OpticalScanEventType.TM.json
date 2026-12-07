@@ -1,109 +1,844 @@
 {
+  "id": "urn:org.opcfoundation.UA.AutoID.OpticalScanEventType",
+  "version": {
+    "model": "1.01"
+  },
   "@context": [
     "https://www.w3.org/2022/wot/td/v1.1",
     {
-      "dov": "http://azure.com/DigitalOperations/vocab#"
-    }
-  ],
-  "@type": "tm:ThingModel",
-  "id": "urn:org.opcfoundation.UA.AutoID.OpticalScanEventType",
-  "title": "AutoID_OpticalScanEventType",
-  "dov:typeRef": "org.opcfoundation.UA.AutoID.OpticalScanEventType",
-  "dov:isEvent": true,
-  "links": [
+      "uav": "http://opcfoundation.org/UA/WoT-Binding/",
+      "ua": "http://opcfoundation.org/UA/",
+      "qudt": "http://qudt.org/schema/qudt/",
+      "ns1": "http://opcfoundation.org/UA/AutoID/",
+      "ns2": "http://opcfoundation.org/UA/DI/"
+    },
+    "http://opcfoundation.org/UA/WoT-Binding/v1.1/opc-ua-wot-binding.context.jsonld",
     {
-      "rel": "tm:extends",
-      "href": "urn:org.opcfoundation.UA.AutoID.AutoIdScanEventType",
-      "type": "application/tm+json"
+      "title": {
+        "@id": "https://www.w3.org/2019/wot/td#title",
+        "@language": null
+      }
     }
   ],
+  "@type": [
+    "tm:ThingModel",
+    "uav:eventType"
+  ],
+  "uav:bindingVersion": "1.1",
+  "title": "OpticalScanEventType",
+  "uav:browseName": "ns1:OpticalScanEventType",
+  "uav:id": "nsu=http://opcfoundation.org/UA/AutoID/;i=1009",
+  "uav:isAbstract": true,
+  "data": {
+    "type": "object",
+    "uav:fieldOrder": [
+      "EventId",
+      "EventType",
+      "SourceNode",
+      "SourceName",
+      "Time",
+      "ReceiveTime",
+      "Message",
+      "Severity",
+      "ScanResult"
+    ],
+    "properties": {
+      "EventId": {
+        "type": "string",
+        "contentEncoding": "base64"
+      },
+      "EventType": {
+        "type": "string"
+      },
+      "SourceNode": {
+        "type": "string"
+      },
+      "SourceName": {
+        "type": "string"
+      },
+      "Time": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "ReceiveTime": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "Message": {
+        "type": "string"
+      },
+      "Severity": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 1000
+      },
+      "ScanResult": {
+        "@context": {
+          "title": {
+            "@id": "https://www.w3.org/2019/wot/td#title",
+            "@language": null
+          }
+        },
+        "type": "array",
+        "items": {
+          "type": "object",
+          "uav:typeName": "org.opcfoundation.UA.AutoID.OpticalScanResult",
+          "additionalProperties": false,
+          "properties": {
+            "CodeType": {
+              "uav:typeName": "org.opcfoundation.UA.AutoID.CodeTypeDataType",
+              "type": "string",
+              "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3031",
+              "uav:valueRank": -1,
+              "description": "Defines the format of the ScanData as string.",
+              "@context": {
+                "description": {
+                  "@id": "https://www.w3.org/2019/wot/td#description",
+                  "@language": null
+                }
+              }
+            },
+            "ScanData": {
+              "uav:typeName": "org.opcfoundation.UA.AutoID.ScanData",
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "ByteString": {
+                  "uav:typeName": "org.opcfoundation.UA.ByteString",
+                  "type": "string",
+                  "contentEncoding": "base64",
+                  "uav:mapToType": "i=15",
+                  "uav:valueRank": -1
+                },
+                "String": {
+                  "uav:typeName": "org.opcfoundation.UA.String",
+                  "type": "string",
+                  "uav:mapToType": "i=12",
+                  "uav:valueRank": -1
+                },
+                "Epc": {
+                  "uav:typeName": "org.opcfoundation.UA.AutoID.ScanDataEpc",
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "PC": {
+                      "uav:typeName": "org.opcfoundation.UA.UInt16",
+                      "type": "integer",
+                      "uav:mapToType": "i=5",
+                      "uav:valueRank": -1
+                    },
+                    "UId": {
+                      "uav:typeName": "org.opcfoundation.UA.ByteString",
+                      "type": "string",
+                      "contentEncoding": "base64",
+                      "uav:mapToType": "i=15",
+                      "uav:valueRank": -1
+                    },
+                    "XPC_W1": {
+                      "uav:typeName": "org.opcfoundation.UA.UInt16",
+                      "type": "integer",
+                      "uav:mapToType": "i=5",
+                      "uav:valueRank": -1
+                    },
+                    "XPC_W2": {
+                      "uav:typeName": "org.opcfoundation.UA.UInt16",
+                      "type": "integer",
+                      "uav:mapToType": "i=5",
+                      "uav:valueRank": -1
+                    }
+                  },
+                  "uav:fieldOrder": [
+                    "PC",
+                    "UId",
+                    "XPC_W1",
+                    "XPC_W2"
+                  ],
+                  "required": [
+                    "PC",
+                    "UId",
+                    "XPC_W1",
+                    "XPC_W2"
+                  ],
+                  "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3024",
+                  "uav:valueRank": -1
+                },
+                "Custom": {
+                  "uav:typeName": "org.opcfoundation.UA.BaseDataType",
+                  "uav:mapToType": "i=24",
+                  "uav:valueRank": -1
+                }
+              },
+              "uav:fieldOrder": [
+                "ByteString",
+                "String",
+                "Epc",
+                "Custom"
+              ],
+              "uav:structureType": "Union",
+              "maxProperties": 1,
+              "oneOf": [
+                {
+                  "required": [
+                    "ByteString"
+                  ]
+                },
+                {
+                  "required": [
+                    "String"
+                  ]
+                },
+                {
+                  "required": [
+                    "Epc"
+                  ]
+                },
+                {
+                  "required": [
+                    "Custom"
+                  ]
+                },
+                {
+                  "const": {}
+                }
+              ],
+              "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3020",
+              "uav:valueRank": -1,
+              "description": "Holds the information about the detected objects e.g. the detected transponders.",
+              "@context": {
+                "description": {
+                  "@id": "https://www.w3.org/2019/wot/td#description",
+                  "@language": null
+                }
+              }
+            },
+            "Timestamp": {
+              "uav:typeName": "org.opcfoundation.UA.UtcTime",
+              "type": "string",
+              "format": "date-time",
+              "uav:mapToType": "i=294",
+              "uav:valueRank": -1,
+              "description": "Timestamp of the ScanResult creation.",
+              "@context": {
+                "description": {
+                  "@id": "https://www.w3.org/2019/wot/td#description",
+                  "@language": null
+                }
+              }
+            },
+            "Location": {
+              "uav:typeName": "org.opcfoundation.UA.AutoID.Location",
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "NMEA": {
+                  "uav:typeName": "org.opcfoundation.UA.AutoID.NmeaCoordinateString",
+                  "type": "string",
+                  "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3012",
+                  "uav:valueRank": -1
+                },
+                "Local": {
+                  "uav:typeName": "org.opcfoundation.UA.AutoID.LocalCoordinate",
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "X": {
+                      "uav:typeName": "org.opcfoundation.UA.Double",
+                      "type": "number",
+                      "uav:mapToType": "i=11",
+                      "uav:valueRank": -1
+                    },
+                    "Y": {
+                      "uav:typeName": "org.opcfoundation.UA.Double",
+                      "type": "number",
+                      "uav:mapToType": "i=11",
+                      "uav:valueRank": -1
+                    },
+                    "Z": {
+                      "uav:typeName": "org.opcfoundation.UA.Double",
+                      "type": "number",
+                      "uav:mapToType": "i=11",
+                      "uav:valueRank": -1
+                    },
+                    "Timestamp": {
+                      "uav:typeName": "org.opcfoundation.UA.UtcTime",
+                      "type": "string",
+                      "format": "date-time",
+                      "uav:mapToType": "i=294",
+                      "uav:valueRank": -1,
+                      "description": "Optional",
+                      "@context": {
+                        "description": {
+                          "@id": "https://www.w3.org/2019/wot/td#description",
+                          "@language": null
+                        }
+                      }
+                    },
+                    "DilutionOfPrecision": {
+                      "uav:typeName": "org.opcfoundation.UA.Double",
+                      "type": "number",
+                      "uav:mapToType": "i=11",
+                      "uav:valueRank": -1,
+                      "description": "Optional",
+                      "@context": {
+                        "description": {
+                          "@id": "https://www.w3.org/2019/wot/td#description",
+                          "@language": null
+                        }
+                      }
+                    },
+                    "UsefulPrecision": {
+                      "uav:typeName": "org.opcfoundation.UA.Int32",
+                      "type": "integer",
+                      "uav:mapToType": "i=6",
+                      "uav:valueRank": -1,
+                      "description": "Optional",
+                      "@context": {
+                        "description": {
+                          "@id": "https://www.w3.org/2019/wot/td#description",
+                          "@language": null
+                        }
+                      }
+                    }
+                  },
+                  "uav:fieldOrder": [
+                    "X",
+                    "Y",
+                    "Z",
+                    "Timestamp",
+                    "DilutionOfPrecision",
+                    "UsefulPrecision"
+                  ],
+                  "required": [
+                    "X",
+                    "Y",
+                    "Z",
+                    "Timestamp",
+                    "DilutionOfPrecision",
+                    "UsefulPrecision"
+                  ],
+                  "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3019",
+                  "uav:valueRank": -1
+                },
+                "WGS84": {
+                  "uav:typeName": "org.opcfoundation.UA.AutoID.WGS84Coordinate",
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "N/S Hemisphere": {
+                      "uav:typeName": "org.opcfoundation.UA.String",
+                      "type": "string",
+                      "uav:mapToType": "i=12",
+                      "uav:valueRank": -1
+                    },
+                    "Latitude": {
+                      "uav:typeName": "org.opcfoundation.UA.Double",
+                      "type": "number",
+                      "uav:mapToType": "i=11",
+                      "uav:valueRank": -1
+                    },
+                    "E/W Hemisphere": {
+                      "uav:typeName": "org.opcfoundation.UA.String",
+                      "type": "string",
+                      "uav:mapToType": "i=12",
+                      "uav:valueRank": -1
+                    },
+                    "Longitude": {
+                      "uav:typeName": "org.opcfoundation.UA.Double",
+                      "type": "number",
+                      "uav:mapToType": "i=11",
+                      "uav:valueRank": -1
+                    },
+                    "Altitude": {
+                      "uav:typeName": "org.opcfoundation.UA.Double",
+                      "type": "number",
+                      "uav:mapToType": "i=11",
+                      "uav:valueRank": -1
+                    },
+                    "Timestamp": {
+                      "uav:typeName": "org.opcfoundation.UA.UtcTime",
+                      "type": "string",
+                      "format": "date-time",
+                      "uav:mapToType": "i=294",
+                      "uav:valueRank": -1
+                    },
+                    "DilutionOfPrecision": {
+                      "uav:typeName": "org.opcfoundation.UA.Double",
+                      "type": "number",
+                      "uav:mapToType": "i=11",
+                      "uav:valueRank": -1
+                    },
+                    "UsefulPrecisionLatLon": {
+                      "uav:typeName": "org.opcfoundation.UA.Int32",
+                      "type": "integer",
+                      "uav:mapToType": "i=6",
+                      "uav:valueRank": -1
+                    },
+                    "UsefulPrecisionAlt": {
+                      "uav:typeName": "org.opcfoundation.UA.Int32",
+                      "type": "integer",
+                      "uav:mapToType": "i=6",
+                      "uav:valueRank": -1
+                    }
+                  },
+                  "uav:fieldOrder": [
+                    "N/S Hemisphere",
+                    "Latitude",
+                    "E/W Hemisphere",
+                    "Longitude",
+                    "Altitude",
+                    "Timestamp",
+                    "DilutionOfPrecision",
+                    "UsefulPrecisionLatLon",
+                    "UsefulPrecisionAlt"
+                  ],
+                  "required": [
+                    "N/S Hemisphere",
+                    "Latitude",
+                    "E/W Hemisphere",
+                    "Longitude",
+                    "Altitude",
+                    "Timestamp",
+                    "DilutionOfPrecision",
+                    "UsefulPrecisionLatLon",
+                    "UsefulPrecisionAlt"
+                  ],
+                  "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3027",
+                  "uav:valueRank": -1
+                },
+                "Name": {
+                  "uav:typeName": "org.opcfoundation.UA.AutoID.LocationName",
+                  "type": "string",
+                  "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3021",
+                  "uav:valueRank": -1
+                }
+              },
+              "uav:fieldOrder": [
+                "NMEA",
+                "Local",
+                "WGS84",
+                "Name"
+              ],
+              "uav:structureType": "Union",
+              "maxProperties": 1,
+              "oneOf": [
+                {
+                  "required": [
+                    "NMEA"
+                  ]
+                },
+                {
+                  "required": [
+                    "Local"
+                  ]
+                },
+                {
+                  "required": [
+                    "WGS84"
+                  ]
+                },
+                {
+                  "required": [
+                    "Name"
+                  ]
+                },
+                {
+                  "const": {}
+                }
+              ],
+              "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3008",
+              "uav:valueRank": -1,
+              "description": "Returns the location of the object detection.",
+              "@context": {
+                "description": {
+                  "@id": "https://www.w3.org/2019/wot/td#description",
+                  "@language": null
+                }
+              }
+            },
+            "Grade": {
+              "uav:typeName": "org.opcfoundation.UA.Float",
+              "type": "number",
+              "uav:mapToType": "i=10",
+              "uav:valueRank": -1,
+              "description": "Returns the quality of the 1D/2D code.",
+              "@context": {
+                "description": {
+                  "@id": "https://www.w3.org/2019/wot/td#description",
+                  "@language": null
+                }
+              }
+            },
+            "Position": {
+              "uav:typeName": "org.opcfoundation.UA.AutoID.Position",
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "PositionX": {
+                  "uav:typeName": "org.opcfoundation.UA.Int32",
+                  "type": "integer",
+                  "uav:mapToType": "i=6",
+                  "uav:valueRank": -1
+                },
+                "PositionY": {
+                  "uav:typeName": "org.opcfoundation.UA.Int32",
+                  "type": "integer",
+                  "uav:mapToType": "i=6",
+                  "uav:valueRank": -1
+                },
+                "SizeX": {
+                  "uav:typeName": "org.opcfoundation.UA.Int32",
+                  "type": "integer",
+                  "uav:mapToType": "i=6",
+                  "uav:valueRank": -1
+                },
+                "SizeY": {
+                  "uav:typeName": "org.opcfoundation.UA.Int32",
+                  "type": "integer",
+                  "uav:mapToType": "i=6",
+                  "uav:valueRank": -1
+                },
+                "Rotation": {
+                  "uav:typeName": "org.opcfoundation.UA.Int32",
+                  "type": "integer",
+                  "uav:mapToType": "i=6",
+                  "uav:valueRank": -1
+                }
+              },
+              "uav:fieldOrder": [
+                "PositionX",
+                "PositionY",
+                "SizeX",
+                "SizeY",
+                "Rotation"
+              ],
+              "required": [
+                "PositionX",
+                "PositionY",
+                "SizeX",
+                "SizeY",
+                "Rotation"
+              ],
+              "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3004",
+              "uav:valueRank": -1,
+              "description": "Returns the position of the text within the image.",
+              "@context": {
+                "description": {
+                  "@id": "https://www.w3.org/2019/wot/td#description",
+                  "@language": null
+                }
+              }
+            },
+            "Symbology": {
+              "uav:typeName": "org.opcfoundation.UA.String",
+              "type": "string",
+              "uav:mapToType": "i=12",
+              "uav:valueRank": -1
+            },
+            "ImageId": {
+              "uav:typeName": "org.opcfoundation.UA.NodeId",
+              "type": "string",
+              "uav:mapToType": "i=17",
+              "uav:valueRank": -1
+            }
+          },
+          "uav:fieldOrder": [
+            "CodeType",
+            "ScanData",
+            "Timestamp",
+            "Location",
+            "Grade",
+            "Position",
+            "Symbology",
+            "ImageId"
+          ],
+          "required": [
+            "CodeType",
+            "ScanData",
+            "Timestamp"
+          ]
+        },
+        "title": "ScanResult",
+        "uav:browseName": "ns1:ScanResult",
+        "uav:id": "nsu=http://opcfoundation.org/UA/AutoID/;i=6147",
+        "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3026",
+        "uav:valueRank": 1,
+        "uav:modellingRule": "Mandatory",
+        "uav:typeName": "org.opcfoundation.UA.AutoID.OpticalScanResult"
+      }
+    },
+    "required": [
+      "EventId",
+      "EventType",
+      "SourceNode",
+      "SourceName",
+      "Time",
+      "ReceiveTime",
+      "Message",
+      "Severity",
+      "ScanResult"
+    ]
+  },
   "properties": {
     "ScanResult": {
-      "dov:namespace": "http://opcfoundation.org/UA/AutoID/",
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        }
+      },
+      "title": "ScanResult",
+      "uav:browseName": "ns1:ScanResult",
+      "uav:id": "nsu=http://opcfoundation.org/UA/AutoID/;i=6147",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/77e3813b1253ba85c3c9f1c1b0d40fd9064bafff4a33e26c087c80ad5deac7c9/versions/1.01",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
       "type": "array",
       "items": {
-        "title": "OpticalScanResult",
         "type": "object",
-        "dov:typeRef": "org.opcfoundation.UA.AutoID.OpticalScanResult",
-        "required": [
-          "CodeType",
-          "ScanData",
-          "Timestamp"
-        ],
         "properties": {
           "CodeType": {
+            "type": "string",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
             "description": "Defines the format of the ScanData as string.",
-            "type": "string"
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3031",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.AutoID.CodeTypeDataType"
           },
           "ScanData": {
-            "title": "ScanData",
-            "description": "Holds the information about the detected objects e.g. the detected transponders.",
             "type": "object",
-            "dov:typeRef": "org.opcfoundation.UA.AutoID.ScanData",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "description": "Holds the information about the detected objects e.g. the detected transponders.",
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3020",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.AutoID.ScanData",
+            "additionalProperties": false,
             "properties": {
               "ByteString": {
+                "uav:typeName": "org.opcfoundation.UA.ByteString",
                 "type": "string",
-                "contentEncoding": "base64"
+                "contentEncoding": "base64",
+                "uav:mapToType": "i=15",
+                "uav:valueRank": -1
               },
               "String": {
-                "type": "string"
+                "uav:typeName": "org.opcfoundation.UA.String",
+                "type": "string",
+                "uav:mapToType": "i=12",
+                "uav:valueRank": -1
               },
               "Epc": {
-                "title": "ScanDataEpc",
+                "uav:typeName": "org.opcfoundation.UA.AutoID.ScanDataEpc",
                 "type": "object",
-                "dov:typeRef": "org.opcfoundation.UA.AutoID.ScanDataEpc",
+                "additionalProperties": false,
+                "properties": {
+                  "PC": {
+                    "uav:typeName": "org.opcfoundation.UA.UInt16",
+                    "type": "integer",
+                    "uav:mapToType": "i=5",
+                    "uav:valueRank": -1
+                  },
+                  "UId": {
+                    "uav:typeName": "org.opcfoundation.UA.ByteString",
+                    "type": "string",
+                    "contentEncoding": "base64",
+                    "uav:mapToType": "i=15",
+                    "uav:valueRank": -1
+                  },
+                  "XPC_W1": {
+                    "uav:typeName": "org.opcfoundation.UA.UInt16",
+                    "type": "integer",
+                    "uav:mapToType": "i=5",
+                    "uav:valueRank": -1
+                  },
+                  "XPC_W2": {
+                    "uav:typeName": "org.opcfoundation.UA.UInt16",
+                    "type": "integer",
+                    "uav:mapToType": "i=5",
+                    "uav:valueRank": -1
+                  }
+                },
+                "uav:fieldOrder": [
+                  "PC",
+                  "UId",
+                  "XPC_W1",
+                  "XPC_W2"
+                ],
                 "required": [
                   "PC",
                   "UId",
                   "XPC_W1",
                   "XPC_W2"
                 ],
-                "properties": {
-                  "PC": {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 65535
-                  },
-                  "UId": {
-                    "type": "string",
-                    "contentEncoding": "base64"
-                  },
-                  "XPC_W1": {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 65535
-                  },
-                  "XPC_W2": {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 65535
-                  }
-                }
+                "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3024",
+                "uav:valueRank": -1
               },
               "Custom": {
-                "description": "Stand-in for an unspecified data type.",
-                "type": "string"
+                "uav:typeName": "org.opcfoundation.UA.BaseDataType",
+                "uav:mapToType": "i=24",
+                "uav:valueRank": -1
               }
-            }
+            },
+            "uav:fieldOrder": [
+              "ByteString",
+              "String",
+              "Epc",
+              "Custom"
+            ],
+            "uav:structureType": "Union",
+            "maxProperties": 1,
+            "oneOf": [
+              {
+                "required": [
+                  "ByteString"
+                ]
+              },
+              {
+                "required": [
+                  "String"
+                ]
+              },
+              {
+                "required": [
+                  "Epc"
+                ]
+              },
+              {
+                "required": [
+                  "Custom"
+                ]
+              },
+              {
+                "const": {}
+              }
+            ]
           },
           "Timestamp": {
-            "description": "Timestamp of the ScanResult creation.",
             "type": "string",
-            "format": "time"
+            "format": "date-time",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "description": "Timestamp of the ScanResult creation.",
+            "uav:mapToType": "i=294",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.UtcTime"
           },
           "Location": {
-            "title": "Location",
-            "description": "Returns the location of the object detection.",
             "type": "object",
-            "dov:typeRef": "org.opcfoundation.UA.AutoID.Location",
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "description": "Returns the location of the object detection.",
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3008",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.AutoID.Location",
+            "additionalProperties": false,
             "properties": {
               "NMEA": {
-                "type": "string"
+                "uav:typeName": "org.opcfoundation.UA.AutoID.NmeaCoordinateString",
+                "type": "string",
+                "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3012",
+                "uav:valueRank": -1
               },
               "Local": {
-                "title": "LocalCoordinate",
+                "uav:typeName": "org.opcfoundation.UA.AutoID.LocalCoordinate",
                 "type": "object",
-                "dov:typeRef": "org.opcfoundation.UA.AutoID.LocalCoordinate",
+                "additionalProperties": false,
+                "properties": {
+                  "X": {
+                    "uav:typeName": "org.opcfoundation.UA.Double",
+                    "type": "number",
+                    "uav:mapToType": "i=11",
+                    "uav:valueRank": -1
+                  },
+                  "Y": {
+                    "uav:typeName": "org.opcfoundation.UA.Double",
+                    "type": "number",
+                    "uav:mapToType": "i=11",
+                    "uav:valueRank": -1
+                  },
+                  "Z": {
+                    "uav:typeName": "org.opcfoundation.UA.Double",
+                    "type": "number",
+                    "uav:mapToType": "i=11",
+                    "uav:valueRank": -1
+                  },
+                  "Timestamp": {
+                    "uav:typeName": "org.opcfoundation.UA.UtcTime",
+                    "type": "string",
+                    "format": "date-time",
+                    "uav:mapToType": "i=294",
+                    "uav:valueRank": -1,
+                    "description": "Optional",
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
+                    }
+                  },
+                  "DilutionOfPrecision": {
+                    "uav:typeName": "org.opcfoundation.UA.Double",
+                    "type": "number",
+                    "uav:mapToType": "i=11",
+                    "uav:valueRank": -1,
+                    "description": "Optional",
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
+                    }
+                  },
+                  "UsefulPrecision": {
+                    "uav:typeName": "org.opcfoundation.UA.Int32",
+                    "type": "integer",
+                    "uav:mapToType": "i=6",
+                    "uav:valueRank": -1,
+                    "description": "Optional",
+                    "@context": {
+                      "description": {
+                        "@id": "https://www.w3.org/2019/wot/td#description",
+                        "@language": null
+                      }
+                    }
+                  }
+                },
+                "uav:fieldOrder": [
+                  "X",
+                  "Y",
+                  "Z",
+                  "Timestamp",
+                  "DilutionOfPrecision",
+                  "UsefulPrecision"
+                ],
                 "required": [
                   "X",
                   "Y",
@@ -112,45 +847,81 @@
                   "DilutionOfPrecision",
                   "UsefulPrecision"
                 ],
-                "properties": {
-                  "X": {
-                    "type": "number",
-                    "minimum": -1.80e+308,
-                    "maximum": 1.80e+308
-                  },
-                  "Y": {
-                    "type": "number",
-                    "minimum": -1.80e+308,
-                    "maximum": 1.80e+308
-                  },
-                  "Z": {
-                    "type": "number",
-                    "minimum": -1.80e+308,
-                    "maximum": 1.80e+308
-                  },
-                  "Timestamp": {
-                    "description": "Optional",
-                    "type": "string",
-                    "format": "time"
-                  },
-                  "DilutionOfPrecision": {
-                    "description": "Optional",
-                    "type": "number",
-                    "minimum": -1.80e+308,
-                    "maximum": 1.80e+308
-                  },
-                  "UsefulPrecision": {
-                    "description": "Optional",
-                    "type": "integer",
-                    "minimum": -2147483648,
-                    "maximum": 2147483647
-                  }
-                }
+                "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3019",
+                "uav:valueRank": -1
               },
               "WGS84": {
-                "title": "WGS84Coordinate",
+                "uav:typeName": "org.opcfoundation.UA.AutoID.WGS84Coordinate",
                 "type": "object",
-                "dov:typeRef": "org.opcfoundation.UA.AutoID.WGS84Coordinate",
+                "additionalProperties": false,
+                "properties": {
+                  "N/S Hemisphere": {
+                    "uav:typeName": "org.opcfoundation.UA.String",
+                    "type": "string",
+                    "uav:mapToType": "i=12",
+                    "uav:valueRank": -1
+                  },
+                  "Latitude": {
+                    "uav:typeName": "org.opcfoundation.UA.Double",
+                    "type": "number",
+                    "uav:mapToType": "i=11",
+                    "uav:valueRank": -1
+                  },
+                  "E/W Hemisphere": {
+                    "uav:typeName": "org.opcfoundation.UA.String",
+                    "type": "string",
+                    "uav:mapToType": "i=12",
+                    "uav:valueRank": -1
+                  },
+                  "Longitude": {
+                    "uav:typeName": "org.opcfoundation.UA.Double",
+                    "type": "number",
+                    "uav:mapToType": "i=11",
+                    "uav:valueRank": -1
+                  },
+                  "Altitude": {
+                    "uav:typeName": "org.opcfoundation.UA.Double",
+                    "type": "number",
+                    "uav:mapToType": "i=11",
+                    "uav:valueRank": -1
+                  },
+                  "Timestamp": {
+                    "uav:typeName": "org.opcfoundation.UA.UtcTime",
+                    "type": "string",
+                    "format": "date-time",
+                    "uav:mapToType": "i=294",
+                    "uav:valueRank": -1
+                  },
+                  "DilutionOfPrecision": {
+                    "uav:typeName": "org.opcfoundation.UA.Double",
+                    "type": "number",
+                    "uav:mapToType": "i=11",
+                    "uav:valueRank": -1
+                  },
+                  "UsefulPrecisionLatLon": {
+                    "uav:typeName": "org.opcfoundation.UA.Int32",
+                    "type": "integer",
+                    "uav:mapToType": "i=6",
+                    "uav:valueRank": -1
+                  },
+                  "UsefulPrecisionAlt": {
+                    "uav:typeName": "org.opcfoundation.UA.Int32",
+                    "type": "integer",
+                    "uav:mapToType": "i=6",
+                    "uav:valueRank": -1
+                  }
+                },
+                "uav:fieldOrder": [
+                  "N/S Hemisphere",
+                  "Latitude",
+                  "E/W Hemisphere",
+                  "Longitude",
+                  "Altitude",
+                  "Timestamp",
+                  "DilutionOfPrecision",
+                  "UsefulPrecisionLatLon",
+                  "UsefulPrecisionAlt"
+                ],
                 "required": [
                   "N/S Hemisphere",
                   "Latitude",
@@ -162,65 +933,97 @@
                   "UsefulPrecisionLatLon",
                   "UsefulPrecisionAlt"
                 ],
-                "properties": {
-                  "N/S Hemisphere": {
-                    "type": "string"
-                  },
-                  "Latitude": {
-                    "type": "number",
-                    "minimum": -1.80e+308,
-                    "maximum": 1.80e+308
-                  },
-                  "E/W Hemisphere": {
-                    "type": "string"
-                  },
-                  "Longitude": {
-                    "type": "number",
-                    "minimum": -1.80e+308,
-                    "maximum": 1.80e+308
-                  },
-                  "Altitude": {
-                    "type": "number",
-                    "minimum": -1.80e+308,
-                    "maximum": 1.80e+308
-                  },
-                  "Timestamp": {
-                    "type": "string",
-                    "format": "time"
-                  },
-                  "DilutionOfPrecision": {
-                    "type": "number",
-                    "minimum": -1.80e+308,
-                    "maximum": 1.80e+308
-                  },
-                  "UsefulPrecisionLatLon": {
-                    "type": "integer",
-                    "minimum": -2147483648,
-                    "maximum": 2147483647
-                  },
-                  "UsefulPrecisionAlt": {
-                    "type": "integer",
-                    "minimum": -2147483648,
-                    "maximum": 2147483647
-                  }
-                }
+                "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3027",
+                "uav:valueRank": -1
               },
               "Name": {
-                "type": "string"
+                "uav:typeName": "org.opcfoundation.UA.AutoID.LocationName",
+                "type": "string",
+                "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3021",
+                "uav:valueRank": -1
               }
-            }
+            },
+            "uav:fieldOrder": [
+              "NMEA",
+              "Local",
+              "WGS84",
+              "Name"
+            ],
+            "uav:structureType": "Union",
+            "maxProperties": 1,
+            "oneOf": [
+              {
+                "required": [
+                  "NMEA"
+                ]
+              },
+              {
+                "required": [
+                  "Local"
+                ]
+              },
+              {
+                "required": [
+                  "WGS84"
+                ]
+              },
+              {
+                "required": [
+                  "Name"
+                ]
+              },
+              {
+                "const": {}
+              }
+            ]
           },
           "Grade": {
-            "description": "Returns the quality of the 1D/2D code.",
             "type": "number",
-            "minimum": -3.40e+38,
-            "maximum": 3.40e+38
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
+              }
+            },
+            "description": "Returns the quality of the 1D/2D code.",
+            "uav:mapToType": "i=10",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.Float"
           },
           "Position": {
-            "title": "Position",
-            "description": "Returns the position of the text within the image.",
             "type": "object",
-            "dov:typeRef": "org.opcfoundation.UA.AutoID.Position",
+            "properties": {
+              "PositionX": {
+                "type": "integer",
+                "uav:mapToType": "i=6",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.Int32"
+              },
+              "PositionY": {
+                "type": "integer",
+                "uav:mapToType": "i=6",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.Int32"
+              },
+              "SizeX": {
+                "type": "integer",
+                "uav:mapToType": "i=6",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.Int32"
+              },
+              "SizeY": {
+                "type": "integer",
+                "uav:mapToType": "i=6",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.Int32"
+              },
+              "Rotation": {
+                "type": "integer",
+                "uav:mapToType": "i=6",
+                "uav:valueRank": -1,
+                "uav:typeName": "org.opcfoundation.UA.Int32"
+              }
+            },
             "required": [
               "PositionX",
               "PositionY",
@@ -228,43 +1031,390 @@
               "SizeY",
               "Rotation"
             ],
-            "properties": {
-              "PositionX": {
-                "type": "integer",
-                "minimum": -2147483648,
-                "maximum": 2147483647
-              },
-              "PositionY": {
-                "type": "integer",
-                "minimum": -2147483648,
-                "maximum": 2147483647
-              },
-              "SizeX": {
-                "type": "integer",
-                "minimum": -2147483648,
-                "maximum": 2147483647
-              },
-              "SizeY": {
-                "type": "integer",
-                "minimum": -2147483648,
-                "maximum": 2147483647
-              },
-              "Rotation": {
-                "type": "integer",
-                "minimum": -2147483648,
-                "maximum": 2147483647
+            "@context": {
+              "description": {
+                "@id": "https://www.w3.org/2019/wot/td#description",
+                "@language": null
               }
-            }
+            },
+            "description": "Returns the position of the text within the image.",
+            "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3004",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.AutoID.Position",
+            "additionalProperties": false,
+            "uav:fieldOrder": [
+              "PositionX",
+              "PositionY",
+              "SizeX",
+              "SizeY",
+              "Rotation"
+            ]
           },
           "Symbology": {
-            "type": "string"
+            "type": "string",
+            "uav:mapToType": "i=12",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.String"
           },
           "ImageId": {
-            "type": "string"
+            "type": "string",
+            "uav:mapToType": "i=17",
+            "uav:valueRank": -1,
+            "uav:typeName": "org.opcfoundation.UA.NodeId"
           }
-        }
+        },
+        "required": [
+          "CodeType",
+          "ScanData",
+          "Timestamp"
+        ],
+        "uav:typeName": "org.opcfoundation.UA.AutoID.OpticalScanResult",
+        "additionalProperties": false,
+        "uav:fieldOrder": [
+          "CodeType",
+          "ScanData",
+          "Timestamp",
+          "Location",
+          "Grade",
+          "Position",
+          "Symbology",
+          "ImageId"
+        ]
       },
-      "readOnly": true
+      "uav:mapToType": "nsu=http://opcfoundation.org/UA/AutoID/;i=3026",
+      "uav:valueRank": 1,
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.AutoID.ScanResult.N_e7270339cd07",
+      "uav:typeName": "org.opcfoundation.UA.AutoID.OpticalScanResult"
     }
-  }
+  },
+  "links": [
+    {
+      "rel": "ua:HasSupertype",
+      "href": "nsu=http://opcfoundation.org/UA/AutoID/;i=1004",
+      "uav:refId": "i=45",
+      "uav:refName": "AutoIdScanEventType"
+    },
+    {
+      "rel": "tm:extends",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/10f547a3a72207c0411e842a1f70897f611ca0250100c3acff768f873cdac169/versions/1.01",
+      "type": "application/tm\u002Bjson"
+    },
+    {
+      "rel": "ua:HasSubtype",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/2d54276224dd0a925637ea472aa9052fac068339864e0550452e6dc7a3d212ba/versions/1.01",
+      "uav:refId": "i=45",
+      "uav:refName": "OpticalVerifierScanEventType",
+      "type": "application/tm\u002Bjson"
+    }
+  ],
+  "uav:nodes": {
+    "@type": "uav:NodeModel",
+    "profileVersion": "1.0",
+    "namespaceUris": [
+      "http://opcfoundation.org/UA/AutoID/",
+      "http://opcfoundation.org/UA/DI/"
+    ],
+    "models": [
+      {
+        "modelUri": "http://opcfoundation.org/UA/AutoID/",
+        "version": "1.01",
+        "publicationDate": "2020-06-18T13:52:03Z",
+        "requiredModels": [
+          {
+            "modelUri": "http://opcfoundation.org/UA/",
+            "version": "1.03",
+            "publicationDate": "2019-09-09T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/DI/",
+            "version": "1.01",
+            "publicationDate": "2019-05-01T00:00:00Z"
+          }
+        ]
+      }
+    ],
+    "aliases": [
+      {
+        "alias": "Boolean",
+        "value": "i=1"
+      },
+      {
+        "alias": "SByte",
+        "value": "i=2"
+      },
+      {
+        "alias": "Byte",
+        "value": "i=3"
+      },
+      {
+        "alias": "Int16",
+        "value": "i=4"
+      },
+      {
+        "alias": "UInt16",
+        "value": "i=5"
+      },
+      {
+        "alias": "Int32",
+        "value": "i=6"
+      },
+      {
+        "alias": "UInt32",
+        "value": "i=7"
+      },
+      {
+        "alias": "UInt64",
+        "value": "i=9"
+      },
+      {
+        "alias": "Float",
+        "value": "i=10"
+      },
+      {
+        "alias": "Double",
+        "value": "i=11"
+      },
+      {
+        "alias": "String",
+        "value": "i=12"
+      },
+      {
+        "alias": "DateTime",
+        "value": "i=13"
+      },
+      {
+        "alias": "ByteString",
+        "value": "i=15"
+      },
+      {
+        "alias": "NodeId",
+        "value": "i=17"
+      },
+      {
+        "alias": "LocalizedText",
+        "value": "i=21"
+      },
+      {
+        "alias": "Organizes",
+        "value": "i=35"
+      },
+      {
+        "alias": "HasModellingRule",
+        "value": "i=37"
+      },
+      {
+        "alias": "HasEncoding",
+        "value": "i=38"
+      },
+      {
+        "alias": "HasDescription",
+        "value": "i=39"
+      },
+      {
+        "alias": "HasTypeDefinition",
+        "value": "i=40"
+      },
+      {
+        "alias": "GeneratesEvent",
+        "value": "i=41"
+      },
+      {
+        "alias": "HasSubtype",
+        "value": "i=45"
+      },
+      {
+        "alias": "HasProperty",
+        "value": "i=46"
+      },
+      {
+        "alias": "HasComponent",
+        "value": "i=47"
+      },
+      {
+        "alias": "IdType",
+        "value": "i=256"
+      },
+      {
+        "alias": "Duration",
+        "value": "i=290"
+      },
+      {
+        "alias": "NumericRange",
+        "value": "i=291"
+      },
+      {
+        "alias": "UtcTime",
+        "value": "i=294"
+      },
+      {
+        "alias": "Argument",
+        "value": "i=296"
+      },
+      {
+        "alias": "EUInformation",
+        "value": "i=887"
+      },
+      {
+        "alias": "EnumValueType",
+        "value": "i=7594"
+      },
+      {
+        "alias": "ScanResult",
+        "value": "ns=1;i=3001"
+      },
+      {
+        "alias": "OcrScanResult",
+        "value": "ns=1;i=3002"
+      },
+      {
+        "alias": "DeviceStatusEnumeration",
+        "value": "ns=1;i=3003"
+      },
+      {
+        "alias": "Position",
+        "value": "ns=1;i=3004"
+      },
+      {
+        "alias": "RfidSighting",
+        "value": "ns=1;i=3006"
+      },
+      {
+        "alias": "RfidScanResult",
+        "value": "ns=1;i=3007"
+      },
+      {
+        "alias": "Location",
+        "value": "ns=1;i=3008"
+      },
+      {
+        "alias": "LocationTypeEnumeration",
+        "value": "ns=1;i=3009"
+      },
+      {
+        "alias": "AntennaNameIdPair",
+        "value": "ns=1;i=3011"
+      },
+      {
+        "alias": "NmeaCoordinateString",
+        "value": "ns=1;i=3012"
+      },
+      {
+        "alias": "AccessResult",
+        "value": "ns=1;i=3017"
+      },
+      {
+        "alias": "RfidAccessResult",
+        "value": "ns=1;i=3018"
+      },
+      {
+        "alias": "LocalCoordinate",
+        "value": "ns=1;i=3019"
+      },
+      {
+        "alias": "ScanData",
+        "value": "ns=1;i=3020"
+      },
+      {
+        "alias": "LocationName",
+        "value": "ns=1;i=3021"
+      },
+      {
+        "alias": "ScanDataEpc",
+        "value": "ns=1;i=3024"
+      },
+      {
+        "alias": "OpticalScanResult",
+        "value": "ns=1;i=3026"
+      },
+      {
+        "alias": "WGS84Coordinate",
+        "value": "ns=1;i=3027"
+      },
+      {
+        "alias": "RtlsLocationResult",
+        "value": "ns=1;i=3028"
+      },
+      {
+        "alias": "Rotation",
+        "value": "ns=1;i=3029"
+      },
+      {
+        "alias": "OpticalVerifierScanResult",
+        "value": "ns=1;i=3030"
+      },
+      {
+        "alias": "CodeTypeDataType",
+        "value": "ns=1;i=3031"
+      }
+    ],
+    "nodes": [
+      {
+        "nodeClass": "ObjectType",
+        "nodeId": "ns=1;i=1009",
+        "browseName": "1:OpticalScanEventType",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OpticalScanEventType"
+          }
+        ],
+        "documentation": "https://reference.opcfoundation.org/v104/AutoID/v101/docs/7.4",
+        "references": [
+          {
+            "referenceType": "HasSubtype",
+            "isForward": false,
+            "target": "ns=1;i=1004"
+          },
+          {
+            "referenceType": "GeneratesEvent",
+            "isForward": false,
+            "target": "ns=1;i=1008"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6147"
+          }
+        ],
+        "isAbstract": true,
+        "superType": "ns=1;i=1004"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6147",
+        "browseName": "1:ScanResult",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ScanResult"
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1009"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1009",
+        "dataType": "OpticalScanResult",
+        "valueRank": 1,
+        "arrayDimensions": "",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      }
+    ]
+  },
+  "uav:fullName": "org.opcfoundation.UA.AutoID.OpticalScanEventType",
+  "uav:typeName": "org.opcfoundation.UA.AutoID.OpticalScanEventType"
 }

@@ -1,143 +1,851 @@
 {
+  "id": "urn:org.opcfoundation.UA.IJT.Base.ResultValueDataType",
+  "version": {
+    "model": "1.01.0"
+  },
   "@context": [
     "https://www.w3.org/2022/wot/td/v1.1",
     {
-      "dov": "http://azure.com/DigitalOperations/vocab#"
-    }
-  ],
-  "@type": "tm:ThingModel",
-  "id": "urn:org.opcfoundation.UA.IJT.Base.ResultValueDataType",
-  "title": "IJT_Base_ResultValueDataType",
-  "dov:typeRef": "org.opcfoundation.UA.IJT.Base.ResultValueDataType",
-  "links": [],
-  "schemaDefinitions": {
-    "ResultValueDataType": {
-      "description": "It is used to report measurement values of the joining operation. Those are meant to characterize the quality of the process. It is used in JoiningResultDataType and StepResultDataType.",
-      "type": "object",
-      "dov:typeRef": "org.opcfoundation.UA.IJT.Base.ResultValueDataType",
-      "required": [
-        "MeasuredValue"
-      ],
-      "properties": {
-        "MeasuredValue": {
-          "description": "It is the measured value of the given result. The value corresponds to the PhysicalQuantity attribute of JoiningDataVariableType.",
-          "type": "number",
-          "minimum": -1.80e+308,
-          "maximum": 1.80e+308
-        },
-        "Name": {
-          "description": "It is a user readable name of the given measurement value.",
-          "type": "string"
-        },
-        "ResultEvaluation": {
-          "title": "ResultEvaluationEnum",
-          "description": "It indicates whether the measured value is as per the configured limits and corresponds to a successful result or not.",
-          "dov:typeRef": "org.opcfoundation.UA.Machinery.Result.ResultEvaluationEnum",
-          "type": "integer",
-          "minimum": -2147483648,
-          "maximum": 2147483647
-        },
-        "ValueId": {
-          "description": "It is the identifier of the given value if it is available in the system.",
-          "type": "string"
-        },
-        "ValueTag": {
-          "description": "It is an associated tag to the given measurement value to classify it based on the joining domain. Examples: FINAL, YIELD, SNUG, etc.",
-          "type": "integer",
-          "minimum": -32768,
-          "maximum": 32767
-        },
-        "TracePointIndex": {
-          "description": "It is the index to the trace sample array from which corresponds to this specific result.",
-          "type": "integer",
-          "minimum": -2147483648,
-          "maximum": 2147483647
-        },
-        "TracePointTimeOffset": {
-          "description": "It is the time offset to point out the absolute time point in the array of trace samples. This may or may not match with an element in the TraceContent array. If it is not available in the TraceContent array, the value can be visualized in the trace graph via interpolation or some other plotting mechanisms.",
-          "type": "string",
-          "pattern": "^P(?!$)(?:(?:(?:(?:\\d+Y)|(?:\\d+\\.\\d+Y$))?(?:(?:\\d+M)|(?:\\d+\\.\\d+M$))?)|(?:(?:(?:\\d+W)|(?:\\d+\\.\\d+W$))?))(?:(?:\\d+D)|(?:\\d+\\.\\d+D$))?(?:T(?!$)(?:(?:\\d+H)|(?:\\d+\\.\\d+H$))?(?:(?:\\d+M)|(?:\\d+\\.\\d+M$))?(?:\\d+(?:\\.\\d+)?S)?)?$"
-        },
-        "ParameterIdList": {
-          "description": "It is an array of parameter identifiers configured in the Program which is being monitored or sampled. Note: In most common cases, it can be a single identifier.",
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        },
-        "ViolationType": {
-          "description": "Indicates whether the measured value is above or below  the configured limit. It is only relevant if program or step configuration is violated.",
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 255
-        },
-        "ViolationConsequence": {
-          "description": "It provides information on the consequence occurred due to the violation of the configurable limits. Examples: Step Transition, Abort Joining Operation. Is the consequence repairable or not, etc.",
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 255
-        },
-        "SensorId": {
-          "description": "It is the system-wide unique identifier of the sensor which has reported the value.",
-          "type": "string"
-        },
-        "LowLimit": {
-          "description": "It provides the lower limit of the measured value as per the program.",
-          "type": "number",
-          "minimum": -1.80e+308,
-          "maximum": 1.80e+308
-        },
-        "HighLimit": {
-          "description": "It provides the upper limit of the measured value as per the program.",
-          "type": "number",
-          "minimum": -1.80e+308,
-          "maximum": 1.80e+308
-        },
-        "TargetValue": {
-          "description": "It provides the target value of the specific measurement in the program step.",
-          "type": "number",
-          "minimum": -1.80e+308,
-          "maximum": 1.80e+308
-        },
-        "ResultStep": {
-          "description": "It provides the step number or name of the program step which has generated the result.  Note: This is not applicable for StepResultValues in StepResultDataType. This is added for OverallResultValues in JoiningResultDataType to get the information of the step which has reported the specific value.",
-          "type": "string"
-        },
-        "PhysicalQuantity": {
-          "description": "It is to determine the type of the physical quantity associated to a given value(s).",
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 255
-        },
-        "EngineeringUnits": {
-          "title": "EUInformation",
-          "description": "It is the engineering unit of the measured value.",
-          "type": "object",
-          "dov:typeRef": "org.opcfoundation.UA.EUInformation",
-          "required": [
-            "NamespaceUri",
-            "UnitId",
-            "DisplayName",
-            "Description"
-          ],
-          "properties": {
-            "NamespaceUri": {
-              "type": "string"
-            },
-            "UnitId": {
-              "type": "integer",
-              "minimum": -2147483648,
-              "maximum": 2147483647
-            },
-            "DisplayName": {
-              "type": "string"
-            },
-            "Description": {
-              "type": "string"
-            }
-          }
-        }
+      "uav": "http://opcfoundation.org/UA/WoT-Binding/",
+      "ua": "http://opcfoundation.org/UA/",
+      "qudt": "http://qudt.org/schema/qudt/",
+      "ns1": "http://opcfoundation.org/UA/IJT/Base/",
+      "ns2": "http://opcfoundation.org/UA/Machinery/Result/",
+      "ns3": "http://opcfoundation.org/UA/AMB/",
+      "ns4": "http://opcfoundation.org/UA/DI/",
+      "ns5": "http://opcfoundation.org/UA/Machinery/",
+      "@language": "en"
+    },
+    "http://opcfoundation.org/UA/WoT-Binding/v1.1/opc-ua-wot-binding.context.jsonld",
+    {
+      "title": {
+        "@id": "https://www.w3.org/2019/wot/td#title",
+        "@language": null
       }
     }
-  }
+  ],
+  "@type": [
+    "tm:ThingModel",
+    "uav:dataType"
+  ],
+  "uav:bindingVersion": "1.1",
+  "title": "ResultValueDataType",
+  "uav:browseName": "ns1:ResultValueDataType",
+  "uav:id": "nsu=http://opcfoundation.org/UA/IJT/Base/;i=3007",
+  "description": "It is used to report measurement values of the joining operation. Those are meant to characterize the quality of the process. It is used in JoiningResultDataType and StepResultDataType.",
+  "uav:dataTypeDefinitions": [
+    {
+      "@id": "nsu=http://opcfoundation.org/UA/IJT/Base/;i=3007",
+      "@type": "uav:StructureDefinition",
+      "uav:dataTypeName": "ns1:ResultValueDataType",
+      "uav:dataTypeId": "nsu=http://opcfoundation.org/UA/IJT/Base/;i=3007",
+      "uav:binaryEncodingId": "nsu=http://opcfoundation.org/UA/IJT/Base/;i=5056",
+      "uav:jsonEncodingId": "nsu=http://opcfoundation.org/UA/IJT/Base/;i=5103",
+      "uav:xmlEncodingId": "nsu=http://opcfoundation.org/UA/IJT/Base/;i=5057",
+      "uav:dataTypeSubtypeOf": {
+        "uav:dataTypeId": "i=22"
+      },
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": "en"
+        }
+      },
+      "title": "ResultValueDataType",
+      "description": "It is used to report measurement values of the joining operation. Those are meant to characterize the quality of the process. It is used in JoiningResultDataType and StepResultDataType.",
+      "uav:structureType": "StructureWithOptionalFields",
+      "uav:fields": [
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "MeasuredValue",
+          "uav:fieldDataTypeId": "i=11",
+          "uav:valueRank": -1,
+          "uav:isOptional": false,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "It is the measured value of the given result. The value corresponds to the PhysicalQuantity attribute of JoiningDataVariableType."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "Name",
+          "uav:fieldDataTypeId": "i=12",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "It is a user readable name of the given measurement value."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "ResultEvaluation",
+          "uav:fieldDataTypeId": "nsu=http://opcfoundation.org/UA/Machinery/Result/;i=3002",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "It indicates whether the measured value is as per the configured limits and corresponds to a successful result or not."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "ValueId",
+          "uav:fieldDataTypeId": "i=31918",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "It is the identifier of the given value if it is available in the system."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "ValueTag",
+          "uav:fieldDataTypeId": "i=4",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "It is an associated tag to the given measurement value to classify it based on the joining domain. Examples: FINAL, YIELD, SNUG, etc."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "TracePointIndex",
+          "uav:fieldDataTypeId": "i=6",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "It is the index to the trace sample array from which corresponds to this specific result."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "TracePointTimeOffset",
+          "uav:fieldDataTypeId": "i=290",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "It is the time offset to point out the absolute time point in the array of trace samples. This may or may not match with an element in the TraceContent array. If it is not available in the TraceContent array, the value can be visualized in the trace graph via interpolation or some other plotting mechanisms."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "ParameterIdList",
+          "uav:fieldDataTypeId": "i=31918",
+          "uav:valueRank": 1,
+          "uav:arrayDimensions": [
+            0
+          ],
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "It is an array of parameter identifiers configured in the Program which is being monitored or sampled.\nNote: In most common cases, it can be a single identifier."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "ViolationType",
+          "uav:fieldDataTypeId": "i=3",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "Indicates whether the measured value is above or below  the configured limit. It is only relevant if program or step configuration is violated."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "ViolationConsequence",
+          "uav:fieldDataTypeId": "i=3",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "It provides information on the consequence occurred due to the violation of the configurable limits. Examples: Step Transition, Abort Joining Operation. Is the consequence repairable or not, etc."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "SensorId",
+          "uav:fieldDataTypeId": "i=31918",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "It is the system-wide unique identifier of the sensor which has reported the value."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "LowLimit",
+          "uav:fieldDataTypeId": "i=11",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "It provides the lower limit of the measured value as per the program."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "HighLimit",
+          "uav:fieldDataTypeId": "i=11",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "It provides the upper limit of the measured value as per the program."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "TargetValue",
+          "uav:fieldDataTypeId": "i=11",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "It provides the target value of the specific measurement in the program step."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "ResultStep",
+          "uav:fieldDataTypeId": "i=12",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "It provides the step number or name of the program step which has generated the result. \nNote: This is not applicable for StepResultValues in StepResultDataType. This is added for OverallResultValues in JoiningResultDataType to get the information of the step which has reported the specific value."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "PhysicalQuantity",
+          "uav:fieldDataTypeId": "i=3",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "It is to determine the type of the physical quantity associated to a given value(s)."
+        },
+        {
+          "@type": "uav:StructureField",
+          "uav:fieldName": "EngineeringUnits",
+          "uav:fieldDataTypeId": "i=887",
+          "uav:valueRank": -1,
+          "uav:isOptional": true,
+          "uav:allowSubtypes": false,
+          "@context": {
+            "description": {
+              "@id": "https://www.w3.org/2019/wot/td#description",
+              "@language": null
+            }
+          },
+          "description": "It is the engineering unit of the measured value."
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "rel": "ua:HasSupertype",
+      "href": "i=22",
+      "uav:refId": "i=45"
+    },
+    {
+      "rel": "tm:extends",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/94665f1eaae2fc75126e05a4d2dee890ffb7c7357b1238d74b1b1a10cc4c52f5/versions/1.05.07",
+      "type": "application/tm\u002Bjson"
+    }
+  ],
+  "uav:nodes": {
+    "@type": "uav:NodeModel",
+    "profileVersion": "1.0",
+    "namespaceUris": [
+      "http://opcfoundation.org/UA/IJT/Base/",
+      "http://opcfoundation.org/UA/Machinery/Result/",
+      "http://opcfoundation.org/UA/AMB/",
+      "http://opcfoundation.org/UA/DI/",
+      "http://opcfoundation.org/UA/Machinery/"
+    ],
+    "models": [
+      {
+        "modelUri": "http://opcfoundation.org/UA/IJT/Base/",
+        "version": "1.01.0",
+        "publicationDate": "2025-10-06T00:00:00Z",
+        "modelVersion": "1.1.0",
+        "requiredModels": [
+          {
+            "modelUri": "http://opcfoundation.org/UA/",
+            "version": "1.05.05",
+            "publicationDate": "2025-06-30T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/DI/",
+            "version": "1.04.0",
+            "publicationDate": "2022-11-03T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/AMB/",
+            "version": "1.01.1",
+            "publicationDate": "2024-02-27T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/IA/",
+            "version": "1.01.4",
+            "publicationDate": "2025-05-23T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/Machinery/",
+            "version": "1.04.0",
+            "publicationDate": "2025-07-01T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/Machinery/Result/",
+            "version": "1.01.0",
+            "publicationDate": "2025-07-01T00:00:00Z"
+          }
+        ]
+      }
+    ],
+    "aliases": [
+      {
+        "alias": "Boolean",
+        "value": "i=1"
+      },
+      {
+        "alias": "Byte",
+        "value": "i=3"
+      },
+      {
+        "alias": "Int16",
+        "value": "i=4"
+      },
+      {
+        "alias": "Int32",
+        "value": "i=6"
+      },
+      {
+        "alias": "UInt32",
+        "value": "i=7"
+      },
+      {
+        "alias": "Int64",
+        "value": "i=8"
+      },
+      {
+        "alias": "UInt64",
+        "value": "i=9"
+      },
+      {
+        "alias": "Double",
+        "value": "i=11"
+      },
+      {
+        "alias": "String",
+        "value": "i=12"
+      },
+      {
+        "alias": "DateTime",
+        "value": "i=13"
+      },
+      {
+        "alias": "ByteString",
+        "value": "i=15"
+      },
+      {
+        "alias": "QualifiedName",
+        "value": "i=20"
+      },
+      {
+        "alias": "LocalizedText",
+        "value": "i=21"
+      },
+      {
+        "alias": "Number",
+        "value": "i=26"
+      },
+      {
+        "alias": "UInteger",
+        "value": "i=28"
+      },
+      {
+        "alias": "HasModellingRule",
+        "value": "i=37"
+      },
+      {
+        "alias": "HasEncoding",
+        "value": "i=38"
+      },
+      {
+        "alias": "HasDescription",
+        "value": "i=39"
+      },
+      {
+        "alias": "HasTypeDefinition",
+        "value": "i=40"
+      },
+      {
+        "alias": "GeneratesEvent",
+        "value": "i=41"
+      },
+      {
+        "alias": "HasSubtype",
+        "value": "i=45"
+      },
+      {
+        "alias": "HasProperty",
+        "value": "i=46"
+      },
+      {
+        "alias": "HasComponent",
+        "value": "i=47"
+      },
+      {
+        "alias": "IdType",
+        "value": "i=256"
+      },
+      {
+        "alias": "Duration",
+        "value": "i=290"
+      },
+      {
+        "alias": "NumericRange",
+        "value": "i=291"
+      },
+      {
+        "alias": "UtcTime",
+        "value": "i=294"
+      },
+      {
+        "alias": "Argument",
+        "value": "i=296"
+      },
+      {
+        "alias": "EUInformation",
+        "value": "i=887"
+      },
+      {
+        "alias": "HasInterface",
+        "value": "i=17603"
+      },
+      {
+        "alias": "HasAddIn",
+        "value": "i=17604"
+      },
+      {
+        "alias": "UriString",
+        "value": "i=23751"
+      },
+      {
+        "alias": "HasStructuredComponent",
+        "value": "i=24136"
+      },
+      {
+        "alias": "TrimmedString",
+        "value": "i=31918"
+      },
+      {
+        "alias": "DeviceHealthEnumeration",
+        "value": "ns=4;i=6244"
+      },
+      {
+        "alias": "ResultEvaluationEnum",
+        "value": "ns=2;i=3002"
+      },
+      {
+        "alias": "ResultDataType",
+        "value": "ns=2;i=3008"
+      },
+      {
+        "alias": "ResultCounterDataType",
+        "value": "ns=1;i=3004"
+      },
+      {
+        "alias": "ErrorInformationDataType",
+        "value": "ns=1;i=3006"
+      },
+      {
+        "alias": "ResultValueDataType",
+        "value": "ns=1;i=3007"
+      },
+      {
+        "alias": "KeyValueDataType",
+        "value": "ns=1;i=3008"
+      },
+      {
+        "alias": "StepResultDataType",
+        "value": "ns=1;i=3009"
+      },
+      {
+        "alias": "EntityDataType",
+        "value": "ns=1;i=3010"
+      },
+      {
+        "alias": "JoiningTraceDataType",
+        "value": "ns=1;i=3012"
+      },
+      {
+        "alias": "StepTraceDataType",
+        "value": "ns=1;i=3013"
+      },
+      {
+        "alias": "TraceContentDataType",
+        "value": "ns=1;i=3014"
+      },
+      {
+        "alias": "DesignValueDataType",
+        "value": "ns=1;i=3015"
+      },
+      {
+        "alias": "SignalDataType",
+        "value": "ns=1;i=3019"
+      },
+      {
+        "alias": "JoiningResultMetaDataType",
+        "value": "ns=1;i=3020"
+      },
+      {
+        "alias": "ReportedValueDataType",
+        "value": "ns=1;i=3022"
+      },
+      {
+        "alias": "JoiningProcessMetaDataType",
+        "value": "ns=1;i=3024"
+      }
+    ],
+    "nodes": [
+      {
+        "nodeClass": "DataType",
+        "nodeId": "ns=1;i=3007",
+        "browseName": "1:ResultValueDataType",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ResultValueDataType"
+          }
+        ],
+        "description": [
+          {
+            "locale": "en",
+            "value": "It is used to report measurement values of the joining operation. Those are meant to characterize the quality of the process. It is used in JoiningResultDataType and StepResultDataType."
+          }
+        ],
+        "category": [
+          "IJT Result Value Trace Point Index",
+          "IJT Result Value Trace Point Time Offset",
+          "IJT Result Value FINAL Tag",
+          "IJT Engineering Units"
+        ],
+        "documentation": "https://reference.opcfoundation.org/IJT/Base/v100/docs/10.3",
+        "references": [
+          {
+            "referenceType": "HasEncoding",
+            "target": "ns=1;i=5056"
+          },
+          {
+            "referenceType": "HasEncoding",
+            "target": "ns=1;i=5103"
+          },
+          {
+            "referenceType": "HasEncoding",
+            "target": "ns=1;i=5057"
+          },
+          {
+            "referenceType": "HasSubtype",
+            "isForward": false,
+            "target": "i=22"
+          }
+        ],
+        "definition": {
+          "name": "1:ResultValueDataType",
+          "baseType": "",
+          "fields": [
+            {
+              "name": "MeasuredValue",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "It is the measured value of the given result. The value corresponds to the PhysicalQuantity attribute of JoiningDataVariableType."
+                }
+              ],
+              "dataType": "Double",
+              "arrayDimensions": ""
+            },
+            {
+              "name": "Name",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "It is a user readable name of the given measurement value."
+                }
+              ],
+              "dataType": "String",
+              "arrayDimensions": "",
+              "isOptional": true
+            },
+            {
+              "name": "ResultEvaluation",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "It indicates whether the measured value is as per the configured limits and corresponds to a successful result or not."
+                }
+              ],
+              "dataType": "ResultEvaluationEnum",
+              "arrayDimensions": "",
+              "isOptional": true
+            },
+            {
+              "name": "ValueId",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "It is the identifier of the given value if it is available in the system."
+                }
+              ],
+              "dataType": "TrimmedString",
+              "arrayDimensions": "",
+              "isOptional": true
+            },
+            {
+              "name": "ValueTag",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "It is an associated tag to the given measurement value to classify it based on the joining domain. Examples: FINAL, YIELD, SNUG, etc."
+                }
+              ],
+              "dataType": "Int16",
+              "arrayDimensions": "",
+              "isOptional": true
+            },
+            {
+              "name": "TracePointIndex",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "It is the index to the trace sample array from which corresponds to this specific result."
+                }
+              ],
+              "dataType": "Int32",
+              "arrayDimensions": "",
+              "isOptional": true
+            },
+            {
+              "name": "TracePointTimeOffset",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "It is the time offset to point out the absolute time point in the array of trace samples. This may or may not match with an element in the TraceContent array. If it is not available in the TraceContent array, the value can be visualized in the trace graph via interpolation or some other plotting mechanisms."
+                }
+              ],
+              "dataType": "Duration",
+              "arrayDimensions": "",
+              "isOptional": true
+            },
+            {
+              "name": "ParameterIdList",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "It is an array of parameter identifiers configured in the Program which is being monitored or sampled.\nNote: In most common cases, it can be a single identifier."
+                }
+              ],
+              "dataType": "TrimmedString",
+              "valueRank": 1,
+              "arrayDimensions": "0",
+              "isOptional": true
+            },
+            {
+              "name": "ViolationType",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "Indicates whether the measured value is above or below  the configured limit. It is only relevant if program or step configuration is violated."
+                }
+              ],
+              "dataType": "Byte",
+              "arrayDimensions": "",
+              "isOptional": true
+            },
+            {
+              "name": "ViolationConsequence",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "It provides information on the consequence occurred due to the violation of the configurable limits. Examples: Step Transition, Abort Joining Operation. Is the consequence repairable or not, etc."
+                }
+              ],
+              "dataType": "Byte",
+              "arrayDimensions": "",
+              "isOptional": true
+            },
+            {
+              "name": "SensorId",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "It is the system-wide unique identifier of the sensor which has reported the value."
+                }
+              ],
+              "dataType": "TrimmedString",
+              "arrayDimensions": "",
+              "isOptional": true
+            },
+            {
+              "name": "LowLimit",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "It provides the lower limit of the measured value as per the program."
+                }
+              ],
+              "dataType": "Double",
+              "arrayDimensions": "",
+              "isOptional": true
+            },
+            {
+              "name": "HighLimit",
+              "symbolicName": "High",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "It provides the upper limit of the measured value as per the program."
+                }
+              ],
+              "dataType": "Double",
+              "arrayDimensions": "",
+              "isOptional": true
+            },
+            {
+              "name": "TargetValue",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "It provides the target value of the specific measurement in the program step."
+                }
+              ],
+              "dataType": "Double",
+              "arrayDimensions": "",
+              "isOptional": true
+            },
+            {
+              "name": "ResultStep",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "It provides the step number or name of the program step which has generated the result. \nNote: This is not applicable for StepResultValues in StepResultDataType. This is added for OverallResultValues in JoiningResultDataType to get the information of the step which has reported the specific value."
+                }
+              ],
+              "dataType": "String",
+              "arrayDimensions": "",
+              "isOptional": true
+            },
+            {
+              "name": "PhysicalQuantity",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "It is to determine the type of the physical quantity associated to a given value(s)."
+                }
+              ],
+              "dataType": "Byte",
+              "arrayDimensions": "",
+              "isOptional": true
+            },
+            {
+              "name": "EngineeringUnits",
+              "description": [
+                {
+                  "locale": "",
+                  "value": "It is the engineering unit of the measured value."
+                }
+              ],
+              "dataType": "EUInformation",
+              "arrayDimensions": "",
+              "isOptional": true
+            }
+          ]
+        },
+        "superType": "i=22"
+      }
+    ]
+  },
+  "uav:fullName": "org.opcfoundation.UA.IJT.Base.ResultValueDataType",
+  "uav:typeName": "org.opcfoundation.UA.IJT.Base.ResultValueDataType"
 }

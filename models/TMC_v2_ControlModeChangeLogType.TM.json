@@ -1,98 +1,812 @@
 {
+  "id": "urn:org.opcfoundation.UA.TMC.v2.ControlModeChangeLogType",
+  "version": {
+    "model": "2.00.1"
+  },
   "@context": [
     "https://www.w3.org/2022/wot/td/v1.1",
     {
-      "dov": "http://azure.com/DigitalOperations/vocab#"
-    }
-  ],
-  "@type": "tm:ThingModel",
-  "id": "urn:org.opcfoundation.UA.TMC.v2.ControlModeChangeLogType",
-  "title": "TMC_v2_ControlModeChangeLogType",
-  "dov:typeRef": "org.opcfoundation.UA.TMC.v2.ControlModeChangeLogType",
-  "dov:isEvent": true,
-  "links": [
+      "uav": "http://opcfoundation.org/UA/WoT-Binding/",
+      "ua": "http://opcfoundation.org/UA/",
+      "qudt": "http://qudt.org/schema/qudt/",
+      "ns1": "http://opcfoundation.org/UA/TMC/v2/",
+      "ns2": "http://opcfoundation.org/UA/DI/",
+      "ns3": "http://opcfoundation.org/UA/PackML/"
+    },
+    "http://opcfoundation.org/UA/WoT-Binding/v1.1/opc-ua-wot-binding.context.jsonld",
     {
-      "rel": "tm:extends",
-      "href": "urn:org.opcfoundation.UA.TMC.v2.MachineContextLogType",
-      "type": "application/tm+json"
-    }
-  ],
-  "schemaDefinitions": {
-    "ControlModeEnumeration": {
-      "type": "object",
-      "dov:typeRef": "org.opcfoundation.UA.TMC.v2.ControlModeEnumeration",
-      "const": {
-        "OTHER": 0,
-        "PRODUCTION": 1,
-        "MAINTENANCE": 2,
-        "MANUAL": 3,
-        "CHANGE_OVER": 4,
-        "CLEAN": 5,
-        "SET_UP": 6,
-        "EMPTY_OUT": 7,
-        "REMOTE_SERVICE": 8
+      "title": {
+        "@id": "https://www.w3.org/2019/wot/td#title",
+        "@language": null
       },
-      "description": "The ControlModeEnumeration contains the PackML modes of operation of a machine.",
-      "properties": {
-        "OTHER": {
-          "description": "This state is used if no other state below applies.",
-          "type": "integer"
-        },
-        "PRODUCTION": {
-          "description": "Primary Mode used for all production activities, All PackML model states will be utilized. The unit/machine executes relevant logic in response to commands which are mainly coming from External Systems, or entered directly by the operator.",
-          "type": "integer"
-        },
-        "MAINTENANCE": {
-          "description": "Used for routine preventive Maintenance or planned maintenance. Shall be utilized to document planned maintenance occurrence and duration. This mode allows authorized personnel to run the unit/machine independent of other systems. This mode would typically be used for fault finding, machine trials, or testing operational improvements. For example: The cleaning of a print head is maintenance.",
-          "type": "integer"
-        },
-        "MANUAL": {
-          "description": "Used for fault diagnosis of unplanned technical intervention.",
-          "type": "integer"
-        },
-        "CHANGE_OVER": {
-          "description": "Used specifically for format or recipe change over, includes “cleaning” operations.",
-          "type": "integer"
-        },
-        "CLEAN": {
-          "description": "Used for Routine Cleaning requirements example: as specified by factory maintenance procedures.",
-          "type": "integer"
-        },
-        "SET_UP": {
-          "description": "Used for set up or adjustments example: mechanical adjustments and testing.",
-          "type": "integer"
-        },
-        "EMPTY_OUT": {
-          "description": "Used to empty out machine example: end of a block of shifts prior to factory weekend shut down, empty out resident product within the machine that could be sent to finished product and minimize part finished “rework”.",
-          "type": "integer"
-        },
-        "REMOTE_SERVICE": {
-          "description": "Used when the machine is serviced remotely, which is a form of remote maintenance. Remark. The Remote Service mode fulfil the safety requirements of the harmonized norm EN415-10:2011 (Safety of packaging machines).",
-          "type": "integer"
-        }
+      "description": {
+        "@id": "https://www.w3.org/2019/wot/td#description",
+        "@language": null
       }
     }
+  ],
+  "@type": [
+    "tm:ThingModel",
+    "uav:eventType"
+  ],
+  "uav:bindingVersion": "1.1",
+  "title": "ControlModeChangeLogType",
+  "uav:browseName": "ns1:ControlModeChangeLogType",
+  "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=1010",
+  "description": "The ControlModeChangeLogType event is generated when the control mode changes.",
+  "data": {
+    "type": "object",
+    "uav:fieldOrder": [
+      "EventId",
+      "EventType",
+      "SourceNode",
+      "SourceName",
+      "Time",
+      "ReceiveTime",
+      "Message",
+      "Severity",
+      "NewControlMode",
+      "OldControlMode"
+    ],
+    "properties": {
+      "EventId": {
+        "type": "string",
+        "contentEncoding": "base64"
+      },
+      "EventType": {
+        "type": "string"
+      },
+      "SourceNode": {
+        "type": "string"
+      },
+      "SourceName": {
+        "type": "string"
+      },
+      "Time": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "ReceiveTime": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "Message": {
+        "type": "string"
+      },
+      "Severity": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 1000
+      },
+      "NewControlMode": {
+        "@context": {
+          "title": {
+            "@id": "https://www.w3.org/2019/wot/td#title",
+            "@language": null
+          },
+          "description": {
+            "@id": "https://www.w3.org/2019/wot/td#description",
+            "@language": null
+          }
+        },
+        "type": "integer",
+        "title": "NewControlMode",
+        "description": "The control mode after the change.",
+        "uav:browseName": "ns1:NewControlMode",
+        "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=6104",
+        "uav:mapToType": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=3023",
+        "uav:valueRank": -1,
+        "uav:modellingRule": "Mandatory",
+        "uav:typeName": "org.opcfoundation.UA.TMC.v2.ControlModeEnumeration",
+        "oneOf": [
+          {
+            "const": 0,
+            "uav:enumName": "OTHER"
+          },
+          {
+            "const": 1,
+            "uav:enumName": "PRODUCTION"
+          },
+          {
+            "const": 2,
+            "uav:enumName": "MAINTENANCE"
+          },
+          {
+            "const": 3,
+            "uav:enumName": "MANUAL"
+          },
+          {
+            "const": 4,
+            "uav:enumName": "CHANGE OVER"
+          },
+          {
+            "const": 5,
+            "uav:enumName": "CLEAN"
+          },
+          {
+            "const": 6,
+            "uav:enumName": "SET UP"
+          },
+          {
+            "const": 7,
+            "uav:enumName": "EMPTY OUT"
+          },
+          {
+            "const": 8,
+            "uav:enumName": "REMOTE SERVICE"
+          }
+        ]
+      },
+      "OldControlMode": {
+        "@context": {
+          "title": {
+            "@id": "https://www.w3.org/2019/wot/td#title",
+            "@language": null
+          },
+          "description": {
+            "@id": "https://www.w3.org/2019/wot/td#description",
+            "@language": null
+          }
+        },
+        "type": "integer",
+        "title": "OldControlMode",
+        "description": "The control mode prior to the change.",
+        "uav:browseName": "ns1:OldControlMode",
+        "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=6103",
+        "uav:mapToType": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=3023",
+        "uav:valueRank": -1,
+        "uav:modellingRule": "Mandatory",
+        "uav:typeName": "org.opcfoundation.UA.TMC.v2.ControlModeEnumeration",
+        "oneOf": [
+          {
+            "const": 0,
+            "uav:enumName": "OTHER"
+          },
+          {
+            "const": 1,
+            "uav:enumName": "PRODUCTION"
+          },
+          {
+            "const": 2,
+            "uav:enumName": "MAINTENANCE"
+          },
+          {
+            "const": 3,
+            "uav:enumName": "MANUAL"
+          },
+          {
+            "const": 4,
+            "uav:enumName": "CHANGE OVER"
+          },
+          {
+            "const": 5,
+            "uav:enumName": "CLEAN"
+          },
+          {
+            "const": 6,
+            "uav:enumName": "SET UP"
+          },
+          {
+            "const": 7,
+            "uav:enumName": "EMPTY OUT"
+          },
+          {
+            "const": 8,
+            "uav:enumName": "REMOTE SERVICE"
+          }
+        ]
+      }
+    },
+    "required": [
+      "EventId",
+      "EventType",
+      "SourceNode",
+      "SourceName",
+      "Time",
+      "ReceiveTime",
+      "Message",
+      "Severity",
+      "NewControlMode",
+      "OldControlMode"
+    ]
   },
   "properties": {
     "NewControlMode": {
-      "dov:namespace": "http://opcfoundation.org/UA/TMC/v2/",
-      "title": "ControlModeEnumeration",
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "NewControlMode",
       "description": "The control mode after the change.",
-      "dov:typeRef": "org.opcfoundation.UA.TMC.v2.ControlModeEnumeration",
+      "uav:browseName": "ns1:NewControlMode",
+      "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=6104",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/d8c8d0b86482dcb2d1ebe5e6d7ec1f0b9f98f6f4edd5387adecda6da7973920d/versions/2.00.1",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
       "type": "integer",
+      "uav:mapToType": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=3023",
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.TMC.v2.NewControlMode",
+      "uav:typeName": "org.opcfoundation.UA.TMC.v2.ControlModeEnumeration",
+      "oneOf": [
+        {
+          "const": 0,
+          "uav:enumName": "OTHER"
+        },
+        {
+          "const": 1,
+          "uav:enumName": "PRODUCTION"
+        },
+        {
+          "const": 2,
+          "uav:enumName": "MAINTENANCE"
+        },
+        {
+          "const": 3,
+          "uav:enumName": "MANUAL"
+        },
+        {
+          "const": 4,
+          "uav:enumName": "CHANGE OVER"
+        },
+        {
+          "const": 5,
+          "uav:enumName": "CLEAN"
+        },
+        {
+          "const": 6,
+          "uav:enumName": "SET UP"
+        },
+        {
+          "const": 7,
+          "uav:enumName": "EMPTY OUT"
+        },
+        {
+          "const": 8,
+          "uav:enumName": "REMOTE SERVICE"
+        }
+      ],
       "minimum": -2147483648,
-      "maximum": 2147483647,
-      "readOnly": true
+      "maximum": 2147483647
     },
     "OldControlMode": {
-      "dov:namespace": "http://opcfoundation.org/UA/TMC/v2/",
-      "title": "ControlModeEnumeration",
+      "@type": "uav:variable",
+      "@context": {
+        "title": {
+          "@id": "https://www.w3.org/2019/wot/td#title",
+          "@language": null
+        },
+        "description": {
+          "@id": "https://www.w3.org/2019/wot/td#description",
+          "@language": null
+        }
+      },
+      "title": "OldControlMode",
       "description": "The control mode prior to the change.",
-      "dov:typeRef": "org.opcfoundation.UA.TMC.v2.ControlModeEnumeration",
+      "uav:browseName": "ns1:OldControlMode",
+      "uav:id": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=6103",
+      "links": [
+        {
+          "rel": "ua:HasTypeDefinition",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/0275b4f32e34c0744323947311a200330ec1945585d776073f77bf7162761783/versions/1.05.07",
+          "type": "application/tm\u002Bjson"
+        },
+        {
+          "rel": "ua:PropertyOf",
+          "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/d8c8d0b86482dcb2d1ebe5e6d7ec1f0b9f98f6f4edd5387adecda6da7973920d/versions/2.00.1",
+          "uav:refId": "i=46",
+          "type": "application/tm\u002Bjson"
+        }
+      ],
       "type": "integer",
+      "uav:mapToType": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=3023",
+      "readOnly": true,
+      "observable": true,
+      "uav:modellingRule": "Mandatory",
+      "uav:fullName": "org.opcfoundation.UA.TMC.v2.OldControlMode",
+      "uav:typeName": "org.opcfoundation.UA.TMC.v2.ControlModeEnumeration",
+      "oneOf": [
+        {
+          "const": 0,
+          "uav:enumName": "OTHER"
+        },
+        {
+          "const": 1,
+          "uav:enumName": "PRODUCTION"
+        },
+        {
+          "const": 2,
+          "uav:enumName": "MAINTENANCE"
+        },
+        {
+          "const": 3,
+          "uav:enumName": "MANUAL"
+        },
+        {
+          "const": 4,
+          "uav:enumName": "CHANGE OVER"
+        },
+        {
+          "const": 5,
+          "uav:enumName": "CLEAN"
+        },
+        {
+          "const": 6,
+          "uav:enumName": "SET UP"
+        },
+        {
+          "const": 7,
+          "uav:enumName": "EMPTY OUT"
+        },
+        {
+          "const": 8,
+          "uav:enumName": "REMOTE SERVICE"
+        }
+      ],
       "minimum": -2147483648,
-      "maximum": 2147483647,
-      "readOnly": true
+      "maximum": 2147483647
     }
-  }
+  },
+  "links": [
+    {
+      "rel": "ua:HasSupertype",
+      "href": "nsu=http://opcfoundation.org/UA/TMC/v2/;i=1089",
+      "uav:refId": "i=45",
+      "uav:refName": "MachineContextLogType"
+    },
+    {
+      "rel": "tm:extends",
+      "href": "https://azureiotoperations.com/thingmodelgroups/opcua/thingmodels/63aec9fd7b2fb8a9c0c23c47ec2a19d6edc04475c9fa58036a9739d0471216dc/versions/2.00.1",
+      "type": "application/tm\u002Bjson"
+    }
+  ],
+  "uav:nodes": {
+    "@type": "uav:NodeModel",
+    "profileVersion": "1.0",
+    "namespaceUris": [
+      "http://opcfoundation.org/UA/TMC/v2/",
+      "http://opcfoundation.org/UA/DI/",
+      "http://opcfoundation.org/UA/PackML/"
+    ],
+    "models": [
+      {
+        "modelUri": "http://opcfoundation.org/UA/TMC/v2/",
+        "version": "2.00.1",
+        "publicationDate": "2022-07-25T00:00:00Z",
+        "requiredModels": [
+          {
+            "modelUri": "http://opcfoundation.org/UA/",
+            "version": "1.05.01",
+            "publicationDate": "2022-01-24T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/DI/",
+            "version": "1.03.0",
+            "publicationDate": "2021-03-09T00:00:00Z"
+          },
+          {
+            "modelUri": "http://opcfoundation.org/UA/PackML/",
+            "version": "1.01",
+            "publicationDate": "2020-10-08T11:08:00Z"
+          }
+        ]
+      }
+    ],
+    "aliases": [
+      {
+        "alias": "Boolean",
+        "value": "i=1"
+      },
+      {
+        "alias": "UInt16",
+        "value": "i=5"
+      },
+      {
+        "alias": "Int32",
+        "value": "i=6"
+      },
+      {
+        "alias": "UInt32",
+        "value": "i=7"
+      },
+      {
+        "alias": "UInt64",
+        "value": "i=9"
+      },
+      {
+        "alias": "Double",
+        "value": "i=11"
+      },
+      {
+        "alias": "String",
+        "value": "i=12"
+      },
+      {
+        "alias": "DateTime",
+        "value": "i=13"
+      },
+      {
+        "alias": "ByteString",
+        "value": "i=15"
+      },
+      {
+        "alias": "NodeId",
+        "value": "i=17"
+      },
+      {
+        "alias": "ExpandedNodeId",
+        "value": "i=18"
+      },
+      {
+        "alias": "StatusCode",
+        "value": "i=19"
+      },
+      {
+        "alias": "LocalizedText",
+        "value": "i=21"
+      },
+      {
+        "alias": "Number",
+        "value": "i=26"
+      },
+      {
+        "alias": "Image",
+        "value": "i=30"
+      },
+      {
+        "alias": "HasModellingRule",
+        "value": "i=37"
+      },
+      {
+        "alias": "HasEncoding",
+        "value": "i=38"
+      },
+      {
+        "alias": "HasDescription",
+        "value": "i=39"
+      },
+      {
+        "alias": "HasTypeDefinition",
+        "value": "i=40"
+      },
+      {
+        "alias": "GeneratesEvent",
+        "value": "i=41"
+      },
+      {
+        "alias": "HasSubtype",
+        "value": "i=45"
+      },
+      {
+        "alias": "HasProperty",
+        "value": "i=46"
+      },
+      {
+        "alias": "HasComponent",
+        "value": "i=47"
+      },
+      {
+        "alias": "FromState",
+        "value": "i=51"
+      },
+      {
+        "alias": "ToState",
+        "value": "i=52"
+      },
+      {
+        "alias": "HasCause",
+        "value": "i=53"
+      },
+      {
+        "alias": "HasEffect",
+        "value": "i=54"
+      },
+      {
+        "alias": "HasSubStateMachine",
+        "value": "i=117"
+      },
+      {
+        "alias": "IdType",
+        "value": "i=256"
+      },
+      {
+        "alias": "Duration",
+        "value": "i=290"
+      },
+      {
+        "alias": "NumericRange",
+        "value": "i=291"
+      },
+      {
+        "alias": "UtcTime",
+        "value": "i=294"
+      },
+      {
+        "alias": "Argument",
+        "value": "i=296"
+      },
+      {
+        "alias": "Range",
+        "value": "i=884"
+      },
+      {
+        "alias": "EUInformation",
+        "value": "i=887"
+      },
+      {
+        "alias": "AlwaysGeneratesEvent",
+        "value": "i=3065"
+      },
+      {
+        "alias": "EnumValueType",
+        "value": "i=7594"
+      },
+      {
+        "alias": "TimeZoneDataType",
+        "value": "i=8912"
+      },
+      {
+        "alias": "HasTrueSubState",
+        "value": "i=9004"
+      },
+      {
+        "alias": "HasGuard",
+        "value": "i=15112"
+      },
+      {
+        "alias": "MessageType",
+        "value": "ns=1;i=3002"
+      },
+      {
+        "alias": "DataDefinitionType",
+        "value": "ns=1;i=3003"
+      },
+      {
+        "alias": "DataSetEntryType",
+        "value": "ns=1;i=3004"
+      },
+      {
+        "alias": "ParameterDependencyEnumeration",
+        "value": "ns=1;i=3005"
+      },
+      {
+        "alias": "StateEnumeration",
+        "value": "ns=1;i=3008"
+      },
+      {
+        "alias": "MaterialDefinitionType",
+        "value": "ns=1;i=3010"
+      },
+      {
+        "alias": "DataValueType",
+        "value": "ns=1;i=3011"
+      },
+      {
+        "alias": "MaterialLotType",
+        "value": "ns=1;i=3012"
+      },
+      {
+        "alias": "MaterialPointType",
+        "value": "ns=1;i=3013"
+      },
+      {
+        "alias": "MaterialStorageBufferDataType",
+        "value": "ns=1;i=3014"
+      },
+      {
+        "alias": "StorageLogicEnumeration",
+        "value": "ns=1;i=3015"
+      },
+      {
+        "alias": "ProductionOrderHeaderType",
+        "value": "ns=1;i=3016"
+      },
+      {
+        "alias": "ProductionStatusEnumeration",
+        "value": "ns=1;i=3017"
+      },
+      {
+        "alias": "DataSetType",
+        "value": "ns=1;i=3018"
+      },
+      {
+        "alias": "MaterialIntegrityAgentEnumeration",
+        "value": "ns=1;i=3020"
+      },
+      {
+        "alias": "DataSetDefinitionType",
+        "value": "ns=1;i=3021"
+      },
+      {
+        "alias": "ControlModeEnumeration",
+        "value": "ns=1;i=3023"
+      },
+      {
+        "alias": "MaterialSublotType",
+        "value": "ns=1;i=3025"
+      },
+      {
+        "alias": "MotorDirectionEnumeration",
+        "value": "ns=1;i=3026"
+      },
+      {
+        "alias": "RootCauseMessageType",
+        "value": "ns=1;i=3029"
+      },
+      {
+        "alias": "RootCauseGroupType",
+        "value": "ns=1;i=3030"
+      },
+      {
+        "alias": "StorageMixingLogicEnumeration",
+        "value": "ns=1;i=3035"
+      },
+      {
+        "alias": "MaterialListItemType",
+        "value": "ns=1;i=3036"
+      },
+      {
+        "alias": "MaterialListType",
+        "value": "ns=1;i=3037"
+      },
+      {
+        "alias": "ProductionOrderType",
+        "value": "ns=1;i=3038"
+      },
+      {
+        "alias": "MaterialStockStatusEnumeration",
+        "value": "ns=1;i=3039"
+      },
+      {
+        "alias": "MaterialValidationStatusEnumeration",
+        "value": "ns=1;i=3040"
+      }
+    ],
+    "nodes": [
+      {
+        "nodeClass": "ObjectType",
+        "nodeId": "ns=1;i=1010",
+        "browseName": "1:ControlModeChangeLogType",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "ControlModeChangeLogType"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "The ControlModeChangeLogType event is generated when the control mode changes."
+          }
+        ],
+        "documentation": "https://reference.opcfoundation.org/TMC/v200/docs/9.12",
+        "references": [
+          {
+            "referenceType": "GeneratesEvent",
+            "isForward": false,
+            "target": "ns=1;i=1005"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6104"
+          },
+          {
+            "referenceType": "HasProperty",
+            "target": "ns=1;i=6103"
+          },
+          {
+            "referenceType": "GeneratesEvent",
+            "isForward": false,
+            "target": "ns=1;i=1050"
+          },
+          {
+            "referenceType": "GeneratesEvent",
+            "isForward": false,
+            "target": "ns=1;i=1069"
+          },
+          {
+            "referenceType": "HasSubtype",
+            "isForward": false,
+            "target": "ns=1;i=1089"
+          }
+        ],
+        "superType": "ns=1;i=1089"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6104",
+        "browseName": "1:NewControlMode",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "NewControlMode"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "The control mode after the change."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1010"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1010",
+        "dataType": "ControlModeEnumeration",
+        "arrayDimensions": "",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      },
+      {
+        "nodeClass": "Variable",
+        "nodeId": "ns=1;i=6103",
+        "browseName": "1:OldControlMode",
+        "displayName": [
+          {
+            "locale": "",
+            "value": "OldControlMode"
+          }
+        ],
+        "description": [
+          {
+            "locale": "",
+            "value": "The control mode prior to the change."
+          }
+        ],
+        "references": [
+          {
+            "referenceType": "HasModellingRule",
+            "target": "i=78"
+          },
+          {
+            "referenceType": "HasTypeDefinition",
+            "target": "i=68"
+          },
+          {
+            "referenceType": "HasProperty",
+            "isForward": false,
+            "target": "ns=1;i=1010"
+          }
+        ],
+        "parentNodeId": "ns=1;i=1010",
+        "dataType": "ControlModeEnumeration",
+        "arrayDimensions": "",
+        "modellingRule": "Mandatory",
+        "typeDefinition": "i=68"
+      }
+    ]
+  },
+  "uav:fullName": "org.opcfoundation.UA.TMC.v2.ControlModeChangeLogType",
+  "uav:typeName": "org.opcfoundation.UA.TMC.v2.ControlModeChangeLogType"
 }
