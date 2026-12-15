@@ -114,7 +114,58 @@
       "observable": true,
       "uav:modellingRule": "Mandatory",
       "uav:fullName": "org.opcfoundation.UA.BACnet_V2.Status_Flags.N_c4fd6ba0a0e4",
-      "uav:typeName": "org.opcfoundation.UA.BACnet_V2.BACnetStatusFlags"
+      "uav:typeName": "org.opcfoundation.UA.BACnet_V2.BACnetStatusFlags",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "InAlarm": {
+              "type": "boolean"
+            },
+            "Fault": {
+              "type": "boolean"
+            },
+            "Overriden": {
+              "type": "boolean"
+            },
+            "OutOfService": {
+              "type": "boolean"
+            },
+            "uav:optionSetNativeValue": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "dataTypeId",
+                "value",
+                "validBits"
+              ],
+              "properties": {
+                "dataTypeId": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string",
+                  "contentEncoding": "base64",
+                  "minLength": 4,
+                  "maxLength": 4,
+                  "pattern": "^(?:[A-Za-z0-9\u002B/]{4}){0}[A-Za-z0-9\u002B/][AQgw]==$"
+                },
+                "validBits": {
+                  "type": "string",
+                  "contentEncoding": "base64",
+                  "minLength": 4,
+                  "maxLength": 4,
+                  "pattern": "^(?:[A-Za-z0-9\u002B/]{4}){0}[A-Za-z0-9\u002B/][AQgw]==$"
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
     },
     "EnumStrings": {
       "@type": "uav:variable",

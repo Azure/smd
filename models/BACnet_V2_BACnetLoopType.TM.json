@@ -126,12 +126,14 @@
           "type": "integer",
           "uav:mapToType": "nsu=http://opcfoundation.org/UA/BACnet_V2/;i=3020",
           "uav:valueRank": -1,
+          "uav:allowSubtypes": false,
           "uav:typeName": "org.opcfoundation.UA.BACnet_V2.BACnetObjectIdentifier"
         },
         "PropertyIdentifier": {
           "type": "integer",
           "uav:mapToType": "nsu=http://opcfoundation.org/UA/BACnet_V2/;i=3046",
           "uav:valueRank": -1,
+          "uav:allowSubtypes": false,
           "uav:typeName": "org.opcfoundation.UA.BACnet_V2.BACnetPropertyIdentifier",
           "oneOf": [
             {
@@ -1688,12 +1690,14 @@
           "type": "integer",
           "uav:mapToType": "i=7",
           "uav:valueRank": -1,
+          "uav:allowSubtypes": false,
           "uav:typeName": "org.opcfoundation.UA.UInt32"
         },
         "DeviceIdentifier": {
           "type": "integer",
           "uav:mapToType": "nsu=http://opcfoundation.org/UA/BACnet_V2/;i=3020",
           "uav:valueRank": -1,
+          "uav:allowSubtypes": false,
           "uav:typeName": "org.opcfoundation.UA.BACnet_V2.BACnetObjectIdentifier"
         }
       },
@@ -1852,12 +1856,14 @@
           "type": "integer",
           "uav:mapToType": "nsu=http://opcfoundation.org/UA/BACnet_V2/;i=3020",
           "uav:valueRank": -1,
+          "uav:allowSubtypes": false,
           "uav:typeName": "org.opcfoundation.UA.BACnet_V2.BACnetObjectIdentifier"
         },
         "PropertyIdentifier": {
           "type": "integer",
           "uav:mapToType": "nsu=http://opcfoundation.org/UA/BACnet_V2/;i=3046",
           "uav:valueRank": -1,
+          "uav:allowSubtypes": false,
           "uav:typeName": "org.opcfoundation.UA.BACnet_V2.BACnetPropertyIdentifier",
           "oneOf": [
             {
@@ -3414,12 +3420,14 @@
           "type": "integer",
           "uav:mapToType": "i=7",
           "uav:valueRank": -1,
+          "uav:allowSubtypes": false,
           "uav:typeName": "org.opcfoundation.UA.UInt32"
         },
         "DeviceIdentifier": {
           "type": "integer",
           "uav:mapToType": "nsu=http://opcfoundation.org/UA/BACnet_V2/;i=3020",
           "uav:valueRank": -1,
+          "uav:allowSubtypes": false,
           "uav:typeName": "org.opcfoundation.UA.BACnet_V2.BACnetObjectIdentifier"
         }
       },
@@ -3610,12 +3618,14 @@
           "type": "integer",
           "uav:mapToType": "nsu=http://opcfoundation.org/UA/BACnet_V2/;i=3020",
           "uav:valueRank": -1,
+          "uav:allowSubtypes": false,
           "uav:typeName": "org.opcfoundation.UA.BACnet_V2.BACnetObjectIdentifier"
         },
         "PropertyIdentifier": {
           "type": "integer",
           "uav:mapToType": "nsu=http://opcfoundation.org/UA/BACnet_V2/;i=3046",
           "uav:valueRank": -1,
+          "uav:allowSubtypes": false,
           "uav:typeName": "org.opcfoundation.UA.BACnet_V2.BACnetPropertyIdentifier",
           "oneOf": [
             {
@@ -5172,12 +5182,14 @@
           "type": "integer",
           "uav:mapToType": "i=7",
           "uav:valueRank": -1,
+          "uav:allowSubtypes": false,
           "uav:typeName": "org.opcfoundation.UA.UInt32"
         },
         "DeviceIdentifier": {
           "type": "integer",
           "uav:mapToType": "nsu=http://opcfoundation.org/UA/BACnet_V2/;i=3020",
           "uav:valueRank": -1,
+          "uav:allowSubtypes": false,
           "uav:typeName": "org.opcfoundation.UA.BACnet_V2.BACnetObjectIdentifier"
         }
       },
@@ -5225,7 +5237,58 @@
       "observable": true,
       "uav:modellingRule": "Mandatory",
       "uav:fullName": "org.opcfoundation.UA.BACnet_V2.Status_Flags.N_ccf028dc3426",
-      "uav:typeName": "org.opcfoundation.UA.BACnet_V2.BACnetStatusFlags"
+      "uav:typeName": "org.opcfoundation.UA.BACnet_V2.BACnetStatusFlags",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "InAlarm": {
+              "type": "boolean"
+            },
+            "Fault": {
+              "type": "boolean"
+            },
+            "Overriden": {
+              "type": "boolean"
+            },
+            "OutOfService": {
+              "type": "boolean"
+            },
+            "uav:optionSetNativeValue": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "dataTypeId",
+                "value",
+                "validBits"
+              ],
+              "properties": {
+                "dataTypeId": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string",
+                  "contentEncoding": "base64",
+                  "minLength": 4,
+                  "maxLength": 4,
+                  "pattern": "^(?:[A-Za-z0-9\u002B/]{4}){0}[A-Za-z0-9\u002B/][AQgw]==$"
+                },
+                "validBits": {
+                  "type": "string",
+                  "contentEncoding": "base64",
+                  "minLength": 4,
+                  "maxLength": 4,
+                  "pattern": "^(?:[A-Za-z0-9\u002B/]{4}){0}[A-Za-z0-9\u002B/][AQgw]==$"
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
     },
     "EngineeringUnits_6": {
       "@type": "uav:variable",
@@ -5263,25 +5326,29 @@
           "uav:typeName": "org.opcfoundation.UA.String",
           "type": "string",
           "uav:mapToType": "i=12",
-          "uav:valueRank": -1
+          "uav:valueRank": -1,
+          "uav:allowSubtypes": false
         },
         "UnitId": {
           "uav:typeName": "org.opcfoundation.UA.Int32",
           "type": "integer",
           "uav:mapToType": "i=6",
-          "uav:valueRank": -1
+          "uav:valueRank": -1,
+          "uav:allowSubtypes": false
         },
         "DisplayName": {
           "uav:typeName": "org.opcfoundation.UA.LocalizedText",
           "type": "string",
           "uav:mapToType": "i=21",
-          "uav:valueRank": -1
+          "uav:valueRank": -1,
+          "uav:allowSubtypes": false
         },
         "Description": {
           "uav:typeName": "org.opcfoundation.UA.LocalizedText",
           "type": "string",
           "uav:mapToType": "i=21",
-          "uav:valueRank": -1
+          "uav:valueRank": -1,
+          "uav:allowSubtypes": false
         }
       },
       "uav:fieldOrder": [
@@ -5333,25 +5400,29 @@
           "uav:typeName": "org.opcfoundation.UA.String",
           "type": "string",
           "uav:mapToType": "i=12",
-          "uav:valueRank": -1
+          "uav:valueRank": -1,
+          "uav:allowSubtypes": false
         },
         "UnitId": {
           "uav:typeName": "org.opcfoundation.UA.Int32",
           "type": "integer",
           "uav:mapToType": "i=6",
-          "uav:valueRank": -1
+          "uav:valueRank": -1,
+          "uav:allowSubtypes": false
         },
         "DisplayName": {
           "uav:typeName": "org.opcfoundation.UA.LocalizedText",
           "type": "string",
           "uav:mapToType": "i=21",
-          "uav:valueRank": -1
+          "uav:valueRank": -1,
+          "uav:allowSubtypes": false
         },
         "Description": {
           "uav:typeName": "org.opcfoundation.UA.LocalizedText",
           "type": "string",
           "uav:mapToType": "i=21",
-          "uav:valueRank": -1
+          "uav:valueRank": -1,
+          "uav:allowSubtypes": false
         }
       },
       "uav:fieldOrder": [
@@ -5403,25 +5474,29 @@
           "uav:typeName": "org.opcfoundation.UA.String",
           "type": "string",
           "uav:mapToType": "i=12",
-          "uav:valueRank": -1
+          "uav:valueRank": -1,
+          "uav:allowSubtypes": false
         },
         "UnitId": {
           "uav:typeName": "org.opcfoundation.UA.Int32",
           "type": "integer",
           "uav:mapToType": "i=6",
-          "uav:valueRank": -1
+          "uav:valueRank": -1,
+          "uav:allowSubtypes": false
         },
         "DisplayName": {
           "uav:typeName": "org.opcfoundation.UA.LocalizedText",
           "type": "string",
           "uav:mapToType": "i=21",
-          "uav:valueRank": -1
+          "uav:valueRank": -1,
+          "uav:allowSubtypes": false
         },
         "Description": {
           "uav:typeName": "org.opcfoundation.UA.LocalizedText",
           "type": "string",
           "uav:mapToType": "i=21",
-          "uav:valueRank": -1
+          "uav:valueRank": -1,
+          "uav:allowSubtypes": false
         }
       },
       "uav:fieldOrder": [
@@ -5473,25 +5548,29 @@
           "uav:typeName": "org.opcfoundation.UA.String",
           "type": "string",
           "uav:mapToType": "i=12",
-          "uav:valueRank": -1
+          "uav:valueRank": -1,
+          "uav:allowSubtypes": false
         },
         "UnitId": {
           "uav:typeName": "org.opcfoundation.UA.Int32",
           "type": "integer",
           "uav:mapToType": "i=6",
-          "uav:valueRank": -1
+          "uav:valueRank": -1,
+          "uav:allowSubtypes": false
         },
         "DisplayName": {
           "uav:typeName": "org.opcfoundation.UA.LocalizedText",
           "type": "string",
           "uav:mapToType": "i=21",
-          "uav:valueRank": -1
+          "uav:valueRank": -1,
+          "uav:allowSubtypes": false
         },
         "Description": {
           "uav:typeName": "org.opcfoundation.UA.LocalizedText",
           "type": "string",
           "uav:mapToType": "i=21",
-          "uav:valueRank": -1
+          "uav:valueRank": -1,
+          "uav:allowSubtypes": false
         }
       },
       "uav:fieldOrder": [
@@ -5543,25 +5622,29 @@
           "uav:typeName": "org.opcfoundation.UA.String",
           "type": "string",
           "uav:mapToType": "i=12",
-          "uav:valueRank": -1
+          "uav:valueRank": -1,
+          "uav:allowSubtypes": false
         },
         "UnitId": {
           "uav:typeName": "org.opcfoundation.UA.Int32",
           "type": "integer",
           "uav:mapToType": "i=6",
-          "uav:valueRank": -1
+          "uav:valueRank": -1,
+          "uav:allowSubtypes": false
         },
         "DisplayName": {
           "uav:typeName": "org.opcfoundation.UA.LocalizedText",
           "type": "string",
           "uav:mapToType": "i=21",
-          "uav:valueRank": -1
+          "uav:valueRank": -1,
+          "uav:allowSubtypes": false
         },
         "Description": {
           "uav:typeName": "org.opcfoundation.UA.LocalizedText",
           "type": "string",
           "uav:mapToType": "i=21",
-          "uav:valueRank": -1
+          "uav:valueRank": -1,
+          "uav:allowSubtypes": false
         }
       },
       "uav:fieldOrder": [
@@ -5613,25 +5696,29 @@
           "uav:typeName": "org.opcfoundation.UA.String",
           "type": "string",
           "uav:mapToType": "i=12",
-          "uav:valueRank": -1
+          "uav:valueRank": -1,
+          "uav:allowSubtypes": false
         },
         "UnitId": {
           "uav:typeName": "org.opcfoundation.UA.Int32",
           "type": "integer",
           "uav:mapToType": "i=6",
-          "uav:valueRank": -1
+          "uav:valueRank": -1,
+          "uav:allowSubtypes": false
         },
         "DisplayName": {
           "uav:typeName": "org.opcfoundation.UA.LocalizedText",
           "type": "string",
           "uav:mapToType": "i=21",
-          "uav:valueRank": -1
+          "uav:valueRank": -1,
+          "uav:allowSubtypes": false
         },
         "Description": {
           "uav:typeName": "org.opcfoundation.UA.LocalizedText",
           "type": "string",
           "uav:mapToType": "i=21",
-          "uav:valueRank": -1
+          "uav:valueRank": -1,
+          "uav:allowSubtypes": false
         }
       },
       "uav:fieldOrder": [
@@ -5683,25 +5770,29 @@
           "uav:typeName": "org.opcfoundation.UA.String",
           "type": "string",
           "uav:mapToType": "i=12",
-          "uav:valueRank": -1
+          "uav:valueRank": -1,
+          "uav:allowSubtypes": false
         },
         "UnitId": {
           "uav:typeName": "org.opcfoundation.UA.Int32",
           "type": "integer",
           "uav:mapToType": "i=6",
-          "uav:valueRank": -1
+          "uav:valueRank": -1,
+          "uav:allowSubtypes": false
         },
         "DisplayName": {
           "uav:typeName": "org.opcfoundation.UA.LocalizedText",
           "type": "string",
           "uav:mapToType": "i=21",
-          "uav:valueRank": -1
+          "uav:valueRank": -1,
+          "uav:allowSubtypes": false
         },
         "Description": {
           "uav:typeName": "org.opcfoundation.UA.LocalizedText",
           "type": "string",
           "uav:mapToType": "i=21",
-          "uav:valueRank": -1
+          "uav:valueRank": -1,
+          "uav:allowSubtypes": false
         }
       },
       "uav:fieldOrder": [
