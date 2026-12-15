@@ -56,7 +56,55 @@
       "observable": true,
       "uav:modellingRule": "Mandatory",
       "uav:fullName": "org.opcfoundation.UA.BACnet_V2.Ack_Required",
-      "uav:typeName": "org.opcfoundation.UA.BACnet_V2.BACnetEventTransitionBits"
+      "uav:typeName": "org.opcfoundation.UA.BACnet_V2.BACnetEventTransitionBits",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "to-offnormal": {
+              "type": "boolean"
+            },
+            "to-fault": {
+              "type": "boolean"
+            },
+            "to-normal": {
+              "type": "boolean"
+            },
+            "uav:optionSetNativeValue": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "dataTypeId",
+                "value",
+                "validBits"
+              ],
+              "properties": {
+                "dataTypeId": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string",
+                  "contentEncoding": "base64",
+                  "minLength": 4,
+                  "maxLength": 4,
+                  "pattern": "^(?:[A-Za-z0-9\u002B/]{4}){0}[A-Za-z0-9\u002B/][AQgw]==$"
+                },
+                "validBits": {
+                  "type": "string",
+                  "contentEncoding": "base64",
+                  "minLength": 4,
+                  "maxLength": 4,
+                  "pattern": "^(?:[A-Za-z0-9\u002B/]{4}){0}[A-Za-z0-9\u002B/][AQgw]==$"
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
     },
     "Notification_Class": {
       "@type": "uav:variable",
